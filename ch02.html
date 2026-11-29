@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to mathematical modeling · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html" aria-current="page"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 2 · Lecture 2 · January 22, 2026</div>
+  <h1>Introduction to mathematical modeling</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch02.pdf" download>Download slides (PDF)</a></div>
+</header>
+<h2 class="part-heading" id="software">Software</h2>
+<section class="frame" id="s3"><h3 class="frame-title">Mathematical modeling and optimization software</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s003.webp" data-n="3" aria-expanded="false" title="Show the original slide">Slide 3</button></div><div class="frame-body"><p>Some state-of-the-art solver and modeling software is (alphabetically):</p>
+<ul>
+<li><p><a href="https://ampl.com"><strong><code>AMPL</code></strong></a></p>
+<ul>
+<li><p>commercial modeling.</p></li>
+</ul></li>
+<li><p><a href="https://www.ibm.com/analytics/cplex-optimizer"><strong><code>CPLEX</code></strong></a></p>
+<ul>
+<li><p>commercial solver; offers full, academic version.</p></li>
+</ul></li>
+<li><p><a href="https://www.gams.com"><strong><code>GAMS</code></strong></a> (General Algebraic Modeling System)</p>
+<ul>
+<li><p>commercial modeling; offers limited academic version.</p></li>
+</ul></li>
+<li><p><a href="https://www.gurobi.com"><strong><code>Gurobi</code></strong></a></p>
+<ul>
+<li><p>commercial solver; offers full, academic version.</p></li>
+</ul></li>
+<li><p><a href="https://www.pyomo.org"><strong><code>Pyomo</code></strong></a></p>
+<ul>
+<li><p>modeling; open-source.</p></li>
+</ul></li>
+<li><p><a href="https://www.scipopt.org"><strong><code>SCIP</code></strong></a></p>
+<ul>
+<li><p>solver; free for non-commercial purposes.</p></li>
+</ul></li>
+</ul>
+<p>If you work in optimization, I recommend you download and familiarize yourselves with how they are used. <span> (I prefer <strong><code>Gurobi</code></strong> for my research)</span></p>
+<p>During the semester, I will use <strong><code>Gurobi</code></strong> for both modeling and solving.</p></div></section>
+<section class="frame" id="s4"><h3 class="frame-title">Software</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s004.webp" data-n="4" aria-expanded="false" title="Show the original slide">Slide 4</button></div><div class="frame-body"><p>Software needed:</p>
+<ul>
+<li><p>A working installation of Python 2 or Python 3.</p></li>
+<li><p>An optimization solver software (<strong><code>Gurobi</code></strong>).</p></li>
+<li><p>A network analysis package in Python (<strong><code>networkx</code></strong>).</p></li>
+</ul>
+<p>During the next 10-15 minutes, we will go through the installation process.</p>
+<ul>
+<li><p>If you already have them installed, great! <span> Feel free to take a break or help a friend :)</span></p></li>
+<li><p>If not, then please follow the next slides’ instructions.</p></li>
+</ul></div></section>
+<section class="frame" id="s5"><h3 class="frame-title">Installing Gurobi</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s005.webp" data-n="5" aria-expanded="false" title="Show the original slide">Slide 5</button></div><div class="frame-body"><p>Let’s make sure that everyone has a working installation of <strong><code>Python</code></strong>.</p>
+<p>A good tool that installs most necessary packages is <code>anaconda</code>:</p>
+<div class="center">
+<p><a href="https://www.anaconda.com/products/individual" class="uri">https://www.anaconda.com/products/individual</a></p>
+</div>
+<p>Gurobi is freely available for academics. In English, this means that:</p>
+<ol>
+<li><p>You have to install Gurobi the first time on a school network.</p></li>
+<li><p>Every year or so (every time you need a new license), you have to log back in a school network.</p></li>
+<li><p>You cannot sell software that uses Gurobi, or use Gurobi for commercial applications!</p></li>
+</ol>
+<p>Now, navigate to <a href="www.gurobi.com" class="uri">www.gurobi.com</a>.</p></div></section>
+<section class="frame" id="s6"><h3 class="frame-title">Installing Gurobi (through Anaconda)</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s006.webp" data-n="6" aria-expanded="false" title="Show the original slide">Slide 6</button></div><div class="frame-body"><div class="center">
+<p><img loading="lazy" src="img/ch02/Figures_gurobicom.webp" style="width:60%" alt="" /></p>
+</div>
+<ol>
+<li><p>Register (top right) and choose Academic. Add your information using an <strong>educational email address</strong>.</p></li>
+<li><p>Login with the information you provided earlier. You may be asked to verify your email address before you do that.</p></li>
+<li><p>Open a Terminal (Mac &amp; Linux)/Anaconda Terminal (Windows) and type:</p>
+<p><code>conda config --add channels http://conda.anaconda.org/gurobi</code>.</p></li>
+<li><p>After the above command, type and execute <code>conda install gurobi</code> .</p></li>
+</ol></div></section>
+<section class="frame" id="s7"><h3 class="frame-title">Installing Gurobi</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s007.webp" data-n="7" aria-expanded="false" title="Show the original slide">Slide 7</button></div><div class="frame-body"><ol>
+<li><p>Obtain a license. To do that, navigate to Downloads &amp; Licenses and select Academic License.</p></li>
+<li><p>In the end of the page, there will be a command that looks like:</p>
+<div class="center">
+<p><code>grbgetkey xxxyyyzzz-xyxy-zz11-2222-xxyyzz3344xxyy</code></p>
+</div></li>
+<li><p>Copy that and paste it:</p>
+<ul>
+<li><p>In Windows: In the Start/Run menu.</p></li>
+<li><p>In Mac/Linux: In a Terminal.</p></li>
+</ul></li>
+<li><p>If all has gone according to plan, you should have Gurobi!</p></li>
+</ol>
+<p>I will ask you to verify your Gurobi installation next week so that we can code and solve optimization problems using Gurobi!</p></div></section>
+<section class="frame" id="s8"><h3 class="frame-title">Installing <code>networkx</code></h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s008.webp" data-n="8" aria-expanded="false" title="Show the original slide">Slide 8</button></div><div class="frame-body"><p>Assuming you have anaconda, you may type:</p>
+<div class="center">
+<p><code>conda install -c anaconda networkx</code></p>
+</div>
+<p>Otherwise, please navigate to <a href="https://networkx.github.io/documentation/stable/install.html" class="uri">https://networkx.github.io/documentation/stable/install.html</a> and follow the instructions for installing on your system.</p></div></section>
+<section class="frame" id="s9"><h3 class="frame-title"><strong><code>pip</code></strong> and <strong><code>conda</code></strong> for packages</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s009.webp" data-n="9" aria-expanded="false" title="Show the original slide">Slide 9</button></div><div class="frame-body"><p>First of all, let us talk about Anaconda <strong>environments</strong>.</p>
+<ul>
+<li><p>An environment is an <em>isolated</em> anaconda instance which can be used to run Jupyter notebooks (on top of the other anaconda functionality).</p></li>
+<li><p>Isolated is the key word here: it allows us to experiment without messing up with the full installation.</p></li>
+<li><p>By default, we can use the <code>base</code> environment. When opening a Terminal window, we can see the <code>base</code> environment on the right:</p>
+<p><img loading="lazy" src="img/ch02/Figures_conda_activate.webp" style="width:75%" alt="" /></p></li>
+<li><p><strong>Creating an environment</strong>: we can create our own (empty) environments by <code>conda create env_name</code> and activate them using <code>conda activate env_name</code>.</p></li>
+<li><p><strong>Installing packages</strong>: now, we call <code>conda install name</code> to install the anaconda version of a package in our system. Then, we use the <code>pip</code> version installed with anaconda and install the package for <code>Python</code>: <code>pip install name</code>.</p></li>
+<li><p><strong>Using the environment</strong>: if we log in to Jupyter now, we will see this version of <code>Python</code> with these packages.</p></li>
+<li><p><strong>Deactivating the environment</strong>: we can deactivate an environment (and return to base or to no environment loaded) by <code>conda deactivate</code>.</p></li>
+</ul></div></section>
+<section class="frame" id="s10"><h3 class="frame-title"><strong><code>pip</code></strong> and <strong><code>conda</code></strong></h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s010.webp" data-n="10" aria-expanded="false" title="Show the original slide">Slide 10</button></div><div class="frame-body"><p>Often times, you may have a package or functionality within one environment, but not another. See, for example, here for <code>pip</code>, that is installed and used within my <em>base</em> environment, but does not exist outside it!</p>
+<p><img loading="lazy" src="img/ch02/Figures_conda_pip.webp" style="width:100%" alt="" /></p>
+<p>A useful recommendation: create a new environment and set it up with <code>networkx</code> and <code>gurobi</code> for starters, like so:</p>
+<p><span class="math display">\[\text{conda create $--$name $\underbrace{\text{ie398}}_{\text{ environment name}}$ $\underbrace{\text{networkx gurobi}}_{\text{ channels}}$}\]</span></p></div></section>
+<h2 class="part-heading" id="mathematical-modeling">Mathematical modeling</h2>
+<section class="frame" id="s12"><h3 class="frame-title">How to model problems</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s012.webp" data-n="12" aria-expanded="false" title="Show the original slide">Slide 12</button></div><div class="frame-body"><p>Modeling is more of an <span><em>art</em></span>. That said, it follows a few <span><em>rules</em></span>:</p>
+<ol>
+<li><p>Define all of the data you need (parameters, sets, indices, etc.).</p></li>
+<li><p>Define the decision variables of your model.</p></li>
+<li><p>Identify the restrictions on those variables.</p></li>
+<li><p>Formulate your constraints. If it is impossible to properly define all constraints you need, go back to defining more variables for your model and continue on from that step.</p></li>
+<li><p>Formulate the objective function of your model; if impossible, once more go back to step 2 and start over.</p></li>
+</ol>
+<p>In practice, you may need to change your variable definitions multiple times prior to finalizing a model.</p></div></section>
+<h2 class="part-heading" id="modeling-examples-a-traffic-assignment-problem">Modeling examples: a traffic assignment problem</h2>
+<section class="frame has-fig" id="s14"><div class="frame-tools"><span class="slide-badge">Slide 14</span></div><div class="frame-body"><div class="ex">
+<p><strong>Example</strong> <em>An island has a big authority who controls all traffic: no one is allowed to defy that authority’s orders. The island has <span><strong>five</strong></span> main highways as shown below. A total of <span><strong>100</strong></span> cars go from A to D every 15 minutes and the time it takes for each car to traverse the highways is shown next to each of the links.</em></p>
+<figure>
+<p><em>= [draw, fill=blue!20, circle, node distance=1cm, thick] = [coordinate]</em></p>
+<p><em></em></p>
+</figure>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch02/s014.webp" alt="Slide 14"><figcaption>Slide 14</figcaption></figure></div></section>
+<section class="frame" id="s15"><h3 class="frame-title">Example 1 (cont’d)</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><p>Let us consider the following three scenarios:</p>
+<ol>
+<li><p><strong><span class="smallcaps">Scenario I</span></strong>: The authority is <strong>benevolent</strong> and wants to help the island’s traffic system: how should the authority direct traffic so as to minimize the average time it takes for a car to go from A to D?</p></li>
+<li><p><strong><span class="smallcaps">Scenario II</span></strong>: The authority has been deposed and the islanders can now <strong>choose any path they want for themselves.</strong></p>
+<p>How would the traffic be now?</p></li>
+<li><p><strong><span class="smallcaps">Scenario III</span></strong>: The newly elected government of the island has opted to <strong>close down highway B to D.</strong></p>
+<p>They claim this will improve traffic: is that right?</p></li>
+</ol></div></section>
+<section class="frame has-fig" id="s16"><h3 class="frame-title">Model: data</h3><div class="frame-tools"><span class="slide-badge">Slide 16</span></div><div class="frame-body"><div class="center">
+<p><strong>Data</strong> is everything that is given to us and that cannot be affected by our decisions.</p>
+<p>If something that appears to be data changes based on our decisions, it is <em>also</em> a decision.</p>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<ol>
+<li><p><span class="math inline">\(T\)</span>: Total number of cars going from A to D. <span class="math display">\[T=100\]</span></p></li>
+<li><p><span class="math inline">\(K\)</span>: Set of paths from A to D (<span class="math inline">\(\lvert K \rvert=3\)</span>).</p>
+<ul>
+<li><p>Path 1: <span class="math inline">\(A\rightarrow B\rightarrow D\)</span> (“north” path)</p></li>
+<li><p>Path 2: <span class="math inline">\(A\rightarrow C\rightarrow D\)</span> (“south” path)</p></li>
+<li><p>Path 3: <span class="math inline">\(A\rightarrow B\rightarrow C\rightarrow D\)</span> (“zigzag” path)</p></li>
+</ul></li>
+</ol>
+</div>
+<div class="colitem">
+<p>= [draw, fill=blue!20, circle, node distance=1cm, thick] = [coordinate]</p>
+
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch02/s016.webp" alt="Slide 16"><figcaption>Slide 16</figcaption></figure></div></section>
+<section class="frame" id="s17"><h3 class="frame-title">Importing <code>Gurobi</code> and creating a model</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s017.webp" data-n="17" aria-expanded="false" title="Show the original slide">Slide 17</button></div><div class="frame-body"><p><code>Python</code> gives us the opportunity to <em>import</em> packages so that we can use them to help us perform an operation.</p>
+<ul>
+<li><p><code>Gurobi</code> is one such package (named <code>gurobipy</code>).</p></li>
+<li><p>We can import it writing: <span class="math display">\[\begin{align*}
+&amp;\texttt{from gurobipy import *}
+\end{align*}\]</span></p></li>
+</ul>
+<p><code>Gurobi</code> also requires that a model is created: <span class="math display">\[\begin{align*}
+ \texttt{myModel=Model(``my\_model\_name&#39;&#39;)} 
+\end{align*}\]</span></p>
+<p>For example, in our case, we will call: <span class="math display">\[\texttt{model=Model(``traffic\_assignment\_1&#39;&#39;)}\]</span></p></div></section>
+<section class="frame" id="s18"><h3 class="frame-title">Model: variables</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s018.webp" data-n="18" aria-expanded="false" title="Show the original slide">Slide 18</button></div><div class="frame-body"><div class="center">
+<p><strong>Variables</strong> represent all <u>decisions</u> that we must make, their <u>components/parts</u>, and their <u>consequences</u>.</p>
+</div>
+<ol>
+<li><p><span class="math inline">\(x_i,~~\forall i\in K\)</span>: the number of vehicles on each path <span class="math inline">\(i\)</span>.</p></li>
+<li><p><span class="math inline">\(t_i,~~\forall i\in K\)</span>: the time to traverse path <span class="math inline">\(i\)</span>.</p></li>
+</ol>
+<p>In detail, we need define <span class="math inline">\(x_1\)</span> (flow on A-B-D), <span class="math inline">\(x_2\)</span> (flow on A-C-D), and <span class="math inline">\(x_3\)</span> (flow on A-B-C-D), as well as <span class="math inline">\(t_1\)</span> (time to traverse A-B-D), <span class="math inline">\(t_2\)</span> (time to traverse A-C-D), and <span class="math inline">\(t_3\)</span> (time to traverse A-B-C-D).</p>
+<p>For this first model, it is not <strong>strictly</strong> necessary to use <span class="math inline">\(t_i\)</span>: instead, we can also provide a formulation that uses <span class="math inline">\(x_i\)</span> only.</p></div></section>
+<section class="frame" id="s19"><h3 class="frame-title">Model: variable restrictions</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s019.webp" data-n="19" aria-expanded="false" title="Show the original slide">Slide 19</button></div><div class="frame-body"><div class="center">
+<p><strong>Restrictions</strong> on the domain/values that our variables can take.</p>
+</div>
+<p>For example, some decisions are <span><em>integer</em></span> (how many people to hire), <span><em>nonnegative</em></span> (how much money to invest), or <span><em>binary</em></span> (should I order pizza tonight: yes or no?).</p>
+<p>For our model, we have:</p>
+<ol>
+<li><p><span class="math inline">\(x_i \in \mathbb{Z}, \forall i\in K\)</span>.</p>
+<p><span> I use <span class="math inline">\(\mathbb{Z}\)</span> to mean <span class="math inline">\(\geq 0\)</span> and integer.</span></p></li>
+<li><p><span class="math inline">\(t_i \geq 0, \forall i\in K\)</span>.</p>
+<p>reminder that <span class="math inline">\(t_i\)</span> is not strictly needed after all.</p></li>
+</ol></div></section>
+<section class="frame" id="s20"><h3 class="frame-title">Adding variables to a <code>Gurobi</code> model</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s020.webp" data-n="20" aria-expanded="false" title="Show the original slide">Slide 20</button></div><div class="frame-body"><p>To add a single variable in Gurobi, we can write: <span class="math display">\[\begin{align*}
+\texttt{x=myModel.addVar(lb=0.0, ub=GRB.INFINITY,} \\ \texttt{obj=0.0, vtype=GRB.CONTINUOUS, name=&quot;&quot;)}
+\end{align*}\]</span></p>
+<p>For example, <span class="math display">\[\begin{align*}
+ \texttt{x=myModel.addVar(lb=0, ub=10, obj=3,} \\ \texttt{vtype=GRB.CONTINUOUS, name=&quot;x&quot;)}
+\end{align*}\]</span> will add a <strong>continuous</strong> variable <span class="math inline">\(x\)</span> to <span class="math inline">\(myModel\)</span> with an objective function coefficient of <span class="math inline">\(3\)</span> (i.e., <span class="math inline">\(3\cdot x\)</span> appears in the objective), and such that <span class="math inline">\(0\leq x\leq 10\)</span>.</p>
+<ul>
+<li><p>Other types: <code>GRB.INTEGER</code>, <code>GRB.BINARY</code>, <code>GRB.SEMICONT</code>.</p></li>
+<li><p>Leaving something empty will initialize it as the default version. <span class="math inline">\(\texttt{x=myModel.addVar(obj=3, vtype=GRB.CONTINUOUS)}\)</span> will add a continuous variable <span class="math inline">\(x\geq 0\)</span> that appears in the objective function as <span class="math inline">\(3\cdot x\)</span>.</p></li>
+</ul></div></section>
+<section class="frame cont" id="s21"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s021.webp" data-n="21" aria-expanded="false" title="Show the original slide">Slide 21</button></div><div class="frame-body"><p>We might be interested in adding multiple variables at once:</p>
+<p><span class="math display">\[\begin{align*}
+        \texttt{x=myModel.addVars(*indices, lb=0.0, ub=GRB.INFINITY,} \\ \texttt{obj=0.0, vtype=GRB.CONTINUOUS, name=&quot;&quot; )}
+    
+\end{align*}\]</span></p>
+<p>Here, our <em>indices</em> can come:</p>
+<ul>
+<li><p>From numbers: for example, <span class="math inline">\(\texttt{x=myModel.addVars(5,5)}\)</span> will add 25 continuous variables from <span class="math inline">\(x_{0,0}\)</span> to <span class="math inline">\(x_{4,4}\)</span>.</p></li>
+<li><p>From lists: for example, <span class="math inline">\(\texttt{x=myModel.addVars([1,2,3],[10,12,15])}\)</span> will add 9 continuous variables <span class="math inline">\(x_{1,10}, x_{2,10}, \ldots, x_{3,15}\)</span>.</p></li>
+<li><p>From a dictionary: for example, <span class="math inline">\(\texttt{x=myModel.addVars(myDictionary, vtype=GRB.INTEGER)}\)</span> will add as many integer variables as are in the dictionary.</p></li>
+</ul></div></section>
+<section class="frame" id="s22"><h3 class="frame-title">Model: constraints</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s022.webp" data-n="22" aria-expanded="false" title="Show the original slide">Slide 22</button></div><div class="frame-body"><div class="center">
+<p><strong>Constraints</strong> are all restrictions that connect the variables to one another. Constraints restrict the values of decision variables based on the values of other decision variables.</p>
+</div>
+<p>For example, we may have system restrictions (how the system is supposed to work), physical restrictions (due to space or laws of nature), federal/law restrictions, etc.</p>
+<p>In our model:</p>
+<ol>
+<li><p><span class="math inline">\(x_1+x_2+x_3=T=100,\)</span> or equivalently <span class="math inline">\(\sum\limits_{i\in K} x_i=T\)</span>.</p>
+<p>total number of vehicles on all paths is <span class="math inline">\(T\)</span>.</p></li>
+<li><p><span class="math inline">\(t_1=1+\frac{x_1+x_3}{100}+2=3+\frac{x_1+x_3}{100}.\)</span></p></li>
+<li><p><span class="math inline">\(t_2=2+1+\frac{x_2+x_3}{100}=3+\frac{x_2+x_3}{100}.\)</span></p></li>
+<li><p><span class="math inline">\(t_3=1+\frac{x_1+x_3}{100}+0.25+1+\frac{x_2+x_3}{100}=2.25+\frac{x_1+x_2+2x_3}{100}.\)</span></p>
+<p>total path time is a function of the vehicles using it</p>
+<p>(and often other paths, too).</p></li>
+</ol></div></section>
+<section class="frame" id="s23"><h3 class="frame-title">Adding constraints to a <code>Gurobi</code> model</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s023.webp" data-n="23" aria-expanded="false" title="Show the original slide">Slide 23</button></div><div class="frame-body"><p>Constraints can be added similarly to variables:</p>
+<ul>
+<li><p>one at a time: <span class="math display">\[\begin{align*}
+\texttt{myModel.addConstr(x+y &lt;= 2, name=&quot;myConstraint&quot;)}
+\end{align*}\]</span></p>
+<div class="center">
+<p>or</p>
+</div>
+<p><span class="math display">\[\begin{align*}
+\texttt{myModel.addConstr(quicksum(x[i] for i in myList)} \\ \texttt{ &gt;= 10)}.
+\end{align*}\]</span></p></li>
+<li><p>many together at a time: <span class="math display">\[\begin{align*}
+\texttt{myModel.addConstrs((x[i] &lt;= 1 for i in} \\ \texttt{ range(4)), name=&quot;c&quot;)}
+\end{align*}\]</span></p></li>
+</ul>
+<p><code>quicksum</code> is a cool Gurobi feature in Python: it allows us to emulate a summation. Check our coding for how that works.</p></div></section>
+<section class="frame" id="s24"><h3 class="frame-title">Model: objective function</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s024.webp" data-n="24" aria-expanded="false" title="Show the original slide">Slide 24</button></div><div class="frame-body"><div class="center">
+<p><strong>Objective functions</strong> are the criteria that help us choose whether a solution is better than another.</p>
+</div>
+<p>Typical examples include <span><em>maximizing profit</em></span>, <span><em>maximizing reliability</em></span>, <span><em>minimizing costs</em></span>, <span><em>minimizing risk</em></span>, and so on <a href="#ch02-22-fn1" class="footnote-ref" id="ch02-22-fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
+<ul>
+<li><p><span class="math inline">\(\min\)</span> average time <span class="math inline">\(\implies \min \frac{\sum\limits_{i\in K} t_ix_i}{T}=\min \frac{t_1x_1+t_2x_2+t_3x_3}{100}.\)</span></p></li>
+</ul>
+<p>Note that the objective function is not <span><em>linear</em></span>.</p>
+<section id="ch02-22-footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="ch02-22-fn1"><p>Some problems might not have an objective function! Such problems are <span><em>feasibility problems</em></span> and are usually written with an objective function of <span class="math inline">\(\min~0\)</span>.<a href="#ch02-22-fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></section>
+<section class="frame" id="s25"><h3 class="frame-title">Setting the objective function in <code>Gurobi</code></h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s025.webp" data-n="25" aria-expanded="false" title="Show the original slide">Slide 25</button></div><div class="frame-body"><p>Linear objective functions can be added along with their variables.</p>
+<ul>
+<li><p>When defining a variable, an argument was called <span class="math inline">\(\texttt{obj}\)</span>.</p></li>
+<li><p>When set to a value (e.g., <span class="math inline">\(\texttt{obj=3}\)</span>), then that variable appears with a coefficient of 3 in the objective function.</p></li>
+<li><p>Easiest way to set an objective in linear programs.</p></li>
+</ul>
+<p>When an objective function is not linear (as is our case), it can be set using a mathematical <strong>expression</strong>.</p>
+<ul>
+<li><p>Define an expression, by setting it equal to some function of your variables (or setting it equal to 0, for initialization purposes).</p>
+<p>e.g., <span class="math inline">\(\texttt{myObj=0}\)</span>.</p></li>
+<li><p>Then, add the mathematical expression of your variables.</p>
+<p>e.g., <span class="math inline">\(\texttt{myObj=x*y-z}\)</span>.</p></li>
+<li><p>You can also set it to a sum or another mathematical function!</p>
+<p>e.g., <span class="math inline">\(\texttt{myObj=quicksum(x[i] for i in range(4))}\)</span>.</p></li>
+</ul>
+<p>Finally, set your objective function with <span class="math display">\[\texttt{myModel.setObjective(myObj)}.\]</span></p></div></section>
+<section class="frame" id="s26"><h3 class="frame-title">Full model</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s026.webp" data-n="26" aria-expanded="false" title="Show the original slide">Slide 26</button></div><div class="frame-body"><p><span class="math display">\[\begin{align}
+            \label{objModel1}
+                \min ~~~~ &amp; \frac{t_1x_1+t_2x_2+t_3x_3}{T} \\
+            \label{c1Model1}
+                s.t.~~~~    &amp; t_1=3+\frac{x_1+x_3}{100}, \\
+                \label{c2Model1}
+                        &amp; t_2=3+\frac{x_2+x_3}{100}, \\
+                \label{c3Model1}    
+                        &amp; t_3=2.25+\frac{x_1+x_2+2x_3}{100}, \\
+                \label{c4Model1}
+                        &amp; x_1+x_2+x_3=T, \\
+                \label{c5Model1}
+                        &amp; x_i\in \mathbb{Z}, &amp; \forall i\in K, \\
+                \label{c6Model1}
+                        &amp; t_i\geq 0, &amp; \forall i\in K.
+            
+\end{align}\]</span></p></div></section>
+<section class="frame cont" id="s27"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s027.webp" data-n="27" aria-expanded="false" title="Show the original slide">Slide 27</button></div><div class="frame-body"><p>Or, a slightly different version of the model:</p>
+<p><span class="math display">\[\begin{align}
+            \label{objModel2}
+                \min ~~~~ &amp; \frac{\left(3+\frac{x_1+x_3}{100}\right)\cdot x_1+\left(3+\frac{x_2+x_3}{100}\right)\cdot x_2+\left(2.25+\frac{x_1+x_2+2x_3}{100}\right)\cdot x_3}{T} \\
+            \label{c1Model2}
+                s.t.~~~~    &amp; x_1+x_2+x_3=T, \\
+                \label{c5Model2}
+                        &amp; x_i\in \mathbb{Z},   {\forall i\in K.}
+            
+\end{align}\]</span></p>
+<p>Let’s move to the traffic-1 Jupyter notebook.</p></div></section>
+<section class="frame" id="s28"><h3 class="frame-title">Solving an optimization problem with <code>Gurobi</code></h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s028.webp" data-n="28" aria-expanded="false" title="Show the original slide">Slide 28</button></div><div class="frame-body"><p>After all has been entered, it is time to <code>optimize</code>!</p>
+<ul>
+<li><p>Easily done through <span class="math inline">\(\texttt{myModel.optimize()}\)</span>.</p></li>
+<li><p>Produces an output that reveals the iterations, the final status of the model (whether optimal, infeasible, etc.), and the objective function value.</p></li>
+<li><p>After optimizing, <span class="math inline">\(\texttt{myModel.status}\)</span> contains a value that shows whether optimality was found or not.</p></li>
+<li><p>Also after optimizing, and after the model has been solved to an optimal solution, <span class="math inline">\(\texttt{myModel.ObjVal}\)</span> contains the optimal objective function value.</p></li>
+<li><p>When an optimal solution has been found, the optimal variable values can be found in <span class="math inline">\(\texttt{myVariable.X}\)</span>.</p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s29"><h3 class="frame-title">Solving</h3><div class="frame-tools"><span class="slide-badge">Slide 29</span></div><div class="frame-body"><ul>
+<li><p>Putting this in Gurobi, we may run into a limitation:</p>
+<ul>
+<li><p>the objective function is <em>non-convex</em>.</p></li>
+</ul></li>
+<li><p>Most modern optimization solvers require convexity; that said, Gurobi will allow us to proceed if we try to linearize it.</p></li>
+<li><p>We can linearize it ourselves (and enter the new, linearized model – we will see a possible way to achieve that later today) or we can set parameter <em>NonConvex</em> to 2 in Gurobi.</p></li>
+</ul>
+<div class="colgroup">
+<div class="colitem">
+<p><strong>Our solution:</strong></p>
+<ul>
+<li><p>50 vehicles in the “<span class="tc tc-blue">north</span>” path (time=3.5).</p></li>
+<li><p>50 vehicles in the “<span class="tc tc-red">south</span>” path (time=3.5).</p></li>
+<li><p>No vehicles in the “zigzag” path (time=3.25), which is the fastest!</p></li>
+</ul>
+</div>
+<div class="colitem">
+<div class="center">
+<p>= [draw, fill=blue!20, circle, node distance=1cm, thick] = [coordinate]</p>
+
+</div>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch02/s029.webp" alt="Slide 29"><figcaption>Slide 29</figcaption></figure></div></section>
+<section class="frame" id="s30"><h3 class="frame-title">Example 1: scenario II</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s030.webp" data-n="30" aria-expanded="false" title="Show the original slide">Slide 30</button></div><div class="frame-body"><p>The authority has been deposed and the islanders now choose for themselves.</p>
+<ul>
+<li><p><span><strong>What can you say about their preferences? Will they stay the same?</strong></span></p>
+<p><span class="tc tc-green"> No. They will want to use the “zigzag” path (<span class="math inline">\(A\rightarrow B\rightarrow C\rightarrow D\)</span>).</span></p></li>
+<li><p><span><strong>What can you claim for a person that sticks to a specific path?</strong></span></p>
+<p><span class="tc tc-green"> If they are sticking with it, that means this is still their fastest path.</span></p></li>
+<li><p><span><strong>If there is flow on more than one paths, what can you say about their times?</strong></span></p>
+<p><span class="tc tc-green"> They will be equal to one another. </span></p></li>
+</ul>
+<p><strong>Model development</strong>:</p>
+<ul>
+<li><p><span class="tc tc-green">Parameters</span>: the same.</p></li>
+<li><p><span class="tc tc-green">Variables</span>: the same.</p></li>
+<li><p><span class="tc tc-green">Variable restrictions</span>: the same.</p></li>
+<li><p><span class="tc tc-red">Constraints</span>: on top of the previous ones, we need to enforce that <u>drivers will want to switch if a faster street is available</u>.</p></li>
+<li><p><span class="tc tc-green">Objective function</span>: the same.</p></li>
+</ul>
+<div class="colgroup">
+<div class="colitem">
+<ul>
+<li><p><span class="tc tc-red">if path <span class="math inline">\(i\)</span> has drivers, then it is faster than (or, at worse, of equal time to) the other paths.</span></p></li>
+<li><p><span class="tc tc-red">if <span class="math inline">\(x_i &gt; 0\)</span>, then <span class="math inline">\(t_i\leq t_j\)</span>.</span></p></li>
+</ul>
+</div>
+</div></div></section>
+<section class="frame" id="s31"><h3 class="frame-title">If this, then that</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s031.webp" data-n="31" aria-expanded="false" title="Show the original slide">Slide 31</button></div><div class="frame-body"><p>Constraints that contain “if statements” are not possible in optimization. But despair not: we just need to think smart!</p>
+<ol>
+<li><p>Note that we need a constraint that says that <span class="math inline">\(t_1\leq t_2\)</span> and <span class="math inline">\(t_1\leq t_3\)</span> whenever <span class="math inline">\(x_1&gt;0\)</span>.</p>
+<ul>
+<li><p>Of course, we need the same for paths 2 and 3, too.</p></li>
+</ul></li>
+<li><p>If <span class="math inline">\(x_1=0\)</span>, we can make no claim about the relationships between <span class="math inline">\(t_1\)</span> and <span class="math inline">\(t_2, t_3\)</span>.</p></li>
+<li><p>What happens if I multiply both sides of an inequality (<span class="math inline">\(a\geq b\)</span>) with a nonnegative number (<span class="math inline">\(c\)</span>)?</p>
+<ul>
+<li><p>The inequality stays true, when the number is positive. <span class="math inline">\(ac&gt;bc\)</span></p></li>
+<li><p>The inequality is still (trivially) true, if the number is zero. <span class="math inline">\(ac=bc=0\)</span></p></li>
+</ul></li>
+<li><p>Hence, we finally get that <span class="math inline">\(t_1x_1\leq t_2x_1\)</span> and <span class="math inline">\(t_1x_1\leq t_3x_1\)</span> are still valid, since <span class="math inline">\(x_1\geq0\)</span> (by definition).</p></li>
+</ol>
+<p>In summary, we need to add: <span class="math display">\[\begin{align}
+        t_ix_i\leq t_jx_i, ~~~ \forall i\in K, \forall j\in K: i\neq j.
+    
+\end{align}\]</span></p></div></section>
+<section class="frame" id="s32"><h3 class="frame-title">Example 1: scenario II</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s032.webp" data-n="32" aria-expanded="false" title="Show the original slide">Slide 32</button></div><div class="frame-body"><p><span class="math display">\[\begin{align}
+                \min ~~~~ &amp; \eqref{objModel1} \\
+                s.t.~~~~    &amp; \text{\eqref{c1Model1}--\eqref{c6Model1}}, \\
+                        &amp; t_ix_i\leq t_ix_j, &amp; \forall i\in K, \forall j\in K: i\neq j.
+            
+\end{align}\]</span></p>
+<p>Let us put this problem in Gurobi, too.</p></div></section>
+<section class="frame" id="s33"><h3 class="frame-title">Linearizing products of variables</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s033.webp" data-n="33" aria-expanded="false" title="Show the original slide">Slide 33</button></div><div class="frame-body"><p>While Gurobi is smart, and will help linearize products of variables, we may run into the first limitation of many open-source solvers here. Quadratic terms in the constraints rarely work. To resolve the issue, we perform the following manipulation:</p>
+<ol>
+<li><p>Introduce a new binary variable <span class="math inline">\(y_i\)</span> that is 1 if at least one vehicle is using the path.</p>
+<p>This comes with a constraint of <span class="math inline">\(x_i\leq 100\cdot y_i\)</span>.</p></li>
+<li><p>Introduce a new continuous variable <span class="math inline">\(w_{ij}\)</span> that is equal to <span class="math inline">\(w_{ij}=t_i\cdot y_j\)</span>.</p>
+<p>Of course this is also a quadratic term..</p></li>
+<li><p>Replace <span class="math inline">\(w_{ij}=t_i\cdot y_j\)</span> with:</p>
+<ul>
+<li><p><span class="math inline">\(w_{ij}\leq t_i\)</span></p></li>
+<li><p><span class="math inline">\(w_{ij} \leq M\cdot y_j\)</span></p></li>
+<li><p><span class="math inline">\(w_{ij} \geq t_i-(1-y_j)\cdot M\)</span></p></li>
+<li><p><span class="math inline">\(w_{ij} \geq 0\)</span>.</p></li>
+</ul></li>
+<li><p>Replace the previous constraints of the form <span class="math inline">\(t_ix_i\leq t_jx_i\)</span> with <span class="math inline">\(w_{ii}\leq w_{ji}\)</span>.</p></li>
+</ol></div></section>
+<section class="frame" id="s34"><h3 class="frame-title">Fortet’s linearization</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s034.webp" data-n="34" aria-expanded="false" title="Show the original slide">Slide 34</button></div><div class="frame-body"><p>The linearization we did is called <strong>Fortet’s linearization.</strong></p>
+<ul>
+<li><p>Assume we are given a binary variable <span class="math inline">\(x\in \left\{0,1\right\}\)</span> and an integer variable <span class="math inline">\(0\leq y\leq M\)</span>.</p></li>
+<li><p>Consider their product and set it equal to new variable <span class="math inline">\(w\)</span>: <span class="math display">\[w=x\cdot y.\]</span></p></li>
+<li><p>We need to constrain <span class="math inline">\(w\)</span> as a (linear) function of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>:</p>
+<ol>
+<li><p><span class="math inline">\(0\leq w\leq y\)</span>.</p></li>
+<li><p><span class="math inline">\(w\leq M\cdot x\)</span>.</p></li>
+<li><p><span class="math inline">\(w\geq y -\left(1-x\right)\cdot M\)</span>.</p></li>
+</ol></li>
+</ul>
+<p>Consider the four cases for <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> and verify that <span class="math inline">\(w\)</span> is correctly set equal to <span class="math inline">\(x\cdot y\)</span>!</p></div></section>
+<section class="frame has-fig" id="s35"><h3 class="frame-title">Example 1: scenario II</h3><div class="frame-tools"><span class="slide-badge">Slide 35</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p><strong>Our solution:</strong></p>
+<ul>
+<li><p>25 vehicles in the “<span class="tc tc-blue">north</span>” path (time=3.75).</p></li>
+<li><p>25 vehicles in the “<span class="tc tc-red">south</span>” path (time=3.75).</p></li>
+<li><p>50 vehicles in the “<span class="tc tc-red">zigzag</span>” path (time=3.75).</p></li>
+</ul>
+</div>
+<div class="colitem">
+<div class="center">
+<p>= [draw, fill=blue!20, circle, node distance=1cm, thick] = [coordinate]</p>
+
+</div>
+</div>
+</div>
+<div class="center">
+<p>What are we observing for the new solution?</p>
+</div>
+<p>It is <em>slower</em> for everyone! Surprised?</p>
+<figure class="slide"><img loading="lazy" src="slides/ch02/s035.webp" alt="Slide 35"><figcaption>Slide 35</figcaption></figure></div></section>
+<section class="frame" id="s36"><h3 class="frame-title">Example 1: scenario III</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s036.webp" data-n="36" aria-expanded="false" title="Show the original slide">Slide 36</button></div><div class="frame-body"><p>Now, assume that the newly elected government has observed the traffic jams from A to D and is trying to solve the problem. Someone just recommended they close down the highway connecting B and C!</p>
+<p><span><strong>What do you think of their idea?</strong></span></p>
+<ul>
+<li><p>Closing down highway B-C is easy. We just need to remove <span class="math inline">\(x_3\)</span> and <span class="math inline">\(t_3\)</span> from our model.</p></li>
+<li><p>We may also think about removing <span class="math inline">\(x_3\)</span> from consideration by setting it equal to 0. This does <strong>not</strong> work, though! Why?</p>
+<ul>
+<li><p><span>Recall that we have <span class="math inline">\(t_1x_1\leq t_3x_1\)</span> and <span class="math inline">\(t_2x_2\leq t_3x_2\)</span>. If <span class="math inline">\(x_3=0\)</span>, then <span class="math inline">\(t_3\)</span> is faster – and <span class="math inline">\(x_1, x_2\)</span> can never be positive.</span></p></li>
+</ul></li>
+</ul>
+<p>Let us put this problem in <code>Gurobi</code>..</p>
+<p><span><strong>What do we observe now?</strong></span></p></div></section>
+<section class="frame" id="s37"><h3 class="frame-title">Braess’ paradox</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s037.webp" data-n="37" aria-expanded="false" title="Show the original slide">Slide 37</button></div><div class="frame-body"><ul>
+<li><p>Closing down a street did improve traffic.</p></li>
+<li><p>In Seoul, traffic was improved all around the city after a motorway was removed due to the Cheonggyecheon restoration project.</p></li>
+<li><p>In Stuttgart, 1969 saw vast improvements in the network, but the traffic was just as bad until part of a new road was closed for traffic.</p></li>
+<li><p>In 1990, temporarily closing 42nd Street in NYC (ironically, for Earth Day!) reduced the total congestion in Midtown.</p></li>
+</ul>
+<p><img loading="lazy" src="img/ch02/Figures_NYT.webp" style="width:60%" alt="" /></p></div></section>
+<section class="frame" id="s38"><h3 class="frame-title">Braess’ paradox: Seattle’s highway 99 closure</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s038.webp" data-n="38" aria-expanded="false" title="Show the original slide">Slide 38</button></div><div class="frame-body"><p>We “showed” Braess’ paradox with a small, made-up example. We then saw some examples of the paradox appearing in cities like NYC, Seoul, etc.</p>
+<p>However, we have an even more recent case: the following article comes from Seattle in early 2019:</p>
+<div class="center">
+<p><img loading="lazy" src="img/ch02/Figures_whathappened.webp" style="width:80%" alt="" /></p>
+</div></div></section>
+<section class="frame" id="s39"><h3 class="frame-title">The price of anarchy</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s039.webp" data-n="39" aria-expanded="false" title="Show the original slide">Slide 39</button></div><div class="frame-body"><p>The <strong>price of anarchy</strong> is immediately demonstrated by Braess’ paradox.</p>
+<div class="definition">
+<p><strong>Definition</strong> <em>The price of anarchy is a concept is a measure of efficiency and how it degrades due to selfish behaviors.</em></p>
+</div>
+<p>Let <span class="math inline">\(f^*_{eq}\)</span> be the user equilibrium solution (selfish behavior) and let <span class="math inline">\(f^*_{so}\)</span> be the system optimum solution, then: <span class="math display">\[\text{PoA}=\frac{f^*_{eq}}{f^*_{so}}.\]</span></p>
+<p>We immediately separate two cases:</p>
+<ol>
+<li><p><span class="math inline">\(\text{PoA}=1.\)</span></p></li>
+<li><p><span class="math inline">\(\text{PoA}&gt;1.\)</span></p></li>
+</ol></div></section>
+<section class="frame" id="s40"><h3 class="frame-title">Braess’ paradox and PoA</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s040.webp" data-n="40" aria-expanded="false" title="Show the original slide">Slide 40</button></div><div class="frame-body"><ul>
+<li><p>In our small example, we have: <span class="math display">\[\text{PoA}=\frac{3.75}{3.5}=1.07&gt;1.\]</span></p></li>
+<li><p>Hence, this “extra capacity” in the zig-zag path is not efficient and leads to worse system behavior.</p></li>
+<li><p>Let’s brainstorm: how could we <em>fix this</em>?</p></li>
+</ul>
+<p>We see that infrastructure expansion/building without incentives/control can lower social welfare!</p>
+<div class="center">
+<p>Take-away message: more choices can increase anarchy!</p>
+</div></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch01.html"><span>Previous · Chapter 1</span>Welcome to IE 398: OR for social good</a><a class="next" href="ch03.html"><span>Next · Chapter 3</span>Integer programming and facility location problems</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl2"><a href="#software">Software</a></li><li class="lvl3"><a href="#s3">Mathematical modeling and optimization software</a></li><li class="lvl3"><a href="#s4">Software</a></li><li class="lvl3"><a href="#s5">Installing Gurobi</a></li><li class="lvl3"><a href="#s6">Installing Gurobi (through Anaconda)</a></li><li class="lvl3"><a href="#s7">Installing Gurobi</a></li><li class="lvl3"><a href="#s8">Installing <code>networkx</code></a></li><li class="lvl3"><a href="#s9"><strong><code>pip</code></strong> and <strong><code>conda</code></strong> for packages</a></li><li class="lvl3"><a href="#s10"><strong><code>pip</code></strong> and <strong><code>conda</code></strong></a></li><li class="lvl2"><a href="#mathematical-modeling">Mathematical modeling</a></li><li class="lvl3"><a href="#s12">How to model problems</a></li><li class="lvl2"><a href="#modeling-examples-a-traffic-assignment-problem">Modeling examples: a traffic assignment problem</a></li><li class="lvl3"><a href="#s15">Example 1 (cont’d)</a></li><li class="lvl3"><a href="#s16">Model: data</a></li><li class="lvl3"><a href="#s17">Importing <code>Gurobi</code> and creating a model</a></li><li class="lvl3"><a href="#s18">Model: variables</a></li><li class="lvl3"><a href="#s19">Model: variable restrictions</a></li><li class="lvl3"><a href="#s20">Adding variables to a <code>Gurobi</code> model</a></li><li class="lvl3"><a href="#s22">Model: constraints</a></li><li class="lvl3"><a href="#s23">Adding constraints to a <code>Gurobi</code> model</a></li><li class="lvl3"><a href="#s24">Model: objective function</a></li><li class="lvl3"><a href="#s25">Setting the objective function in <code>Gurobi</code></a></li><li class="lvl3"><a href="#s26">Full model</a></li><li class="lvl3"><a href="#s28">Solving an optimization problem with <code>Gurobi</code></a></li><li class="lvl3"><a href="#s29">Solving</a></li><li class="lvl3"><a href="#s30">Example 1: scenario II</a></li><li class="lvl3"><a href="#s31">If this, then that</a></li><li class="lvl3"><a href="#s32">Example 1: scenario II</a></li><li class="lvl3"><a href="#s33">Linearizing products of variables</a></li><li class="lvl3"><a href="#s34">Fortet’s linearization</a></li><li class="lvl3"><a href="#s35">Example 1: scenario II</a></li><li class="lvl3"><a href="#s36">Example 1: scenario III</a></li><li class="lvl3"><a href="#s37">Braess’ paradox</a></li><li class="lvl3"><a href="#s38">Braess’ paradox: Seattle’s highway 99 closure</a></li><li class="lvl3"><a href="#s39">The price of anarchy</a></li><li class="lvl3"><a href="#s40">Braess’ paradox and PoA</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

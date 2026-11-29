@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectral properties · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html" aria-current="page"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 21 · Lecture 23 · April 28, 2026</div>
+  <h1>Spectral properties</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch21.pdf" download>Download slides (PDF)</a></div>
+</header>
+<section class="frame" id="s2"><h3 class="frame-title">Spectral properties of a graph</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s002.webp" data-n="2" aria-expanded="false" title="Show the original slide">Slide 2</button></div><div class="frame-body"><p><u><strong>Motivating example 1</strong></u></p>
+<p><strong>PageRank</strong>: Google’s innovative algorithm to rank webpages and bring only the most relevant results.</p>
+<div class="center">
+<p><img loading="lazy" src="img/ch21/Figures_pagerank.webp" style="width:45%" alt="" /></p>
+</div>
+<ul>
+<li><p>Problem definition: given a search query, provide us with the best results.</p></li>
+<li><p>Main idea: random walkers that identify which pages keep coming up.</p></li>
+</ul></div></section>
+<section class="frame cont" id="s3"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s003.webp" data-n="3" aria-expanded="false" title="Show the original slide">Slide 3</button></div><div class="frame-body"><p><u><strong>Motivating example 2</strong></u></p>
+<p>Spectral <strong>graph partitioning</strong>: identifying groups of interest in a network.</p>
+<div class="center">
+<p><img loading="lazy" src="img/ch21/Figures_spectral_clustering.webp" style="width:45%" alt="" /></p>
+</div>
+<ul>
+<li><p>Problem definition: given a network, identify well-structured groups of “similar” entities.</p></li>
+<li><p>Main idea: minimize sparse cut – “small weight outside, big weight inside”, or minimum weight edges connecting very weighted groups.</p></li>
+</ul></div></section>
+<section class="frame" id="s4"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s004.webp" data-n="4" aria-expanded="false" title="Show the original slide">Slide 4</button></div><div class="frame-body"><div class="center">
+<p>Spectral properties I: PageRank</p>
+</div>
+<div class="center">
+<p><img loading="lazy" src="img/ch21/Figures_pagerank.webp" style="width:25%" alt="" /></p>
+</div></div></section>
+<section class="frame" id="s5"><h3 class="frame-title">Discrete time Markov chains</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s005.webp" data-n="5" aria-expanded="false" title="Show the original slide">Slide 5</button></div><div class="frame-body"><p>Let <span class="math inline">\(X_t\)</span> denote the current state of a stochastic process, <span class="math inline">\(t=1,2,\ldots\)</span> The stochastic process <span class="math inline">\(\left\{X_t, t\right\}\)</span> is a discrete time Markov chain if:</p>
+<ul>
+<li><p>Future state probabilities only depend on the current state.</p></li>
+<li><p>We do not care how we got to this state: only where we currently are.</p></li>
+</ul>
+<p>Or, in mathematical terms: <span class="math display">\[Pr\{X_{t+1}=j|X_t=i, X_{t-1}=i_{t-1}, \dots, X_0=i_0\}=Pr\{X_{t+1}=j|X_t=i\}\]</span></p>
+<p>We also write this probability as <span class="math inline">\(P_{ij}=Pr\{X_{t+1}=j| X_t=i\}\)</span> and we typically collect all probabilities in a <strong>transition probability matrix</strong>.</p>
+<p><span class="math display">\[\left(\begin{array}{cccc} p_{11} &amp; p_{12} &amp; \dots &amp; p_{1n} \\ p_{21} &amp; p_{22} &amp; \dots &amp; p_{2n} \\ \vdots &amp; \vdots &amp;  &amp; \vdots \\ p_{n1} &amp; p_{n2} &amp; \dots &amp; p_{nn} \end{array}\right)\]</span></p></div></section>
+<section class="frame has-fig" id="s6"><h3 class="frame-title">Discrete time Markov chain example: a random walk</h3><div class="frame-tools"><span class="slide-badge">Slide 6</span></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> <em>Given a graph <span class="math inline">\(G(V,E)\)</span> and a starting node <span class="math inline">\(i\)</span>, select any node adjacent to <span class="math inline">\(i\)</span> at random and move to it; continue this process in order. The nodes selected in sequence is a random walk.</em></p>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+<div class="colitem">
+<p><span class="math display">\[P=\begin{bmatrix} 0 &amp; \frac{1}{2} &amp; \frac{1}{2} &amp; 0 &amp; 0 \\ \frac{1}{3} &amp; 0 &amp; \frac{1}{3} &amp; \frac{1}{3} &amp; 0 \\ \frac{1}{4} &amp; \frac{1}{4} &amp; 0 &amp; \frac{1}{4} &amp; \frac{1}{4} \\ 0 &amp; \frac{1}{3} &amp; \frac{1}{3} &amp; 0 &amp; \frac{1}{3} \\ 0 &amp; 0 &amp; \frac{1}{2} &amp; \frac{1}{2} &amp; 0  \end{bmatrix}\]</span></p>
+</div>
+</div>
+<p><span class="math display">\[\text{Example:}~1\rightarrow 3 \rightarrow 1 \rightarrow 2 \rightarrow 1 \rightarrow 2 \rightarrow 4 \rightarrow 5\]</span></p>
+<figure class="slide"><img loading="lazy" src="slides/ch21/s006.webp" alt="Slide 6"><figcaption>Slide 6</figcaption></figure></div></section>
+<section class="frame" id="s7"><h3 class="frame-title">Transition probabilities</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s007.webp" data-n="7" aria-expanded="false" title="Show the original slide">Slide 7</button></div><div class="frame-body"><p><span class="math inline">\(P^k\)</span>: <span class="math inline">\(k\)</span> step transition probabilities.</p>
+<ul>
+<li><p><span class="math display">\[P^2=\frac{1}{72}\begin{bmatrix} 
+    21 &amp; 9 &amp; 12 &amp; 21 &amp; 9 \\
+6 &amp; 26 &amp; 20 &amp; 6 &amp; 14 \\ 
+6 &amp; 15 &amp; 30 &amp; 15 &amp; 6 \\
+14 &amp; 6 &amp; 20 &amp; 26 &amp; 6 \\ 
+9 &amp; 21 &amp; 12 &amp; 9 &amp; 21 \end{bmatrix}\]</span></p></li>
+<li><p><span class="math display">\[P^3=\frac{1}{432}\begin{bmatrix} 
+    36 &amp; 123 &amp; 150 &amp; 63 &amp; 60 \\
+82 &amp; 60 &amp; 124 &amp; 124 &amp; 42 \\
+75 &amp; 93 &amp; 96 &amp; 93 &amp; 75 \\
+42 &amp; 124 &amp; 124 &amp; 60 &amp; 82 \\
+60 &amp; 63 &amp; 150 &amp; 123 &amp; 36 \end{bmatrix}\]</span></p></li>
+</ul></div></section>
+<section class="frame" id="s8"><h3 class="frame-title">Stationary distribution</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s008.webp" data-n="8" aria-expanded="false" title="Show the original slide">Slide 8</button></div><div class="frame-body"><p><span class="math inline">\(\pi\)</span>: stationary distribution of the Markov chain.</p>
+<p><span class="math display">\[\begin{align*}
+        &amp;\pi=\pi\cdot P \\
+        &amp;\sum\limits_{i=1}^m \pi_i=1.
+    
+\end{align*}\]</span></p>
+<p>Let <span class="math inline">\(P=\begin{bmatrix} 0 &amp; \frac{1}{2} &amp; \frac{1}{2} &amp; 0 &amp; 0 \\ \frac{1}{3} &amp; 0 &amp; \frac{1}{3} &amp; \frac{1}{3} &amp; 0 \\ \frac{1}{4} &amp; \frac{1}{4} &amp; 0 &amp; \frac{1}{4} &amp; \frac{1}{4} \\ 0 &amp; \frac{1}{3} &amp; \frac{1}{3} &amp; 0 &amp; \frac{1}{3} \\ 0 &amp; 0 &amp; \frac{1}{2} &amp; \frac{1}{2} &amp; 0  \end{bmatrix}\)</span>.   Then solve: <span class="math display">\[\begin{align*}
+ &amp;\pi_1=\frac{1}{3}\pi_2+\frac{1}{4}\pi_3 \\ &amp;\pi_2=\frac{1}{2}\pi_1+\frac{1}{4}\pi_3+\frac{1}{3}\pi_4 \\ &amp;\pi_3=\frac{1}{2}\pi_1+\frac{1}{3}\pi_2+\frac{1}{3}\pi_4+\frac{1}{2}\pi_5 \\ &amp;\ldots \\ &amp;\pi_1+\pi_2+\pi_3+\pi_4+\pi_5=1.
+\end{align*}\]</span></p></div></section>
+<section class="frame cont" id="s9"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s009.webp" data-n="9" aria-expanded="false" title="Show the original slide">Slide 9</button></div><div class="frame-body"><ul>
+<li><p><span><strong>Communication</strong>: two states communicate in a Markov chain if for some <span class="math inline">\(k, k^\prime&gt;0\)</span> we have <span class="math inline">\(P_{ij}^k&gt;0, P_{ji}^{k^\prime}&gt;0\)</span>.</span></p></li>
+<li><p><span>If any two statest communicate, then the Markov chain is <strong>irreducible</strong>.</span></p></li>
+<li><p><span>A Markov chain is aperiodic, if there exists <span class="math inline">\(k\)</span> such that <span class="math inline">\(P_{ii}^m&gt;0\)</span> for all <span class="math inline">\(m&gt;k\)</span>.</span></p></li>
+</ul>
+<p>A Markov chain has a <strong>unique stationary distribution</strong> if it is aperiodic and irreducible. Furthermore, <span class="math inline">\(\lim_{k\rightarrow\infty} P^k=\pi\)</span>.</p></div></section>
+<section class="frame" id="s10"><h3 class="frame-title">Google’s PageRank</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s010.webp" data-n="10" aria-expanded="false" title="Show the original slide">Slide 10</button></div><div class="frame-body"><ul>
+<li><p>Search engine goal: rank websites according to how important they are.</p></li>
+<li><p>Or: identify vector <span class="math inline">\(r\)</span> (rank) such that the higher <span class="math inline">\(r_i\)</span> the more important the webpage <span class="math inline">\(i\)</span>.</p></li>
+<li><p>Pagerank’s goal: rank network entities according to how often they appear in a random walk.</p></li>
+</ul>
+<p>In mathematical terms, we want to find vector <span class="math inline">\(r\)</span> such that:</p>
+<ol>
+<li><p><span class="math inline">\(r_i\geq 0\)</span>.</p></li>
+<li><p><span class="math inline">\(||r||=1\)</span>.</p></li>
+</ol>
+<p><span class="math inline">\(r\)</span> is referred to as <strong>relative importance</strong>.</p></div></section>
+<section class="frame" id="s11"><h3 class="frame-title">Importance</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s011.webp" data-n="11" aria-expanded="false" title="Show the original slide">Slide 11</button></div><div class="frame-body"><div class="center">
+<p><img loading="lazy" src="img/ch21/Figures_pagerank_soccer.webp" style="width:50%" alt="" /></p>
+</div>
+<p>What does importance entail in this setup?</p>
+<ol>
+<li><p>Important entities have many links leading to them.</p>
+<ul>
+<li><p>Approach 1: find nodes with most connections.</p></li>
+<li><p>Problem: easily manipulatable.</p></li>
+</ul></li>
+<li><p>Important entities have many links <em>from other important entities</em> leading to them.</p>
+<ul>
+<li><p>Approach 2: <span class="math inline">\(r_i=\sum\limits_j \frac{1}{d_j} a_{ij} r_j\)</span> <span class="math inline">\(a_{ij}\)</span>: adjacency matrix entry.</p></li>
+<li><p>Interpretation: random walk on a graph.</p></li>
+</ul></li>
+</ol></div></section>
+<section class="frame" id="s12"><h3 class="frame-title">Quantifying importance</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s012.webp" data-n="12" aria-expanded="false" title="Show the original slide">Slide 12</button></div><div class="frame-body"><ul>
+<li><p><span class="math inline">\(A\)</span>: adjacency matrix of the directed graph (i.e., <span class="math inline">\(a_{ij}=1\)</span> iff <span class="math inline">\(\left(i,j\right)\in E\)</span>).</p></li>
+<li><p><span class="math inline">\(D\)</span>: diagonal <em>out-degree</em> matrix.</p>
+<ul>
+<li><p>Why out-degree only? In a random walk, when reaching a node, we can only exit through one of the outgoing arcs..</p></li>
+</ul></li>
+<li><p>Recall that <span class="math inline">\(r_i=\sum\limits_j \frac{1}{d_j} a_{ij} r_j\)</span>: in matrix form, we get <span class="math display">\[r = r AD^{-1}\]</span></p></li>
+</ul>
+<p>How can we put this in different terms?</p>
+<ul>
+<li><p>Find stationary distribution of Markov chain defined by <span class="math inline">\(AD^{-1}\)</span>!</p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s13"><h3 class="frame-title">Problem 1: getting stuck at a node</h3><div class="frame-tools"><span class="slide-badge">Slide 13</span></div><div class="frame-body"><div class="center">
+<p>Some webpages do not have any outgoing links.</p>
+</div>
+<ul>
+<li><p>Why is this a problem? If that happens, we cannot exit.</p></li>
+<li><p>This implies no stationary distribution (not irreducible chain).</p></li>
+<li><p>Solution: for every page with no outgoing links (i.e., <span class="math inline">\(d_i=0\)</span> for its outdegree), add a positive probability <span class="math inline">\(1-\alpha\)</span> for the walker to teleport to any other page and continue its walk!</p></li>
+</ul>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch21/s013.webp" alt="Slide 13"><figcaption>Slide 13</figcaption></figure>
+</div></div></section>
+<section class="frame has-fig" id="s14"><h3 class="frame-title">Problem 2: getting stuck in a group of nodes</h3><div class="frame-tools"><span class="slide-badge">Slide 14</span></div><div class="frame-body"><div class="center">
+<p>Some webpages only link to one another.</p>
+</div>
+<ul>
+<li><p>Why is this a problem? If that happens, we get stuck in a group of pages.</p></li>
+<li><p>This again implies no stationary distribution (not irreducible Markov chain).</p></li>
+<li><p>Same solution: for every page, no matter where it is located and how it connects, add a positive probability <span class="math inline">\(1-\alpha\)</span> for the walker to teleport to any other node, i.e., to move randomly to any other page again!</p></li>
+</ul>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch21/s014.webp" alt="Slide 14"><figcaption>Slide 14</figcaption></figure>
+</div>
+<p>Think of a random walker who can either follow any of the outgoing links (with probability <span class="math inline">\(\alpha\)</span>) <em>or</em> can teleport to any part of the network (with probability <span class="math inline">\(1-\alpha\)</span>).</p></div></section>
+<section class="frame" id="s15"><h3 class="frame-title">Irreducible PageRank</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><p>This is the ingenuous part of PageRank:</p>
+<ul>
+<li><p>render the transition matrix irreducible by making the random walk “jump” at random times in a totally new place (preventing it from being stuck).<span class="math display">\[r=r\left(\alpha AD^{-1} +\left(1-\alpha\right)\frac{1}{n} \mathbf{1}\mathbf{1}^T\right)\]</span></p></li>
+<li><p><span class="math inline">\(\alpha\)</span> is the damping factor (<span class="math inline">\(1-\alpha\)</span> is the teleportation probability).</p></li>
+</ul>
+<p>This can be solved (under the assumption that <span class="math inline">\(0&lt;\alpha&lt;1\)</span>) and we get the unique score as the <strong>eigenvector</strong> of <span class="math inline">\(\left(\alpha AD^{-1} +\left(1-\alpha\right)\frac{1}{n} \mathbf{1}\mathbf{1}^T\right)^T\)</span> corresponding to the eigenvalue equal to <span class="math inline">\(1\)</span>.</p></div></section>
+<section class="frame has-fig" id="s16"><h3 class="frame-title">PageRank example</h3><div class="frame-tools"><span class="slide-badge">Slide 16</span></div><div class="frame-body"><div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch21/s016.webp" alt="Slide 16"><figcaption>Slide 16</figcaption></figure>
+</div>
+<p>Build the irreducible transition matrix (assume <span class="math inline">\(\alpha=0.85\)</span>):</p>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[A=\begin{bmatrix} 0 &amp; 1 &amp; 1 &amp; 0 &amp; 0 \\ 1 &amp; 0 &amp; 1 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \end{bmatrix}\]</span></p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[D^{-1}=\begin{bmatrix} 1/2 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1/3 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}\]</span></p>
+</div>
+</div>
+<div class="center">
+<p><span class="math display">\[AD^{-1}=\begin{bmatrix} 0 &amp; 1/2 &amp; 1/2 &amp; 0 &amp; 0 \\ 1/3 &amp; 0 &amp; 1/3 &amp; 1/3 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \end{bmatrix}\]</span></p>
+</div></div></section>
+<section class="frame has-fig" id="s17"><h3 class="frame-title">PageRank solution</h3><div class="frame-tools"><span class="slide-badge">Slide 17</span></div><div class="frame-body"><div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch21/s017.webp" alt="Slide 17"><figcaption>Slide 17</figcaption></figure>
+</div>
+<p>Build the irreducible transition matrix (assume <span class="math inline">\(\alpha=0.85\)</span>):</p>
+<ul>
+<li><p><span class="math inline">\(P=\alpha AD^{-1} +\left(1-\alpha\right)\frac{1}{n} \mathbf{1}\mathbf{1}^T=\begin{bmatrix} 0.03 &amp; 0.455 &amp; 0.455 &amp; 0.03 &amp; 0.03 \\ 0.3133 &amp; 0.03 &amp; 0.3133 &amp; 0.3133 &amp; 0.03 \\ 0.03 &amp; 0.03 &amp; 0.03 &amp; 0.88 &amp; 0.03 \\ 0.03 &amp; 0.03 &amp; 0.03 &amp; 0.03 &amp; 0.88 \\ 0.03 &amp; 0.03 &amp; 0.88 &amp; 0.03 &amp; 0.03\end{bmatrix}\)</span></p></li>
+<li><p>Need <span class="math inline">\(r=r\cdot P \implies r^T=P^Tr^T\)</span>, or equivalently, we are looking for the eigenvector of <span class="math inline">\(P^T\)</span> which corresponds to the <span class="math inline">\(\lambda=1\)</span> eigenvalue.</p></li>
+<li><p>Eigenvector corresponding to <span class="math inline">\(\lambda=1\)</span> (normalized): <span class="math display">\[\left[0.044,0.049,0.31,0.307,0.291\right].\]</span></p></li>
+</ul></div></section>
+<section class="frame" id="s18"><h3 class="frame-title">Eigenvector centrality</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s018.webp" data-n="18" aria-expanded="false" title="Show the original slide">Slide 18</button></div><div class="frame-body"><p>PageRank is a special case of eigenvector centrality.</p>
+<ul>
+<li><p>In degree, we only care about the <em>number</em> of neighbors.</p></li>
+<li><p>In PageRank, we assumed (naturally) that the influence of a node is divided at random among its neighbors and this influence is a function of the incoming arcs and reached that <span class="math display">\[r=r\left(\alpha AD^{-1} +\left(1-\alpha\right)\frac{1}{n} \mathbf{1}\mathbf{1}^T\right)\]</span></p></li>
+<li><p>In eigenvector centrality, we assume that every node provides the same amount of influence to all the nodes and reach <span class="math display">\[\lambda c=Ac.\]</span></p>
+<ul>
+<li><p>From the <strong>Perron-Frobenius</strong> theorem, the only eigenvector where all components are non-negative and real is the one corresponding to the largest eigenvalue.</p></li>
+<li><p>Eigenvector centrality <span class="math inline">\(c\)</span> is that eigenvector.</p></li>
+</ul></li>
+</ul></div></section>
+<section class="frame" id="s19"><h3 class="frame-title">The Perron-Frobenius theorem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s019.webp" data-n="19" aria-expanded="false" title="Show the original slide">Slide 19</button></div><div class="frame-body"><p>First, some definitions:</p>
+<ul>
+<li><p>a matrix or vector is positive (nonnegative) if all of its entries are positive (nonnegative).</p></li>
+<li><p>We use the notation <span class="math inline">\(x&gt;y\)</span> to mean that <span class="math inline">\(x-y&gt;0\)</span> (resp. <span class="math inline">\(\geq\)</span>).</p></li>
+<li><p><span class="math inline">\(A&gt;0\)</span> and <span class="math inline">\(x&gt;0\)</span> implies <span class="math inline">\(Ax&gt;0\)</span>.</p></li>
+<li><p>if <span class="math inline">\(Ax&gt;0\)</span> when <span class="math inline">\(x&gt;0\)</span>, then <span class="math inline">\(A&gt;0\)</span>.</p></li>
+</ul>
+<p>Now, assume <span class="math inline">\(A\geq 0\)</span> and <span class="math inline">\(A^k&gt;0\)</span> for some <span class="math inline">\(k&gt;0\)</span>.</p>
+<p><strong>The Perron-Frobenius theorem</strong>:</p>
+<ol>
+<li><p>There is an eigenvalue <span class="math inline">\(\lambda_{PF}\)</span> that is both real and positive and with multiplicity one.</p></li>
+<li><p><span class="math inline">\(\lambda_{PF}\)</span> has positive left and right eigenvectors:</p>
+<ul>
+<li><p><span class="math inline">\(Ax=\lambda_{PF} x \implies x&gt;0\)</span> and</p></li>
+<li><p><span class="math inline">\(yA=\lambda_{PF} y \implies y&gt;0\)</span>.</p></li>
+</ul></li>
+<li><p><span class="math inline">\(\lambda_{PF}&gt;|\lambda|\)</span> for all other eigenvalues.</p></li>
+<li><p>No other eigenvector has all positive entries.</p></li>
+<li><p>Finally, <span class="math inline">\(\lim_{k\rightarrow \infty}\frac{A^k}{\lambda_{PF}^k}=\frac{xy^T}{x^Ty}\)</span>.</p></li>
+</ol></div></section>
+<section class="frame has-fig" id="s20"><div class="frame-tools"><span class="slide-badge">Slide 20</span></div><div class="frame-body"><div class="center">
+<p>Spectral properties II: Partitioning</p>
+</div>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch21/s020.webp" alt="Slide 20"><figcaption>Slide 20</figcaption></figure>
+</div></div></section>
+<section class="frame" id="s21"><h3 class="frame-title">One-slide-review: eigenvectors and eigenvalues</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s021.webp" data-n="21" aria-expanded="false" title="Show the original slide">Slide 21</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> <em>Given matrix <span class="math inline">\(A\)</span>, a nonzero vector <span class="math inline">\(v\)</span> is said to be an <span><em>eigenvector</em></span> if there exists <span class="math inline">\(\lambda\in\mathbb{R}\)</span> such that <span class="math inline">\(Av=\lambda v\)</span>. In this case, <span class="math inline">\(\lambda\)</span> is referred to as an <span><em>eigenvalue</em></span>. The pair <span class="math inline">\(\left(\lambda, v\right)\)</span> is referred to as an <span><em>eigenpair</em></span>.</em></p>
+</div>
+<p>We note that <span class="math inline">\(Av=\lambda v\implies (A-\lambda I) v = 0\)</span>.</p>
+<ul>
+<li><p>Is there a solution to <span class="math inline">\((A-\lambda I)v=0\)</span>?</p>
+<p><span class="tc tc-blue">Yes! <span class="math inline">\(v=0\)</span>.</span></p></li>
+<li><p>If <span class="math inline">\((A-\lambda I) v_1=0\)</span>, what can you say about <span class="math inline">\((A-\lambda I) \mu v_1\)</span>, where <span class="math inline">\(\mu\neq 0\)</span>?</p>
+<p><span class="tc tc-blue">It is also equal to 0.</span></p></li>
+<li><p>Hence, there are infinitely many solutions <span class="math inline">\(\implies p(\lambda)=det(A-\lambda I)=0\)</span>.</p></li>
+</ul></div></section>
+<section class="frame" id="s22"><h3 class="frame-title">The Laplacian of a graph</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s022.webp" data-n="22" aria-expanded="false" title="Show the original slide">Slide 22</button></div><div class="frame-body"><p>Consider an undirected graph <span class="math inline">\(G\)</span>. Let <span class="math inline">\(D\)</span> be a diagonal matrix with the node degrees and let <span class="math inline">\(A\)</span> be the adjacency matrix. Then <span class="math display">\[L=D-A\]</span> is referred to as the <strong>Laplacian</strong> of the graph.</p>
+<p>The Laplacian <span class="math inline">\(L\)</span> is <strong>symmetric</strong> and <strong>positive semi-definite</strong>.</p>
+<ul>
+<li><p>All eigenvalues of <span class="math inline">\(L\)</span> are real and nonnegative.</p>
+<div class="definition">
+<p><strong>Definition</strong> <em>A symmetric matrix <span class="math inline">\(A\)</span> is positive semi-definite (psd)/positive definite (pd) if and only if all of its eigenvalues are nonnegative (positive).</em></p>
+</div>
+<p>We write that <span class="math inline">\(A\succeq 0\)</span> (psd) or <span class="math inline">\(A\succ 0\)</span> (pd) and this means that <span class="math inline">\(x^TAx\geq 0\)</span> or <span class="math inline">\(x^TAx&gt;0\)</span> for any vector <span class="math inline">\(x\)</span>.</p></li>
+<li><p>The eigenvectors of <span class="math inline">\(L\)</span> are real and orthogonal.</p>
+<ul>
+<li><p>When a matrix is symmetric the eigenvectors corresponding to different eigenvalues are orthogonal.</p></li>
+</ul></li>
+</ul></div></section>
+<section class="frame has-fig" id="s23"><h3 class="frame-title">Laplacian: example</h3><div class="frame-tools"><span class="slide-badge">Slide 23</span></div><div class="frame-body"><p>Consider a very small graph like the following:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch21/s023.webp" alt="Slide 23"><figcaption>Slide 23</figcaption></figure>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[D=\begin{bmatrix} 2 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 3 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 4 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 3 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 5 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 2 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 3 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 2   \end{bmatrix}\]</span></p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[A=\begin{bmatrix} 0 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 1 &amp; 0  &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; 0   \end{bmatrix}\]</span></p>
+</div>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[L=\begin{bmatrix} 2 &amp; -1 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ -1 &amp; 3 &amp; -1 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ -1 &amp; -1 &amp; 4 &amp; -1 &amp; -1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; -1 &amp; -1 &amp; 3 &amp; -1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; -1 &amp; -1 &amp; 5 &amp; -1 &amp; -1 &amp; -1 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 2 &amp; -1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; -1 &amp; 3 &amp; -1 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; -1 &amp; 2   \end{bmatrix}\]</span></p>
+</div>
+</div></div></section>
+<section class="frame" id="s24"><h3 class="frame-title">The eigenvalues of <span class="math inline">\(\boldsymbol{L}\)</span></h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s024.webp" data-n="24" aria-expanded="false" title="Show the original slide">Slide 24</button></div><div class="frame-body"><p>Assume a connected graph. What is the smallest eigenvalue of <span class="math inline">\(L\)</span>?</p>
+<ul>
+<li><p>Is 0 an eigenvalue?</p>
+<p><span class="math inline">\(L\cdot x=0\cdot x \implies L\cdot x=0\)</span>.</p></li>
+<li><p>Does there exist <span class="math inline">\(x\neq 0\)</span> such that <span class="math inline">\(L\cdot x=0\)</span>?</p>
+<p>Yes: simply put a <span class="math inline">\(1\)</span> wherever <span class="math inline">\(L\)</span> has a value. Recall the earlier example:</p>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[L=\begin{bmatrix} 2 &amp; -1 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ -1 &amp; 3 &amp; -1 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ -1 &amp; -1 &amp; 4 &amp; -1 &amp; -1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; -1 &amp; -1 &amp; 3 &amp; -1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; -1 &amp; -1 &amp; 5 &amp; -1 &amp; -1 &amp; -1 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 2 &amp; -1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; -1 &amp; 3 &amp; -1 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; -1 &amp; 2   \end{bmatrix}\]</span></p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[x=\begin{bmatrix} 1 \\ 1 \\ 1 \\ 1 \\ 1 \\ 1 \\ 1 \\ 1   \end{bmatrix}\]</span></p>
+</div>
+</div>
+<p>We may verify how <span class="math inline">\(L\cdot x=0\)</span>, making <span class="math inline">\(x\)</span> a valid eigenvector.</p></li>
+<li><p>Hence:</p>
+<ul>
+<li><p><span class="math inline">\(0\)</span> is a valid eigenvalue.</p></li>
+<li><p><span class="math inline">\(0\)</span> is always the smallest eigenvealue.</p></li>
+<li><p>There exist other, positive eigenvalues.</p></li>
+</ul></li>
+</ul></div></section>
+<section class="frame" id="s25"><h3 class="frame-title">The second smallest eigenvalue is positive</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s025.webp" data-n="25" aria-expanded="false" title="Show the original slide">Slide 25</button></div><div class="frame-body"><p>Now, denote the second smallest eigenvalue of a connected graph as <span class="math inline">\(\lambda_2\)</span>. <a href="#ch21-23-fn1" class="footnote-ref" id="ch21-23-fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div class="theorem">
+<p><strong>Theorem</strong> <em>Let <span class="math inline">\(G(V,E)\)</span> be a <strong>connected</strong> graph, and let the eigenvalues of the Laplacian be (in increasing order) <span class="math inline">\(\lambda_1\leq \lambda_2\leq\ldots\leq\lambda_n\)</span>. Then, we must have that <span class="math inline">\(\lambda_2&gt;0\)</span>.</em></p>
+</div>
+<section id="ch21-23-footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="ch21-23-fn1"><p>Some textbooks refer to it as <span class="math inline">\(\lambda_1\)</span>.<a href="#ch21-23-fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></section>
+<section class="frame cont" id="s26"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s026.webp" data-n="26" aria-expanded="false" title="Show the original slide">Slide 26</button></div><div class="frame-body"><p><strong>Proof</strong>: Let <span class="math inline">\(y\)</span> be an eigenvector of the Laplacian corresponding to eigenvalue <span class="math inline">\(\lambda_1=0\)</span>. Then, we must have <span class="math inline">\(Ly=0\)</span>, and so, multiplying by the left with <span class="math inline">\(y^T\)</span>: <span class="math display">\[\begin{align*}
+ y^TLy=0&amp;\implies\sum\limits_{i\in V} d_i y_i^2 - \sum\limits_{\left(i,j\right)\in E} 2y_iy_j =0 \implies \\ &amp;\implies \sum\limits_{\left(i,j\right)\in E} \left(y_i^2+y_j^2-2y_iy_j\right)=0 \implies \\ &amp; \implies \sum\limits_{\left(i,j\right)\in E} \left(y_i-y_j\right)^2 =0.
+\end{align*}\]</span></p>
+<ul>
+<li><p>As a sidenote, see how we could have gotten that <span class="math inline">\(L\)</span> is positive semi-definite from here, too, as <span class="math inline">\(\sum\limits_{\left(i,j\right)\in E}\left(x_i-x_j\right)^2\geq0\)</span> always.</p></li>
+</ul>
+<p>This last equality implies that <span class="math inline">\(y_i=y_j\)</span> for all <span class="math inline">\(\left(i,j\right)\in E\)</span>, which in turn implies that <span class="math inline">\(y\)</span> is some constant times the all 1 vector. Thus, there can exist only one eigenvector – its multiplicity is 1.</p>
+<p>The next eigenvalue will then be strictly positive: <span class="math inline">\(\lambda_2&gt;0\)</span>.</p></div></section>
+<section class="frame" id="s27"><h3 class="frame-title">Connected vs. disconnected graphs and the Fiedler vector</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s027.webp" data-n="27" aria-expanded="false" title="Show the original slide">Slide 27</button></div><div class="frame-body"><p>An eigenvalue may appear multiple times. What is the multiplicity of the first eigenvalue <span class="math inline">\(0\)</span>?</p>
+<ul>
+<li><p><strong>Connected vs. disconnected graphs</strong>: the multiplicity of the 0 eigenvalue equals the <strong>number of connected components</strong>.</p>
+<div class="lemma">
+<p><strong>Lemma</strong> <em>Let <span class="math inline">\(G(V,E)\)</span> be a graph with a Laplacian <span class="math inline">\(L\)</span>. Then, the multiplicity of <span class="math inline">\(\lambda_1=0\)</span> equals the number of connected components.</em></p>
+</div></li>
+<li><p>These two results let Fiedler to the realization that <span class="math inline">\(\lambda_2\)</span> can be used to quantify how “connected” a graph is.</p>
+<ul>
+<li><p><span class="math inline">\(\lambda_2=0\)</span>: disconnected graph, i.e., “zero” connectedness.</p></li>
+<li><p><span class="math inline">\(\lambda_2\)</span> gets “bigger”: better and better connected graphs.</p></li>
+</ul></li>
+<li><p>We call the vector that corresponds to <span class="math inline">\(\lambda_2\)</span> as the <strong>Fiedler vector</strong>.</p></li>
+</ul></div></section>
+<section class="frame" id="s28"><h3 class="frame-title">Rayleigh ratio</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s028.webp" data-n="28" aria-expanded="false" title="Show the original slide">Slide 28</button></div><div class="frame-body"><p>For a non-zero vector <span class="math inline">\(x\)</span> and some symmetric matrix <span class="math inline">\(A\)</span>, we define the <strong>Rayleigh quotient</strong> as the ratio: <span class="math display">\[r=\frac{x^TAx}{x^Tx}.\]</span></p>
+<div class="theorem">
+<p><strong>Theorem</strong> <em>Let <span class="math inline">\(x^*\)</span> be the vector that minimizes/maximizes the Rayleigh quotient of a symmetric matrix <span class="math inline">\(A\)</span>. Then, <span class="math inline">\(x^*\)</span> is an eigenvector and <span class="math inline">\(r=x^TAx/x^Tx\)</span> is an eigenvalue of <span class="math inline">\(A\)</span>. Furthermore, this eigenvalue is the smallest/largest eigenvalue of <span class="math inline">\(A\)</span>.</em></p>
+</div>
+<p><strong>Proof:</strong> Set the gradient of the ratio <span class="math inline">\(r\)</span> to 0: <span class="math display">\[\begin{align*}
+  \frac{\partial\left({x^TAx/x^Tx}\right)}{\partial x}=0&amp;\implies \frac{2Ax\left(x^Tx\right)-2x\left(x^TAx\right)}{\left(x^Tx\right)^2}=0 \implies \frac{2Ax\left(x^Tx\right)}{\left(x^Tx\right)^2}=\frac{2x\left(x^TAx\right)}{\left(x^Tx\right)^2} \\ &amp;\implies\fbox{$Ax=\left(\frac{x^TAx}{x^Tx}\right)x.$}
+\end{align*}\]</span></p></div></section>
+<section class="frame" id="s29"><h3 class="frame-title">The second smallest eigenvalue</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s029.webp" data-n="29" aria-expanded="false" title="Show the original slide">Slide 29</button></div><div class="frame-body"><p>Let’s add one more constraint...</p>
+<div class="theorem">
+<p><strong>Theorem</strong> <em>Let <span class="math inline">\(x^*\)</span> be the vector that <strong>minimizes the Rayleigh quotient</strong> of a symmetric matrix <span class="math inline">\(A\)</span> <strong>such that it is orthogonal to the eigenvector corresponding to the smallest eigenvalue</strong> of <span class="math inline">\(A\)</span>.</em></p>
+<p><em>Then, <span class="math inline">\(x^*\)</span> is an eigenvector corresponding to <span class="math inline">\(r=x^TAx/x^Tx\)</span>, the second smallest eigenvalue of <span class="math inline">\(A\)</span>.</em></p>
+</div>
+<p>Note that the extra constraint (“orthogonal to the eigenvector corresponding to the smallest eigenvalue”) means <span class="math inline">\(\sum_{i\in V} x_i=0\)</span> for the Laplacian, because the “smallest” eigenvector was a vector of <span class="math inline">\(1\)</span>s.</p></div></section>
+<section class="frame" id="s30"><h3 class="frame-title">What does <span class="math inline">\(\boldsymbol{\lambda_2}\)</span> reveal?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s030.webp" data-n="30" aria-expanded="false" title="Show the original slide">Slide 30</button></div><div class="frame-body"><ul>
+<li><p>Based on the Rayleigh ratio: <span class="math inline">\(\lambda_2=\min\limits_{x\neq 0: \sum x_i=0} \frac{x^T L x}{x^Tx}\)</span>.</p></li>
+<li><p><span class="math inline">\(\lambda_2\)</span> is also called <strong>algebraic connectivity</strong>; the corresponding eigenvector is called the <strong>Fiedler</strong> vector, as we just saw.</p></li>
+<li><p>What does it help us with? Let’s sort and plot the Fielder vector!</p></li>
+</ul>
+<div class="colgroup">
+<div class="colitem">
+<p><img loading="lazy" src="img/ch21/Figures_net2.webp" style="width:90%" alt="" /></p>
+<p><img loading="lazy" src="img/ch21/Figures_net5.webp" style="width:90%" alt="" /></p>
+</div>
+<div class="colitem">
+<p><img loading="lazy" src="img/ch21/Figures_2.webp" style="width:90%" alt="" /></p>
+<p><img loading="lazy" src="img/ch21/Figures_5.webp" style="width:90%" alt="" /></p>
+</div>
+</div></div></section>
+<section class="frame" id="s31"><h3 class="frame-title">What does <span class="math inline">\(\lambda_2\)</span> reveal?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s031.webp" data-n="31" aria-expanded="false" title="Show the original slide">Slide 31</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p><img loading="lazy" src="img/ch21/Figures_net2_part.webp" style="width:90%" alt="" /></p>
+<p><img loading="lazy" src="img/ch21/Figures_net5_part.webp" style="width:90%" alt="" /></p>
+</div>
+<div class="colitem">
+<p><img loading="lazy" src="img/ch21/Figures_2.webp" style="width:90%" alt="" /></p>
+<p><img loading="lazy" src="img/ch21/Figures_5.webp" style="width:90%" alt="" /></p>
+</div>
+</div></div></section>
+<section class="frame" id="s32"><h3 class="frame-title">Why <span class="math inline">\(\lambda_2\)</span>?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s032.webp" data-n="32" aria-expanded="false" title="Show the original slide">Slide 32</button></div><div class="frame-body"><p>We assume that we are dealing with a connected graph.</p>
+<ul>
+<li><p>First of all, we are interested in <span class="math inline">\(\lambda_2=\min\limits_{x} \frac{x^TLx}{x^Tx}\)</span> such that <span class="math inline">\(\sum x_i=0\)</span>.</p></li>
+<li><p>Now recall that <span class="math inline">\(x^T L x\)</span> can be written as: <span class="math display">\[\begin{align*}
+ x^TLx= \sum\limits_{\left(i,j\right)\in E} \left(x_i-x_j\right)^2 
+\end{align*}\]</span></p></li>
+<li><p>We can enforce that <span class="math inline">\(x\)</span> is normalized, hence <span class="math inline">\(x^Tx=\sum\limits_{i\in V} x_i^2=1\)</span>. If that is true, then <span class="math display">\[x^TLx=\frac{x^TLx}{x^Tx}.\]</span></p></li>
+<li><p>We know it is orthogonal to all other eigenvectors, so it is also orthogonal to the first eigenvector (a vector of ones): <span class="math inline">\(\sum\limits_{i\in V} x_i\cdot \mathbf{1} = 0 \implies \sum\limits_{i\in V} x_i=0\)</span>.</p></li>
+</ul>
+<p>Overall, the optimal solution for <span class="math inline">\(x\)</span> is the eigenvector corresponding to the second smallest eigenvalue, <span class="math inline">\(\lambda_2\)</span>.</p></div></section>
+<section class="frame cont" id="s33"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s033.webp" data-n="33" aria-expanded="false" title="Show the original slide">Slide 33</button></div><div class="frame-body"><p>Overall, we have a unit vector <span class="math inline">\(x\)</span> with node “labels” that sum to 0. Furthermore, the numerator <span class="math inline">\(x^TLx\)</span> measures “smoothness” in the form of <span class="math inline">\(\sum\limits_{\left(i,j\right)\in E} \left(x_i-x_j\right)^2\)</span>.</p>
+<ul>
+<li><p>Assume that <span class="math inline">\(x\in\left\{-1,1\right\}^{n}\)</span>, and serves as an indicator variable, that is <span class="math inline">\(x_i=1\)</span> if <span class="math inline">\(i\in S\)</span>, <span class="math inline">\(x_i=-1\)</span> if <span class="math inline">\(i\in\overline{S}\)</span>. , the optimal partitioning into two sets <span class="math inline">\(\left(S,\overline{S}\right)\)</span> can be found by solving the <strong>unconstrained</strong> optimization problem <span class="math display">\[\min\limits_{x\in\left\{-1,1\right\}^n} \sum\limits_{\left(i,j\right)\in E} \left(x_i-x_j\right)^2.\]</span></p></li>
+<li><p>If we relaxed <span class="math inline">\(x\)</span> to take any value in <span class="math inline">\(\left[-1, 1\right]\)</span>.. <span class="math display">\[\min \limits_{x\in\left[-1,1\right]^n}\sum\limits_{\left(i,j\right)\in E} \left(x_i-x_j\right)^2 = \min x^T L x\]</span></p></li>
+<li><p>The optimal value is equal to <span class="math inline">\(\lambda_2\)</span> – with an optimal solution of <span class="math inline">\(x^*=v_2\)</span>, the second eigenvector!</p></li>
+<li><p>It approximates the <em>sparsest cut</em> problem (more on that later).</p></li>
+</ul></div></section>
+<section class="frame" id="s34"><h3 class="frame-title">Question: relaxation of <span class="math inline">\(\lambda_2\)</span> eigenvector?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s034.webp" data-n="34" aria-expanded="false" title="Show the original slide">Slide 34</button></div><div class="frame-body"><ul>
+<li><p><strong>Problem 1</strong>: <span class="math inline">\(\lambda_2=\min \frac{x^TLx}{x^Tx}\)</span> and <span class="math inline">\(x^*\)</span> is an eigenvector corresponding to <span class="math inline">\(\lambda_2\)</span>.</p>
+<ul>
+<li><p><span class="math inline">\(\mathbf{1}^T x^*=0 \implies \sum\limits_{i\in V} x^*_i=0\)</span>, and</p></li>
+<li><p><span class="math inline">\(||x^*||=1 \implies \left(x^*\right)^T x^*=1\)</span>.</p></li>
+</ul></li>
+<li><p>Focus on: <span class="math inline">\(x^TLx\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(x^TLx=\sum\limits_{\left(i,j\right)\in E} \left(x_i-x_j\right)^2\)</span>.</p></li>
+<li><p><strong>Problem 2</strong>: Assume <span class="math inline">\(x\in\left\{-1,+1\right\}\)</span>: then <span class="math inline">\(x^TLx\)</span> measures the smoothness of two sets (one with <span class="math inline">\(x_i=-1\)</span>, the other with <span class="math inline">\(x_i=+1\)</span>).</p></li>
+</ul></li>
+<li><p><span class="tc tc-red">Surely, in Problem 2 the <span class="math inline">\(\sum\limits_{i\in V} x_i=0\)</span> “constraint” is missing.</span></p></li>
+<li><p><span class="tc tc-red">So, how is the first problem a relaxation of the second problem?</span></p></li>
+</ul></div></section>
+<section class="frame cont" id="s35"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s035.webp" data-n="35" aria-expanded="false" title="Show the original slide">Slide 35</button></div><div class="frame-body"><p>Let us forget about the constraint. Let <span class="math inline">\(\overline{x}\)</span> be the solution obtained by <span class="math display">\[\min\limits_{x\in\left\{-1, +1\right\}^n} ~~x^TLx=\sum\limits_{\left(i,j\right)\in E} \left(x_i-x_j\right)^2.\]</span></p>
+<ul>
+<li><p>Let <span class="math inline">\(y_i=1\)</span> iff <span class="math inline">\(\overline{x}_i=1\)</span>, and let <span class="math inline">\(z_i=1\)</span> iff <span class="math inline">\(\overline{x}_i=-1\)</span>. Also define <span class="math inline">\(a=\sum y_i\)</span> and <span class="math inline">\(b=\sum z_i\)</span>.</p></li>
+<li><p><strong>Claim</strong>: <span class="math display">\[\hat{x}_i=\begin{cases} \frac{\overline{x}_i}{\sum\limits_{i\in V} y_i}, &amp; \forall i\in V: \overline{x}_i=1 \\ \frac{\overline{x}_i}{\sum\limits_{i\in V} z_i}, &amp; \forall i\in V: \overline{x}_i=-1 \end{cases}\]</span> is optimal to the problem: <span class="math display">\[\min\limits_{x\in\left\{-a, +b\right\}^n} ~~x^TLx=\sum\limits_{\left(i,j\right)\in E} \left(x_i-x_j\right)^2.\]</span></p></li>
+<li><p>The second eigenvector is an optimal solution to a relaxation (i.e., <span class="math inline">\(x^*\in\left[-a,+b\right]\)</span>) of this problem.</p></li>
+</ul></div></section>
+<h2 class="part-heading" id="spectral-properties-i-partitioning">Spectral properties I: partitioning</h2>
+<section class="frame" id="s37"><h3 class="frame-title">Summary</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s037.webp" data-n="37" aria-expanded="false" title="Show the original slide">Slide 37</button></div><div class="frame-body"><p>A quick summary before we move to partitioning.</p>
+<ul>
+<li><p>The smallest eigenvalue of the Laplacian is 0.</p>
+<ul>
+<li><p>If the network is connected, then there is one eigenvalue equal to 0.</p></li>
+<li><p>If the network is disconnected, then there are as many eigenvalues equal to 0 as the connected components in the network.</p></li>
+</ul></li>
+<li><p>The second smallest eigenvalue is found by solving <span class="math display">\[\lambda_2=\min_{x\neq 0} \frac{x^TLx}{x^Tx}.\]</span></p></li>
+<li><p>The corresponding eigenvector is called the Fiedler vector and reveals information about possible partitions and the overall “connectedness” of the network at hand.</p></li>
+</ul></div></section>
+<section class="frame" id="s38"><h3 class="frame-title">How to partition in two?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s038.webp" data-n="38" aria-expanded="false" title="Show the original slide">Slide 38</button></div><div class="frame-body"><p>We can do either a naive or a more involved <em>heuristic</em> approach:</p>
+<ol>
+<li><p>Naive:</p>
+<ol>
+<li><p>Separate at 0 (sign function, <span class="math inline">\(+\)</span> or <span class="math inline">\(-\)</span>).</p></li>
+<li><p>Separate at median (each partition has the same number of nodes).</p></li>
+<li><p>Separate at average.</p></li>
+</ol></li>
+<li><p>More computationally expensive:</p>
+<ul>
+<li><p>Order the Fiedler vector and add nodes to some set <span class="math inline">\(S\)</span> in the order in which they appear.</p></li>
+<li><p>Calculate the <strong>conductance</strong> of the set <span class="math inline">\(S\)</span>.</p></li>
+<li><p>Select the set of nodes <span class="math inline">\(S\)</span> that minimizes conductance.</p></li>
+</ul></li>
+</ol></div></section>
+<section class="frame has-fig" id="s39"><h3 class="frame-title">Small example</h3><div class="frame-tools"><span class="slide-badge">Slide 39</span></div><div class="frame-body"><p>Recall the example from earlier:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch21/s039.webp" alt="Slide 39"><figcaption>Slide 39</figcaption></figure>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[D=\begin{bmatrix} 2 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 3 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 4 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 3 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 5 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 2 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 3 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 2   \end{bmatrix}\]</span></p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[A=\begin{bmatrix} 0 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 1 &amp; 0  &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; 0   \end{bmatrix}\]</span></p>
+</div>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[L=\begin{bmatrix} 2 &amp; -1 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ -1 &amp; 3 &amp; -1 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ -1 &amp; -1 &amp; 4 &amp; -1 &amp; -1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; -1 &amp; -1 &amp; 3 &amp; -1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; -1 &amp; -1 &amp; 5 &amp; -1 &amp; -1 &amp; -1 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 2 &amp; -1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; -1 &amp; 3 &amp; -1 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; -1 &amp; 2   \end{bmatrix}\]</span></p>
+</div>
+</div></div></section>
+<section class="frame" id="s40"><h3 class="frame-title">Example: <span class="math inline">\(L\)</span> eigenvalues</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s040.webp" data-n="40" aria-expanded="false" title="Show the original slide">Slide 40</button></div><div class="frame-body"><p>The eigenvalues of <span class="math inline">\(L\)</span> are <span class="math display">\[\left[0, 0.594, 2.359, 6.253, 4, 4.794, 2, 4 \right].\]</span></p>
+<ul>
+<li><p>Note that the smallest eigenvalue is 0 (as noted earlier).</p></li>
+<li><p>There is only one eigenvalue equal to 0 (as expected since the network is connected).</p></li>
+<li><p>The second smallest eigenvalue is 0.594. The corresponding eigenvector is: <span class="math display">\[\left[-0.475, -0.397, -0.270, -0.210,  0.161,  0.397, 0.397, 0.397\right.]\]</span></p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s41"><h3 class="frame-title">Example: the partitioning</h3><div class="frame-tools"><span class="slide-badge">Slide 41</span></div><div class="frame-body"><p>Let us check the naive approach first. If we separate the two sets at the value of 0 based on the eigenvector, we get: <span class="math display">\[\left[\textcolor{red}{-0.475}, \textcolor{red}{-0.397}, \textcolor{red}{-0.270}, \textcolor{red}{-0.210}, \textcolor{blue}{0.161},  \textcolor{blue}{0.397}, \textcolor{blue}{0.397}, \textcolor{blue}{0.397}\right]\]</span></p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch21/s041.webp" alt="Slide 41"><figcaption>Slide 41</figcaption></figure>
+</div></div></section>
+<section class="frame" id="s42"><h3 class="frame-title">Does the naive approach always work well?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s042.webp" data-n="42" aria-expanded="false" title="Show the original slide">Slide 42</button></div><div class="frame-body"><p>Not always.</p>
+<div class="colgroup">
+<div class="colitem">
+<p><img loading="lazy" src="img/ch21/Figures_net4.webp" style="width:85%" alt="" /></p>
+</div>
+<div class="colitem">
+<p><img loading="lazy" src="img/ch21/Figures_net4_part.webp" style="width:100%" alt="" /></p>
+</div>
+</div></div></section>
+<section class="frame" id="s43"><h3 class="frame-title">Isoperimetric ratio</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s043.webp" data-n="43" aria-expanded="false" title="Show the original slide">Slide 43</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> (Isoperimetric ratio).  <em>Given a set of nodes <span class="math inline">\(S\)</span>, the isopetrimetric ratio is defined as <span class="math display">\[\frac{c(S,\overline{S})}{|S|}\]</span> where <span class="math inline">\(c(S,\overline{S})\)</span> is the cut between the two sets with <span class="math inline">\(|S|\leq |\overline{S}|\)</span>.</em></p>
+</div>
+<p>The isoperimetric ratio shows how good a partition <span class="math inline">\(\left(S, \overline{S}\right)\)</span> is.</p>
+<p>The isoperimetric ratio of a graph is defined as <span class="math display">\[\theta_G=\min\limits_{|S|\leq \frac{|V|}{2}} \frac{c(S,\overline{S})}{|S|}.\]</span></p></div></section>
+<section class="frame" id="s44"><h3 class="frame-title">Approximation guarantee</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s044.webp" data-n="44" aria-expanded="false" title="Show the original slide">Slide 44</button></div><div class="frame-body"><p>The Fiedler eigenvector works very well in practice because it comes with an approximation guarantee. Suppose there exists a partition <span class="math inline">\(\left(S, \overline{S}\right)\)</span> such that <span class="math inline">\(|S|\leq |\overline{S}|\)</span> and its isoperimetric ratio is <span class="math display">\[\theta=\frac{c(S, \overline{S})}{|S|}.\]</span> We will show that <span class="math inline">\(\lambda_2\leq 2\theta.\)</span></p>
+<p><strong>Proof</strong>: By construction. Build a vector <span class="math inline">\(y\)</span> such that <span class="math inline">\(y_i=-\frac{1}{\left|S\right|}, \forall i\in S\)</span> and <span class="math inline">\(y_i=\frac{1}{\left|\overline{S}\right|}, \forall i \in \overline{S}\)</span>. <span> <span class="math inline">\(\sum_{i\in V} y_i=0.\)</span></span></p>
+<p>Also, <span class="math inline">\(\frac{x^TLx}{x^Tx}=\frac{\sum_{(i,j)\in E} \left(x_i-x_j\right)^2}{\sum_{i\in V} x_i^2}=\frac{cut(S,\overline{S})\left(\frac{1}{\left|S\right|}+\frac{1}{\left|\overline{S}\right|}\right)^2}{\frac{1}{\left|S\right|}+\frac{1}{\left|\overline{S}\right|}}=cut(S,\overline{S})\left(\frac{1}{\left|S\right|}+\frac{1}{\left|\overline{S}\right|}\right).\)</span></p>
+<p>Need to restrict <span class="math inline">\(\left(\frac{1}{\left|S\right|}+\frac{1}{\left|\overline{S}\right|}\right)\)</span>. Note that <span class="math display">\[\left(\frac{1}{\left|S\right|}+\frac{1}{\left|\overline{S}\right|}\right)\leq \left(\frac{1}{\left|S\right|}+\frac{1}{\left|S\right|}\right)\leq \frac{2}{\left|S\right|}.\]</span></p>
+<p>Combining: <span class="math inline">\(\frac{x^TLx}{x^Tx}\leq 2\frac{cut(S,\overline{S})}{\left|S\right|}=2\theta.\)</span></p></div></section>
+<section class="frame" id="s45"><h3 class="frame-title">Conductance</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s045.webp" data-n="45" aria-expanded="false" title="Show the original slide">Slide 45</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> (Conductance).  <em>Given two sets of nodes <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, their conductance is calculated as <span class="math display">\[\frac{c(A,B)}{\min\left\{d(A), d(B)\right\}}\]</span> where <span class="math inline">\(c(A,B)\)</span> is the cut between the two sets, and <span class="math inline">\(d(A)=\sum\limits_{i\in A, j\in V} a_{ij}\)</span> (<span class="math inline">\(a_{ij}\)</span> are the adjacency matrix entries, so <span class="math inline">\(d(A)\)</span> is equal to the summation of all degrees of nodes in <span class="math inline">\(A\)</span>).</em></p>
+</div>
+<p>We usually deal with <span class="math inline">\(A=S\)</span> and <span class="math inline">\(B=\overline{S}=V\setminus S\)</span>, i.e., with two disjoint and exhaustive nodesets <span class="math inline">\(A, B\)</span>. In that case: <span class="math display">\[\phi(S)=\frac{\sum\limits_{i\in S, j\in\overline{S}} a_{ij}}{\min\left\{d(S), d(\overline{S})\right\}}\]</span></p>
+<p>The conductance of a network is the minimum value that <span class="math inline">\(\phi(S)\)</span> can attain for <span class="math inline">\(\emptyset \subset S \subset V\)</span>.</p></div></section>
+<section class="frame" id="s46"><h3 class="frame-title">Conductance of a graph</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s046.webp" data-n="46" aria-expanded="false" title="Show the original slide">Slide 46</button></div><div class="frame-body"><div class="theorem">
+<p><strong>Theorem</strong> <em>Finding the conductance of a network is <span class="math inline">\(\mathcal{NP}\)</span>-hard.</em></p>
+</div>
+<p>That said, we already have a sequence of nodes to consider them in from the Fiedler vector.</p>
+<p>Consider then the following procedure:</p>
+<ol>
+<li><p>Sort the Fiedler vector.</p></li>
+<li><p>Calculate the conductance of the first <span class="math inline">\(k\)</span> nodes, <span class="math inline">\(1\leq k&lt; |V|\)</span>.</p></li>
+<li><p>Pick the set with the smallest conductance.</p></li>
+</ol></div></section>
+<section class="frame has-fig" id="s47"><h3 class="frame-title">Example: conductance</h3><div class="frame-tools"><span class="slide-badge">Slide 47</span></div><div class="frame-body"><div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch21/s047.webp" alt="Slide 47"><figcaption>Slide 47</figcaption></figure>
+</div>
+<p>Recall the eigenvector corresponding to <span class="math inline">\(\lambda_2\)</span>: <span class="math display">\[\left[-0.475, -0.397, -0.270, -0.210,  0.161,  0.397, 0.397, 0.397\right].\]</span> The nodes appear in (sorted) order 1, 2, 3, 4, 5, 6, 7, 8.</p>
+<ul>
+<li><p><span class="math inline">\(S=\left\{1\right\}\)</span>: <span class="math inline">\(\phi(S)=1.~~~~\)</span></p></li>
+<li><p><span class="math inline">\(S=\left\{1,2\right\}\)</span>: <span class="math inline">\(\phi(S)=0.6.~\)</span></p></li>
+<li><p><span class="math inline">\(S=\left\{1,2,3\right\}\)</span>: <span class="math inline">\(\phi(S)=1/3.\)</span></p></li>
+<li><p><span class="math inline">\(S=\left\{1,2,3,4\right\}\)</span>: <span class="math inline">\(\phi(S)=1/6.\)</span></p></li>
+<li><p><span class="math inline">\(S=\left\{1,2,3,4,5\right\}\)</span>: <span class="math inline">\(\phi(S)=3/7.\)</span></p></li>
+<li><p><span class="math inline">\(S=\left\{1,2,3,4,5,6\right\}\)</span>: <span class="math inline">\(\phi(S)=0.6.~\)</span></p></li>
+<li><p><span class="math inline">\(S=\left\{1,2,3,4,5,6,7\right\}\)</span>: <span class="math inline">\(\phi(S)=1.~~~~\)</span></p></li>
+</ul>
+<p>The smallest conductance is found at <span class="tc tc-green"><span class="math inline">\(S=\left\{1,2,3,4\right\}\)</span></span> with <span class="math inline">\(\phi(S)=1/6.\)</span></p></div></section>
+<section class="frame" id="s48"><h3 class="frame-title">In-class activity: using the conductance</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s048.webp" data-n="48" aria-expanded="false" title="Show the original slide">Slide 48</button></div><div class="frame-body"><p>networkx: <span class="math inline">\(nx.conductance(\text{graph~}G, \text{set~}S)\)</span></p>
+<p>Let’s put it to the test, shall we?</p>
+<div class="colgroup">
+<div class="colitem">
+<p><img loading="lazy" src="img/ch21/Figures_net4_2.webp" style="width:85%" alt="" /></p>
+</div>
+<div class="colitem">
+<p><img loading="lazy" src="img/ch21/Figures_net4_part_cond.webp" style="width:100%" alt="" /></p>
+</div>
+</div></div></section>
+<section class="frame" id="s49"><h3 class="frame-title">How to identify more than 2 partitions?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s049.webp" data-n="49" aria-expanded="false" title="Show the original slide">Slide 49</button></div><div class="frame-body"><p>What if.. we look at even bigger eigenvalues and their corresponding eigenvectors? To identify <span class="math inline">\(k\)</span> partitions:</p>
+<ol>
+<li><p>Take the <span class="math inline">\(k\)</span>-th smallest eigenvalue <span class="math inline">\(\lambda_k\)</span> and its corresponding eigenvector.</p></li>
+<li><p>Use the vector to identify the proper separations between node sets.</p></li>
+</ol>
+<div class="center">
+<p><img loading="lazy" src="img/ch21/Figures_class.webp" style="width:73%" alt="" /></p>
+</div></div></section>
+<section class="frame" id="s50"><h3 class="frame-title">In-class activity: using the conductance</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s050.webp" data-n="50" aria-expanded="false" title="Show the original slide">Slide 50</button></div><div class="frame-body"><ul>
+<li><p>networkx: <span class="math inline">\(nx.conductance(\text{graph~}G, \text{set~}S)\)</span></p></li>
+<li><p>Let’s turn to the Jupyter notebook called activity.ipynb and add our own code to generate partitions based on conductance.</p></li>
+</ul>
+<p>Use the karate club network (<span class="math inline">\(nx.karate\_club\_graph()\)</span>)</p></div></section>
+<h2 class="part-heading" id="community-detection-and-clustering">Community detection and clustering</h2>
+<section class="frame" id="s52"><h3 class="frame-title">Communities</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s052.webp" data-n="52" aria-expanded="false" title="Show the original slide">Slide 52</button></div><div class="frame-body"><p>Communities are “tightly-knit” groups of nodes that are “loosely connected” to the outside world.</p>
+<ul>
+<li><p>densely connected inside, loosely connected outside.</p></li>
+</ul>
+<div class="center">
+<p><img loading="lazy" src="img/ch21/Figures_karate.webp" style="width:75%" alt="" /></p>
+</div>
+<p>This is intentionally a very open-ended definition.</p></div></section>
+<section class="frame" id="s53"><h3 class="frame-title">Community detection or clustering</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s053.webp" data-n="53" aria-expanded="false" title="Show the original slide">Slide 53</button></div><div class="frame-body"><p>The process of identifying the communities in a network is usually referred to as <strong>clustering</strong>.</p>
+<ul>
+<li><p>Non-overlapping: the detection of communities <span class="math inline">\(C_1, C_2, \ldots, C_k \subseteq V\)</span> such that <span class="math inline">\(\bigcup\limits_{\ell=1}^k C_\ell=V\)</span> and <span class="math inline">\(C_{\ell_1}\cap C_{\ell_2}=\emptyset\)</span> for any <span class="math inline">\(\ell_1\neq \ell_2\)</span>.</p></li>
+<li><p>Overlapping: allowing for a subset of nodes in <span class="math inline">\(V\)</span> to belong to more than one communities, i.e., we don’t always have <span class="math inline">\(C_{\ell_1}\cap C_{\ell_2}\neq \emptyset\)</span> for any <span class="math inline">\(\ell_1\neq \ell_2\)</span>.</p></li>
+</ul>
+<p>A very interesting survey (albeit slightly dated) is owed to Fortunato: <a href="https://arxiv.org/pdf/0906.0612.pdf">Fortunato, Santo. “Community detection in graphs.” Physics reports 486.3-5 (2010): 75-174.</a></p></div></section>
+<section class="frame" id="s54"><h3 class="frame-title">Prominent clustering methods</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s054.webp" data-n="54" aria-expanded="false" title="Show the original slide">Slide 54</button></div><div class="frame-body"><p>Some prominent clustering methods belong to the following categories:</p>
+<ol>
+<li><p><strong>Cut methods</strong>, such as the minimum cut problem and variants like the normalized cut or the ratio cut.</p></li>
+<li><p><strong>Spectral methods</strong>, such as using conductance or spectral clustering (see earlier in our Lectures 23 and 24).</p></li>
+<li><p><strong>Hierarchical clustering</strong>: in which nodes are added to clusters based on their similarities, and then we repeat this process for clusters to combine them into larger clusters.</p></li>
+<li><p><strong>The Girvan-Newman method</strong> and extensions: a specific case of hierarchical clustering, based on <em>betweenness</em>.</p></li>
+<li><p><strong>Modularity maximization</strong>: where communities are built based on a measure of how much nodes belong to <strong>modules</strong>. A well-known approach is Louvain clustering.</p></li>
+<li><p><strong>Clique percolation</strong>: prominent method to identify overlapping communities. The main idea is that community edges are more likely to form cliques than edges connecting across communities.</p></li>
+</ol></div></section>
+<section class="frame" id="s55"><h3 class="frame-title">The Girvan-Newman method</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s055.webp" data-n="55" aria-expanded="false" title="Show the original slide">Slide 55</button></div><div class="frame-body"><ul>
+<li><p>A hierarchical clustering approach.</p></li>
+<li><p>First, define edge betweenness as the number of shortest (geodesic) paths that go through an edge <span class="math inline">\(e=\left(i,j\right)\)</span> in a graph: <span class="math display">\[b_e=b_{\left(i,j\right)}=\frac{\sum_{k,\ell\in V\setminus\left\{i,j\right\}}g_{k\ell}^e}{\sum\limits_{k,\ell \in V\setminus \left\{i,j\right\}}g_{k\ell}},\]</span> where <span class="math inline">\(g_{k\ell}^e\)</span> are the number of shortest paths from <span class="math inline">\(k, \ell\)</span> passing through <span class="math inline">\(e\)</span>.</p></li>
+</ul>
+<p>The method makes the assumption that edges connecting “dissimilar” locations of the network will have high betweenness.</p></div></section>
+<section class="frame cont" id="s56"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s056.webp" data-n="56" aria-expanded="false" title="Show the original slide">Slide 56</button></div><div class="frame-body"><p><strong>Simple</strong>:</p>
+<ol>
+<li><p>Calculate the edge betweenness of every edge.</p></li>
+<li><p>Find the top edge.</p></li>
+<li><p>Remove it.</p></li>
+<li><p>Stop when the network is disconnected.</p></li>
+</ol>
+<p><strong>Dynamic</strong>:</p>
+<ol>
+<li><p>Calculate the edge betweenness of every edge.</p></li>
+<li><p>Find the top edge.</p></li>
+<li><p>Remove it.</p></li>
+<li><p>Re-calculate the edge betweenness of all edges affected by the removal.</p></li>
+<li><p>Stop when the network is disconnected.</p></li>
+</ol></div></section>
+<section class="frame" id="s57"><h3 class="frame-title">In-class activity: spectral clustering vs. Girvan-Newman</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s057.webp" data-n="57" aria-expanded="false" title="Show the original slide">Slide 57</button></div><div class="frame-body"><p>Go to the Jupyter notebook (activity-Girvan-Newman.ipynb) and check the first cells (performing spectral clustering using the Fiedler vector).</p>
+<p>Using <span class="math inline">\(nx.edge\_betweenness\_centrality(G)\)</span> for calculating the edge betweenness centrality of all edges in a graph, compare the spectral clustering and the <em>simple</em> Girvan-Newman clustering methods on:</p>
+<ul>
+<li><p>Les Misérables (<span class="math inline">\(G=nx.les\_miserables\_graph()\)</span>)</p></li>
+<li><p>Karate club (<span class="math inline">\(G=nx.karate\_club\_graph()\)</span>)</p></li>
+</ul></div></section>
+<section class="frame" id="s58"><h3 class="frame-title">Modularity</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s058.webp" data-n="58" aria-expanded="false" title="Show the original slide">Slide 58</button></div><div class="frame-body"><ul>
+<li><p>We just discussed about the Girvan-Newman method for clustering.</p></li>
+<li><p>The problem with the method was that we needed to know how many partitions we were looking for before starting.</p></li>
+<li><p>Modularity (introduced by Clauset, Newman, and Moore in 2004) solves this issue.</p></li>
+<li><p>Define <span class="math display">\[Q=\frac{1}{2|E|}\sum\limits_{i,j\in V} \left[a_{ij} - \frac{d_id_j}{2|E|}\right] \delta_{ij}\]</span> where</p>
+<ul>
+<li><p><span class="math inline">\(|E|\)</span>: the number of edges in the graph.</p></li>
+<li><p><span class="math inline">\(a_{ij}\)</span>: the adjacency matrix entry <span class="math inline">\(i,j\)</span>.</p></li>
+<li><p><span class="math inline">\(d_i\)</span>: the degree of node <span class="math inline">\(i\)</span>.</p></li>
+<li><p><span class="math inline">\(\delta_{ij}\)</span>: whether nodes <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> belong to the same <u>community</u>.</p></li>
+</ul></li>
+<li><p>Modularity can be shown to be equal to: <span class="math display">\[Q = \sum_{c}
+\left[ \frac{|E_c|}{|E|} - \left( \frac{d_c}{2|E|} \right) ^2 \right]\]</span> where <span class="math inline">\(|E_c|\)</span> is the number of edges in the community, <span class="math inline">\(d_c=\sum\limits_{i\in c} d_i\)</span>.</p></li>
+</ul></div></section>
+<section class="frame" id="s59"><h3 class="frame-title">Modularity algorithm</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s059.webp" data-n="59" aria-expanded="false" title="Show the original slide">Slide 59</button></div><div class="frame-body"><ol>
+<li><p>Start with <span class="math inline">\(n\)</span> communities: each vertex by itself. Note that <span class="math inline">\(Q=0\)</span>.</p></li>
+<li><p>For every two communities, try to merge them and calculate the new value of <span class="math inline">\(Q\)</span>. Pick the two communities that lead to the biggest increase <span class="math inline">\(\Delta Q&gt;0\)</span> in modularity and merge them.</p></li>
+<li><p>Repeat until all possible merges have <span class="math inline">\(\Delta Q&lt;0\)</span>.</p></li>
+</ol>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch21/Figures_relaxed_caveman.webp" style="width:70%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch21/Figures_relaxed_caveman_communities.webp" style="width:70%" alt="" /></p>
+</div>
+</div>
+</div>
+<p>In-class activity: Let’s try this out in networkx.</p></div></section>
+<section class="frame" id="s60"><h3 class="frame-title">Toy example</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s060.webp" data-n="60" aria-expanded="false" title="Show the original slide">Slide 60</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p>Iteration 0:</p>
+<p><img loading="lazy" src="img/ch21/Figures_relaxed_relaxed0.webp" style="width:80%" alt="" /></p>
+</div>
+<div class="center">
+<p>Iteration 20:</p>
+<p><img loading="lazy" src="img/ch21/Figures_relaxed_relaxed20.webp" style="width:80%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>Iteration 10:</p>
+<p><img loading="lazy" src="img/ch21/Figures_relaxed_relaxed10.webp" style="width:80%" alt="" /></p>
+</div>
+<div class="center">
+<p>Iteration 27:</p>
+<p><img loading="lazy" src="img/ch21/Figures_relaxed_relaxed27.webp" style="width:80%" alt="" /></p>
+</div>
+</div>
+</div></div></section>
+<section class="frame" id="s61"><h3 class="frame-title">Karate club</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s061.webp" data-n="61" aria-expanded="false" title="Show the original slide">Slide 61</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p>Iteration 0:</p>
+<p><img loading="lazy" src="img/ch21/Figures_karate_karate0.webp" style="width:80%" alt="" /></p>
+</div>
+<div class="center">
+<p>Iteration 20:</p>
+<p><img loading="lazy" src="img/ch21/Figures_karate_karate20.webp" style="width:80%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>Iteration 10:</p>
+<p><img loading="lazy" src="img/ch21/Figures_karate_karate10.webp" style="width:80%" alt="" /></p>
+</div>
+<div class="center">
+<p>Finally:</p>
+<p><img loading="lazy" src="img/ch21/Figures_karate_karate_final.webp" style="width:80%" alt="" /></p>
+</div>
+</div>
+</div></div></section>
+<section class="frame" id="s62"><h3 class="frame-title">Les misérables</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s062.webp" data-n="62" aria-expanded="false" title="Show the original slide">Slide 62</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p>Iteration 10:</p>
+<p><img loading="lazy" src="img/ch21/Figures_les_mis_les_mis10.webp" style="width:80%" alt="" /></p>
+</div>
+<div class="center">
+<p>Iteration 50:</p>
+<p><img loading="lazy" src="img/ch21/Figures_les_mis_les_mis50.webp" style="width:80%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>Iteration 30:</p>
+<p><img loading="lazy" src="img/ch21/Figures_les_mis_les_mis30.webp" style="width:80%" alt="" /></p>
+</div>
+<div class="center">
+<p>Finally:</p>
+<p><img loading="lazy" src="img/ch21/Figures_les_mis_les_mis_final.webp" style="width:80%" alt="" /></p>
+</div>
+</div>
+</div></div></section>
+<section class="frame" id="s63"><h3 class="frame-title">Random graphs</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s063.webp" data-n="63" aria-expanded="false" title="Show the original slide">Slide 63</button></div><div class="frame-body"><ul>
+<li><p>We say a graph has good modularity for a given set of communities when <span class="math inline">\(Q\)</span> is above 0.3.</p></li>
+<li><p>What does modularity look like in random graphs?</p>
+<ul>
+<li><p>Erdös-Rényi: modularity is very small (close to 0).</p></li>
+<li><p>Watts-Strogatz: modularity is moderately high (above 0.1, 0.2)</p></li>
+<li><p>Barabási-Albert: modularity is high (above 0.3)</p></li>
+</ul></li>
+</ul>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch21/Figures_ER.webp" style="width:80%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch21/Figures_WS.webp" style="width:80%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch21/Figures_BA.webp" style="width:80%" alt="" /></p>
+</div>
+</div>
+</div></div></section>
+<section class="frame" id="s64"><h3 class="frame-title">Modularity maximization formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s064.webp" data-n="64" aria-expanded="false" title="Show the original slide">Slide 64</button></div><div class="frame-body"><p>Let <span class="math display">\[x_{ij}=\begin{cases} 0, &amp; \text{if $i$ and $j$ are in the same cluster.} \\ 1, &amp; \text{if $i$ and $j$ are in different clusters.} \end{cases}\]</span></p>
+<p>Then:</p>
+<p><span class="math display">\[\begin{align*}
+        \max~~ &amp; \frac{1}{2|E|}\sum\limits_{i,j\in V} \left[\left(a_{ij} - \frac{d_id_j}{2|E|}\right) \left(1-x_{ij}\right)\right] \\
+        s.t.~~ &amp; x_{ij}\leq x_{ik}+x_{jk}, &amp; \forall i,j,k\in V, \\
+        ~~ &amp; x_{ij} \in \left\{0,1\right\}, &amp; \forall i \in V.
+    
+\end{align*}\]</span></p></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch20.html"><span>Previous · Chapter 20</span>Network analysis: centrality metrics and social good</a><a class="next" href="ch22.html"><span>Next · Chapter 22</span>Routing problems</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl3"><a href="#s2">Spectral properties of a graph</a></li><li class="lvl3"><a href="#s5">Discrete time Markov chains</a></li><li class="lvl3"><a href="#s6">Discrete time Markov chain example: a random walk</a></li><li class="lvl3"><a href="#s7">Transition probabilities</a></li><li class="lvl3"><a href="#s8">Stationary distribution</a></li><li class="lvl3"><a href="#s10">Google’s PageRank</a></li><li class="lvl3"><a href="#s11">Importance</a></li><li class="lvl3"><a href="#s12">Quantifying importance</a></li><li class="lvl3"><a href="#s13">Problem 1: getting stuck at a node</a></li><li class="lvl3"><a href="#s14">Problem 2: getting stuck in a group of nodes</a></li><li class="lvl3"><a href="#s15">Irreducible PageRank</a></li><li class="lvl3"><a href="#s16">PageRank example</a></li><li class="lvl3"><a href="#s17">PageRank solution</a></li><li class="lvl3"><a href="#s18">Eigenvector centrality</a></li><li class="lvl3"><a href="#s19">The Perron-Frobenius theorem</a></li><li class="lvl3"><a href="#s21">One-slide-review: eigenvectors and eigenvalues</a></li><li class="lvl3"><a href="#s22">The Laplacian of a graph</a></li><li class="lvl3"><a href="#s23">Laplacian: example</a></li><li class="lvl3"><a href="#s24">The eigenvalues of <span class="math inline">\(\boldsymbol{L}\)</span></a></li><li class="lvl3"><a href="#s25">The second smallest eigenvalue is positive</a></li><li class="lvl3"><a href="#s27">Connected vs. disconnected graphs and the Fiedler vector</a></li><li class="lvl3"><a href="#s28">Rayleigh ratio</a></li><li class="lvl3"><a href="#s29">The second smallest eigenvalue</a></li><li class="lvl3"><a href="#s30">What does <span class="math inline">\(\boldsymbol{\lambda_2}\)</span> reveal?</a></li><li class="lvl3"><a href="#s31">What does <span class="math inline">\(\lambda_2\)</span> reveal?</a></li><li class="lvl3"><a href="#s32">Why <span class="math inline">\(\lambda_2\)</span>?</a></li><li class="lvl3"><a href="#s34">Question: relaxation of <span class="math inline">\(\lambda_2\)</span> eigenvector?</a></li><li class="lvl2"><a href="#spectral-properties-i-partitioning">Spectral properties I: partitioning</a></li><li class="lvl3"><a href="#s37">Summary</a></li><li class="lvl3"><a href="#s38">How to partition in two?</a></li><li class="lvl3"><a href="#s39">Small example</a></li><li class="lvl3"><a href="#s40">Example: <span class="math inline">\(L\)</span> eigenvalues</a></li><li class="lvl3"><a href="#s41">Example: the partitioning</a></li><li class="lvl3"><a href="#s42">Does the naive approach always work well?</a></li><li class="lvl3"><a href="#s43">Isoperimetric ratio</a></li><li class="lvl3"><a href="#s44">Approximation guarantee</a></li><li class="lvl3"><a href="#s45">Conductance</a></li><li class="lvl3"><a href="#s46">Conductance of a graph</a></li><li class="lvl3"><a href="#s47">Example: conductance</a></li><li class="lvl3"><a href="#s48">In-class activity: using the conductance</a></li><li class="lvl3"><a href="#s49">How to identify more than 2 partitions?</a></li><li class="lvl3"><a href="#s50">In-class activity: using the conductance</a></li><li class="lvl2"><a href="#community-detection-and-clustering">Community detection and clustering</a></li><li class="lvl3"><a href="#s52">Communities</a></li><li class="lvl3"><a href="#s53">Community detection or clustering</a></li><li class="lvl3"><a href="#s54">Prominent clustering methods</a></li><li class="lvl3"><a href="#s55">The Girvan-Newman method</a></li><li class="lvl3"><a href="#s57">In-class activity: spectral clustering vs. Girvan-Newman</a></li><li class="lvl3"><a href="#s58">Modularity</a></li><li class="lvl3"><a href="#s59">Modularity algorithm</a></li><li class="lvl3"><a href="#s60">Toy example</a></li><li class="lvl3"><a href="#s61">Karate club</a></li><li class="lvl3"><a href="#s62">Les misérables</a></li><li class="lvl3"><a href="#s63">Random graphs</a></li><li class="lvl3"><a href="#s64">Modularity maximization formulation</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

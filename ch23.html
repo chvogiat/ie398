@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectral properties: linear algebra review · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html" aria-current="page"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 23 · Supplemental material · April 28, 2026</div>
+  <h1>Spectral properties: linear algebra review</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch23.pdf" download>Download slides (PDF)</a></div>
+</header>
+<h2 class="part-heading" id="linear-algebra-review">Linear algebra review</h2>
+<section class="frame" id="s3"><h3 class="frame-title">Basic notation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s003.webp" data-n="3" aria-expanded="false" title="Show the original slide">Slide 3</button></div><div class="frame-body"><p>A quick reminder that so far we have been using the following:</p>
+<ul>
+<li><p><span class="math inline">\(\mathbb{R}\)</span>: to represent the real numbers.</p></li>
+<li><p><span class="math inline">\(\mathbb{Z}\)</span>: to represent the integer numbers.</p></li>
+<li><p><span class="math inline">\(\mathbb{Q}\)</span>: to represent the rational numbers.</p></li>
+</ul>
+<div class="colgroup">
+<div class="colitem">
+<ul>
+<li><p><span class="math inline">\(\mathbb{R}^n\)</span>: to represent <span class="math inline">\(n\)</span>-dimensional vectors with real components.</p></li>
+<li><p><span class="math inline">\(\mathbb{Z}^n, \mathbb{Q}^n, \{0,1\}^n\)</span>, etc.</p></li>
+</ul>
+</div>
+<div class="colitem">
+<p><span class="math display">\[x=\left(\begin{array}{c} x_1 \\ x_2 \\ \hdots \\ x_n \end{array} \right)\]</span></p>
+</div>
+</div>
+<ul>
+<li><p><span class="math inline">\(\mathbb{R}^{m\times n}\)</span>: to represent an <span class="math inline">\(m\times n\)</span> matrix with real entries.</p></li>
+<li><p>Such a matrix is said to have <span class="math inline">\(m\)</span> columns and <span class="math inline">\(n\)</span> rows.</p></li>
+<li><p>We then use <span class="math inline">\(a_{ij}\)</span> to represent the element on the <span class="math inline">\(i\)</span>-th row and <span class="math inline">\(j\)</span>-th column.</p></li>
+</ul>
+<p><span class="math display">\[A=\begin{bmatrix}
+    a_{11} &amp; a_{12} &amp; \hdots &amp; a_{1n}  \\
+    a_{21} &amp; a_{22} &amp; \hdots &amp; a_{2n}  \\
+    \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+    a_{m1} &amp; a_{m2} &amp; \hdots &amp; a_{mn} 
+  \end{bmatrix}\]</span></p>
+<p>Finally, we use <span class="math inline">\(x^T\)</span> to denote the transpose of a vector <span class="math inline">\(x\)</span> (can extend to matrices).</p></div></section>
+<section class="frame" id="s4"><h3 class="frame-title">What is a vector space?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s004.webp" data-n="4" aria-expanded="false" title="Show the original slide">Slide 4</button></div><div class="frame-body"><p>A vector space is a set of elements <span class="math inline">\(V\)</span> that satisfies two operations:</p>
+<ol>
+<li><p>A vector addition <strong>+</strong>, such that:</p>
+<ul>
+<li><p><strong>+</strong> is closed <span class="math inline">\(\vec{u}\mathbf{+}\vec{v} \in V, \forall \vec{u}, \vec{v}\in V\)</span></p></li>
+<li><p><strong>+</strong> is commutative <span class="math inline">\(\vec{u}\mathbf{+}\vec{v} =\vec{v}\mathbf{+}\vec{u}, \forall \vec{u}, \vec{v}\in V\)</span></p></li>
+<li><p><strong>+</strong> is associative <span class="math inline">\((\vec{u}\mathbf{+}\vec{v})\mathbf{+}\vec{w}=\vec{u}\mathbf{+}(\vec{v}\mathbf{+}\vec{w}), \forall \vec{u}, \vec{v}, \vec{w}\in V\)</span></p></li>
+<li><p><strong>+</strong> has an identity element <span class="math inline">\(\exists~ \vec{0}\in V: \vec{v}\mathbf{+}\vec{0}=\vec{v}, \forall \vec{v}\in V\)</span></p></li>
+<li><p>for every element in <span class="math inline">\(V\)</span>, there exists an inverse</p>
+<p><span class="math inline">\(\forall \vec{v}\in V, \exists \vec{v}^\prime\in V: \vec{v}\mathbf{+}\vec{v}^\prime = \vec{0}\)</span></p></li>
+</ul></li>
+<li><p>A scalar multiplication <span class="math inline">\(\mathbf{\times}\)</span>, such that:</p>
+<ul>
+<li><p><span class="math inline">\(\mathbf{\times}\)</span> is closed <span class="math inline">\(\lambda\times \vec{v}\in V, \forall \lambda\in\mathbb{R}, \forall \vec{v} \in V\)</span></p></li>
+<li><p><span class="math inline">\(\mathbf{\times}\)</span> is distributive with respect to <span class="math inline">\(\mathbf{+}\)</span></p>
+<p><span class="math inline">\(\lambda\times(\vec{u}\mathbf{+}\vec{v}) =\lambda\times\vec{u}\mathbf{+}\lambda\times\vec{v}, \forall \lambda\in\mathbb{R}, \forall \vec{u}, \vec{v}\in V\)</span></p></li>
+<li><p><span class="math inline">\(\mathbf{\times}\)</span> is distributive with respect to scalar addition</p>
+<p><span class="math inline">\((\lambda+\mu)\times \vec{v} = \lambda\times \vec{v} + \mu\times\vec{v}, \forall \lambda,\mu\in\mathbb{R}, \forall \vec{u}, \vec{v}\in V\)</span></p></li>
+<li><p><span class="math inline">\(\mathbf{\times}\)</span> is compatible with multiplication</p>
+<p><span class="math inline">\((\lambda\mu)\times \vec{v}=\lambda\times(\mu\times\vec{v}), \forall \lambda, \mu\in \mathbb{R}, \forall \vec{v}\in V\)</span></p></li>
+<li><p><span class="math inline">\(\mathbf{\times}\)</span> has an identity element <span class="math inline">\(1\times\vec{v}=\vec{v}, \forall \vec{v}\in V\)</span></p></li>
+</ul></li>
+</ol></div></section>
+<section class="frame" id="s5"><h3 class="frame-title">The <span class="math inline">\(\mathbb{R}^2\)</span> vector space</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s005.webp" data-n="5" aria-expanded="false" title="Show the original slide">Slide 5</button></div><div class="frame-body"><p>Consider the <span><em>vector space</em></span> of <span class="math inline">\(\mathbb{R}^2\)</span>. Let two vectors, <span class="math inline">\(u=(u_1,u_2)\)</span> and <span class="math inline">\(v=(v_1, v_2)\)</span>. We have:</p>
+<ul>
+<li><p><span class="math inline">\(u+v=(u_1+v_1, u_2+v_2)\)</span>;</p></li>
+<li><p><span class="math inline">\(\lambda\cdot u = (\lambda\cdot u_1, \lambda\cdot u_2)\)</span>, <span class="math inline">\(\lambda\in\mathbb{R}\)</span></p></li>
+<li><p><span class="math inline">\(u\cdot v=u^Tv=u_1v_1+u_2v_2\)</span> <span> We will discuss this later.</span></p></li>
+</ul>
+<p>This is easily generalized to the <span class="math inline">\(\mathbb{R}^n\)</span> vector space. For two vectors <span class="math inline">\(u=(u_1, u_2, \dots, u_n)\)</span> and <span class="math inline">\(v=(v_1, v_2, \dots, v_n)\)</span>, we have that:</p>
+<ul>
+<li><p><span class="math inline">\(u+v=(u_1+v_1, u_2+v_2,\dots, u_n+v_n)\)</span></p></li>
+<li><p><span class="math inline">\(\lambda\cdot u=(\lambda\cdot u_1, \lambda\cdot u_2, \dots, \lambda\cdot u_n)\)</span></p></li>
+<li><p><span class="math inline">\(u\cdot v=u^Tv=\sum\limits_{i=1}^n u_iv_i\)</span> <span> We will discuss this later.</span></p></li>
+</ul></div></section>
+<section class="frame" id="s6"><h3 class="frame-title">Subspaces</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s006.webp" data-n="6" aria-expanded="false" title="Show the original slide">Slide 6</button></div><div class="frame-body"><p>Let <span class="math inline">\(V\)</span> be a vector space and let <span class="math inline">\(W\)</span> be a subset of <span class="math inline">\(V\)</span>. We say that <span class="math inline">\(W\)</span> is a linear subspace of <span class="math inline">\(V\)</span> if:</p>
+<ol>
+<li><p>If <span class="math inline">\(v,w\in W\)</span>, then <span class="math inline">\(v+w\in W\)</span>, too.</p></li>
+<li><p>If <span class="math inline">\(w\in W\)</span>, then <span class="math inline">\(\lambda w\in W\)</span> for all <span class="math inline">\(\lambda \in \mathbb{R}\)</span>.</p></li>
+<li><p>The zero element of <span class="math inline">\(V\)</span> also belongs to <span class="math inline">\(W\)</span>.</p></li>
+</ol>
+<div class="prop">
+<p><strong>Proposition</strong> <em>A subspace <span class="math inline">\(W\)</span> over a vector space <span class="math inline">\(V\)</span> is itself a vector space.</em></p>
+</div>
+<p>How to prove? Just verify the properties of a vector space.</p></div></section>
+<section class="frame has-fig" id="s7"><h3 class="frame-title">Linear subspaces</h3><div class="frame-tools"><span class="slide-badge">Slide 7</span></div><div class="frame-body"><p><strong>Examples</strong>:</p>
+<div class="colgroup">
+<div class="colitem">
+<ol>
+<li><p><span class="math inline">\(W_1=\left\{ w\in\mathbb{R}^3: 3w_1+3w_2+2w_3=0\right\}\)</span></p></li>
+<li><p><span class="math inline">\(W_2=\left\{ w\in W_1: w_1-w_2=0\right\}\)</span></p></li>
+</ol>
+</div>
+
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch23/s007.webp" alt="Slide 7"><figcaption>Slide 7</figcaption></figure></div></section>
+<section class="frame" id="s8"><h3 class="frame-title">Linear combinations</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s008.webp" data-n="8" aria-expanded="false" title="Show the original slide">Slide 8</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> (Linear combination).  <em>Let <span class="math inline">\(V\)</span> be a vector space and <span class="math inline">\({v}_1, {v}_2, \dots, {v}_n\in V\)</span>, with <span class="math inline">\(\lambda_1, \lambda_2, \dots, \lambda_n\in\mathbb{R}\)</span>. Then, <span class="math display">\[\sum\limits_{i=1}^n\lambda_i {v}_i=\lambda_1 {v}_1+\lambda_2 {v}_2+\dots+\lambda_n {v}_n\]</span> is called a linear combination of <span class="math inline">\({v}_1, {v}_2, \dots, {v}_n\)</span>.</em></p>
+</div>
+<div class="definition">
+<p><strong>Definition</strong> (Span).  <em>The span of vectors <span class="math inline">\({v}_1, {v}_2, \dots, {v}_n\in V\)</span> is defined as <span class="math display">\[span&lt;{v}_1, {v}_2, \dots, {v}_n&gt; = \left\{ {v} : {v}=\sum\limits_{i=1}^n\lambda_i{v}_i, \textit{ for some } \lambda_i\in \mathbb{R} \right\}.\]</span></em></p>
+</div></div></section>
+<section class="frame has-fig" id="s9"><h3 class="frame-title">Span examples</h3><div class="frame-tools"><span class="slide-badge">Slide 9</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<ul>
+<li><p><span class="math inline">\(span&lt;(1,1,0)&gt;\)</span>?</p></li>
+<li><p><span class="math inline">\(span&lt;(1,1,0), (1,-1,0)&gt;\)</span>?</p></li>
+</ul>
+</div>
+
+</div>
+<p>Overall:</p>
+<p><span class="math inline">\(span&lt;(1,1,0)&gt;=\left\{ (v,v,0): v\in\mathbb{R}\right\}.\)</span> <span class="math inline">\(span&lt;(1,1,0), (1,-1,0)&gt;=\left\{ (v_1,v_2,0): (v_1, v_2)\in\mathbb{R}^2\right\}.\)</span></p>
+<figure class="slide"><img loading="lazy" src="slides/ch23/s009.webp" alt="Slide 9"><figcaption>Slide 9</figcaption></figure></div></section>
+<section class="frame" id="s10"><h3 class="frame-title">Generated linear subspaces</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s010.webp" data-n="10" aria-expanded="false" title="Show the original slide">Slide 10</button></div><div class="frame-body"><p>You can generate a linear subspace from a vector space:</p>
+<div class="prop">
+<p><strong>Proposition</strong> <em>Let <span class="math inline">\(V\)</span> be a vector space and let <span class="math inline">\(v_1, v_2, \dots, v_n\)</span> be some vectors in <span class="math inline">\(V\)</span>. Then, their span (<span class="math inline">\(W=span&lt;v_1, v_2, \dots, v_n&gt;\)</span>) is a subspace of <span class="math inline">\(V\)</span>.</em></p>
+</div>
+<p><span><strong>Proof:</strong></span></p>
+<ol>
+<li><p>For <span class="math inline">\(w_1, w_2\in W\)</span>, we have that <span class="math inline">\(w_1+w_2\in W\)</span>, too.</p></li>
+<li><p>For <span class="math inline">\(\mu\in\mathbb{R}\)</span> and <span class="math inline">\(w\in W\)</span>, we have that <span class="math inline">\(\mu w \in W\)</span>.</p></li>
+<li><p><span class="math inline">\(0\in W\)</span>.</p></li>
+</ol></div></section>
+<section class="frame" id="s11"><h3 class="frame-title">Linear dependence</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s011.webp" data-n="11" aria-expanded="false" title="Show the original slide">Slide 11</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> (<span>Linear Dependence</span>).  <em>Let <span class="math inline">\({v}_1, {v}_2, \dots, {v}_n\in V\)</span>. We say that these vectors are <span><em>linearly dependent</em></span> if there exist some <span class="math inline">\(\lambda_1, \lambda_2, \dots, \lambda_n\)</span> not all equal to 0 such that: <span class="math display">\[\sum\limits_{i=1}^n\lambda_i {v}_i=0.\]</span></em></p>
+</div>
+<p><strong>Example</strong>: <span class="math inline">\(v_1=(1, 1, 0)\)</span> and <span class="math inline">\(v_2=(3, 3, 0)\)</span> are linearly dependent as <span class="math inline">\(\lambda_1=3, \lambda_2=-1\)</span> result in <span class="math inline">\(\sum\limits_{i=1}^n\lambda_i {v}_i = 3\cdot(1,1,0)-1\cdot(3,3,0)=(3,3,0)-(3,3,0)=(0,0,0).\)</span></p></div></section>
+<section class="frame" id="s12"><h3 class="frame-title">Linear independence</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s012.webp" data-n="12" aria-expanded="false" title="Show the original slide">Slide 12</button></div><div class="frame-body"><p>Two vectors are linearly independent if they are not linearly dependent, or..</p>
+<div class="definition">
+<p><strong>Definition</strong> (Linear Independence).  <em>Let <span class="math inline">\({v}_1, {v}_2, \dots, {v}_n\in V\)</span>. We say that these vectors are <span><em>linearly independent</em></span> <span><strong>if and only if</strong></span> <span class="math display">\[\sum\limits_{i=1}^n\lambda_i {v}_i=0 \implies \lambda_1=\lambda_2=\dots=\lambda_n=0.\]</span></em></p>
+</div></div></section>
+<section class="frame cont" id="s13"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s013.webp" data-n="13" aria-expanded="false" title="Show the original slide">Slide 13</button></div><div class="frame-body"><p><strong>Example</strong>: <span class="math inline">\(v_1=(1, -1, 0)\)</span>, <span class="math inline">\(v_2=(-1, 1, 1)\)</span>, and <span class="math inline">\(v_3=(1, 0, 0)\)</span> are linearly independent.</p>
+<p><span class="math display">\[\begin{align*}
+        \lambda_1 v_1+\lambda_2 v_2 + \lambda_3 v_3 = 0 &amp;\implies \left\{\begin{tabular}{l} $\lambda_1-\lambda_2+\lambda_3$ \\ $-\lambda_1+\lambda_2$ \\ $\lambda_2$ \end{tabular}\right. = \left(\begin{array}{c} 0 \\ 0 \\ 0 \end{array} \right) \implies \\
+        &amp;\implies \lambda_1=\lambda_2=\lambda_3=0.
+    
+\end{align*}\]</span></p>
+<p>Consequence: if <span class="math inline">\(v_1, v_2, \dots, v_n\)</span> are linearly dependent, then at least one of these vectors belongs to the span of the others.</p>
+<p>Why?</p></div></section>
+<section class="frame" id="s14"><h3 class="frame-title">More linear (in)dependence examples</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s014.webp" data-n="14" aria-expanded="false" title="Show the original slide">Slide 14</button></div><div class="frame-body"><p>Are the following sets of vectors linearly independent?</p>
+<ul>
+<li><p><span class="math inline">\(v_1=(1,1,1), v_2=(2,2,1), v_3=(6,6,4)\)</span>?</p>
+<ul>
+<li><p>No, see: <span class="math inline">\(v_3-2\cdot v_1-2\cdot v_2=0\)</span>!</p></li>
+</ul></li>
+<li><p><span class="math inline">\(v_1=(1,1,0), v_2=(0,1,1), v_3=(1,0,1)\)</span>?</p>
+<ul>
+<li><p>Yes, <span class="math inline">\(\lambda_1 v_1+\lambda_2 v_2 + \lambda_3 v_3 =0\)</span> implies <span class="math inline">\(\lambda_1=\lambda_2=\lambda_3=0\)</span>.</p></li>
+</ul></li>
+<li><p><span class="math inline">\(v_1=(1,1,0), v_2=(0,1,1), v_3=(1,0,1), v_4=(1,1,1)\)</span>?</p>
+<ul>
+<li><p>No. Note that <span class="math inline">\(v_4=\frac{1}{2} v_1 + \frac{1}{2} v_2 + \frac{1}{2} v_3\)</span>.</p></li>
+</ul></li>
+</ul>
+<p>From the last example, what can you say about a set of <span class="math inline">\(m\)</span> vectors in the <span class="math inline">\(n\)</span>-dimensional space, when <span class="math inline">\(m&gt;n\)</span>?</p></div></section>
+<section class="frame" id="s15"><h3 class="frame-title">Bases</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><p>Let <span class="math inline">\(V\)</span> be a vector space. We say that <span class="math inline">\(\mathcal{B} \subset V\)</span> is a <span class="tc tc-blue">basis</span> of <span class="math inline">\(V\)</span> if the following two conditions are satisfied:</p>
+<ol>
+<li><p>The vectors of <span class="math inline">\(\mathcal{B}\)</span> are linearly independent;</p></li>
+<li><p><span class="math inline">\(V=span&lt;\mathcal{B}&gt;\)</span>.</p></li>
+</ol>
+<p>In English: IF the linear combinations of vectors in set <span class="math inline">\(\mathcal{B}\)</span> can represent <span><em>any</em></span> vector in <span class="math inline">\(V\)</span> AND none of the vectors in <span class="math inline">\(\mathcal{B}\)</span> can be represented as a linear combination of the remaining vectors, THEN <span class="math inline">\(\mathcal{B}\)</span> is a basis.</p></div></section>
+<section class="frame cont" id="s16"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s016.webp" data-n="16" aria-expanded="false" title="Show the original slide">Slide 16</button></div><div class="frame-body"><p><span><strong>Examples:</strong></span></p>
+<ul>
+<li><p>Let <span class="math inline">\(V\)</span> be <span class="math inline">\(\mathbb{R}^2\)</span>. Is:</p>
+<ol>
+<li><p><span class="math inline">\(\mathcal{B}=\left\{(1,0), (0,1)\right\}\)</span> a basis?</p>
+<p>Yes.</p></li>
+<li><p><span class="math inline">\(\mathcal{B}=\left\{(1,0), (2,0) \right\}\)</span> a basis?</p>
+<p>No. Not every vector in <span class="math inline">\(\mathbb{R}^2\)</span> is in <span class="math inline">\(span&lt;\mathcal{B}&gt;\)</span>.</p></li>
+<li><p><span class="math inline">\(\mathcal{B}=\left\{(1,0), (0,1), (1,1)\right\}\)</span> a basis?</p>
+<p>No. <span class="math inline">\((1,1)=(1,0)+(0,1)\)</span> and hence vectors in <span class="math inline">\(\mathcal{B}\)</span> are not linearly independent.</p></li>
+</ol></li>
+<li><p>Let <span class="math inline">\(V=\left\{x\in\mathbb{R}^3: 3x_1+3x_2+2x_3=0\right\}\)</span>.</p>
+<ol>
+<li><p>Is <span class="math inline">\(\left\{(1,0,-3/2), (0,1,-3/2)\right\}\)</span> a basis?</p>
+<p><span>. First, note that the vectors are linearly independent. Secondly, we note that any point <span class="math inline">\(y=(y_1,y_2,y_3)\in V\)</span> can be written as <span class="math inline">\((y_1, y_2, -3/2y_1-3/2y_2)\)</span>, and hence any point <span class="math inline">\(y\in V\)</span> can be written as <span class="math inline">\(y_1\cdot (1,0,-3/2) + y_2\cdot(0,1,-3/2)\)</span>.</span></p></li>
+</ol></li>
+</ul></div></section>
+<section class="frame" id="s17"><h3 class="frame-title">Basis properties</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s017.webp" data-n="17" aria-expanded="false" title="Show the original slide">Slide 17</button></div><div class="frame-body"><ul>
+<li><p>All vector spaces have a basis.</p></li>
+<li><p>If a known basis <span class="math inline">\(\mathcal{B}\)</span> of a vector space <span class="math inline">\(V\)</span> has <span class="math inline">\(n\)</span> elements, then all bases of <span class="math inline">\(V\)</span> need to have exactly <span class="math inline">\(n\)</span> elements.</p></li>
+<li><p>We call <span class="math inline">\(n\)</span> the <span><em>dimension</em></span> of the vector space and refer to it as <span class="math inline">\(dim(V)\)</span>. Example: all <span class="math inline">\(\mathbb{R}^3\)</span> bases have 3 elements.</p></li>
+<li><p>There are usually more than 1 bases for a vector space.</p></li>
+<li><p>Some bases are easier to work with than others.<br />
+<span>For example, In <span class="math inline">\(\mathbb{R}^2\)</span>, would you rather work with <span class="math inline">\(\mathcal{B}_1=\left\{ (1,0), (0,1) \right\}\)</span>, or <span class="math inline">\(\mathcal{B}_2=\left\{(\sqrt{2}/2, -1), (0.625, 1)\right\}\)</span>?</span></p></li>
+</ul></div></section>
+<section class="frame" id="s18"><h3 class="frame-title">Inner products</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s018.webp" data-n="18" aria-expanded="false" title="Show the original slide">Slide 18</button></div><div class="frame-body"><ul>
+<li><p>You must have already studied and used an inner product in the past, defined by <span class="math inline">\(u\cdot v=u^Tv=\sum\limits_{i=1}^nu_iv_i.\)</span></p></li>
+<li><p>Inner products are defined more broadly though.</p></li>
+</ul>
+<div class="definition">
+<p><strong>Definition</strong> <em>The inner product operation of a real vector space <span class="math inline">\(V\)</span> is defined as <span class="math inline">\(&lt;\cdot | \cdot&gt;\)</span> such that:</em></p>
+<ol>
+<li><p><em>it is symmetric:</em></p>
+<p><em><span class="math inline">\(&lt;v|w&gt;=&lt;w|v&gt;, \forall v, w\in V\)</span>;</em></p></li>
+<li><p><em>it is linear wrt scalar multiplication:</em></p>
+<p><em><span class="math inline">\(&lt;\lambda v| w&gt; = \lambda &lt;v|w&gt;, \forall v, w\in V, \forall \lambda\in\mathbb{R}\)</span>;</em></p></li>
+<li><p><em>it is linear wrt vector addition:</em></p>
+<p><em><span class="math inline">\(&lt;(v_1+v_2)|w&gt;=&lt;v_1|w&gt; + &lt;v_2|w&gt;, \forall v_1,v_2,w\in V\)</span>;</em></p></li>
+<li><p><em>it is positive definite:</em></p>
+<p><em><span class="math inline">\(&lt;v|v&gt;\geq0\)</span> with <span class="math inline">\(&lt;v|v&gt;=0\)</span> only if <span class="math inline">\(v=0\)</span>, <span class="math inline">\(\forall v\in V\)</span>.</em></p></li>
+</ol>
+</div></div></section>
+<section class="frame" id="s19"><h3 class="frame-title">Inner products (for our class)</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s019.webp" data-n="19" aria-expanded="false" title="Show the original slide">Slide 19</button></div><div class="frame-body"><p>In the next classes, we will restrict our discussion in the usual vector inner product definition of: <span class="math display">\[&lt;v|w&gt;=v\cdot w=v^Tw =\sum\limits_{i=1}^n v_iw_i.\]</span></p>
+<p><span><strong>Examples:</strong></span></p>
+<ul>
+<li><p><span class="math inline">\(v=(3,0,1)^T, w=(2, 1, -1)^T: v^Tw=?\)</span></p>
+<p><span class="tc tc-blue">5</span></p></li>
+<li><p><span class="math inline">\(v=(0,0,1)^T, w=(1, 1, 0)^T: v^Tw=?\)</span></p>
+<p><span class="tc tc-blue">0</span></p></li>
+<li><p><span class="math inline">\(v=(-1,1,1)^T, w=(1, -1, -1)^T: v^Tw=?\)</span></p>
+<p><span class="tc tc-blue">-3</span></p></li>
+</ul></div></section>
+<section class="frame" id="s20"><h3 class="frame-title">Norms</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s020.webp" data-n="20" aria-expanded="false" title="Show the original slide">Slide 20</button></div><div class="frame-body"><p>A <span><em>norm</em></span> is typically associated with the “length” or “magnitude” of a vector. However, much like the inner products we saw earlier, their definition is much broader than that.</p>
+<div class="definition">
+<p><strong>Definition</strong> <em>A norm over a vector space <span class="math inline">\(V\)</span>, symbolized by <span class="math inline">\(||\cdot||\)</span>, is a function defined over <span class="math inline">\(V\rightarrow \mathbb{R}\)</span>, such that:</em></p>
+<ol>
+<li><p><em>it is positive homogeneous:</em></p>
+<p><em><span class="math inline">\(||\lambda\times {v}||=|\lambda| ||{v}||, \forall \lambda\in \mathbb{R}, \forall {v}\in V\)</span>;</em></p></li>
+<li><p><em>it satisfies the triangle inequality:</em></p>
+<p><em><span class="math inline">\(||{v}+{u}||\leq ||{v}||+||{u}||, \forall {v}, {u}\in V\)</span>;</em></p></li>
+<li><p><em>it is positive definite:</em></p>
+<p><em><span class="math inline">\(||{v}||=0\)</span>, if and only if <span class="math inline">\({v}=0\)</span>.</em></p></li>
+</ol>
+</div></div></section>
+<section class="frame has-fig" id="s21"><h3 class="frame-title">Norms of interest</h3><div class="frame-tools"><span class="slide-badge">Slide 21</span></div><div class="frame-body"><p>An <span class="math inline">\(L_p\)</span>-norm is defined as <span class="math inline">\(||{v}||_p = \left(\sum\limits_{i=1}^n |v_i|^p\right)^{1/p}\)</span>. For example:</p>
+<ul>
+<li><p><span class="tc tc-blue">“Manhattan"</span>: <span class="math inline">\(||{v}||_1 = |{v}_1|+|{v}_2|+\dots+|{v}_n|\)</span></p></li>
+<li><p><span class="tc tc-green">Euclidean</span>: <span class="math inline">\(||{v}||_2 = \sqrt{{v}_1^2+{v}_2^2+\dots+{v}_n^2}\)</span></p></li>
+<li><p><span class="tc tc-red">Chebyshev</span>: <span class="math inline">\(||{v}||_\infty = \max\{{v}_1,{v}_2,\dots,{v}_n\}\)</span></p></li>
+</ul>
+<div class="colgroup">
+
+<div class="colitem">
+<ul>
+<li><p><span class="tc tc-green">Euclidean=3.61</span></p></li>
+<li><p><span class="tc tc-blue">Manhattan=5</span></p></li>
+<li><p><span class="tc tc-red">Chebyshev</span>=3</p></li>
+</ul>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch23/s021.webp" alt="Slide 21"><figcaption>Slide 21</figcaption></figure></div></section>
+<section class="frame" id="s22"><h3 class="frame-title">Cauchy-Schwarz inequality</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s022.webp" data-n="22" aria-expanded="false" title="Show the original slide">Slide 22</button></div><div class="frame-body"><div class="theorem">
+<p><strong>Theorem</strong> <em>For any real vector space <span class="math inline">\(V\)</span> with an inner product <span class="math inline">\(&lt;\cdot|\cdot&gt;\)</span> operation, the following is always true: <span class="math display">\[| &lt;v|w&gt; | \leq \sqrt{&lt;v|v&gt;}\sqrt{&lt;w|w&gt;}.\]</span></em></p>
+</div>
+<p><strong>Proof:</strong></p>
+<ul>
+<li><p>The inequality is well defined, as <span class="math inline">\(&lt;v|v&gt;\geq0, &lt;w|w&gt;\geq0\)</span>.</p></li>
+<li><p>Also, what about when <span class="math inline">\(w=0\)</span>? Then the inequality trivially holds.</p></li>
+<li><p>Let <span class="math inline">\(w\neq 0\)</span>, i.e., <span class="math inline">\(&lt;w|w&gt;\)</span> is strictly positive (<span class="math inline">\(&gt;0\)</span>). Define <span class="math inline">\(\lambda=\frac{&lt;v|w&gt;}{&lt;w|w&gt;}\)</span>.</p></li>
+<li><p>Consider now the inner product of <span class="math inline">\(&lt;v-\lambda w| v-\lambda w&gt;\)</span>. <span class="math display">\[\begin{align}
+ \nonumber &lt;v-\lambda w| v-\lambda w&gt; &amp;= &lt;v|v&gt; - \lambda&lt;v|w&gt; - \lambda&lt;v|w&gt; + \lambda^2&lt;w|w&gt; \\ &amp;=&lt;v|v&gt; - 2\lambda&lt;v|w&gt; + \lambda^2&lt;w|w&gt; = \nonumber \\&amp;=&lt;v|v&gt; - 2\frac{&lt;v|w&gt;^2}{&lt;w|w&gt;} + \frac{&lt;v|w&gt;^2}{&lt;w|w&gt;}= &lt;v|v&gt; - \frac{&lt;v|w&gt;^2}{&lt;w|w&gt;}.\label{CauchySchwarz1}
+\end{align}\]</span> Also <span class="math display">\[\begin{align}
+ \geq 0\label{CauchySchwarz2}.
+\end{align}\]</span></p></li>
+<li><p>Rearranging <a href="#ch23-20-CauchySchwarz1" data-reference-type="eqref" data-reference="CauchySchwarz1">[CauchySchwarz1]</a> and combining with <a href="#ch23-20-CauchySchwarz2" data-reference-type="eqref" data-reference="CauchySchwarz2">[CauchySchwarz2]</a> shows the inequality. <span class="math inline">\(\qed\)</span></p></li>
+</ul></div></section>
+<section class="frame" id="s23"><h3 class="frame-title">Induced norms</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s023.webp" data-n="23" aria-expanded="false" title="Show the original slide">Slide 23</button></div><div class="frame-body"><div class="theorem">
+<p><strong>Theorem</strong> <em>Given an inner product operation, <span class="math inline">\(&lt;\cdot|\cdot&gt;\)</span>, the following: <span class="math display">\[||v||_{ind}=\sqrt{&lt;v|v&gt;}\]</span> is a valid norm.</em></p>
+</div>
+<p><span><strong>Proof:</strong></span> We can verify that <span class="math inline">\(||\cdot||_{ind}\)</span> verifies all norm properties:</p>
+<ol>
+<li><p>Positive homogeneity.</p></li>
+<li><p>Triangle inequality.</p></li>
+<li><p>Positive definiteness.</p></li>
+</ol></div></section>
+<section class="frame" id="s24"><h3 class="frame-title">Angles between vectors</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s024.webp" data-n="24" aria-expanded="false" title="Show the original slide">Slide 24</button></div><div class="frame-body"><p>Let <span class="math inline">\(v_1, v_2 \neq 0\)</span>. Then, from Cauchy-Schwarz inequality, we have:</p>
+<p><span class="math display">\[\begin{align*}
+        &amp;| &lt;v|w&gt; | \leq \sqrt{&lt;v|v&gt;}\sqrt{&lt;w|w&gt;} \implies \\
+         &amp;|&lt;v|w&gt;| \leq ||v||\cdot||w|| \implies \\
+         &amp;-1 \leq \frac{&lt;v|w&gt;}{||v||\cdot ||w||} \leq 1.
+    
+\end{align*}\]</span></p>
+<p>What else is <span><em>always</em></span> between -1 and 1?</p>
+<p>cosines and sines!</p>
+<div class="definition">
+<p><strong>Definition</strong> (Angle between two vectors).  <em>For a real vector space with inner product <span class="math inline">\(&lt;\cdot|\cdot&gt;\)</span> and an induced norm <span class="math inline">\(||\cdot||\)</span>, the angle between two vectors <span class="math inline">\(v_1, v_2\)</span> is defined as <span class="math inline">\(\arccos{\frac{&lt;v_1|v_2&gt;}{||v_1||||v_2||}}\)</span>.</em></p>
+</div></div></section>
+<section class="frame" id="s25"><h3 class="frame-title">Linear maps</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s025.webp" data-n="25" aria-expanded="false" title="Show the original slide">Slide 25</button></div><div class="frame-body"><p>A function <span class="math inline">\(f\)</span> from a vector space <span class="math inline">\(V\)</span> to a vector space <span class="math inline">\(W\)</span> is a <span><em>linear map</em></span> if it satisfies:</p>
+<ol>
+<li><p><span class="math inline">\(f(v+w)=f(v)+f(w), \forall v, w\in V\)</span>;</p></li>
+<li><p><span class="math inline">\(f(\lambda v)=\lambda f(v), \forall v\in V, \forall \lambda\in\mathbb{R}\)</span>.</p></li>
+</ol>
+<p>What can you say about: <span class="math display">\[\begin{align*}
+        &amp;f(\lambda_1v_1+\lambda_2 v_2+\ldots+\lambda_n v_n) =f(\lambda_1v_1)+f(\lambda_2 v_2)+\ldots+f(\lambda_n v_n). \\
+        &amp;f(0)=0.
+    
+\end{align*}\]</span></p>
+<p>Example: Let <span class="math inline">\(f: \mathbb{R}^3\mapsto\mathbb{R}^2\)</span> as <span class="math inline">\(f(x_1, x_2, x_3)=(\frac{x_1+x_2}{2}, 5\cdot x_3)\)</span>. Is it a linear map?</p></div></section>
+<section class="frame has-fig" id="s26"><h3 class="frame-title">Linear maps as transformation matrices</h3><div class="frame-tools"><span class="slide-badge">Slide 26</span></div><div class="frame-body"><p>Linear maps <span class="math inline">\(f\)</span> can be written as <span><em><span class="tc tc-blue">transformation matrices</span></em></span> <span class="math inline">\(A\)</span>.</p>
+<p>Example 1:</p>
+<ol>
+<li><p>Consider <span class="math inline">\(A=\begin{bmatrix}
+    1 &amp; 0 \\
+    0 &amp; -1
+  \end{bmatrix}.\)</span> What does this matrix do?</p>
+<div class="colgroup">
+<div class="colitem">
+<ul>
+<li><p>Let <span class="math inline">\(\textcolor{red}{x_1=(2, 1)^T}\)</span>. <span class="math inline">\(\textcolor{orange}{Ax_1}\)</span>=<span class="math inline">\(\textcolor{orange}{(2,-1)^T}\)</span>.</p></li>
+<li><p>Let <span class="math inline">\(\textcolor{blue}{x_1=(1, -2)^T}\)</span>. <span class="math inline">\(\textcolor{MyGreen}{Ax_2}\)</span>=<span class="math inline">\(\textcolor{MyGreen}{(1,2)^T}\)</span>.</p></li>
+</ul>
+<p><span><strong>Reflection around the x-axis.</strong></span></p>
+</div>
+
+</div></li>
+</ol>
+<figure class="slide"><img loading="lazy" src="slides/ch23/s026.webp" alt="Slide 26"><figcaption>Slide 26</figcaption></figure></div></section>
+<section class="frame cont has-fig" id="s27"><div class="frame-tools"><span class="slide-badge">Slide 27</span></div><div class="frame-body"><p>Linear maps <span class="math inline">\(f\)</span> can be written as <span><em><span class="tc tc-blue">transformation matrices</span></em></span> <span class="math inline">\(A\)</span>.</p>
+<p>Example 2:</p>
+<ol>
+<li><p>Consider <span class="math inline">\(A=\begin{bmatrix}
+    1.5 &amp; 0 \\
+    0 &amp; 0.5
+  \end{bmatrix}.\)</span> What does this matrix do?</p>
+<div class="colgroup">
+<div class="colitem">
+<ul>
+<li><p>Let <span class="math inline">\(\textcolor{red}{x_1=(2, 1)^T}\)</span>. <span class="math inline">\(\textcolor{orange}{Ax_1}\)</span>=<span class="math inline">\(\textcolor{orange}{(3,0.5)^T}\)</span>.</p></li>
+<li><p>Let <span class="math inline">\(\textcolor{blue}{x_1=(1, -2)^T}\)</span>. <span class="math inline">\(\textcolor{MyGreen}{Ax_2}\)</span>=<span class="math inline">\(\textcolor{MyGreen}{(1.5,-1)^T}\)</span>.</p></li>
+</ul>
+<p><span><strong>Vector Dilation.</strong></span></p>
+</div>
+
+</div></li>
+</ol>
+<figure class="slide"><img loading="lazy" src="slides/ch23/s027.webp" alt="Slide 27"><figcaption>Slide 27</figcaption></figure></div></section>
+<section class="frame cont has-fig" id="s28"><div class="frame-tools"><span class="slide-badge">Slide 28</span></div><div class="frame-body"><p>Linear maps <span class="math inline">\(f\)</span> can be written as <span><em><span class="tc tc-blue">transformation matrices</span></em></span> <span class="math inline">\(A\)</span>.</p>
+<p>Example 3:</p>
+<ol>
+<li><p>Consider <span class="math inline">\(A=\begin{bmatrix}
+    \cos{\theta} &amp; -\sin{\theta}  \\
+    \sin{\theta} &amp; \cos{\theta}
+  \end{bmatrix}.\)</span> What does this matrix do?</p>
+<div class="colgroup">
+<div class="colitem">
+<ul>
+<li><p>Let <span class="math inline">\(\textcolor{red}{x_1=(2, 1)^T}\)</span>. <span class="math inline">\(\textcolor{orange}{Ax_1}\)</span>=<span class="math inline">\(\textcolor{orange}{((1-\sqrt{3}/2, \sqrt{3}+1/2)^T=(0.13397,2.232)^T}\)</span>.</p></li>
+<li><p>Let <span class="math inline">\(\textcolor{blue}{x_1=(1, -2)^T}\)</span>. <span class="math inline">\(\textcolor{MyGreen}{Ax_2}\)</span>=<span class="math inline">\(\textcolor{MyGreen}{(1/2+\sqrt{3}, \sqrt{3}/2-1)^T=(2.232, -0.13397)^T}\)</span>.</p></li>
+</ul>
+<p><span><strong>Rotation by <span class="math inline">\(\theta\)</span> degrees counterclockwise.</strong></span></p>
+</div>
+
+</div></li>
+</ol>
+<figure class="slide"><img loading="lazy" src="slides/ch23/s028.webp" alt="Slide 28"><figcaption>Slide 28</figcaption></figure></div></section>
+<section class="frame" id="s29"><h3 class="frame-title">Orthogonal matrices</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s029.webp" data-n="29" aria-expanded="false" title="Show the original slide">Slide 29</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> <em>A matrix <span class="math inline">\(Q\in\mathbb{R}^{n\times n}\)</span> is orthogonal if its transpose is also its inverse, or: <span class="math display">\[Q^T\cdot Q=Q\cdot Q^T = I.\]</span></em></p>
+</div>
+<ul>
+<li><p><span class="math inline">\(&lt;Qv_1|Qv_2&gt;=\)</span><span class="math inline">\((Qv_1)^T\cdot (Qv_2)=v_1^TQ^TQv_2=v_1^Tv_2=&lt;v_1|v_2&gt;\)</span>.</p></li>
+<li><p><span class="math inline">\(||Qv_1||=\)</span><span class="math inline">\(\sqrt{&lt;Qv_1|Qv_1&gt;}=\sqrt{&lt;v_1|v_1&gt;}=||v_1||\)</span>.</p></li>
+<li><p>The columns (and rows) of an orthogonal matrix are orthogonal vectors themselves.</p></li>
+</ul></div></section>
+<section class="frame" id="s30"><h3 class="frame-title">Matrix determinants</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s030.webp" data-n="30" aria-expanded="false" title="Show the original slide">Slide 30</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> (Matrix determinant using the Leibniz formula).  <em>Every square matrix <span class="math inline">\(A\in\mathbb{R}^{n\times n}\)</span> has a <span><em>determinant</em></span> which is calculated by:</em></p>
+<p><em><span class="math display">\[\det(A) = \sum\limits_{\sigma\in S_n} sgn(\sigma)\prod\limits_{i=1}^n a_{\sigma(i)}^i,\]</span></em></p>
+<p><em>where:</em></p>
+<ul>
+<li><p><em><span class="math inline">\(S_n\)</span> is the set of permutations of <span class="math inline">\(\left\{1,2,\ldots,n\right\}\)</span>.</em></p></li>
+<li><p><em><span class="math inline">\(sgn(\sigma)=1\)</span>, if <span class="math inline">\(\sigma\)</span> is obtained by an even number of two-element switches, and <span class="math inline">\(sgn(\sigma)=-1\)</span> otherwise.</em></p></li>
+</ul>
+</div></div></section>
+<section class="frame cont" id="s31"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s031.webp" data-n="31" aria-expanded="false" title="Show the original slide">Slide 31</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[\begin{align*}
+\det(A) = \sum\limits_{\sigma\in S_n} sgn(\sigma)\prod\limits_{i=1}^n a_{\sigma(i)}^i,
+\end{align*}\]</span></p>
+</div>
+<div class="colitem">
+<ul>
+<li><p><span class="math inline">\(S_n\)</span> is the set of permutations of <span class="math inline">\(\left\{1,2,\ldots,n\right\}\)</span>.</p></li>
+<li><p><span class="math inline">\(sgn(\sigma)=1\)</span>, if <span class="math inline">\(\sigma\)</span> is obtained by an even number of two-element switches, and <span class="math inline">\(sgn(\sigma)=-1\)</span> otherwise.</p></li>
+</ul>
+</div>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<p>How to use the formula: Let<br />
+<br />
+There are six permutations:</p>
+</div>
+<div class="colitem">
+<p><span class="math inline">\(A=\left[\begin{tabular}{lll}
+   5 &amp; -1 &amp; 3 \\
+   2 &amp; 0 &amp; 6 \\
+   4 &amp; -1 &amp; 1
+   \end{tabular}
+ \right].\)</span></p>
+</div>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<p><span> <span class="math display">\[\begin{align*}
+                &amp;\sigma_1=(1,2,3): \textcolor{orange}{sgn(\sigma_1)}\textcolor{blue}{\prod\limits_{i=1}^3a_{i,\sigma_1(i)}}=\textcolor{orange}{+}\textcolor{blue}{5\cdot 0\cdot 1}=0\\
+                &amp;\sigma_2=(1,3,2): \textcolor{orange}{sgn(\sigma_2)}\textcolor{blue}{\prod\limits_{i=1}^3a_{i,\sigma_2(i)}}=\textcolor{orange}{-}\textcolor{blue}{5\cdot 6\cdot (-1)}=30\\
+                &amp;\sigma_3=(2,1,3): \textcolor{orange}{sgn(\sigma_3)}\textcolor{blue}{\prod\limits_{i=1}^3a_{i,\sigma_3(i)}}=\textcolor{orange}{-}\textcolor{blue}{(-1)\cdot 2\cdot 1}=2
+            
+\end{align*}\]</span></span></p>
+</div>
+<div class="colitem">
+<p><span> <span class="math display">\[\begin{align*}
+                &amp;\sigma_4=(2,3,1): \textcolor{orange}{sgn(\sigma_4)}\textcolor{blue}{\prod\limits_{i=1}^3a_{i,\sigma_4(i)}}=\textcolor{orange}{+}\textcolor{blue}{(-1)\cdot 6\cdot 4}=-24\\
+                &amp;\sigma_5=(3,1,2): \textcolor{orange}{sgn(\sigma_5)}\textcolor{blue}{\prod\limits_{i=1}^3a_{i,\sigma_5(i)}}=\textcolor{orange}{+}\textcolor{blue}{3\cdot 2\cdot (-1)}=-6\\
+                &amp;\sigma_6=(3,2,1): \textcolor{orange}{sgn(\sigma_6)}\textcolor{blue}{\prod\limits_{i=1}^3a_{i,\sigma_6(i)}}=\textcolor{orange}{-}\textcolor{blue}{3\cdot 0\cdot 4}=0
+            
+\end{align*}\]</span></span></p>
+</div>
+</div>
+<p>Overall, <span class="math inline">\(\det (A)=0+30+2-24-6+0=2.\)</span></p></div></section>
+<section class="frame cont" id="s32"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s032.webp" data-n="32" aria-expanded="false" title="Show the original slide">Slide 32</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> (Matrix determinant using the Laplace formula).  <em>Every square matrix <span class="math inline">\(A\in\mathbb{R}^{n\times n}\)</span> has a <span><em>determinant</em></span> which is calculated, for any <span class="math inline">\(i=1,\ldots,n\)</span>, by:</em></p>
+<p><em><span class="math display">\[\det(A) = \sum\limits_{j=1}^n (-1)^{i+j}a_{ij} M_{ij},\]</span></em></p>
+<p><em>where:</em></p>
+<ul>
+<li><p><em><span class="math inline">\(M_{ij}\)</span> is the determinant of the submatrix of <span class="math inline">\(A\)</span> after removing row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span>, called the <span class="math inline">\((i,j)\)</span>-minor of matrix <span class="math inline">\(A\)</span>.</em></p></li>
+<li><p><em><span class="math inline">\((-1)^{i+j} M_{ij}\)</span> is also referred to as the <span class="math inline">\((i,j)\)</span>-cofactor of <span class="math inline">\(A\)</span>.</em></p></li>
+</ul>
+</div></div></section>
+<section class="frame cont" id="s33"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s033.webp" data-n="33" aria-expanded="false" title="Show the original slide">Slide 33</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[\begin{align*}
+        \det(A) = \sum\limits_{j=1}^n (-1)^{i+j}a_{ij} M_{ij},
+    
+\end{align*}\]</span></p>
+</div>
+<div class="colitem">
+<ul>
+<li><p><span class="math inline">\(M_{ij}\)</span> is the determinant of the submatrix of <span class="math inline">\(A\)</span> after removing row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span>, called the <span class="math inline">\((i,j)\)</span>-minor of matrix <span class="math inline">\(A\)</span>.</p></li>
+<li><p><span class="math inline">\((-1)^{i+j} M_{ij}\)</span> is also referred to as the <span class="math inline">\((i,j)\)</span>-cofactor of <span class="math inline">\(A\)</span>.</p></li>
+</ul>
+</div>
+</div>
+<p>How to use the formula: Let <span class="math inline">\(A=\left[\begin{tabular}{lll}
+   5 &amp; -1 &amp; 3 \\
+   2 &amp; 0 &amp; 6 \\
+   4 &amp; -1 &amp; 1
+   \end{tabular}
+ \right].\)</span></p>
+<p><span><em>for <span class="math inline">\(i=1\)</span></em></span>: <span class="math display">\[\begin{align*}
+            \det\left(\left[\begin{tabular}{lll}
+   5 &amp; -1 &amp; 3 \\
+   2 &amp; 0 &amp; 6 \\
+   4 &amp; -1 &amp; 1
+   \end{tabular}
+ \right]\right) =&amp; (-1)^{1+1} \cdot 5\cdot &amp;\det\left(\left[\begin{tabular}{lll}
+   \pmark{a}5 &amp; -1 &amp; 3 \smark{a} \\
+   \vpmark{b}2 &amp; 0 &amp; 6 \\
+   \vsmark{b}4 &amp; -1 &amp; 1
+   \end{tabular}
+ \right]\right) + \\ &amp;(-1)^{1+2}\cdot (-1)\cdot &amp;\det\left(\left[\begin{tabular}{lll}
+   \pmark{a}5 &amp; -1 &amp; 3 \smark{a} \\
+   2 &amp; \vpmark{b}0 &amp; 6 \\
+   4 &amp; \vsmark{b}-1 &amp; 1
+   \end{tabular}
+ \right]\right)+ \\ &amp;(-1)^{1+3}\cdot 3\cdot &amp;\det\left(\left[\begin{tabular}{lll}
+   \pmark{a}5 &amp; -1 &amp; 3 \smark{a} \\
+   2 &amp; 0 &amp; \vpmark{b}6 \\
+   4 &amp; -1 &amp; \vsmark{b}1
+   \end{tabular}
+ \right]\right)=&amp;&amp;30-22-6=2.
+        
+\end{align*}\]</span></p>
+<p><span><em>for <span class="math inline">\(i=2\)</span></em></span>: <span class="math display">\[\begin{align*}
+            \det\left(\left[\begin{tabular}{lll}
+   5 &amp; -1 &amp; 3 \\
+   2 &amp; 0 &amp; 6 \\
+   4 &amp; -1 &amp; 1
+   \end{tabular}
+ \right]\right) =&amp; (-1)^{2+1} \cdot 2\cdot &amp;\det\left(\left[\begin{tabular}{lll}
+   5 &amp; -1 &amp; 3  \\
+   \vpmark{b}\pmark{a}2 &amp; 0 &amp; 6 \smark{a}  \\
+   \vsmark{b}4 &amp; -1 &amp; 1
+   \end{tabular}
+ \right]\right) + \\ &amp;(-1)^{2+2}\cdot 0\cdot &amp;\det\left(\left[\begin{tabular}{lll}
+   5 &amp; -1 &amp; 3  \\
+   \pmark{a}2 &amp; \vpmark{b}0 &amp; 6\smark{a} \\
+   4 &amp; \vsmark{b}-1 &amp; 1
+   \end{tabular}
+ \right]\right)+ \\ &amp;(-1)^{2+3}\cdot 6\cdot &amp;\det\left(\left[\begin{tabular}{lll}
+   5 &amp; -1 &amp; 3 \\
+   \pmark{a}2 &amp; 0 &amp; \vpmark{b}6 \smark{a}  \\
+   4 &amp; -1 &amp; \vsmark{b}1
+   \end{tabular}
+ \right]\right)=&amp;&amp;-4+0+6=2.
+        
+\end{align*}\]</span></p></div></section>
+<section class="frame" id="s34"><h3 class="frame-title">Determinant properties</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s034.webp" data-n="34" aria-expanded="false" title="Show the original slide">Slide 34</button></div><div class="frame-body"><ol>
+<li><p><span class="math inline">\(det(A^T)=det(A)\)</span></p></li>
+<li><p><span class="math inline">\(det(\lambda A)=\lambda^n det(A)\)</span></p></li>
+<li><p><span class="math inline">\(det(AB)=det(A)det(B)\)</span></p></li>
+<li><p>for <span class="math inline">\(A\)</span> upper/lower triangular , <span class="math inline">\(det(A)=\prod\limits_{i=1}^n a_{ii}\)</span></p></li>
+</ol></div></section>
+<section class="frame" id="s35"><h3 class="frame-title">Range, rank, nullspace of a matrix <span class="math inline">\(A\)</span></h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s035.webp" data-n="35" aria-expanded="false" title="Show the original slide">Slide 35</button></div><div class="frame-body"><ul>
+<li><p>Range: <span class="math inline">\(range(A)=\left\{Ax: x\in\mathbb{R}^n\right\}\)</span>.</p></li>
+<li><p>Rank: the dimension of the range <span class="math inline">\(rank(A)=dim(range(A)).\)</span></p></li>
+<li><p>Nullspace: <span class="math inline">\(null(A)=\left\{x\in\mathbb{R}^n: Ax=0\right\}\)</span>.</p></li>
+</ul>
+<p>Facts about ranks:</p>
+<ol>
+<li><p><span class="math inline">\(rank(A)=rank(A^T)\)</span>.</p></li>
+<li><p><span class="math inline">\(rank(A)\)</span> is the max number of independent columns or rows in <span class="math inline">\(A\)</span>.</p></li>
+<li><p><span class="math inline">\(rank(A)\leq \min\left\{m,n\right\}\)</span>.</p></li>
+<li><p>We say “matrix <span class="math inline">\(A\)</span> is of full rank” if all of its rows are linearly independent when <span class="math inline">\(m \leq n\)</span> or if all of its columns are linearly independent when <span class="math inline">\(m \geq n\)</span>.</p>
+<ul>
+<li><p>Equivalently, <span class="math inline">\(rank(A)=\min\left\{m,n\right\}\)</span>.</p></li>
+</ul></li>
+</ol></div></section>
+<section class="frame" id="s36"><h3 class="frame-title">Eigenvectors and eigenvalues</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s036.webp" data-n="36" aria-expanded="false" title="Show the original slide">Slide 36</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> <em>Given a matrix <span class="math inline">\(A\)</span>, vector <span class="math inline">\(v\)</span> is said to be an <span><em>eigenvector</em></span> if there exists <span class="math inline">\(\lambda\in\mathbb{R}\)</span> such that <span class="math inline">\(Av=\lambda v\)</span>. In this case, <span class="math inline">\(\lambda\)</span> is referred to as an <span><em>eigenvalue</em></span>.</em></p>
+</div>
+<p>We note that <span class="math inline">\(Av=\lambda v\implies (A-\lambda I) v = 0\)</span>.</p>
+<ul>
+<li><p>Is there a solution to <span class="math inline">\((A-\lambda I)v=0\)</span>?</p>
+<p><span class="tc tc-blue">Yes! <span class="math inline">\(v=0\)</span>.</span></p></li>
+<li><p>If <span class="math inline">\((A-\lambda I) v_1=0\)</span>, what can you say about <span class="math inline">\((A-\lambda I) \mu v_1\)</span>, where <span class="math inline">\(\mu\neq 0\)</span>?</p>
+<p><span class="tc tc-blue">It is also equal to 0.</span></p></li>
+<li><p>Hence, there are infinitely many solutions <span class="math inline">\(\implies det(A)=0\)</span>.</p></li>
+</ul></div></section>
+<section class="frame cont" id="s37"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s037.webp" data-n="37" aria-expanded="false" title="Show the original slide">Slide 37</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> (Characteristic polynomial of matrix <span class="math inline">\(A\in\mathbb{R}^{n\times n}\)</span>).  <em>Eigenvalues can be found by solving the <em>characteristic polynomial</em>: <span class="math display">\[p(\lambda)=det(A-\lambda I) =0.\]</span></em></p>
+</div>
+<p>We note that:</p>
+<ol>
+<li><p><span class="math inline">\(p(\lambda)\)</span> is of degree <span class="math inline">\(n\)</span>.</p></li>
+<li><p>Let <span class="math inline">\(\lambda_1, \lambda_2, \ldots, \lambda_n\)</span> be the roots of <span class="math inline">\(p(\lambda)\)</span>. Then <span class="math inline">\(p(\lambda)=\prod\limits_{i=1}^n (\lambda_i - \lambda)\)</span>.</p></li>
+<li><p><span class="math inline">\(p(0)=det(A)=\prod\limits_{i=1}^n \lambda_i\)</span>.</p></li>
+<li><p><span class="math inline">\(trace(A)=\sum\limits_{i=1}^n \lambda_i\)</span>.</p></li>
+</ol></div></section>
+<section class="frame" id="s38"><h3 class="frame-title">An “average” example</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s038.webp" data-n="38" aria-expanded="false" title="Show the original slide">Slide 38</button></div><div class="frame-body"><p><span class="math inline">\(A=\begin{bmatrix}
+                2 &amp; 1 \\
+                1 &amp; 4
+        \end{bmatrix}:\)</span></p>
+<ul>
+<li><p>What are the eigenvalues?</p>
+<p><span class="math inline">\(det(A-\lambda I)=0\implies \left|\begin{tabular}{cc}\)</span>2-<span class="math inline">\(&amp;\)</span>1<span class="math inline">\(\\
+\)</span>1<span class="math inline">\(&amp;\)</span>4-<span class="math inline">\(\end{tabular} \right| = (2-\lambda)(4-\lambda)-1 \implies \underline{\lambda_1=3+\sqrt{2}, \lambda_2=3-\sqrt{2}}\)</span></p></li>
+<li><p>What are the eigenvectors?</p>
+<p><span class="math inline">\(\left(A-\lambda I \right)v = \left[\begin{tabular}{c}\)</span>0<span class="math inline">\(\\ \)</span>0<span class="math inline">\(\end{tabular}\right] \overset{\lambda=\lambda_1}{\implies} \left[\begin{tabular}{cc}\)</span>-1-<span class="math inline">\(&amp;\)</span>1<span class="math inline">\(\\ \)</span>1<span class="math inline">\(&amp;\)</span>1-<span class="math inline">\(\end{tabular}\right] \cdot \left[\begin{tabular}{c}\)</span>v_<span>11</span><span class="math inline">\(\\ \)</span>v_<span>12</span><span class="math inline">\(\end{tabular}\right]=\left[\begin{tabular}{c}\)</span>0<span class="math inline">\(\\ \)</span>0<span class="math inline">\(\end{tabular}\right] \implies \left[\begin{tabular}{c}\)</span>v_<span>11</span><span class="math inline">\(\\ \)</span>v_<span>12</span><span class="math inline">\(\end{tabular}\right]=t\cdot\left[\begin{tabular}{c}\)</span>1<span class="math inline">\(\\ \)</span>1+<span class="math inline">\(\end{tabular}\right], \forall t\in\mathbb{R}\)</span> <span class="math inline">\(\left(A-\lambda I \right)v = \left[\begin{tabular}{c}\)</span>0<span class="math inline">\(\\ \)</span>0<span class="math inline">\(\end{tabular}\right] \overset{\lambda=\lambda_2}{\implies} \left[\begin{tabular}{cc}\)</span>-1+<span class="math inline">\(&amp;\)</span>1<span class="math inline">\(\\ \)</span>1<span class="math inline">\(&amp;\)</span>1+<span class="math inline">\(\end{tabular}\right] \cdot \left[\begin{tabular}{c}\)</span>v_<span>21</span><span class="math inline">\(\\ \)</span>v_<span>22</span><span class="math inline">\(\end{tabular}\right]=\left[\begin{tabular}{c}\)</span>0<span class="math inline">\(\\ \)</span>0<span class="math inline">\(\end{tabular}\right] \implies \left[\begin{tabular}{c}\)</span>v_<span>21</span><span class="math inline">\(\\ \)</span>v_<span>22</span><span class="math inline">\(\end{tabular}\right]=t\cdot\left[\begin{tabular}{c}\)</span>-1-<span class="math inline">\(\\ \)</span>1<span class="math inline">\(\end{tabular}\right], \forall t\in\mathbb{R}\)</span></p></li>
+</ul></div></section>
+<section class="frame" id="s39"><h3 class="frame-title">A “bad” example</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s039.webp" data-n="39" aria-expanded="false" title="Show the original slide">Slide 39</button></div><div class="frame-body"><p><span class="math inline">\(A=\begin{bmatrix}
+                0 &amp; -1 \\
+                1 &amp; 0
+        \end{bmatrix}:\)</span></p>
+<p><span> Note that this matrix rotates a vector by <span class="math inline">\(90^\circ\)</span>.</span></p>
+<p><span class="math display">\[p(\lambda)=\lambda^2+1=0\implies \lambda_1=i, \lambda_2=-i\]</span></p>
+<p><span class="tc tc-red">Imaginary eigenvalues.</span></p>
+<p><span class="math display">\[\begin{align*}
+                v_1=t\cdot\left[\begin{tabular}{c} $1$ \\ $-i$ \end{tabular} \right] \\
+                v_2=t\cdot\left[\begin{tabular}{c} $-i$ \\ $1$ \end{tabular} \right]
+            
+\end{align*}\]</span></p>
+<p><span class="tc tc-red">Eigenvectors are not real.</span></p></div></section>
+<section class="frame" id="s40"><h3 class="frame-title">Another “bad” example</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s040.webp" data-n="40" aria-expanded="false" title="Show the original slide">Slide 40</button></div><div class="frame-body"><p><span class="math inline">\(A=\begin{bmatrix}
+                0 &amp; 1 \\
+                0 &amp; 0
+        \end{bmatrix}:\)</span></p>
+<p><span> Note that this matrix reverses and projects a vector.</span></p>
+<p><span class="math display">\[p(\lambda)=\lambda^2=0\implies \lambda_1=\lambda_2=0\]</span></p>
+<p><span class="tc tc-red">Multiple same eigenvalues.</span></p>
+<p><span class="math display">\[\begin{align*}
+                v_1=t\cdot\left[\begin{tabular}{c} $1$ \\ $0$ \end{tabular} \right] \\
+                v_2=t\cdot\left[\begin{tabular}{c} $1$ \\ $0$ \end{tabular} \right]
+            
+\end{align*}\]</span></p>
+<p><span class="tc tc-red">Eigenvectors do not span <span class="math inline">\(\mathbb{R}^2\)</span>.</span></p></div></section>
+<section class="frame" id="s41"><h3 class="frame-title">A “better” example</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s041.webp" data-n="41" aria-expanded="false" title="Show the original slide">Slide 41</button></div><div class="frame-body"><p><span class="math inline">\(A=\begin{bmatrix}
+                1 &amp; 2 \\
+                -3 &amp; 6
+        \end{bmatrix}:\)</span></p>
+<p><span class="math display">\[p(\lambda)=(1-\lambda)\cdot (6-\lambda)+6 =0 \implies \lambda_1=3, \lambda_2=4\]</span></p>
+<p><span class="tc tc-green">Nice, real, distinct eigenvalues.</span></p>
+<p><span class="math display">\[\begin{align*}
+                v_1=t\cdot\left[\begin{tabular}{c} $1$ \\ $1$ \end{tabular} \right] \\
+                v_2=t\cdot\left[\begin{tabular}{c} $2$ \\ $3$ \end{tabular} \right]
+            
+\end{align*}\]</span></p>
+<p><span class="tc tc-blue">Eigenvectors are real and span <span class="math inline">\(\mathbb{R}^2\)</span>.</span></p></div></section>
+<section class="frame" id="s42"><h3 class="frame-title">A “great” example</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s042.webp" data-n="42" aria-expanded="false" title="Show the original slide">Slide 42</button></div><div class="frame-body"><p><span class="math inline">\(A=\begin{bmatrix}
+                3 &amp; 2 \\
+                2 &amp; 6
+        \end{bmatrix}:\)</span></p>
+<p><span class="math display">\[p(\lambda)=(3-\lambda)\cdot (6-\lambda)-4 =0 \implies \lambda_1=2, \lambda_2=7\]</span></p>
+<p><span class="tc tc-green">Nice, real, distinct eigenvalues.</span></p>
+<p><span class="math display">\[\begin{align*}
+                v_1=t\cdot\left[\begin{tabular}{c} $-2$ \\ $1$ \end{tabular} \right] \\
+                v_2=t\cdot\left[\begin{tabular}{c} $1$ \\ $2$ \end{tabular} \right]
+            
+\end{align*}\]</span></p>
+<p><span class="tc tc-green">Eigenvectors are real, orthogonal, and span <span class="math inline">\(\mathbb{R}^2\)</span>.</span></p></div></section>
+<section class="frame" id="s43"><h3 class="frame-title">How to get nice eigenvalues?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s043.webp" data-n="43" aria-expanded="false" title="Show the original slide">Slide 43</button></div><div class="frame-body"><ol>
+<li><p>When are the eigenvalues real?</p>
+<p>When <span class="math inline">\(A\)</span> is symmetric, all eigenvalues are real.</p></li>
+<li><p>When are the eigenvectors orthogonal?</p>
+<p>When <span class="math inline">\(A\)</span> is symmetric, eigenvectors corresponding to <span><em>different</em></span> eigenvalues are orthogonal.</p></li>
+<li><p>When are all eigenvalues non-negative?</p>
+<p>When <span class="math inline">\(A\)</span> is <span><strong>positive semi-definite</strong></span> (psd).</p></li>
+</ol>
+<div class="definition">
+<p><strong>Definition</strong> <em>A symmetric matrix <span class="math inline">\(A\)</span> is positive semi-definite (psd)/positive definite (pd) if and only if all of its eigenvalues are nonnegative (positive).</em></p>
+</div></div></section>
+<section class="frame" id="s44"><h3 class="frame-title">Spectral theorem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s044.webp" data-n="44" aria-expanded="false" title="Show the original slide">Slide 44</button></div><div class="frame-body"><div class="theorem">
+<p><strong>Theorem</strong> <em>Let <span class="math inline">\(A\in\mathbb{R}^{n\times n}\)</span> be a symmetric matrix. Then, there exists an orthogonal matrix <span class="math inline">\(Q\)</span> such that <span class="math display">\[Q^TAQ=\Lambda=\left(\begin{array}{ccccc} \lambda_1 &amp; 0 &amp; \dots &amp; 0 &amp; 0 \\ 0 &amp; \lambda_2 &amp; \dots &amp; 0 &amp; 0 \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots &amp; \vdots \\ 0 &amp; 0 &amp; \dots &amp; \lambda_{n-1} &amp; 0 \\ 0 &amp; 0 &amp; \dots &amp; 0 &amp; \lambda_n\end{array}\right)\]</span></em></p>
+</div>
+<p>Uses of the spectral theorem:</p>
+<ol>
+<li><p>Check if a matrix is positive semi-definite.</p></li>
+<li><p>Understanding quadratic functions.</p></li>
+<li><p>Computing symmetric matrix powers.</p></li>
+</ol></div></section>
+<section class="frame" id="s45"><h3 class="frame-title">The Rayleigh quotient</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s045.webp" data-n="45" aria-expanded="false" title="Show the original slide">Slide 45</button></div><div class="frame-body"><p>For a non-zero vector <span class="math inline">\(x\)</span>, we define the Rayleigh quotient as the ratio: <span class="math display">\[r=\frac{x^TAx}{x^Tx}.\]</span></p>
+<div class="theorem">
+<p><strong>Theorem</strong> <em>Let <span class="math inline">\(x^*\)</span> be the vector that maximizes the Rayleigh quotient of a symmetric matrix <span class="math inline">\(A\)</span>. Then, <span class="math inline">\(x^*\)</span> is an eigenvector and <span class="math inline">\(r=x^TAx/x^Tx\)</span> is an eigenvalue of <span class="math inline">\(A\)</span>. Furthermore, this eigenvalue is the largest eigenvalue of <span class="math inline">\(A\)</span>.</em></p>
+</div>
+<p><strong>Proof:</strong> Set the gradient of <span class="math inline">\(r\)</span> to 0: <span class="math display">\[\begin{align*}
+  \frac{\partial\left({x^TAx/x^Tx}\right)}{\partial x}=0&amp;\implies \frac{2Ax\left(x^Tx\right)-2x\left(x^TAx\right)}{\left(x^Tx\right)^2}=0 \implies \frac{2Ax\left(x^Tx\right)}{\left(x^Tx\right)^2}=\frac{2x\left(x^TAx\right)}{\left(x^Tx\right)^2} \\ &amp;\implies\fbox{$Ax=\left(\frac{x^TAx}{x^Tx}\right)x.$}
+\end{align*}\]</span></p></div></section>
+<section class="frame cont" id="s46"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s046.webp" data-n="46" aria-expanded="false" title="Show the original slide">Slide 46</button></div><div class="frame-body"><p>We can also show the same thing for the minimizer of the Rayleigh quotient:</p>
+<div class="theorem">
+<p><strong>Theorem</strong> <em>Let <span class="math inline">\(x^*\)</span> be the vector that minimizes the Rayleigh quotient of a symmetric matrix <span class="math inline">\(A\)</span>. Then, <span class="math inline">\(x^*\)</span> is an eigenvector and <span class="math inline">\(r=x^TAx/x^Tx\)</span> is an eigenvalue of <span class="math inline">\(A\)</span>. Furthermore, this eigenvalue is the smallest non-zero eigenvalue of <span class="math inline">\(A\)</span>.</em></p>
+</div></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch22.html"><span>Previous · Chapter 22</span>Routing problems</a><a class="next" href="ch24.html"><span>Next · Chapter 24</span>Designing ecological corridors</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl2"><a href="#linear-algebra-review">Linear algebra review</a></li><li class="lvl3"><a href="#s3">Basic notation</a></li><li class="lvl3"><a href="#s4">What is a vector space?</a></li><li class="lvl3"><a href="#s5">The <span class="math inline">\(\mathbb{R}^2\)</span> vector space</a></li><li class="lvl3"><a href="#s6">Subspaces</a></li><li class="lvl3"><a href="#s7">Linear subspaces</a></li><li class="lvl3"><a href="#s8">Linear combinations</a></li><li class="lvl3"><a href="#s9">Span examples</a></li><li class="lvl3"><a href="#s10">Generated linear subspaces</a></li><li class="lvl3"><a href="#s11">Linear dependence</a></li><li class="lvl3"><a href="#s12">Linear independence</a></li><li class="lvl3"><a href="#s14">More linear (in)dependence examples</a></li><li class="lvl3"><a href="#s15">Bases</a></li><li class="lvl3"><a href="#s17">Basis properties</a></li><li class="lvl3"><a href="#s18">Inner products</a></li><li class="lvl3"><a href="#s19">Inner products (for our class)</a></li><li class="lvl3"><a href="#s20">Norms</a></li><li class="lvl3"><a href="#s21">Norms of interest</a></li><li class="lvl3"><a href="#s22">Cauchy-Schwarz inequality</a></li><li class="lvl3"><a href="#s23">Induced norms</a></li><li class="lvl3"><a href="#s24">Angles between vectors</a></li><li class="lvl3"><a href="#s25">Linear maps</a></li><li class="lvl3"><a href="#s26">Linear maps as transformation matrices</a></li><li class="lvl3"><a href="#s29">Orthogonal matrices</a></li><li class="lvl3"><a href="#s30">Matrix determinants</a></li><li class="lvl3"><a href="#s34">Determinant properties</a></li><li class="lvl3"><a href="#s35">Range, rank, nullspace of a matrix <span class="math inline">\(A\)</span></a></li><li class="lvl3"><a href="#s36">Eigenvectors and eigenvalues</a></li><li class="lvl3"><a href="#s38">An “average” example</a></li><li class="lvl3"><a href="#s39">A “bad” example</a></li><li class="lvl3"><a href="#s40">Another “bad” example</a></li><li class="lvl3"><a href="#s41">A “better” example</a></li><li class="lvl3"><a href="#s42">A “great” example</a></li><li class="lvl3"><a href="#s43">How to get nice eigenvalues?</a></li><li class="lvl3"><a href="#s44">Spectral theorem</a></li><li class="lvl3"><a href="#s45">The Rayleigh quotient</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

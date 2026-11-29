@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spanning and Steiner trees · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html" aria-current="page"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 10 · Lecture 10 · February 19, 2026</div>
+  <h1>Spanning and Steiner trees</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch10.pdf" download>Download slides (PDF)</a></div>
+</header>
+<h2 class="part-heading" id="trees-in-networks">Trees in networks</h2>
+<section class="frame has-fig" id="s3"><h3 class="frame-title">Road closures/infrastructure update</h3><div class="frame-tools"><span class="slide-badge">Slide 3</span></div><div class="frame-body"><div class="ex">
+<p><strong>Example</strong> <em>A city has 5 major suburbs, and all of them need to stay connected while part of the infrastructure is undergoing a major overhaul. Which streets can you close and still enable drivers to reach their destinations fast?</em></p>
+</div>
+<figure id="ch10-1-example1">
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch10/s003.webp" alt="Slide 3"><figcaption>Slide 3</figcaption></figure>
+</div>
+<figcaption>The transportation network of the example<span id="ch10-1-example1" data-label="example1"></span>.</figcaption>
+</figure></div></section>
+<section class="frame" id="s4"><h3 class="frame-title">Rural electrification</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s004.webp" data-n="4" aria-expanded="false" title="Show the original slide">Slide 4</button></div><div class="frame-body"><p>A more specific example comes with <strong>network design</strong>: a set of problems where we establish a network for the first time.</p>
+<ul>
+<li><p>More prominent in low- and middle-income, or rural locations.</p></li>
+<li><p>Minimum cost is often the goal; while ensuring access.</p></li>
+</ul>
+<div class="ex">
+<p><strong>Example</strong> (Remote village connection to electric grid).  <em>When planning how to connect remote villages to an electrical grid, the goal is often to minimize the total cost of infrastructure while ensuring every community gets connected. Villages are nodes, potential connection routes are edges weighted by construction cost/distance, and the minimum spanning tree finds the cheapest network that reaches everyone.</em></p>
+</div>
+<p>Organizations like the World Bank and NGOs working in sub-Saharan Africa have used exactly this framework to prioritize which connections to build first under budget constraints.</p></div></section>
+<section class="frame" id="s5"><h3 class="frame-title">Epidemic response</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s005.webp" data-n="5" aria-expanded="false" title="Show the original slide">Slide 5</button></div><div class="frame-body"><ul>
+<li><p>Public health agencies collect data to alert us to “signals” of new or existing diseases spiking.</p></li>
+<li><p>This happens through carefully located testing sites or satellite clinics across a region.</p></li>
+<li><p>The goal? To get that signal back to a central authority as fast as possible.</p></li>
+</ul>
+<div class="ex">
+<p><strong>Example</strong> (Disease surveillance networks).  <em>When the goal is to build a minimum-cost communication or reporting network/hierarchy that connects all clinics to a regional hub, this is again a minimum spanning tree problem.</em></p>
+</div>
+<p>This is the framework that is the first to true in low-resource settings for creating outbreak detection networks.</p></div></section>
+<section class="frame" id="s6"><h3 class="frame-title">Humanitarian logistics</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s006.webp" data-n="6" aria-expanded="false" title="Show the original slide">Slide 6</button></div><div class="frame-body"><ul>
+<li><p>In humanitarian logistics, we again are tasked with creating a supply chain network.</p></li>
+<li><p>How to reach all affected regions in the fastest/cheapest way <strong>without redundancies</strong>?</p></li>
+</ul>
+<div class="ex">
+<p><strong>Example</strong> (Last mile assistance).  <em>After a disaster, humanitarian aid organizations establish supply chains connecting a central depot to all affected communities. Once again, this is a spanning tree problem: when resources are severely constrained and the priority is simply ensuring every location can receive supplies via some path (rather than optimizing delivery time per route, which would call for shortest paths and/or vehicle routing problems), the minimum spanning tree gives the cheapest possible connected distribution network.</em></p>
+</div>
+<p>We note that not all areas/communities will be affected by a disaster: perhaps we can somehow only find a tree connecting some “required” locations, while perhaps omitting the rest?</p></div></section>
+<section class="frame" id="s7"><h3 class="frame-title">Basic definitions and assumptions</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s007.webp" data-n="7" aria-expanded="false" title="Show the original slide">Slide 7</button></div><div class="frame-body"><ul>
+<li><p><span><strong>What is a tree?</strong></span></p>
+<p><span><em>A connected acyclic graph on <span class="math inline">\(n\)</span> nodes and <span class="math inline">\(n-1\)</span> arcs.</em></span></p></li>
+<li><p><span><strong>What is a spanning tree?</strong></span></p>
+<p><span><em>A tree that <span><strong>spans</strong></span> every node in the network.</em></span></p></li>
+<li><p><span><strong>What is a minimum spanning tree?</strong></span></p>
+<p><span><em>A spanning tree of minimum total cost.</em></span></p></li>
+</ul>
+<p>Basic assumptions for the rest of the lecture today:</p>
+<ol>
+<li><p>All arcs are undirected. Even if they are directed, we disregard direction when building a tree.</p></li>
+<li><p>Every arc is associated with a cost – this cost can be any real number, not necessarily integer.</p></li>
+</ol></div></section>
+<section class="frame has-fig" id="s8"><h3 class="frame-title">Problem definition</h3><div class="frame-tools"><span class="slide-badge">Slide 8</span></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> (<span class="smallcaps">The Minimum Spanning Tree Problem</span>).  <em>Given a network <span class="math inline">\(G(V,E)\)</span>, find a <strong>tree</strong> of <strong>minimum cost</strong> that <strong>spans</strong> all the vertices of the network.</em></p>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<p>The full network.</p>
+
+</div>
+
+<div class="colitem">
+<p>Not a spanning tree (forest).</p>
+
+</div>
+
+<div class="colitem">
+<p>Spanning tree, but not minimum cost.</p>
+
+</div>
+
+<div class="colitem">
+<p>A minimum spanning tree.</p>
+
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch10/s008.webp" alt="Slide 8"><figcaption>Slide 8</figcaption></figure></div></section>
+<section class="frame" id="s9"><h3 class="frame-title">Mathematical formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s009.webp" data-n="9" aria-expanded="false" title="Show the original slide">Slide 9</button></div><div class="frame-body"><p>Let <span class="math inline">\(x_{ij}\)</span> be equal to 1 if and only if <span class="math inline">\(\left(i,j\right)\)</span> is in the tree. We need constraints to ensure:</p>
+<ol>
+<li><p><span class="math inline">\(n-1\)</span> arcs in the tree, and</p></li>
+<li><p>no cycles allowed.</p></li>
+</ol>
+<p>The first constraint is easy:</p>
+<p><span class="math inline">\(\sum\limits_{\left(i,j\right)\in E} x_{ij}=n-1.\)</span></p>
+<p>The second constraint is (much) tougher. It is called a <strong>subtour elimination</strong> constraint – and it eliminates any cycle in the solution.</p>
+<p><strong>Subtour elimination</strong>: in every set with <span class="math inline">\(k\)</span> nodes, there can be <em>at most</em> <span class="math inline">\(k-1\)</span> edges in the solution. In general, assuming <span class="math inline">\(S\)</span> has cardinality <span class="math inline">\(\left|S\right|\)</span>:</p>
+<p><span class="math inline">\(\sum\limits_{\left(i,j\right)\in E: i\in S, j\in S} x_{ij}\leq|S|-1, ~~~ \forall S\subset V.\)</span></p></div></section>
+<section class="frame" id="s10"><h3 class="frame-title">Subtour elimination formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s010.webp" data-n="10" aria-expanded="false" title="Show the original slide">Slide 10</button></div><div class="frame-body"><p><span class="math display">\[\begin{align}
+         \min &amp; \sum\limits_{\left(i,j\right)\in E} c_{ij}x_{ij} \\
+         s.t. &amp; \sum\limits_{\left(i,j\right)\in E} x_{ij}=n-1, \\
+          &amp; \sum\limits_{\left(i,j\right)\in E: i\in S, j\in S} x_{ij}\leq |S|-1, &amp; \forall S\subset V, \\
+         &amp; x_{ij} \in \left\{0,1\right\}, &amp; \forall \left(i,j\right)\in E.
+    
+\end{align}\]</span></p>
+<ul>
+<li><p><span>The linear relaxation is equivalent – that is, the linear relaxation has integer extreme points.</span></p></li>
+<li><p><span>However, there is a problem with this formulation: there is an exponential number of sets <span class="math inline">\(S\)</span> we can generate.</span></p></li>
+<li><p><span>As we will see, though, this does not mean that our problem is difficult to solve. Instead, there exist <em>polynomial-time</em> algorithms to solve the minimum spanning tree problem.</span></p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s11"><h3 class="frame-title">Cutsets</h3><div class="frame-tools"><span class="slide-badge">Slide 11</span></div><div class="frame-body"><p>A cutset <span class="math inline">\(\delta(S)\)</span> of a set of nodes <span class="math inline">\(S\subset V\)</span> is defined as the set of edges connecting <span class="math inline">\(S\)</span> to <span class="math inline">\(\overline{S}=V\setminus S\)</span>.</p>
+<div class="definition">
+<p><strong>Definition</strong> <em>The cutset of a set of nodes <span class="math inline">\(S\)</span> is the set of edges with one endpoint in <span class="math inline">\(S\)</span> and one endpoint in <span class="math inline">\(V\setminus S\)</span>. <span class="math display">\[\delta(S)=\left\{\left(i,j\right)\in E: i\in S, j\in V\setminus S\right\}\]</span></em></p>
+</div>
+
+<figure class="slide"><img loading="lazy" src="slides/ch10/s011.webp" alt="Slide 11"><figcaption>Slide 11</figcaption></figure></div></section>
+<section class="frame" id="s12"><h3 class="frame-title">Cutset formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s012.webp" data-n="12" aria-expanded="false" title="Show the original slide">Slide 12</button></div><div class="frame-body"><p>What can we say about the intersection of any cutset and the edges of the spanning tree?</p>
+<p><span> The cutset must have at least one edge from the ones in the tree.</span></p>
+<p><span class="math display">\[\begin{align}
+         \min &amp; \sum\limits_{\left(i,j\right)\in E} c_{ij}x_{ij} \\
+         s.t. &amp; \sum\limits_{\left(i,j\right)\in E} x_{ij}=n-1, \\
+          &amp; \sum\limits_{\left(i,j\right)\in \delta(S)} x_{ij}\geq 1, &amp; \forall S\subset V: \emptyset \neq S, \\
+         &amp; x_{ij} \in \left\{0,1\right\}, &amp; \forall \left(i,j\right)\in E.
+    
+\end{align}\]</span></p>
+<ul>
+<li><p><span>This formulation is also exponential in size.</span></p></li>
+<li><p><span>It no longer always has integer extreme points.</span></p></li>
+<li><p><span>That said, it is still useful in certain setups.</span></p></li>
+</ul></div></section>
+<section class="frame" id="s13"><h3 class="frame-title">Flow formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s013.webp" data-n="13" aria-expanded="false" title="Show the original slide">Slide 13</button></div><div class="frame-body"><p><strong>Main idea</strong>: some node (say, node 1) asks for <span class="math inline">\(n-1\)</span> units of flow, and each other node sends one unit of flow out.</p>
+<p><span class="math display">\[\begin{align}
+         \min &amp; \sum\limits_{\left(i,j\right)\in E} c_{ij}x_{ij} \\
+         s.t. &amp; \sum\limits_{\left(i,j\right)\in E} x_{ij}=n-1, \\
+         &amp; \sum\limits_{j\in V} f_{1j}-\sum\limits_{j\in V} f_{j1}=n-1, \\
+         &amp; \sum\limits_{j\in V} f_{ij}-\sum\limits_{j\in V} f_{ji}=1, &amp; \forall i\in V, i\neq 1, \\
+         &amp; f_{ij}\leq \left(n-1\right)x_{ij},  f_{ji}\leq \left(n-1\right)x_{ij}, &amp; \forall (i,j)\in E,\\
+         &amp; f_{ij}\geq 0, &amp; \forall (i,j)\in E\cup\overline{E}, \\
+         &amp; x_{ij} \in \left\{0,1\right\}, &amp; \forall \left(i,j\right)\in E.
+    
+\end{align}\]</span></p>
+<ul>
+<li><p>Polynomial size formulation.</p></li>
+<li><p>Let <span class="math inline">\(P_{sub}, P_{cut}, P_{flow}\)</span> be the three polyhedra (one for each formulation).</p></li>
+<li><p>We have <span class="math inline">\(P_{sub}\subseteq P_{cut} \subseteq P_{flow}.\)</span></p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s14"><h3 class="frame-title">Martin’s formulation</h3><div class="frame-tools"><span class="slide-badge">Slide 14</span></div><div class="frame-body"><p>In Martin’s formulation, we introduce one more set of variables: <span class="math display">\[y_{ij}^k=\begin{cases} 1, &amp; \text{if $(i,j)$ is in the tree and node $k\in V$} \\ &amp; \text{is in the same set as $j$ upon removal of arc $\left(i,j\right)$} \\ 0, &amp; \text{otherwise.} \end{cases}\]</span></p>
+<p>For example, consider arc <span class="math inline">\(\left(3,4\right)\)</span> in the tree below.</p>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+<div class="colitem">
+<ul>
+<li><p><span class="math inline">\(y_{34}^1=0, y_{43}^1=1\)</span></p></li>
+<li><p><span class="math inline">\(y_{34}^2=0, y_{43}^2=1\)</span></p></li>
+<li><p><span class="math inline">\(y_{34}^3=0, y_{43}^3=1\)</span></p></li>
+<li><p><span class="math inline">\(y_{34}^4=1, y_{43}^4=0\)</span></p></li>
+<li><p><span class="math inline">\(y_{34}^5=1, y_{43}^5=0\)</span></p></li>
+<li><p><span class="math inline">\(y_{34}^6=1, y_{43}^6=0\)</span></p></li>
+</ul>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch10/s014.webp" alt="Slide 14"><figcaption>Slide 14</figcaption></figure></div></section>
+<section class="frame cont" id="s15"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><p><span class="math display">\[\begin{align}
+         \min &amp; \sum\limits_{\left(i,j\right)\in E} c_{ij}x_{ij} \\
+         s.t. &amp; \sum\limits_{\left(i,j\right)\in E} x_{ij}=n-1, \\
+          &amp; y_{ij}^k+y_{ji}^k=x_{ij}, &amp; \forall \left(i,j\right)\in E, \forall k \in V, \\
+          &amp; \sum\limits_{k\in V\setminus\left\{i,j\right\}} y_{ik}^j +x_{ij} = 1, &amp; \forall \left(i,j\right)\in E, \\
+         &amp; x_{ij} \in \left\{0,1\right\}, &amp; \forall \left(i,j\right)\in E.
+    
+\end{align}\]</span></p>
+<ul>
+<li><p>A small increase in the number of variables.</p>
+<p>from <span class="math inline">\(O(m)\)</span> to <span class="math inline">\(O(m\cdot n)\)</span></p></li>
+<li><p>But also, polynomial formulation in size.</p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s16"><h3 class="frame-title">Optimality conditions</h3><div class="frame-tools"><span class="slide-badge">Slide 16</span></div><div class="frame-body"><p>Now, it is time to shy away from the formulations, and establish under which conditions our spanning tree is minimum is very important. We distinguish between two types of conditions.</p>
+<ul>
+<li><p><span><em>path</em></span> optimality conditions;</p></li>
+<li><p><span><em>cut</em></span> optimality conditions.</p></li>
+</ul>
+<p>Consider the following example and one of its spanning trees.</p>
+
+<ul>
+<li><p>Arcs that appear in the spanning tree are <span><em>tree arcs</em></span> (e.g., <span class="math inline">\((1,2), (4,5)\)</span>)</p></li>
+<li><p>Arcs that do not appear in the spanning tree are <span><em>non-tree arcs</em></span> (e.g., <span class="math inline">\((1,3), (3,4)\)</span>)</p></li>
+</ul>
+<figure class="slide"><img loading="lazy" src="slides/ch10/s016.webp" alt="Slide 16"><figcaption>Slide 16</figcaption></figure></div></section>
+<section class="frame has-fig" id="s17"><h3 class="frame-title">Observations</h3><div class="frame-tools"><span class="slide-badge">Slide 17</span></div><div class="frame-body"><ul>
+<li><p>Consider a non-tree arc <span class="math inline">\((k,\ell)\)</span>. How many paths connect <span class="math inline">\(k\)</span> and <span class="math inline">\(\ell\)</span> in the tree?</p></li>
+<li><p>What happens if we add a non-tree arc <span class="math inline">\((k, \ell)\)</span> to the tree?</p></li>
+<li><p>How many cycles do we get when we add it?</p></li>
+<li><p>Which other tree arcs are important in the cycle?</p></li>
+</ul>
+
+<figure class="slide"><img loading="lazy" src="slides/ch10/s017.webp" alt="Slide 17"><figcaption>Slide 17</figcaption></figure></div></section>
+<section class="frame has-fig" id="s18"><h3 class="frame-title">Observations (cont’d)</h3><div class="frame-tools"><span class="slide-badge">Slide 18</span></div><div class="frame-body"><ul>
+<li><p>Consider a tree arc <span class="math inline">\((i,j)\)</span>. What happens if I remove that arc?</p></li>
+<li><p>In the obtained <span class="math inline">\((S, \overline{S})\)</span> cut, which other arcs are important?</p></li>
+<li><p>When we remove a tree arc, what non-tree arc can we replace it with?</p></li>
+</ul>
+
+<figure class="slide"><img loading="lazy" src="slides/ch10/s018.webp" alt="Slide 18"><figcaption>Slide 18</figcaption></figure></div></section>
+<section class="frame" id="s19"><h3 class="frame-title">Optimality conditions</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s019.webp" data-n="19" aria-expanded="false" title="Show the original slide">Slide 19</button></div><div class="frame-body"><p>Using our observations, we get:</p>
+<div class="theorem">
+<p><strong>Theorem</strong> (Path optimality condition).  <em>A spanning tree <span class="math inline">\(T\)</span> is minimum <strong>if and only if</strong> for every non-tree arc <span class="math inline">\(\left(k, \ell\right)\)</span>, we have that <span class="math inline">\(c_{ij} &lt; c_{k\ell}\)</span>, for every tree arc <span class="math inline">\(\left(i, j\right) \in T\)</span> contained in the cycle obtained when adding arc <span class="math inline">\(\left(k, \ell\right)\)</span> in <span class="math inline">\(T\)</span>.</em></p>
+</div>
+<div class="theorem">
+<p><strong>Theorem</strong> (Cut optimality condition).  <em>A spanning tree <span class="math inline">\(T\)</span> is minimum <strong>if and only if</strong> for every tree arc <span class="math inline">\(\left(i, j\right) \in T\)</span>, we have that <span class="math inline">\(c_{ij} &lt; c_{k\ell}\)</span>, for every non-tree arc <span class="math inline">\(\left(k, \ell\right)\)</span> contained in the cut obtained by deleting arc <span class="math inline">\(\left(i, j\right)\)</span> from <span class="math inline">\(T\)</span>.</em></p>
+</div>
+<p>In English:</p>
+<ul>
+<li><p>every tree arc needs to be the one with the smallest cost among all the cut arcs.</p></li>
+<li><p>every non-tree arc needs to be the with the biggest cost among all the cycle arcs.</p></li>
+</ul></div></section>
+<section class="frame" id="s20"><h3 class="frame-title">Introduction</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s020.webp" data-n="20" aria-expanded="false" title="Show the original slide">Slide 20</button></div><div class="frame-body"><p><strong>Greedy:</strong> an approach is referred to as greedy if from a set of candidates we always pick the one that benefits us the most.</p>
+<ul>
+<li><p>No guarantee that this (locally optimal) strategy will lead to an optimal solution.</p></li>
+<li><p>For example, consider the following assignment problem: <span class="math display">\[C=\left[\begin{array}{ccc}
+        1 &amp; 2 &amp; 2 \\
+        2 &amp; 100 &amp; 100 \\
+        2 &amp; 100 &amp; 100
+    \end{array}\right]\]</span></p></li>
+<li><p>Selecting greedily would lead to</p>
+<ol>
+<li><p>either an infeasible solution (as you cannot assign the 1 cost with the 2 costs)</p></li>
+<li><p>or a feasible solution of cost 201.</p></li>
+</ol></li>
+<li><p>In any case, the optimal solution is 104.</p></li>
+</ul>
+<p>While usually greedy algorithms prove myopic, in the minimum spanning tree case, they lead to two optimal algorithms!</p></div></section>
+<section class="frame has-fig" id="s21"><h3 class="frame-title">A unified algorithm for solving spanning tree problems</h3><div class="frame-tools"><span class="slide-badge">Slide 21</span></div><div class="frame-body"><p>We can identify a <em>unified</em> algorithm that solves minimum spanning tree problems:</p>
+<ol>
+<li><p>Keep maintaining an acyclic network as we construct a tree.</p></li>
+<li><p>Keep adding the minimum cost <em>safe</em> edge at each iteration.</p></li>
+</ol>
+<p>This simple approach applies to all three algorithms we will see. For the initialization, we may start with an acyclic and <em>fully disconnected</em> network on <span class="math inline">\(n\)</span> nodes (consisting of <span class="math inline">\(n\)</span> “trees”).</p>
+<p>As we proceed, look at the edges that are not already part of the “tree” we are building. These edges are considered:</p>
+<ul>
+<li><p>safe: the minimum cost edge that connects two different “trees.”</p></li>
+<li><p>unnecessary: any edge that connects two nodes in the same “tree.”</p></li>
+</ul>
+<p>Not all edges are unnecessary or safe, instead there are many that we have no idea what their category is just yet.</p>
+
+<figure class="slide"><img loading="lazy" src="slides/ch10/s021.webp" alt="Slide 21"><figcaption>Slide 21</figcaption></figure></div></section>
+<section class="frame" id="s22"><h3 class="frame-title">Greedy algorithms for the minimum spanning tree problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s022.webp" data-n="22" aria-expanded="false" title="Show the original slide">Slide 22</button></div><div class="frame-body"><ul>
+<li><p>Lemma 1: The MST contains every safe edge.</p></li>
+<li><p>Lemma 2: The MST cannot contain any unnecessary edge.</p></li>
+</ul>
+<p>There are three ways then to consider a greedy algorithm in the minimum spanning tree problem and all have to do with always adding the <strong>smallest cost available</strong>:</p>
+<ol>
+<li><p>simplest: add all the safe edges and then iterate!</p>
+<p><em>Boruvka’s</em> algorithm.</p></li>
+<li><p>more advanced: add a safe edge, while maintaining a <strong>tree structure</strong> on a subset of nodes.</p>
+<p><em>Prim’s</em> algorithm.</p></li>
+<li><p>more advanced: or, add a safe edge, while maintaining a <strong>forest structure</strong><a href="#ch10-20-fn1" class="footnote-ref" id="ch10-20-fnref1" role="doc-noteref"><sup>1</sup></a> on all of the nodes.</p>
+<p><em>Kruskal’s</em> algorithm.</p></li>
+</ol>
+<section id="ch10-20-footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="ch10-20-fn1"><p>As a reminder, a forest is a graph where all components are trees.<a href="#ch10-20-fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></section>
+<section class="frame has-fig" id="s23"><h3 class="frame-title">Boruvka’s algorithm</h3><div class="frame-tools"><span class="slide-badge">Slide 23</span></div><div class="frame-body"><ol>
+<li><p>Set <span class="math inline">\(T=\emptyset\)</span>.</p></li>
+<li><p><strong>Add all safe arcs</strong> (i.e., all arcs that do not create a cycle with the arcs in <span class="math inline">\(T\)</span> with minimum cost).</p></li>
+<li><p>If the number of arcs in <span class="math inline">\(T\)</span> is less than <span class="math inline">\(n-1\)</span>, go back to 2. Otherwise, stop with a minimum spanning tree.</p></li>
+</ol>
+<p>Let’s use Boruvka’s algorithm here:</p>
+
+<p>Only one iteration!</p>
+<figure class="slide"><img loading="lazy" src="slides/ch10/s023.webp" alt="Slide 23"><figcaption>Slide 23</figcaption></figure></div></section>
+<section class="frame has-fig" id="s24"><h3 class="frame-title">Prim’s algorithm</h3><div class="frame-tools"><span class="slide-badge">Slide 24</span></div><div class="frame-body"><ol>
+<li><p>Set <span class="math inline">\(T=\emptyset\)</span>. Select some node (any one will do!) <span class="math inline">\(k\)</span>. Set <span class="math inline">\(S=\left\{k\right\}\)</span> and <span class="math inline">\(\overline{S}=N\setminus S\)</span>.</p></li>
+<li><p><strong>Among all arcs in the cutset</strong> <span class="math inline">\(\boldsymbol{\left(S,\overline{S}\right)}\)</span> (i.e., all arcs that do not create a cycle with the arcs in <span class="math inline">\(T\)</span>), select some <span class="math inline">\(\left(i,j\right)\)</span> with the <strong>smallest cost</strong>.</p></li>
+<li><p>Add <span class="math inline">\(\left(i,j\right)\)</span> in <span class="math inline">\(T\)</span> and add <span class="math inline">\(j\)</span> in <span class="math inline">\(S\)</span>. Update <span class="math inline">\(\overline{S}\)</span> to be the complement of the current set <span class="math inline">\(S\)</span>.</p></li>
+<li><p>If the number of arcs in <span class="math inline">\(T\)</span> is less than <span class="math inline">\(n-1\)</span>, go back to 2. Otherwise, stop with a minimum spanning tree.</p></li>
+</ol>
+<p>Starting from node <span class="math inline">\(1\)</span> in <span class="math inline">\(S\)</span>, let’s use Prim’s algorithm here:</p>
+
+<figure class="slide"><img loading="lazy" src="slides/ch10/s024.webp" alt="Slide 24"><figcaption>Slide 24</figcaption></figure></div></section>
+<section class="frame has-fig" id="s25"><h3 class="frame-title">Kruskal’s algorithm</h3><div class="frame-tools"><span class="slide-badge">Slide 25</span></div><div class="frame-body"><ol>
+<li><p>Set <span class="math inline">\(T=\emptyset\)</span>. Order all arcs in increasing cost order.</p></li>
+<li><p>Choose the smallest arc <span class="math inline">\(\left(i,j\right)\)</span> that does not create a cycle with the arcs in <span class="math inline">\(T\)</span> and add it to <span class="math inline">\(T\)</span>.</p></li>
+<li><p>If the number of arcs in <span class="math inline">\(T\)</span> is less than <span class="math inline">\(n-1\)</span>, go back to 2. Otherwise, stop with a minimum spanning tree.</p></li>
+</ol>
+<p>Ordering the arcs we get: <span class="math display">\[\left(2,5\right),\left(4,5\right),\left(1,2\right),\left(2,4\right),\left(3,5\right),\left(1,3\right),\left(3,4\right),\left(2,3\right).\]</span></p>
+
+<figure class="slide"><img loading="lazy" src="slides/ch10/s025.webp" alt="Slide 25"><figcaption>Slide 25</figcaption></figure></div></section>
+<section class="frame has-fig" id="s26"><h3 class="frame-title">Example</h3><div class="frame-tools"><span class="slide-badge">Slide 26</span></div><div class="frame-body"><div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch10/s026.webp" alt="Slide 26"><figcaption>Slide 26</figcaption></figure>
+</div>
+<p>Find the minimum spanning tree using Boruvka’s, Prim’s, and Kruskal’s.</p></div></section>
+<section class="frame has-fig" id="s27"><h3 class="frame-title">Example using Boruvka’s</h3><div class="frame-tools"><span class="slide-badge">Slide 27</span></div><div class="frame-body"><p>Recall: we add all safe edges and iterate!</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch10/s027.webp" alt="Slide 27"><figcaption>Slide 27</figcaption></figure>
+</div></div></section>
+<section class="frame has-fig" id="s28"><h3 class="frame-title">Example using Prim’s</h3><div class="frame-tools"><span class="slide-badge">Slide 28</span></div><div class="frame-body"><p>Assume we begin from node <span class="math inline">\(1\)</span>. We are now spanning all nodes.</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch10/s028.webp" alt="Slide 28"><figcaption>Slide 28</figcaption></figure>
+</div>
+<p>This is the minimum spanning tree, as we have added <span class="math inline">\(7\)</span> arcs.</p></div></section>
+<section class="frame has-fig" id="s29"><h3 class="frame-title">Example using Kruskal’s</h3><div class="frame-tools"><span class="slide-badge">Slide 29</span></div><div class="frame-body"><div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch10/s029.webp" alt="Slide 29"><figcaption>Slide 29</figcaption></figure>
+</div>
+<p>First, sort the arcs in increasing cost order: <span class="math display">\[\begin{align*}
+        
+        &amp;\left(2,6\right),\textcolor{blue}{\left(2,6\right)}, 
+        \left(4,7\right),\textcolor{blue}{\left(4,7\right)}, 
+        \left(6,8\right),\textcolor{blue}{\left(6,8\right)}, 
+        \left(7,8\right),\textcolor{blue}{\left(7,8\right)},  
+        \left(1,2\right),\textcolor{blue}{\left(1,2\right)},  
+        \left(1,4\right),\textcolor{blue}{\left(1,4\right)},\textcolor{red}{\left(1,4\right)}, 
+        \left(2,5\right),\textcolor{blue}{\left(2,5\right)},  \\ &amp;
+        \left(3,5\right),\textcolor{blue}{\left(3,5\right)},  
+        \left(2,3\right),  
+        \left(5,7\right), 
+        \left(5,8\right),
+        \left(3,4\right), 
+        \left(4,5\right),
+        \left(5,6\right).
+    
+\end{align*}\]</span></p>
+<p>At this point, we have 7 arcs in the tree (and we can terminate the algorithm).</p></div></section>
+<section class="frame has-fig" id="s30"><h3 class="frame-title">Shortest paths trees vs. minimum spanning trees</h3><div class="frame-tools"><span class="slide-badge">Slide 30</span></div><div class="frame-body"><p>Recall that a shortest path tree of some node <span class="math inline">\(i\)</span> contains all the shortest paths from <span class="math inline">\(i\)</span> to any other node <span class="math inline">\(j\)</span>.</p>
+<div class="colgroup">
+<div class="colitem">
+<p>The full network:</p>
+
+</div>
+<div class="colitem">
+<p>The shortest paths tree:</p>
+
+</div>
+</div>
+<p>Is a shortest path tree a minimum spanning tree?</p>
+<p>The answer is no, as can be seen in this counter example, where the minimum spanning tree was found to be:</p>
+<div class="center">
+
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch10/s030.webp" alt="Slide 30"><figcaption>Slide 30</figcaption></figure></div></section>
+<section class="frame" id="s31"><h3 class="frame-title">Minimum spanning tree questions</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s031.webp" data-n="31" aria-expanded="false" title="Show the original slide">Slide 31</button></div><div class="frame-body"><ol>
+<li><p>Is the smallest cost arc always in the tree?</p>
+<p><strong>Yes!</strong> First of all, this is the first step of Kruskal’s algorithm – to order the arcs in increasing cost and pick the smallest one. Note also how the smallest cost edge is definitely safe, so it would be added during the first iteration in Boruvka’s, too!</p></li>
+<li><p>Is the biggest cost arc always out of the tree?</p>
+<p><strong>No!</strong> Consider a node that is only connected to the rest of the network by one arc, but its cost is very big.</p></li>
+<li><p>Is the smallest cost arc incident to any node <span class="math inline">\(i\)</span> always in the tree?</p>
+<p><strong>Yes!</strong> This is the first step of Prim’s algorithm – select any node and get the smallest cost arc incident to it; it is also definitely a safe edge, so it will be immediately be added in Boruvka’s.</p></li>
+</ol></div></section>
+<section class="frame" id="s32"><h3 class="frame-title">Spanning trees: a network design problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s032.webp" data-n="32" aria-expanded="false" title="Show the original slide">Slide 32</button></div><div class="frame-body"><p>Let’s look at an example on Jupyter together.</p>
+<div class="center">
+<p><img loading="lazy" src="img/ch10/Figures_illinois.webp" style="width:75%" alt="" /></p>
+</div></div></section>
+<h2 class="part-heading" id="steiner-trees-and-extensions">Steiner trees and extensions</h2>
+<section class="frame has-fig" id="s34"><h3 class="frame-title">The Steiner tree problem</h3><div class="frame-tools"><span class="slide-badge">Slide 34</span></div><div class="frame-body"><p>What if.. I did not have to span all nodes?</p>
+<div class="definition">
+<p><strong>Definition</strong> (<span class="smallcaps">Minimum Cost Steiner Tree Problem</span>).  <em>Given a network <span class="math inline">\(G(N,A)\)</span> and a set of nodes <span class="math inline">\(S\)</span>, find a minimum cost tree that spans all of the nodes in <span class="math inline">\(S\)</span>.</em></p>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<p>A network. The nodes in <span class="math inline">\(S\)</span> are given in squares.</p>
+<div class="center">
+
+</div>
+</div>
+<div class="colitem">
+<p>The minimum cost spanning tree.</p>
+<div class="center">
+
+</div>
+</div>
+<div class="colitem">
+<p>The minimum cost Steiner tree.</p>
+<div class="center">
+
+</div>
+</div>
+</div>
+<p>However, by giving this extension, we no longer can solve the problem exactly in polynomial time.</p>
+<p>Instead, the <span class="smallcaps">Steiner Tree</span> problem is known to be <span class="math inline">\(\mathcal{NP}\)</span>-hard to solve.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch10/s034.webp" alt="Slide 34"><figcaption>Slide 34</figcaption></figure></div></section>
+<section class="frame" id="s35"><h3 class="frame-title">Humanitarian logistics</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s035.webp" data-n="35" aria-expanded="false" title="Show the original slide">Slide 35</button></div><div class="frame-body"><p>Earlier, we motivated the Steiner tree problem in our humanitarian logistics example:</p>
+<div class="ex">
+<p><strong>Example</strong> (Last mile assistance).  <em>After a disaster, humanitarian aid organizations establish supply chains connecting a central depot to all <strong>affected</strong> communities. When we only need to reach these communities, and the rest of the communities can still be visited but only as a pathway to the affected ones, then the resulting problem is a Steiner tree problem.</em></p>
+</div>
+<div class="definition">
+<p><strong>Definition</strong> (Steiner node).  <em>A node that is visited in the Steiner tree, but does not belong to <span class="math inline">\(S\)</span>, is called a <strong>Steiner node</strong> or <strong>Steiner point</strong>.</em></p>
+</div>
+<div class="definition">
+<p><strong>Definition</strong> (Terminal node).  <em>A node that belongs to <span class="math inline">\(S\)</span> is called a <strong>terminal node</strong> and needs to be spanned/connected.</em></p>
+</div></div></section>
+<section class="frame has-fig" id="s36"><h3 class="frame-title">Steiner tree for health worker network design</h3><div class="frame-tools"><span class="slide-badge">Slide 36</span></div><div class="frame-body"><div class="colgroup">
+<p><strong>Problem Setting</strong></p>
+<ul>
+<li><p>A health ministry must connect a <strong>required subset</strong> of nodes: a central hospital and remote clinics.</p></li>
+<li><p>Again, our goal is to do so in minimum total cost.</p></li>
+</ul>
+<p>Note that routing through <strong>optional</strong> intermediate villages (as we just defined them, Steiner nodes) can reduce total cost, even if those villages are not destinations.</p>
+<p><strong>Why not MST?</strong></p>
+<ul>
+<li><p>MST connects <em>all</em> nodes (can be wasteful, unnecessary).</p></li>
+</ul>
+<p><strong>Real application:</strong> Nigerian Community Health Workers (CHW) routing. In their practice, the government would invest fixing/improving specific roads so that health workers reach priority communities at minimum cost.</p>
+<p><strong>Illustration</strong></p>
+<div class="center">
+
+</div>
+<p><span> <span class="tc tc-blue">H</span> = Hospital <span class="tc tc-blue">C1–C3</span> = Clinics <span class="tc tc-gray">S</span> = Optional village</span></p>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch10/s036.webp" alt="Slide 36"><figcaption>Slide 36</figcaption></figure></div></section>
+<section class="frame" id="s37"><h3 class="frame-title">Heuristic algorithm</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s037.webp" data-n="37" aria-expanded="false" title="Show the original slide">Slide 37</button></div><div class="frame-body"><p>To heuristically solve the Steiner tree problem for a graph <span class="math inline">\(G(N,A)\)</span> and nodes <span class="math inline">\(S\)</span>, we can use the following algorithm due to Kou et al. (1981). <a href="#ch10-35-fn1" class="footnote-ref" id="ch10-35-fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<ol>
+<li><p>Generate a complete graph <span class="math inline">\(G_1 (N_1, A_1)\)</span> from <span class="math inline">\(G\)</span> where <span class="math inline">\(N_1=S\)</span> and <span class="math inline">\(A_1\)</span> are arcs connecting every pair of nodes in <span class="math inline">\(S\)</span>. The cost of every arc is equal to the shortest path distance between any two nodes in <span class="math inline">\(S\)</span> in <span class="math inline">\(G\)</span>.</p></li>
+<li><p>Find a minimum spanning tree <span class="math inline">\(T\)</span> of <span class="math inline">\(G_1\)</span>.</p></li>
+<li><p>Replace every tree arc <span class="math inline">\(\left(i,j\right)\)</span> in <span class="math inline">\(T\)</span> with the actual shortest path between <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> in <span class="math inline">\(G\)</span>. Call this new graph <span class="math inline">\(G_T\)</span>.</p></li>
+<li><p>Find a minimum spanning tree <span class="math inline">\(T_1\)</span> of <span class="math inline">\(G_T\)</span>.</p></li>
+<li><p>Construct a Steiner tree <span class="math inline">\(T_S\)</span> by dropping unnecessary arcs from <span class="math inline">\(T_1\)</span>.</p></li>
+</ol>
+<section id="ch10-35-footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="ch10-35-fn1"><p>L. Kou, G. Markowsky, and L. Berman, A fast algorithm for Steiner trees, Acta Inform., 15 (1981), 141–145.<a href="#ch10-35-fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></section>
+<section class="frame has-fig" id="s38"><h3 class="frame-title">Using the heuristic</h3><div class="frame-tools"><span class="slide-badge">Slide 38</span></div><div class="frame-body"><p>Consider the following graph and assume <span class="math inline">\(S=\left\{1,2,3,6,7\right\}\)</span>.</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch10/s038.webp" alt="Slide 38"><figcaption>Slide 38</figcaption></figure>
+</div></div></section>
+<section class="frame has-fig" id="s39"><h3 class="frame-title">Using Kou’s heuristic</h3><div class="frame-tools"><span class="slide-badge">Slide 39</span></div><div class="frame-body"><p><strong>Step 1</strong>: The shortest paths between the five nodes in <span class="math inline">\(S\)</span> are:</p>
+<ol>
+<li><p><span class="math inline">\(1\)</span>–<span class="math inline">\(2\)</span>: <span class="math inline">\(1\rightarrow 3\rightarrow 2\)</span> with a total cost of 3.</p></li>
+<li><p><span class="math inline">\(1\)</span>–<span class="math inline">\(3\)</span>: <span class="math inline">\(1\rightarrow 3\)</span> with a total cost of 1.</p></li>
+<li><p><span class="math inline">\(1\)</span>–<span class="math inline">\(6\)</span>: <span class="math inline">\(1\rightarrow 3 \rightarrow 5 \rightarrow 6\)</span> with a total cost of 5.</p></li>
+<li><p><span class="math inline">\(1\)</span>–<span class="math inline">\(7\)</span>: <span class="math inline">\(1\rightarrow 3 \rightarrow 4\rightarrow 7\)</span> with a total cost of 5.</p></li>
+<li><p><span class="math inline">\(2\)</span>–<span class="math inline">\(3\)</span>: <span class="math inline">\(2\rightarrow 3\)</span> with a total cost of 2.</p></li>
+<li><p><span class="math inline">\(2\)</span>–<span class="math inline">\(6\)</span>: <span class="math inline">\(2\rightarrow 5 \rightarrow 6\)</span> with a total cost of 4.</p></li>
+<li><p><span class="math inline">\(2\)</span>–<span class="math inline">\(7\)</span>: <span class="math inline">\(2\rightarrow 5 \rightarrow 7\)</span> with a total cost of 4.</p></li>
+<li><p><span class="math inline">\(3\)</span>–<span class="math inline">\(6\)</span>: <span class="math inline">\(3\rightarrow 5\rightarrow 6\)</span> with a total cost of 4.</p></li>
+<li><p><span class="math inline">\(3\)</span>–<span class="math inline">\(7\)</span>: <span class="math inline">\(3\rightarrow 4\rightarrow 7\)</span> with a total cost of 4.</p></li>
+<li><p><span class="math inline">\(6\)</span>–<span class="math inline">\(7\)</span>: <span class="math inline">\(6\rightarrow 8 \rightarrow 7\)</span> with a total cost of 3.</p></li>
+</ol>
+<div class="colgroup">
+<div class="colitem">
+<p>The new graph <span class="math inline">\(G_1\)</span> is:</p>
+<div class="center">
+
+</div>
+</div>
+<div class="colitem">
+<p><strong>Step 2</strong>: <em>A</em> minimum spanning tree of <span class="math inline">\(G_1\)</span> is:</p>
+<div class="center">
+
+</div>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch10/s039.webp" alt="Slide 39"><figcaption>Slide 39</figcaption></figure></div></section>
+<section class="frame cont has-fig" id="s40"><div class="frame-tools"><span class="slide-badge">Slide 40</span></div><div class="frame-body"><p><strong>Step 3:</strong> From the minimum spanning tree of <span class="math inline">\(G_1\)</span>, replace the arcs with the actual shortest paths in <span class="math inline">\(G\)</span>:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch10/s040.webp" alt="Slide 40"><figcaption>Slide 40</figcaption></figure>
+</div>
+<p><strong>Step 4:</strong> Find the minimum spanning tree of the new graph and (if need be) drop any arcs/nodes so that all leafs are Steiner nodes:</p>
+<div class="center">
+
+</div></div></section>
+<section class="frame has-fig" id="s41"><h3 class="frame-title">Exact vs. Kou’s</h3><div class="frame-tools"><span class="slide-badge">Slide 41</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p>From Kou’s algorithm (cost of 10):</p>
+<div class="center">
+
+</div>
+</div>
+<div class="colitem">
+<p> vs. </p>
+</div>
+<div class="colitem">
+<p>Optimal solution (cost of 9):</p>
+<div class="center">
+
+</div>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch10/s041.webp" alt="Slide 41"><figcaption>Slide 41</figcaption></figure></div></section>
+<section class="frame" id="s42"><h3 class="frame-title">Kou’s algorithm: an implementation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s042.webp" data-n="42" aria-expanded="false" title="Show the original slide">Slide 42</button></div><div class="frame-body"><div class="center">
+<p>Let’s turn to our Jupyter notebook titled <strong>Kou’s algorithm</strong>.</p>
+</div></div></section>
+<section class="frame" id="s43"><h3 class="frame-title">An indicative formulation for the Steiner tree problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s043.webp" data-n="43" aria-expanded="false" title="Show the original slide">Slide 43</button></div><div class="frame-body"><p>Assume that we have an undirected graph <span class="math inline">\(G=(V,E)\)</span> with edge costs <span class="math inline">\(c_e \ge 0\)</span> and a set of terminals <span class="math inline">\(T \subseteq V\)</span>.</p>
+<p><strong>Decision variables.</strong></p>
+<ul>
+<li><p><span class="math inline">\(x_{ij} \in \{0,1\}\)</span> for each <span class="math inline">\((i,j) \in E\)</span> indicating whether edge <span class="math inline">\(e=(i,j)\)</span> is selected.</p></li>
+<li><p>Optional node variables <span class="math inline">\(y_i \in \{0,1\}\)</span>, with <span class="math inline">\(y_i=1\)</span> if node <span class="math inline">\(i\)</span> is in the solution.</p>
+<ul>
+<li><p>More useful in Steiner tree problem extensions.</p></li>
+</ul></li>
+</ul>
+<p>First, choose a root terminal <span class="math inline">\(r \in T\)</span>.</p>
+<p><span class="math display">\[\begin{align*}
+\min   &amp; \sum_{(i,j) \in E} c_{ij}\, x_{ij}\\
+\text{s.t.} 
+&amp; \sum_{\left(i,j\right)\in \delta(S)} x_{ij}\;\ge\; 1
+&amp;&amp; \forall S \subset V:\ r \in S,\ (T \setminus S)\neq \emptyset\\
+&amp; x_{ij} \in \{0,1\} &amp;&amp; \forall \left(i,j\right) \in E.
+\end{align*}\]</span></p>
+<p>Here, <span class="math inline">\(\delta(S)\)</span> is the cut-set (edges with exactly one endpoint in <span class="math inline">\(S\)</span>).</p>
+<p>Every cut separating the root from at least one other terminal must be crossed by at least one selected edge, enforcing connectivity of all terminals.</p></div></section>
+<section class="frame" id="s44"><h3 class="frame-title">Extension to groups</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s044.webp" data-n="44" aria-expanded="false" title="Show the original slide">Slide 44</button></div><div class="frame-body"><p>What if.. we do not need to span every terminal node.</p>
+<p>Again, assume that we have a network <span class="math inline">\(G=(V,E)\)</span> with costs <span class="math inline">\(c_{ij} \ge 0\)</span> as well as a collection of groups <span class="math inline">\(\mathcal{B}\)</span>: <span class="math display">\[\mathcal{B}=\{B_1,B_2,\dots,B_K\},   B_i \subseteq V.\]</span></p>
+<p>Our goal is the same: find a minimum-cost tree. However, now we want that tree to <strong>span at least one node from each group</strong>: <span class="math display">\[\forall \ell \in \{1,\dots,K\}\ \exists i \in B_\ell \text{ that is connected in the chosen tree.}\]</span></p>
+<p>Note how the original Steiner tree problem is a special case of group variant, where each group is a singleton node, i.e., <span class="math inline">\(B_i=\{i\}, \forall i\in T\)</span>.</p></div></section>
+<section class="frame" id="s45"><h3 class="frame-title">The group Steiner tree problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s045.webp" data-n="45" aria-expanded="false" title="Show the original slide">Slide 45</button></div><div class="frame-body"><p><span id="ch10-43-eq:GST-subtour-IP" data-label="eq:GST-subtour-IP"></span> <span class="math display">\[\begin{align*}
+\min  &amp; \sum_{(i,j)\in E} c_{ij}\,x_{ij}
+            &amp;&amp; \\
+\text{s.t.} 
+&amp; \sum_{i\in B_k} y_i \ge 1, 
+    &amp;&amp; \forall k=1,\dots,K
+             \label{gst:group_node_selection}\\
+&amp; \sum_{(i,j)\in E} x_{ij} \le \sum_{i\in V} y_i - 1
+            &amp;&amp; \label{gst:global_acyclicity}\\
+&amp; \sum_{(i,j)\in E(P)} x_{ij}
+  \le \sum_{i\in P} y_i - y_{i&#39;},
+     &amp;&amp; \forall P\subset V,\;\forall i&#39;\in P
+           \label{gst:subtour_stein}\\
+&amp; x_{ij} \le y_i,\; x_{ij} \le y_j,
+    &amp;&amp; \forall (i,j)\in E
+            &amp;&amp; \label{gst:edge_node_couple}\\
+&amp; x_{ij},\,y_i \in \{0,1\},
+    &amp;&amp; \forall (i,j)\in E,\; \forall i\in V.
+\end{align*}\]</span></p></div></section>
+<section class="frame" id="s46"><h3 class="frame-title">The generalized group Steiner tree proble</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s046.webp" data-n="46" aria-expanded="false" title="Show the original slide">Slide 46</button></div><div class="frame-body"><ul>
+<li><p>The most recent extension!</p></li>
+<li><p>What if.. our groups also have to satisfy logical constraints?</p>
+<ul>
+<li><p>OR, AND, XOR, XNOR, IF/THEN...</p></li>
+</ul></li>
+</ul>
+<div class="definition">
+<p><strong>Definition</strong> (The Generalized Group Steiner tree problem). </p>
+<ul>
+<li><p><em>Same as GST (span at least one node from each group),</em></p></li>
+<li><p><em><strong>plus</strong> additional <em>side constraints</em> on the group-selection decisions (e.g., logical relationships such as AND/OR/XOR/IF-THEN between groups).</em></p></li>
+</ul>
+</div>
+<p><strong>Example for the group variant</strong></p>
+<ul>
+<li><p><span class="math inline">\(V=\{r,a,b,c,d\}\)</span>, costs: <span class="math inline">\(c_{ra}=1\)</span>, <span class="math inline">\(c_{rb}=1\)</span>, <span class="math inline">\(c_{ac}=1\)</span>, <span class="math inline">\(c_{bd}=1\)</span>.</p></li>
+<li><p>Groups: <span class="math inline">\(G_1=\{c,d\}\)</span> and <span class="math inline">\(G_2=\{a,b\}\)</span>.</p></li>
+<li><p>A feasible low-cost solution is the tree <span class="math inline">\(r\!-\!a\!-\!c\)</span> (hits <span class="math inline">\(G_2\)</span> via <span class="math inline">\(a\)</span> and <span class="math inline">\(G_1\)</span> via <span class="math inline">\(c\)</span>), cost <span class="math inline">\(2\)</span>.</p></li>
+</ul>
+<p><strong>Example for the generalized variant</strong></p>
+<ul>
+<li><p>Same graph and groups, but add the side constraint: <em>IF select <span class="math inline">\(c\)</span> from <span class="math inline">\(G_1\)</span>, THEN select <span class="math inline">\(a\)</span> from <span class="math inline">\(G_2\)</span></em> (an implication between group choices).</p></li>
+<li><p>Then <span class="math inline">\(r\!-\!a\!-\!c\)</span> remains feasible, while a hypothetical solution choosing <span class="math inline">\(c\)</span> and <span class="math inline">\(b\)</span> (if it were cheaper in another graph) would be disallowed.</p></li>
+</ul></div></section>
+<section class="frame" id="s47"><h3 class="frame-title">Visually</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch10/s047.webp" data-n="47" aria-expanded="false" title="Show the original slide">Slide 47</button></div><div class="frame-body"><p><img loading="lazy" src="img/ch10/Figures_ggst.webp" style="width:100%" alt="" /></p></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch09.html"><span>Previous · Chapter 9</span>Matching problems in social good</a><a class="next" href="ch11.html"><span>Next · Chapter 11</span>Network flows in disaster management</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl2"><a href="#trees-in-networks">Trees in networks</a></li><li class="lvl3"><a href="#s3">Road closures/infrastructure update</a></li><li class="lvl3"><a href="#s4">Rural electrification</a></li><li class="lvl3"><a href="#s5">Epidemic response</a></li><li class="lvl3"><a href="#s6">Humanitarian logistics</a></li><li class="lvl3"><a href="#s7">Basic definitions and assumptions</a></li><li class="lvl3"><a href="#s8">Problem definition</a></li><li class="lvl3"><a href="#s9">Mathematical formulation</a></li><li class="lvl3"><a href="#s10">Subtour elimination formulation</a></li><li class="lvl3"><a href="#s11">Cutsets</a></li><li class="lvl3"><a href="#s12">Cutset formulation</a></li><li class="lvl3"><a href="#s13">Flow formulation</a></li><li class="lvl3"><a href="#s14">Martin’s formulation</a></li><li class="lvl3"><a href="#s16">Optimality conditions</a></li><li class="lvl3"><a href="#s17">Observations</a></li><li class="lvl3"><a href="#s18">Observations (cont’d)</a></li><li class="lvl3"><a href="#s19">Optimality conditions</a></li><li class="lvl3"><a href="#s20">Introduction</a></li><li class="lvl3"><a href="#s21">A unified algorithm for solving spanning tree problems</a></li><li class="lvl3"><a href="#s22">Greedy algorithms for the minimum spanning tree problem</a></li><li class="lvl3"><a href="#s23">Boruvka’s algorithm</a></li><li class="lvl3"><a href="#s24">Prim’s algorithm</a></li><li class="lvl3"><a href="#s25">Kruskal’s algorithm</a></li><li class="lvl3"><a href="#s26">Example</a></li><li class="lvl3"><a href="#s27">Example using Boruvka’s</a></li><li class="lvl3"><a href="#s28">Example using Prim’s</a></li><li class="lvl3"><a href="#s29">Example using Kruskal’s</a></li><li class="lvl3"><a href="#s30">Shortest paths trees vs. minimum spanning trees</a></li><li class="lvl3"><a href="#s31">Minimum spanning tree questions</a></li><li class="lvl3"><a href="#s32">Spanning trees: a network design problem</a></li><li class="lvl2"><a href="#steiner-trees-and-extensions">Steiner trees and extensions</a></li><li class="lvl3"><a href="#s34">The Steiner tree problem</a></li><li class="lvl3"><a href="#s35">Humanitarian logistics</a></li><li class="lvl3"><a href="#s36">Steiner tree for health worker network design</a></li><li class="lvl3"><a href="#s37">Heuristic algorithm</a></li><li class="lvl3"><a href="#s38">Using the heuristic</a></li><li class="lvl3"><a href="#s39">Using Kou’s heuristic</a></li><li class="lvl3"><a href="#s41">Exact vs. Kou’s</a></li><li class="lvl3"><a href="#s42">Kou’s algorithm: an implementation</a></li><li class="lvl3"><a href="#s43">An indicative formulation for the Steiner tree problem</a></li><li class="lvl3"><a href="#s44">Extension to groups</a></li><li class="lvl3"><a href="#s45">The group Steiner tree problem</a></li><li class="lvl3"><a href="#s46">The generalized group Steiner tree proble</a></li><li class="lvl3"><a href="#s47">Visually</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

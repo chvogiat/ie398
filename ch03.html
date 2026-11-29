@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integer programming and facility location problems · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html" aria-current="page"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 3 · Lecture 3 · January 27, 2026</div>
+  <h1>Integer programming and facility location problems</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch03.pdf" download>Download slides (PDF)</a></div>
+</header>
+<section class="frame has-fig" id="s2"><h3 class="frame-title">Traffic assignment: review</h3><div class="frame-tools"><span class="slide-badge">Slide 2</span></div><div class="frame-body"><p>Last time, we discussed two setups comparing a system perspective vs. a selfish strategy:</p>
+<ol>
+<li><p>In the original problem, a central authority dictated all paths.</p></li>
+<li><p>In the extension, no central authority exists and everyone chooses the best path for themselves.</p></li>
+</ol>
+<div class="colgroup">
+<div class="colitem">
+<p>Scenario 1: average time<span class="math inline">\(=3.5\)</span>.</p>
+<div class="center">
+<p>= [draw, fill=blue!20, circle, node distance=1cm, thick] = [coordinate]</p>
+
+</div>
+</div>
+<div class="colitem">
+<p>Scenario 2: average time<span class="math inline">\(=3.75\)</span>.</p>
+<div class="center">
+<p>= [draw, fill=blue!20, circle, node distance=1cm, thick] = [coordinate]</p>
+
+</div>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch03/s002.webp" alt="Slide 2"><figcaption>Slide 2</figcaption></figure></div></section>
+<section class="frame" id="s3"><h3 class="frame-title">Example 1: scenario III</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch03/s003.webp" data-n="3" aria-expanded="false" title="Show the original slide">Slide 3</button></div><div class="frame-body"><p>Now, assume that the newly elected government has observed the traffic jams from A to D and is trying to solve the problem. Someone just recommended they close down the highway connecting B and C!</p>
+<p><span><strong>What do you think of their idea?</strong></span></p>
+<ul>
+<li><p>Closing down highway B-C is easy. We just need to remove <span class="math inline">\(x_3\)</span> and <span class="math inline">\(t_3\)</span> from our model.</p></li>
+<li><p>We may also think about removing <span class="math inline">\(x_3\)</span> from consideration by setting it equal to 0. This does <strong>not</strong> work, though! Why?</p>
+<ul>
+<li><p><span>Recall that we have <span class="math inline">\(t_1x_1\leq t_3x_1\)</span> and <span class="math inline">\(t_2x_2\leq t_3x_2\)</span>. If <span class="math inline">\(x_3=0\)</span>, then <span class="math inline">\(t_3\)</span> is faster – and <span class="math inline">\(x_1, x_2\)</span> can never be positive.</span></p></li>
+</ul></li>
+</ul>
+<p>Let us put this problem in <code>Gurobi</code>..</p>
+<p><span><strong>What do we observe now?</strong></span></p></div></section>
+<section class="frame" id="s4"><h3 class="frame-title">Braess’ paradox</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch03/s004.webp" data-n="4" aria-expanded="false" title="Show the original slide">Slide 4</button></div><div class="frame-body"><ul>
+<li><p>Closing down a street did improve traffic.</p></li>
+<li><p>In Seoul, traffic was improved all around the city after a motorway was removed due to the Cheonggyecheon restoration project.</p></li>
+<li><p>In Stuttgart, 1969 saw vast improvements in the network, but the traffic was just as bad until part of a new road was closed for traffic.</p></li>
+<li><p>In 1990, temporarily closing 42nd Street in NYC (ironically, for Earth Day!) reduced the total congestion in Midtown.</p></li>
+</ul>
+<p><img loading="lazy" src="img/ch03/Figures_NYT.webp" style="width:60%" alt="" /></p></div></section>
+<section class="frame" id="s5"><h3 class="frame-title">Braess’ paradox: Seattle’s highway 99 closure</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch03/s005.webp" data-n="5" aria-expanded="false" title="Show the original slide">Slide 5</button></div><div class="frame-body"><p>We “showed” Braess’ paradox with a small, made-up example. We then saw some examples of the paradox appearing in cities like NYC, Seoul, etc.</p>
+<p>However, we have an even more recent case: the following article comes from Seattle in early 2019:</p>
+<div class="center">
+<p><img loading="lazy" src="img/ch03/Figures_whathappened.webp" style="width:80%" alt="" /></p>
+</div></div></section>
+<section class="frame" id="s6"><h3 class="frame-title">The price of anarchy</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch03/s006.webp" data-n="6" aria-expanded="false" title="Show the original slide">Slide 6</button></div><div class="frame-body"><p>The <strong>price of anarchy</strong> is immediately demonstrated by Braess’ paradox.</p>
+<div class="definition">
+<p><strong>Definition</strong> <em>The price of anarchy is a concept is a measure of efficiency and how it degrades due to selfish behaviors.</em></p>
+</div>
+<p>Let <span class="math inline">\(f^*_{eq}\)</span> be the user equilibrium solution (selfish behavior) and let <span class="math inline">\(f^*_{so}\)</span> be the system optimum solution, then: <span class="math display">\[\text{PoA}=\frac{f^*_{eq}}{f^*_{so}}.\]</span></p>
+<p>We immediately separate two cases:</p>
+<ol>
+<li><p><span class="math inline">\(\text{PoA}=1.\)</span></p></li>
+<li><p><span class="math inline">\(\text{PoA}&gt;1.\)</span></p></li>
+</ol></div></section>
+<section class="frame" id="s7"><h3 class="frame-title">Braess’ paradox and PoA</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch03/s007.webp" data-n="7" aria-expanded="false" title="Show the original slide">Slide 7</button></div><div class="frame-body"><ul>
+<li><p>In our small example, we have: <span class="math display">\[\text{PoA}=\frac{3.75}{3.5}=1.07&gt;1.\]</span></p></li>
+<li><p>Hence, this “extra capacity” in the zig-zag path is not efficient and leads to worse system behavior.</p></li>
+<li><p>Let’s brainstorm: how could we <em>fix this</em>?</p></li>
+</ul>
+<p>We see that infrastructure expansion/building without incentives/control can lower social welfare!</p>
+<div class="center">
+<p>Take-away message: more choices can increase anarchy!</p>
+</div></div></section>
+<h2 class="part-heading" id="modeling-with-integers">Modeling with integers</h2>
+<section class="frame" id="s9"><h3 class="frame-title">Why integer programming?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch03/s009.webp" data-n="9" aria-expanded="false" title="Show the original slide">Slide 9</button></div><div class="frame-body"><p>Sometimes, dropping the integrality constraint can leave our problem unaltered! <span class="tc tc-red">However</span>, this is not usually the case.</p>
+<p>In many instances, we cannot use continuous variables:</p>
+<ul>
+<li><p>how many people to hire?</p></li>
+<li><p>how many products to order?</p></li>
+<li><p>should I assign person <span class="math inline">\(i\)</span> to job <span class="math inline">\(j\)</span>?</p></li>
+<li><p>which route should I follow?</p></li>
+</ul>
+<p>When a problem has only <span class="math inline">\(x\geq 0\)</span> variables: <em>LP</em> (linear)</p>
+<p>When a problem has only <span class="math inline">\(x\in\mathbb{Z}\)</span> variables: <em>IP</em> (integer)</p>
+<p>When a problem has only <span class="math inline">\(x\in\left\{0,1\right\}\)</span> variables: <em>BP</em> (binary)</p>
+<p>When a problem has a mix of variables: <em>MIP</em> (mixed integer)</p></div></section>
+<section class="frame" id="s10"><h3 class="frame-title">From linear to integer programing</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch03/s010.webp" data-n="10" aria-expanded="false" title="Show the original slide">Slide 10</button></div><div class="frame-body"><p>In LP, we have:</p>
+<ol>
+<li><p>linear constraints;</p></li>
+<li><p>linear objective function;</p></li>
+<li><p>convex feasible area;</p></li>
+<li><p>the optimal solution was at an extreme point.</p></li>
+</ol>
+<p>In IP, we have:</p>
+<ol>
+<li><p>linear constraints;</p></li>
+<li><p>linear objective function;</p></li>
+<li><p>non-convex feasible area;</p></li>
+<li><p>the optimal solution is not necessarily at an extreme point.</p>
+<p><span> only if we are “lucky”</span></p></li>
+</ol></div></section>
+<section class="frame has-fig" id="s11"><h3 class="frame-title">IP vs. LP</h3><div class="frame-tools"><span class="slide-badge">Slide 11</span></div><div class="frame-body"><figure>
+<figure class="slide"><img loading="lazy" src="slides/ch03/s011.webp" alt="Slide 11"><figcaption>Slide 11</figcaption></figure>
+</figure>
+<ul>
+<li><p>The LP solution is definitely one of the 4 starred extreme points.</p></li>
+<li><p>The IP solution is one of the integer points in the pink convex hull.</p></li>
+<li><p>Note that we <strong>cannot</strong> solve the original LP and round up/down accordingly to get an integer solution.</p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s12"><h3 class="frame-title">Rounding the solution</h3><div class="frame-tools"><span class="slide-badge">Slide 12</span></div><div class="frame-body"><p>Consider the following mathematical program:</p>
+<p><span class="math display">\[\begin{align*}
+        &amp;\max ~ 3x_1+5x_2 \\
+        &amp;s.t. ~ 2x_1+3x_2 \leq 7 \\
+        &amp;~ x_1, x_2 \in \mathbb{Z}.
+    
+\end{align*}\]</span></p>
+<div class="colgroup">
+<div class="colitem">
+<p>Visually:</p>
+<figure>
+
+</figure>
+</div>
+<div class="colitem">
+<ul>
+<li><p>First, verify that the optimal solution lies at <span class="math inline">\(\left(0,\frac{7}{3}\right)\)</span>, with an objective function value of <span class="math inline">\(\frac{35}{3}\)</span>.</p></li>
+<li><p>Second, round up to <span class="math inline">\(\left(0,3\right)\)</span>, which is infeasible.</p></li>
+<li><p>Next, round down to <span class="math inline">\(\left(0,2\right)\)</span>, which is feasible and has an objective equal to <span class="math inline">\(10\)</span>. Is that the best?</p></li>
+<li><p>No! Selecting <span class="math inline">\(\left(2,1\right)\)</span> is the optimal solution (with objective<span class="math inline">\(=11\)</span>)!</p></li>
+</ul>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch03/s012.webp" alt="Slide 12"><figcaption>Slide 12</figcaption></figure></div></section>
+<h2 class="part-heading" id="facility-location-problems">Facility location problems</h2>
+<section class="frame" id="s14"><h3 class="frame-title">The facility location problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch03/s014.webp" data-n="14" aria-expanded="false" title="Show the original slide">Slide 14</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<ul>
+<li><p>Another very well-known problem in optimization.</p></li>
+<li><p>Numerous ways to formulate it: <span class="math inline">\(p\)</span>-center, <span class="math inline">\(p\)</span>-median, stochastic, capacitated, single-sourced, and many others.</p></li>
+<li><p>Typically involves two types of decisions:</p>
+<ol>
+<li><p>Which facilities should we open?</p></li>
+<li><p>Which facilities will serve each location’s demands?</p></li>
+</ol></li>
+<li><p>What makes a solution “good” is, of course, based on the objective function used.</p>
+<ul>
+<li><p>The downtown of a city is an excellent location for a governmental building.</p></li>
+<li><p>It is probably not the best location for a recycling facility.</p></li>
+</ul></li>
+</ul>
+</div>
+<div class="colitem">
+<p><img loading="lazy" src="img/ch03/Figures_FacilityBook.webp" style="width:90%" alt="" /></p>
+</div>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<p><strong>Example: the location of shelters/protected areas in a disaster-prone region</strong></p>
+<p>The list of shelters in the Tampa-St. Petersburg area of Florida during a hurricane, as reported in 2024.</p>
+</div>
+<div class="colitem">
+<p><img loading="lazy" src="img/ch03/Figures_shelters.webp" style="width:80%" alt="" /></p>
+</div>
+</div></div></section>
+<section class="frame" id="s15"><h3 class="frame-title">Types of facility location problems</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch03/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><p>Let us focus on the deterministic version first.</p>
+<ol>
+<li><p><strong>Median</strong> problems:</p>
+<ul>
+<li><p>A prespecified number of facilities has to be opened (typically <span class="math inline">\(p\)</span> of them) out of <span class="math inline">\(m\)</span> candidate locations.</p></li>
+<li><p>There exist <span class="math inline">\(n\)</span> locations that need to be served, with known demands.</p></li>
+<li><p>We want to minimize the average travel time/cost to reach all locations from the opened facilities.</p></li>
+</ul></li>
+<li><p><strong>Center</strong> problems:</p>
+<ul>
+<li><p>Again, we want to open <span class="math inline">\(p&lt;m\)</span> facilities in order to serve <span class="math inline">\(n\)</span> customers with known demands.</p></li>
+<li><p>We now want to minimize the maximum travel time/cost to reach any from an opened facility.</p></li>
+</ul></li>
+<li><p><strong>Requirement</strong> problems:</p>
+<ul>
+<li><p>Rather than prespecifying the number of facilities, we instead prespecify some <em>service level</em>.</p></li>
+<li><p>The goal is to meet the requirement(s) opening the smallest number of facilities (or the least cost facilities).</p></li>
+</ul></li>
+</ol></div></section>
+<section class="frame" id="s16"><h3 class="frame-title">Costs and distances</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch03/s016.webp" data-n="16" aria-expanded="false" title="Show the original slide">Slide 16</button></div><div class="frame-body"><p>Typically, we can use a <strong>network model</strong> (graph) to represent all distances in a facility location model. For example, we can create a network like the following in Urbana, and then calculate all pertinent “shortest paths” that connect each pair of facility and location:</p>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch03/Figures_urbana_osmnx.webp" style="width:100%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch03/Figures_shortest_route.webp" style="width:55%" alt="" /></p>
+</div>
+</div>
+</div>
+<p>Such a model is particularly useful, since we can assume that we need to traverse specific streets (designated as edges) and reach specific locations (designated as nodes).</p></div></section>
+<section class="frame" id="s17"><h3 class="frame-title">Facility location: costs</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch03/s017.webp" data-n="17" aria-expanded="false" title="Show the original slide">Slide 17</button></div><div class="frame-body"><p>Let us assume that we have already collected all the distances/costs to connect any facility to any location.</p>
+<p>Then, every facility will be associated with two types of costs:</p>
+<ol>
+<li><p><strong>fixed</strong> costs: costs associated with opening, maintaining, and keeping a facility working.</p></li>
+<li><p><strong>variable</strong> costs: costs that depend on the distance of every location to the facility as well as the demand quantity.</p></li>
+</ol>
+<p>We can start our discussion from the problem without fixed costs.</p></div></section>
+<section class="frame" id="s18"><h3 class="frame-title"><span class="math inline">\(\boldsymbol{p}\)</span>-median facility location: data and variables</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch03/s018.webp" data-n="18" aria-expanded="false" title="Show the original slide">Slide 18</button></div><div class="frame-body"><p><span><strong>Data:</strong></span></p>
+<ul>
+<li><p><span class="math inline">\(\textcolor{blue}{I}\)</span>: set of all candidate <span class="tc tc-blue">facilities</span>.</p></li>
+<li><p><span class="math inline">\(\textcolor{red}{J}\)</span>: set of all <span class="tc tc-red">served locations</span>.</p></li>
+<li><p><span class="math inline">\(\textcolor{purple}{c_{ij}}\)</span>: cost to send 1 unit to location <span class="math inline">\(\textcolor{red}{j\in J}\)</span> from facility <span class="math inline">\(\textcolor{blue}{i\in I}\)</span>.</p></li>
+<li><p><span class="math inline">\(\textcolor{blue}{p}\)</span>: # facilities to open.</p></li>
+<li><p><span class="math inline">\(\textcolor{red}{h_j}\)</span>: demand of location <span class="math inline">\(\textcolor{red}{j\in J}\)</span>.</p></li>
+</ul>
+<p><span><strong>Variables:</strong></span></p>
+<ul>
+<li><p><span class="math inline">\(\textcolor{purple}{x_{ij}}\)</span>: # quantity to send to location <span class="math inline">\(\textcolor{red}{j\in J}\)</span> from facility <span class="math inline">\(\textcolor{blue}{i\in I}\)</span>.</p></li>
+<li><p><span class="math inline">\(\textcolor{blue}{y_i} =\left\{\begin{tabular}{ll} 1, &amp; if facility\)</span><span class="tc tc-blue">iI</span><span class="math inline">\(is opened, \\ 0, &amp; otherwise. \end{tabular}\right.\)</span></p></li>
+</ul></div></section>
+<section class="frame" id="s19"><h3 class="frame-title">Facility location: constraints</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch03/s019.webp" data-n="19" aria-expanded="false" title="Show the original slide">Slide 19</button></div><div class="frame-body"><p><span><strong>Constraints:</strong></span></p>
+<ol>
+<li><p>You can open up to <span class="math inline">\(p\)</span> facilities.</p>
+<p><span class="math inline">\(\sum\limits_{i\in I} y_i \leq p.\)</span></p></li>
+<li><p>We need to satisfy all location demands.</p>
+<p><span class="math inline">\(\sum\limits_{i\in I} x_{ij} = h_j, ~~\forall j\in J.\)</span></p></li>
+<li><p>A location can only be satisfied by open facilities.</p>
+<p><span class="math inline">\(x_{ij}\leq M\cdot y_i, ~~\forall i\in I, ~\forall j\in J.\)</span></p>
+<ul>
+<li><p>If we had capacities <span class="math inline">\(u_i\)</span> for each facility <span class="math inline">\(i\)</span> (capacitated facility location), then we could equivalently write that <span class="math inline">\(\sum\limits_{j\in J} x_{ij} \leq u_i y_i,~~\forall i\in I.\)</span></p></li>
+</ul></li>
+</ol>
+<p><span><strong>Objective function:</strong></span></p>
+<ul>
+<li><p>The cost incurred for items from facility <span class="math inline">\(i\)</span> to location <span class="math inline">\(j\)</span> is <span class="math inline">\(c_{ij}\cdot x_{ij}\)</span>.</p></li>
+<li><p>Summing over all possible combinations gives us <span class="math display">\[\sum\limits_{i\in I}\sum\limits_{j\in J} c_{ij} x_{ij}.\]</span></p></li>
+</ul></div></section>
+<section class="frame" id="s20"><h3 class="frame-title">Facility location: the full model</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch03/s020.webp" data-n="20" aria-expanded="false" title="Show the original slide">Slide 20</button></div><div class="frame-body"><p><span class="math display">\[\begin{align}
+             \min ~~ &amp; \sum\limits_{i\in I}\sum\limits_{j\in J} c_{ij} x_{ij} \\
+             s.t. ~~ &amp; \sum\limits_{i\in I} y_i \leq p, \\
+            &amp; \sum\limits_{i\in I} x_{ij} = h_j, &amp;\forall j\in J, \\
+            &amp; x_{ij}\leq M\cdot y_i, &amp;\forall i\in I, \forall j\in J, \\
+            &amp; x_{ij} \geq 0, &amp; \forall i\in I, \forall j\in J,\\
+            &amp; y_{i}\in\{0,1\}, &amp; \forall i\in I. 
+        
+\end{align}\]</span></p></div></section>
+<section class="frame" id="s21"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch03/s021.webp" data-n="21" aria-expanded="false" title="Show the original slide">Slide 21</button></div><div class="frame-body"><div class="ex">
+<p><strong>Example</strong> <em>A food bank agency is planning on opening up <span><strong>2</strong></span> new pantries in an area. They have identified <span><strong>5</strong></span> potential sites (their potential locations are given in a table below) for their pantries, and they are aware of <span><strong>10</strong></span> potential served locations in the area with positions and demands that are shown in a table below as well. Where should they open their pantries to minimize the total cost? Assume that all costs are immediately proportional to the Euclidean distance traveled.</em></p>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Warehouse</th>
+<th style="text-align: right;"><span class="math inline">\((x,y)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">(3,3)</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">(5,8)</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: right;">(4,6)</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: right;">(0,1)</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: right;">(1,1)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="colitem">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Location</th>
+<th style="text-align: right;"><span class="math inline">\((x,y)\)</span></th>
+<th style="text-align: right;">Demand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">(0.5,0.5)</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">(2,4)</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: right;">(7,8)</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: right;">(5,8.5)</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: right;">(8,2)</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">(2,10)</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td style="text-align: left;">7</td>
+<td style="text-align: right;">(8,4)</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr>
+<td style="text-align: left;">8</td>
+<td style="text-align: right;">(9,1)</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td style="text-align: left;">9</td>
+<td style="text-align: right;">(1,6)</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td style="text-align: left;">10</td>
+<td style="text-align: right;">(3,9)</td>
+<td style="text-align: right;">20</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></div></section>
+<section class="frame has-fig" id="s22"><h3 class="frame-title">Facility location: example</h3><div class="frame-tools"><span class="slide-badge">Slide 22</span></div><div class="frame-body"><figure class="slide"><img loading="lazy" src="slides/ch03/s022.webp" alt="Slide 22"><figcaption>Slide 22</figcaption></figure></div></section>
+<section class="frame has-fig" id="s23"><h3 class="frame-title">Facility location: solution and analysis</h3><div class="frame-tools"><span class="slide-badge">Slide 23</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p><span class="math inline">\(p=1\)</span></p>
+
+</div>
+<div class="colitem">
+<p><span class="math inline">\(p=2\)</span></p>
+
+</div>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math inline">\(p=3\)</span></p>
+
+</div>
+<div class="colitem">
+<p><span class="math inline">\(p=4\)</span></p>
+
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch03/s023.webp" alt="Slide 23"><figcaption>Slide 23</figcaption></figure></div></section>
+<section class="frame" id="s24"><h3 class="frame-title"><em>Deterministic</em> extensions</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch03/s024.webp" data-n="24" aria-expanded="false" title="Show the original slide">Slide 24</button></div><div class="frame-body"><p>What if:</p>
+<ul>
+<li><p>we have a fixed cost <span class="math inline">\(f_i\)</span> associated with each candidate facility?</p>
+<p>that is, our objective function is different?</p></li>
+<li><p>we have capacities <span class="math inline">\(g_i\)</span> associated with each facility?</p>
+<p>that is, some locations might be too big for a facility?</p></li>
+<li><p>we have single-sourcing?</p>
+<p>that is, locations want to be served by exactly one facility?</p></li>
+</ul>
+<p>And... what if:</p>
+<ul>
+<li><p>we have <strong>vulnerability indices</strong> associated with each location?</p></li>
+</ul>
+<p>Let us spend some time together to discuss that problem in-class!</p></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch02.html"><span>Previous · Chapter 2</span>Introduction to mathematical modeling</a><a class="next" href="ch04.html"><span>Next · Chapter 4</span>Facility location problems (I)</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl3"><a href="#s2">Traffic assignment: review</a></li><li class="lvl3"><a href="#s3">Example 1: scenario III</a></li><li class="lvl3"><a href="#s4">Braess’ paradox</a></li><li class="lvl3"><a href="#s5">Braess’ paradox: Seattle’s highway 99 closure</a></li><li class="lvl3"><a href="#s6">The price of anarchy</a></li><li class="lvl3"><a href="#s7">Braess’ paradox and PoA</a></li><li class="lvl2"><a href="#modeling-with-integers">Modeling with integers</a></li><li class="lvl3"><a href="#s9">Why integer programming?</a></li><li class="lvl3"><a href="#s10">From linear to integer programing</a></li><li class="lvl3"><a href="#s11">IP vs. LP</a></li><li class="lvl3"><a href="#s12">Rounding the solution</a></li><li class="lvl2"><a href="#facility-location-problems">Facility location problems</a></li><li class="lvl3"><a href="#s14">The facility location problem</a></li><li class="lvl3"><a href="#s15">Types of facility location problems</a></li><li class="lvl3"><a href="#s16">Costs and distances</a></li><li class="lvl3"><a href="#s17">Facility location: costs</a></li><li class="lvl3"><a href="#s18"><span class="math inline">\(\boldsymbol{p}\)</span>-median facility location: data and variables</a></li><li class="lvl3"><a href="#s19">Facility location: constraints</a></li><li class="lvl3"><a href="#s20">Facility location: the full model</a></li><li class="lvl3"><a href="#s22">Facility location: example</a></li><li class="lvl3"><a href="#s23">Facility location: solution and analysis</a></li><li class="lvl3"><a href="#s24"><em>Deterministic</em> extensions</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

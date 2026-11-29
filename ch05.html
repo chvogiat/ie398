@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facility location problems (II) · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html" aria-current="page"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 5 · Lecture 5 · February 3, 2026</div>
+  <h1>Facility location problems (II)</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch05.pdf" download>Download slides (PDF)</a></div>
+</header>
+<section class="frame" id="s2"><h3 class="frame-title">Last time</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s002.webp" data-n="2" aria-expanded="false" title="Show the original slide">Slide 2</button></div><div class="frame-body"><p>We compared the <span class="math inline">\(p\)</span>-median and <span class="math inline">\(p\)</span>-center problems.</p>
+<ul>
+<li><p><span class="math inline">\(p\)</span>-median focuses on total/mean case.</p></li>
+<li><p><span class="math inline">\(p\)</span>-center focuses on the worst-case.</p></li>
+</ul>
+<p>This is why, <span class="math inline">\(p\)</span>-center will try to minimize the distance to <em>any</em> location, with <span class="math inline">\(p\)</span>-median locating its <span class="math inline">\(p\)</span> facilities near demands (clustering).</p>
+<p>During last class, we also did a small activity where we discussed other metrics, such as the Lorenz curve and the Gini coefficient.</p></div></section>
+<section class="frame" id="s3"><h3 class="frame-title"><em>Stochastic</em> demands</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s003.webp" data-n="3" aria-expanded="false" title="Show the original slide">Slide 3</button></div><div class="frame-body"><p>What if:</p>
+<ul>
+<li><p>the demands are not known a priori, but are perhaps randomly distributed?</p>
+<p>that is, our demands have a mean and standard deviation?</p></li>
+</ul>
+<p>Then, in that case, we need to rewrite our problem as a stochastic mathematical program:</p>
+<div class="definition">
+<p><strong>Definition</strong> <em>A stochastic program is an optimization problem where some or all parameters are uncertain, but follow known probability distributions.</em></p>
+</div>
+<p>Stochastic programs can be written as (i) their certainty-equivalent counterparts (as we’ll do today), (ii) chance-constrained or probabilistic models, or (iii) robust optimization models.</p></div></section>
+<h2 class="part-heading" id="the-newsvendor-problem">The newsvendor problem</h2>
+<section class="frame" id="s5"><h3 class="frame-title">Motivation: inventory replenishment in humanitarian relief</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s005.webp" data-n="5" aria-expanded="false" title="Show the original slide">Slide 5</button></div><div class="frame-body"><ul>
+<li><p>Before a major disaster, humanitarian organizations must locate warehouses and pre-position emergency shelter kits.</p></li>
+<li><p>For now, let’s assume that the warehouse locations are known.</p></li>
+<li><p>However, the number of kits to order and pre-position is not.</p></li>
+<li><p>Shortages are very costly: without shelter kits, families may have to sleep outdoors, increasing secondary health problems.</p></li>
+<li><p>Overages are not as costly: however, it is still an opportunity cost to have to “salvage” these kits. Recovering them, sending them back, and repurposing them can add up to the budget of a smaller organization.</p></li>
+</ul></div></section>
+<section class="frame" id="s6"><h3 class="frame-title">The newsvendor problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s006.webp" data-n="6" aria-expanded="false" title="Show the original slide">Slide 6</button></div><div class="frame-body"><ul>
+<li><p>A classical problem in optimization.</p>
+<ul>
+<li><p>Every night, a newsvendor needs to place orders on the number of newspapers to buy.</p>
+<ul>
+<li><p>In our case, we can view “newspapers” as the item(s) that we need in preparation of a major disaster.</p></li>
+</ul></li>
+</ul></li>
+<li><p>Main setup:</p>
+<ul>
+<li><p>Every item costs $<span class="math inline">\(c\)</span>, provides a benefits/sells for $<span class="math inline">\(p\)</span>, and can be salvaged (if not used) for $<span class="math inline">\(s\)</span>.</p></li>
+<li><p>We can assume that <span class="math inline">\(s&lt;c&lt;p\)</span>. What happens if <span class="math inline">\(c&gt;p\)</span>? What if <span class="math inline">\(p&gt;s\)</span>?</p></li>
+<li><p>We also assume the demand is <span><em>stochastic</em></span> – that is, random and unknown.</p></li>
+<li><p>We need to provide items to satisfy as much of the demand as possible.</p></li>
+</ul></li>
+</ul>
+<p>For simplicity, we will assume the existence of <span><em>scenarios</em></span>.</p></div></section>
+<section class="frame" id="s7"><h3 class="frame-title">The newsvendor problem: scenarios</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s007.webp" data-n="7" aria-expanded="false" title="Show the original slide">Slide 7</button></div><div class="frame-body"><p>In its simplest, <em>discrete</em> form, we have scenarios.</p>
+<ul>
+<li><p>The newsvendor has observed the existence of patterns: demand <span class="math inline">\(d_i\)</span> seems to happen with a probability of <span class="math inline">\(\pi_i\)</span>, for a set of scenarios <span class="math inline">\(\mathcal{S}\)</span>.</p>
+<ul>
+<li><p>Clearly, <span class="math inline">\(\sum\limits_{i\in \mathcal{S}} \pi_i=1\)</span>.</p></li>
+</ul></li>
+<li><p>The problem is to find <span class="math inline">\(q\)</span>, the <span><em>optimal</em></span> amount of newspapers to order.</p></li>
+<li><p>Optimal as to what? We could:</p>
+<ul>
+<li><p>maximize expected profits.</p></li>
+<li><p>maximize minimum profits (worst case scenario).</p></li>
+<li><p>minimize regret.</p></li>
+</ul></li>
+</ul>
+<p>Again, to keep things simple, we will start from the <strong>expected case</strong>.</p></div></section>
+<section class="frame" id="s8"><h3 class="frame-title">The newsvendor problem: data and variables</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s008.webp" data-n="8" aria-expanded="false" title="Show the original slide">Slide 8</button></div><div class="frame-body"><p><span><strong>Data:</strong></span></p>
+<ul>
+<li><p>The set of all scenario pairs (demand, probability): <span class="math inline">\((d_i, \pi_i), \forall i\in\mathcal{S}\)</span>.</p></li>
+<li><p>The cost, selling price, and salvage value (<span class="math inline">\(c\)</span>, <span class="math inline">\(p\)</span>, <span class="math inline">\(s\)</span>) of the item.</p></li>
+</ul>
+<p><span><strong>Variables:</strong></span></p>
+<ul>
+<li><p><span class="math inline">\(q\)</span>: quantity of items to order Restriction: <span class="math inline">\(\in\mathbb{Z}^+\)</span>;</p></li>
+<li><p><span class="math inline">\(\sigma_i\)</span>: items used under scenario <span class="math inline">\(i\)</span> Restriction: <span class="math inline">\(\in\mathbb{Z}^+\)</span>;</p></li>
+<li><p><span class="math inline">\(r_i\)</span>: items returned under scenario <span class="math inline">\(i\)</span> Restriction: <span class="math inline">\(\in\mathbb{Z}^+\)</span>.</p></li>
+</ul></div></section>
+<section class="frame" id="s9"><h3 class="frame-title">The newsvendor problem: constraints</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s009.webp" data-n="9" aria-expanded="false" title="Show the original slide">Slide 9</button></div><div class="frame-body"><p><span><strong>Constraints:</strong></span></p>
+<ul>
+<li><p><span class="tc tc-green">The amount you use</span> and <span class="tc tc-red">the amount you return</span> should be equal to <span class="tc tc-blue">the amount you order</span>: <span class="math display">\[\begin{align}
+            \label{NewsvendorTotalConstraint}
+            &amp;\textcolor{blue}{q}=\textcolor{green!60!black}{\sigma_i}+\textcolor{red}{r_i}, &amp; \forall i\in\mathcal{S}.
+        
+\end{align}\]</span></p></li>
+<li><p>We cannot use more items than the minimum between the demand that materializes and the order we placed.</p>
+<p><span class="math inline">\(\sigma_i = \min\{d_i, q\}, \forall i \in \mathcal{S}\)</span></p></li>
+<li><p>The <span class="math inline">\(\min\)</span> function is nonlinear – how to linearize it?</p>
+<p><span class="math display">\[\begin{align}
+            \label{NewsvendorMinConstraint1}
+            &amp;\textcolor{green!60!black}{\sigma_i} \leq \textcolor{blue}{q}, &amp; \forall i\in\mathcal{S}, \\
+            \label{NewsvendorMinConstraint2}
+            &amp;\textcolor{green!60!black}{\sigma_i} \leq d_i, &amp; \forall i\in\mathcal{S}. 
+        
+\end{align}\]</span></p>
+<p>We note that <a href="#ch05-7-NewsvendorMinConstraint1" data-reference-type="eqref" data-reference="NewsvendorMinConstraint1">[NewsvendorMinConstraint1]</a> is implied by combining <a href="#ch05-7-NewsvendorTotalConstraint" data-reference-type="eqref" data-reference="NewsvendorTotalConstraint">[NewsvendorTotalConstraint]</a> with <a href="#ch05-7-NewsvendorMinConstraint2" data-reference-type="eqref" data-reference="NewsvendorMinConstraint2">[NewsvendorMinConstraint2]</a>.</p></li>
+</ul></div></section>
+<section class="frame" id="s10"><h3 class="frame-title">The newsvendor problem: constraints II</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s010.webp" data-n="10" aria-expanded="false" title="Show the original slide">Slide 10</button></div><div class="frame-body"><p><span><strong>Constraints:</strong></span></p>
+<ul>
+<li><p>Note that if we use everything, then they can return nothing.</p></li>
+<li><p>Similarly, we can only return the remaining (unused) items. Hence..</p>
+<p><span class="math inline">\(r_i = \max\{0, q-d_i\}, \forall i \in \mathcal{S}\)</span></p></li>
+<li><p>The <span class="math inline">\(\max\)</span> function is also nonlinear:</p>
+<p><span class="math display">\[\begin{align}
+            \label{NewsvendorMaxConstraint1}
+            &amp;\textcolor{red}{r_i} \geq 0, &amp; \forall i\in\mathcal{S}, \\
+            \label{NewsvendorMaxConstraint2}
+            &amp;\textcolor{red}{r_i} \geq \textcolor{blue}{q}-d_i, &amp; \forall i\in\mathcal{S}. 
+        
+\end{align}\]</span></p>
+<p>We note again, though, that <strong>both</strong> <a href="#ch05-8-NewsvendorMaxConstraint1" data-reference-type="eqref" data-reference="NewsvendorMaxConstraint1">[NewsvendorMaxConstraint1]</a> and <a href="#ch05-8-NewsvendorMaxConstraint2" data-reference-type="eqref" data-reference="NewsvendorMaxConstraint2">[NewsvendorMaxConstraint2]</a> are implied by <a href="#ch05-8-NewsvendorTotalConstraint" data-reference-type="eqref" data-reference="NewsvendorTotalConstraint">[NewsvendorTotalConstraint]</a> and <a href="#ch05-8-NewsvendorMinConstraint2" data-reference-type="eqref" data-reference="NewsvendorMinConstraint2">[NewsvendorMinConstraint2]</a>. Thus, we will not need them.</p></li>
+</ul></div></section>
+<section class="frame" id="s11"><h3 class="frame-title">The newsvendor problem: objective function</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s011.webp" data-n="11" aria-expanded="false" title="Show the original slide">Slide 11</button></div><div class="frame-body"><p><span><strong>Objective Function:</strong></span></p>
+<ul>
+<li><p>The objective function is pretty straightforward, from expectation theory:</p></li>
+<li><p>If we knew the scenario <span class="math inline">\(i\)</span>, our revenue would be:</p>
+<p><span class="math inline">\(\sigma_i\cdot p+r_i\cdot s\)</span>.</p></li>
+<li><p>The expected revenue then is:</p>
+<p><span class="math inline">\(\sum\limits_{i\in\mathcal{S}}\pi_i\left(\sigma_i\cdot p+r_i\cdot s\right)\)</span>.</p></li>
+<li><p>Don’t forget the cost of ordering <span class="math inline">\(q\)</span> items!</p>
+<p><span class="math inline">\(-c\cdot q\)</span></p></li>
+</ul>
+<p>In total, we have <span class="math display">\[\max ~~~ -c\cdot q + \sum\limits_{i\in\mathcal{S}}\pi_i\left(\sigma_i\cdot p+r_i\cdot s\right).\]</span></p></div></section>
+<section class="frame" id="s12"><h3 class="frame-title">Full model</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s012.webp" data-n="12" aria-expanded="false" title="Show the original slide">Slide 12</button></div><div class="frame-body"><p>Overall, our model is the one shown in <a href="#ch05-10-newsvendor" data-reference-type="eqref" data-reference="newsvendor">[newsvendor]</a>.</p>
+<p><span id="ch05-10-newsvendor" data-label="newsvendor"></span> <span class="math display">\[\begin{align}
+    \label{newsvendor1}
+    &amp;\max &amp;&amp; -c\cdot q+\sum\limits_{i\in S} \pi_i(s_i\cdot p + r_i\cdot s) \\
+    \label{newsvendor2}
+    &amp;s.t. &amp;&amp; ~q = s_i+r_i, &amp;\forall i\in S, \\
+    \label{newsvendor3}
+    &amp;&amp;&amp; ~s_i \leq d_i,  &amp; \forall i\in S, \\
+    \label{newsvendor4}
+    &amp;&amp;&amp; ~q\in \mathbb{Z}^+, \\
+    &amp;&amp;&amp; ~r_i, s_i \in \mathbb{Z}^+, &amp; \forall i\in S.
+    \label{newsvendor5}
+\end{align}\]</span></p></div></section>
+<section class="frame" id="s13"><h3 class="frame-title">Example: a traditional newsvendor</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s013.webp" data-n="13" aria-expanded="false" title="Show the original slide">Slide 13</button></div><div class="frame-body"><div class="ex">
+<p><strong>Example</strong> <em>Consider the following scenarios in the following Table.</em></p>
+<div id="ch05-11-newsProb">
+<table>
+<caption><em>The 5 scenarios, their probability of happening, and the demands that materialize. </em></caption>
+<thead>
+<tr>
+<th style="text-align: left;"><em>Scenario</em></th>
+<th style="text-align: right;"><em>Probability</em></th>
+<th style="text-align: right;"><em>Demand</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><em>1</em></td>
+<td style="text-align: right;"><em>15%</em></td>
+<td style="text-align: right;"><em>50</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>2</em></td>
+<td style="text-align: right;"><em>15%</em></td>
+<td style="text-align: right;"><em>60</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>3</em></td>
+<td style="text-align: right;"><em>25%</em></td>
+<td style="text-align: right;"><em>80</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>4</em></td>
+<td style="text-align: right;"><em>20%</em></td>
+<td style="text-align: right;"><em>100</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>5</em></td>
+<td style="text-align: right;"><em>25%</em></td>
+<td style="text-align: right;"><em>105</em></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Further, assume that the data of the problem are: <span class="math inline">\(c=\$1.25\)</span>, <span class="math inline">\(p=\$2\)</span>, and <span class="math inline">\(s=\$0.6\)</span>. How many items should we order?</em></p>
+</div></div></section>
+<section class="frame" id="s14"><h3 class="frame-title">The newsvendor problem: example solution</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s014.webp" data-n="14" aria-expanded="false" title="Show the original slide">Slide 14</button></div><div class="frame-body"><p>Solving in <code>Gurobi</code> yields the newsvendor should order 80 newspapers, for a total expected profit of $49.5.</p>
+<p>Assume we run this for <span class="math inline">\(p=\$2.0\)</span> but for <span class="math inline">\(c\)</span> being a fraction of the selling price. We then get:</p>
+<div class="center">
+<p><img loading="lazy" src="img/ch05/Figures_newsvendor.webp" style="width:60%" alt="" /></p>
+</div>
+<p>What if demand were a <strong>continuous random variable</strong> rather than scenario-based?</p></div></section>
+<section class="frame" id="s15"><h3 class="frame-title">An application to humanitarian relief</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><div class="ex">
+<p><strong>Example</strong> <em>Consider the previous setup with the shelter kits provided to families. Let us assume that the cost of deploying a kit (buying a kit, transporting it, storing it) is <span class="math inline">\(c=\$120\)</span>, the benefit we get from it is <span class="math inline">\(p=\$1020\)</span>, and the salvage value <span class="math inline">\(s=\$20\)</span>. The following scenarios have been observed considering past (similar) disaster declarations:</em></p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><em>Scenario</em></th>
+<th style="text-align: left;"><em>Description</em></th>
+<th style="text-align: left;"><em>Demand (kits)</em></th>
+<th style="text-align: left;"><em>Probability</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><em>1</em></td>
+<td style="text-align: left;"><em>Mild impact</em></td>
+<td style="text-align: left;"><em>800</em></td>
+<td style="text-align: left;"><em>0.20</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><em>2</em></td>
+<td style="text-align: left;"><em>Moderate impact</em></td>
+<td style="text-align: left;"><em>1,200</em></td>
+<td style="text-align: left;"><em>0.35</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><em>3</em></td>
+<td style="text-align: left;"><em>Severe impact</em></td>
+<td style="text-align: left;"><em>1,800</em></td>
+<td style="text-align: left;"><em>0.30</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><em>4</em></td>
+<td style="text-align: left;"><em>Catastrophic impact</em></td>
+<td style="text-align: left;"><em>2,500</em></td>
+<td style="text-align: left;"><em>0.15</em></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>How much should we order?</strong> Use our code to identify the optimal solution.</p></div></section>
+<section class="frame" id="s16"><h3 class="frame-title">The critical ratio</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s016.webp" data-n="16" aria-expanded="false" title="Show the original slide">Slide 16</button></div><div class="frame-body"><p>Viewed a different way, the newsvendor problem contrasts the <strong>cost of understocking</strong> to the <strong>cost of overstocking</strong>.</p>
+<ul>
+<li><p>Cost of understocking: <span class="math inline">\(c_u\)</span>. The cost associated with having one fewer item than you need.</p></li>
+<li><p>Cost of overstocking: <span class="math inline">\(c_o\)</span>. The cost associated with having one more item than you need.</p></li>
+</ul>
+<p>In our case: <span class="math display">\[\begin{align*}
+        &amp; c_u=p-c=\$900 \\
+        &amp; c_o=c-s=\$100.
+    
+\end{align*}\]</span></p>
+<p>We define the <strong>critical ratio</strong> as: <span class="math display">\[\text{CR}=\frac{c_u}{c_u+c_o}=\frac{900}{1000}=0.9.\]</span> <strong>Optimally</strong>, we’d want to order as many items so as to satisfy 90% of the scenarios!</p></div></section>
+<section class="frame" id="s17"><h3 class="frame-title">Using the critical ratio</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s017.webp" data-n="17" aria-expanded="false" title="Show the original slide">Slide 17</button></div><div class="frame-body"><ol>
+<li><p>First, I will sort the probabilities in a cumulative order.</p>
+<div class="center">
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">Demand</td>
+<td style="text-align: right;">800</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: right;">1800</td>
+<td style="text-align: right;">2500</td>
+</tr>
+<tr>
+<td style="text-align: left;">Probability</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+</tbody>
+</table>
+</div></li>
+<li><p>Then, we identify at which quantity we “hit” 90% of the scenarios. In this setup, that is <strong>2500</strong> shelter kits!</p></li>
+</ol>
+<p>How about in the simple newsvendor problem from earlier? Let’s try it out:</p>
+<ol>
+<li><p><span class="math inline">\(c_u=p-c=\$0.75, c_o=c-s=\$0.65.\)</span> <span class="math display">\[\text{CR}=\frac{0.75}{1.40}=0.536.\]</span></p></li>
+<li><div class="center">
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">Demand</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">105</td>
+</tr>
+<tr>
+<td style="text-align: left;">Probability</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>We should order <strong>80</strong> newspapers.</p></li>
+</ol></div></section>
+<section class="frame" id="s18"><h3 class="frame-title">Objective function for continuous demand</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s018.webp" data-n="18" aria-expanded="false" title="Show the original slide">Slide 18</button></div><div class="frame-body"><p>The objective function (let it be <span class="math inline">\(g(Q)\)</span>) needs to be written anew for a general continuous random variable (demand <span class="math inline">\(D\)</span>): let <span class="math inline">\(D\)</span> be distributed following pdf <span class="math inline">\(f_D\)</span>. Then:</p>
+<p><span class="math display">\[\begin{align*}
+        g(q)&amp;= -cq+\int\limits_{-\infty}^{+\infty} \left(p\min\left\{D, q\right\}+s\max\left\{0, q-D\right\}\right)f_D(D)dD\\ &amp;=-cq+\int\limits_{-\infty}^{q} \left(pD+s\left(q-D\right)\right)f_D(D)dD+\int\limits_{q}^{+\infty} pqf_D(D)dD \\ &amp;=-cq+\left(p-s\right)E\left[D\right]-\int\limits_{q}^{+\infty}\left(p-s\right)Df_D(D)dD+sq\underbrace{\int\limits_{-\infty}^{q} f_D(D)dD}_{F_D(q)}+\int\limits_{q}^{+\infty} pqf_D(D)dD \\ &amp;=-cq+\left(p-s\right)E\left[D\right]+sqF_D(q)+\int\limits_{q}^{+\infty}\left(p-s\right)\left(q-D\right)f_D(D)dD+\int\limits_{q}^{+\infty}sqf_D(D)dD \\ &amp;=-cq+\left(p-s\right)E\left[D\right]+sqF_D(q)-\left(p-s\right)\mathcal{R}_D(q)+sq\left(1-F_D(q)\right)\\ &amp;=\fbox{$\boldsymbol{\left(s-c\right)q+\left(p-s\right)E\left[D\right]-\left(p-s\right)\mathcal{R}_D(q)}.$}
+    
+\end{align*}\]</span></p>
+<ul>
+<li><p>Here, we use that <span class="math display">\[E\left[D\right]=\int\limits_{-\infty}^{+\infty} Df_D(D)dD \implies \int\limits_{-\infty}^{q}\left(p-s\right)Df_DdD=\left(p-s\right)E\left[D\right]-\int\limits_{q}^{+\infty}\left(p-s\right)Df_D(D)dD.\]</span></p></li>
+<li><p>We define the right-hand linear-loss of random variable <span class="math inline">\(X\)</span> as <span class="math display">\[\mathcal{R}_X(y)=\int\limits_y^\infty\left(x-y\right)f_X(x)dx\]</span></p></li>
+</ul></div></section>
+<section class="frame" id="s19"><h3 class="frame-title">Right-hand linear-loss for the normal distribution</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s019.webp" data-n="19" aria-expanded="false" title="Show the original slide">Slide 19</button></div><div class="frame-body"><p>For the standard normal distribution (<span class="math inline">\(\mathcal{N}\left(0,1\right)\)</span>), we have the right-hand linear-loss function of: <span class="math display">\[\mathcal{R}_Z\left(x\right)=\int\limits_{x}^{+\infty}\frac{\left(z-x\right)e^{-z^2/2}}{\sqrt{2\pi}}dz=\phi\left(x\right)-x\left(1-\Phi\left(x\right)\right),\]</span></p>
+<p>where</p>
+<ul>
+<li><p><span class="math inline">\(\phi(\cdot)\)</span> is the pdf of the standard normal distribution;</p></li>
+<li><p><span class="math inline">\(\Phi(\cdot)\)</span> is the cdf of the standard normal distribution (so-called <span class="math inline">\(z\)</span>-table).</p></li>
+</ul>
+<p>Through a similar <span class="math inline">\(z\)</span>-transformation, we can show that if <span class="math inline">\(D\sim\mathcal{N}\left(\mu, \sigma^2\right)\)</span>, then its right-hand linear-loss is: <span class="math display">\[\mathcal{R}_D\left(x\right)=\sigma\mathcal{R}_Z\left(\frac{x-\mu}{\sigma}\right).\]</span></p></div></section>
+<section class="frame" id="s20"><h3 class="frame-title">Newsvendor with continuous demand</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s020.webp" data-n="20" aria-expanded="false" title="Show the original slide">Slide 20</button></div><div class="frame-body"><p>Thankfully, we do not need to solve the problem with an optimizer (for a single item).</p>
+<ul>
+<li><p>Instead, we will calculate the critical ratio.</p></li>
+<li><p>Then, we will find <span class="math inline">\(F_D^{-1}(\text{CR})\)</span>.</p>
+<ul>
+<li><p>That is, the value at which we “hit” the CR in the CDF.</p></li>
+<li><p>For the normal distribution, we can do that using a <span class="math inline">\(z\)</span>-table and looking for <span class="math inline">\(\Phi^{-1}\left(\text{CR}\right)\)</span>.</p></li>
+<li><p>Then, we’d need to convert back from the <span class="math inline">\(z\)</span>-space by doing <span class="math inline">\(q^*=\mu+z\cdot \sigma\)</span>.</p></li>
+</ul></li>
+</ul>
+<p>For us:</p>
+<p><span class="math display">\[\begin{align*}
+        \begin{cases}
+         c_u=p-c=\$900 \\
+         c_o=c-s=\$100
+         \end{cases} \implies \text{CR}=0.9,
+    
+\end{align*}\]</span> which means we are looking for <span class="math inline">\(\Phi^{-1}\left(0.9\right)=1.28\)</span>.</p>
+<p>Assuming that <span class="math inline">\(D\sim\mathcal{N}\left(\underbrace{1800}_{\mu},\underbrace{2500}_{\sigma^2}\right)\)</span> and hence <span class="math display">\[q^*=1800+1.28\cdot 50=1864~\text{shelter kits}.\]</span></p></div></section>
+<section class="frame" id="s21"><h3 class="frame-title">Facility location with risk pooling</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s021.webp" data-n="21" aria-expanded="false" title="Show the original slide">Slide 21</button></div><div class="frame-body"><p>Now, let’s move back to the facility location problem with <strong>random demands</strong>.</p>
+<ul>
+<li><p>A humanitarian relief organization (<strong>agency</strong>) supplies perishable relief items to open facilities (locations called <strong>banks</strong>).</p></li>
+<li><p>They have to choose which banks to activate before a disaster hits.</p></li>
+<li><p>Then, they also need to replenish those with items so that affected people can visit and obtain what they need.</p></li>
+<li><p>There is a fixed cost associated with opening each food bank and a variable cost associated with transporting the items to the banks.</p></li>
+</ul>
+<p>So far, this looks like our traditional facility location problem. Now, we introduce <strong>stochasticity</strong>.</p>
+<ul>
+<li><p>The affected region has a (known) set of locations whose demands are assumed to be <strong>independent</strong> and <strong>normally distributed</strong>.</p></li>
+</ul></div></section>
+<section class="frame cont" id="s22"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s022.webp" data-n="22" aria-expanded="false" title="Show the original slide">Slide 22</button></div><div class="frame-body"><p>Some more assumptions to help us model the problem:</p>
+<ul>
+<li><p>Each location is assigned to a specific bank and will always be served from that particular bank.</p></li>
+<li><p>No lateral shipments are allowed between food banks.</p></li>
+<li><p>If a food bank has too few items to meet the demand of locations, it will still try to distribute the maximum amount it can.</p></li>
+<li><p>The cost of delivering items from a food bank to its locations is assumed to be proportional to the total quantity (variable cost) and the maximum distance to a location assigned to the food bank (called the radius).</p></li>
+<li><p>The benefit that an item has is the same for all locations and all people.</p></li>
+<li><p>All items not used/distributed are lost forever (perishable goods).</p></li>
+</ul>
+<p>Our goal remains to:</p>
+<ol>
+<li><p>decide what food banks to open, and</p></li>
+<li><p>what order quantities for the items to have at each food bank so as to maximize societal benefit.</p></li>
+</ol></div></section>
+<section class="frame" id="s23"><h3 class="frame-title">Facility location with risk pooling: data</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s023.webp" data-n="23" aria-expanded="false" title="Show the original slide">Slide 23</button></div><div class="frame-body"><ul>
+<li><p><span class="math inline">\(W\)</span>: set of candidate food banks, <span class="math inline">\(W = \{1,\dots,w\}\)</span>.</p></li>
+<li><p><span class="math inline">\(C\)</span>: set of locations, <span class="math inline">\(C = \{1,\dots,c\}\)</span>.</p></li>
+<li><p><span class="math inline">\(d_{cw}\)</span>: distance from location <span class="math inline">\(c\)</span> to food bank <span class="math inline">\(w\)</span>, <span class="math inline">\(\forall c \in C, \forall w \in W\)</span>.</p></li>
+<li><p><span class="math inline">\(d_{\max}\)</span>: maximum distance from any location to any food bank.</p></li>
+<li><p><span class="math inline">\(\mu_c\)</span>: average demand of location <span class="math inline">\(c\)</span>, <span class="math inline">\(\forall c \in C\)</span>.</p></li>
+<li><p><span class="math inline">\(\sigma_c\)</span>: standard deviation of demand of location <span class="math inline">\(c\)</span>, <span class="math inline">\(\forall c \in C\)</span>.</p></li>
+<li><p><span class="math inline">\(f_w\)</span>: fixed cost of keeping food bank <span class="math inline">\(w\)</span> open, <span class="math inline">\(\forall w \in W\)</span>.</p></li>
+<li><p><span class="math inline">\(c_w\)</span>: unit cost of bringing an item to bank <span class="math inline">\(w\)</span>, <span class="math inline">\(\forall w \in W\)</span>.</p></li>
+<li><p><span class="math inline">\(\tau\)</span>: cost of transporting an item to a bank.</p></li>
+</ul></div></section>
+<section class="frame" id="s24"><h3 class="frame-title">Facility location with risk pooling: variables and restriction</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s024.webp" data-n="24" aria-expanded="false" title="Show the original slide">Slide 24</button></div><div class="frame-body"><ul>
+<li><p><span class="math inline">\(x_w\)</span>: binary variable indicating if food bank <span class="math inline">\(w\)</span> is open, <span class="math inline">\(\forall w \in W\)</span>.</p>
+<p><span class="math inline">\(x_w \in \{0,1\}\)</span>, <span class="math inline">\(\forall w \in W.\)</span></p></li>
+<li><p><span class="math inline">\(y_{cw}\)</span>: binary variable indicating if location <span class="math inline">\(c\)</span> is served from food bank <span class="math inline">\(w\)</span>, <span class="math inline">\(\forall c \in C, \forall w \in W\)</span>.</p>
+<p><span class="math inline">\(y_{cw} \in \{0,1\}\)</span>, <span class="math inline">\(\forall c \in C, \forall w \in W\)</span>.</p></li>
+<li><p><span class="math inline">\(r_w\)</span>: radius of food bank <span class="math inline">\(w\)</span>, <span class="math inline">\(\forall w \in W\)</span>.</p>
+<p><span class="math inline">\(0 \le r_w \le d_{\max}\)</span>, <span class="math inline">\(\forall w \in W\)</span>.</p></li>
+<li><p><span class="math inline">\(m_w\)</span>: average demand at food bank <span class="math inline">\(w\)</span>, <span class="math inline">\(\forall w \in W\)</span>.</p></li>
+<li><p><span class="math inline">\(s_w\)</span>: standard deviation of demand at food bank <span class="math inline">\(w\)</span>, <span class="math inline">\(\forall w \in W\)</span>.</p></li>
+<li><p><span class="math inline">\(m_w \ge 0\)</span>, <span class="math inline">\(s_w \ge 0\)</span>, <span class="math inline">\(\forall w \in W\)</span>.</p></li>
+<li><p><span class="math inline">\(Q_w\)</span>: quantity ordered at food bank <span class="math inline">\(w\)</span>, <span class="math inline">\(\forall w \in W\)</span>.</p>
+<p><span class="math inline">\(Q_w \ge 0\)</span>, <span class="math inline">\(\forall w \in W\)</span>.</p></li>
+</ul></div></section>
+<section class="frame" id="s25"><h3 class="frame-title">Facility location with risk pooling: constraints</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s025.webp" data-n="25" aria-expanded="false" title="Show the original slide">Slide 25</button></div><div class="frame-body"><p><span class="math display">\[\begin{align*}
+&amp; \sum_{w \in W} y_{cw} = 1
+&amp;&amp; \forall c \in C
+  &amp;&amp; \text{(assignment constraints)} \\[1ex]
+&amp; y_{cw} \le x_w
+&amp;&amp; \forall c \in C, \forall w \in W
+  &amp;&amp; \text{(only open food banks)} \\[1ex]
+&amp; m_w = \sum_{c \in C} \mu_c \, y_{cw}
+&amp;&amp; \forall w \in W
+  &amp;&amp; \text{(mean demand aggregation)} \\[1ex]
+&amp; s_w^2 = \sum_{c \in C} \sigma_c^2 \, y_{cw}
+&amp;&amp; \forall w \in W
+  &amp;&amp; \text{(variance aggregation)} \\[1ex]
+&amp; r_w \ge d_{cw} \, y_{cw}
+&amp;&amp; \forall c \in C, \forall w \in W
+  &amp;&amp; \text{(food bank radius)} \\[1ex]
+&amp; Q_w \ge 0
+&amp;&amp; \forall w \in W
+  &amp;&amp; \text{(non-negative variables)} \\[1ex]
+&amp; x_w \in \{0,1\},   y_{cw} \in \{0,1\}
+&amp;&amp; \forall c \in C, \forall w \in W 
+  &amp;&amp; \text{(binary variables)} \\[1ex]
+\end{align*}\]</span></p></div></section>
+<section class="frame" id="s26"><h3 class="frame-title">Facility location with risk pooling: objective</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s026.webp" data-n="26" aria-expanded="false" title="Show the original slide">Slide 26</button></div><div class="frame-body"><div class="box box-block">
+<div class="box-title">Maximize expected benefit</div>
+<p><span class="math display">\[\begin{align*}
+\max  
+&amp; \sum_{w \in W} \Bigg[
+    p \, \mathbb{E}\big[\min\{D_w, Q_w\}\big]
+    - c_w Q_w
+    - f_w x_w
+    - \tau \, Q_w \, r_w
+\Bigg]
+\end{align*}\]</span></p>
+</div>
+<ul>
+<li><p><span class="math inline">\(p\)</span>: societal benefit per unit (same for all locations).</p></li>
+<li><p><span class="math inline">\(D_w\)</span>: total random demand served by bank <span class="math inline">\(w\)</span>.</p></li>
+<li><p><span class="math inline">\(\mathbb{E}[\min\{D_w, Q_w\}]\)</span>: expected sales under stochastic demand when ordering <span class="math inline">\(Q_w\)</span>.</p></li>
+</ul>
+<p>We note that we can rewrite the objective function similarly to how we did for the newsvendor problem as in: <span class="math display">\[\begin{align*}
+\max  
+\sum_{w \in W}
+\Bigg[
+&amp; (p - \tau r_w)
+\left(
+m_w
+- s_w \, \mathcal{R}_Z\left(\frac{Q_w - m_w}{s_w}\right)
+\right)- f_w x_w
+- c_w Q_w
+\Bigg]
+\end{align*}\]</span></p></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch04.html"><span>Previous · Chapter 4</span>Facility location problems (I)</a><a class="next" href="ch06.html"><span>Next · Chapter 6</span>Networks &amp; social good</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl3"><a href="#s2">Last time</a></li><li class="lvl3"><a href="#s3"><em>Stochastic</em> demands</a></li><li class="lvl2"><a href="#the-newsvendor-problem">The newsvendor problem</a></li><li class="lvl3"><a href="#s5">Motivation: inventory replenishment in humanitarian relief</a></li><li class="lvl3"><a href="#s6">The newsvendor problem</a></li><li class="lvl3"><a href="#s7">The newsvendor problem: scenarios</a></li><li class="lvl3"><a href="#s8">The newsvendor problem: data and variables</a></li><li class="lvl3"><a href="#s9">The newsvendor problem: constraints</a></li><li class="lvl3"><a href="#s10">The newsvendor problem: constraints II</a></li><li class="lvl3"><a href="#s11">The newsvendor problem: objective function</a></li><li class="lvl3"><a href="#s12">Full model</a></li><li class="lvl3"><a href="#s13">Example: a traditional newsvendor</a></li><li class="lvl3"><a href="#s14">The newsvendor problem: example solution</a></li><li class="lvl3"><a href="#s15">An application to humanitarian relief</a></li><li class="lvl3"><a href="#s16">The critical ratio</a></li><li class="lvl3"><a href="#s17">Using the critical ratio</a></li><li class="lvl3"><a href="#s18">Objective function for continuous demand</a></li><li class="lvl3"><a href="#s19">Right-hand linear-loss for the normal distribution</a></li><li class="lvl3"><a href="#s20">Newsvendor with continuous demand</a></li><li class="lvl3"><a href="#s21">Facility location with risk pooling</a></li><li class="lvl3"><a href="#s23">Facility location with risk pooling: data</a></li><li class="lvl3"><a href="#s24">Facility location with risk pooling: variables and restriction</a></li><li class="lvl3"><a href="#s25">Facility location with risk pooling: constraints</a></li><li class="lvl3"><a href="#s26">Facility location with risk pooling: objective</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

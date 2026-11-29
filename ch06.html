@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Networks &amp; social good · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}", "getmovestyle": ["\n\\ifthenelse\n  {\\equal{#1}{N}}\n  {\\def\\mymovestyle{[clockwise=true,style=knight]curvemove}}\n  {\\ifthenelse\n    {\\equal{#1}{}}\n    {\\def\\mymovestyle{curvemove}}\n    {\\def\\mymovestyle{straightmove}}}", 1]},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html" aria-current="page"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 6 · Lecture 6 · February 5, 2026</div>
+  <h1>Networks &amp; social good</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch06.pdf" download>Download slides (PDF)</a></div>
+</header>
+<section class="frame" id="s2"><h3 class="frame-title">Plan for the next lessons</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch06/s002.webp" data-n="2" aria-expanded="false" title="Show the original slide">Slide 2</button></div><div class="frame-body"><ul>
+<li><p>Today, we will introduce the basic notation of networks.</p></li>
+<li><p>We will also tie them to some optimization problems that arise in the context of “OR for social good.”</p></li>
+<li><p>That said, we will return to facility location problems and their robust/CVaR counterparts next week with a full class.</p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s3"><h3 class="frame-title">Network science and optimization</h3><div class="frame-tools"><span class="slide-badge">Slide 3</span></div><div class="frame-body"><div class="colgroup">
+
+<div class="colitem">
+<p><strong>“A collection of points together with lines that connect some subset of the points."</strong></p>
+</div>
+</div>
+<p>We define a mathematical construct called graph/network <span class="math inline">\(G\)</span> with:</p>
+<ol>
+<li><p>a set of “points” (vertices <span class="math inline">\(V\)</span> or nodes <span class="math inline">\(N\)</span>);</p></li>
+<li><p>a set of “lines” connecting “points” (edges <span class="math inline">\(E\)</span> or arcs <span class="math inline">\(A\)</span>).</p></li>
+</ol>
+<p><strong>Network science</strong> includes all study of networked systems and their representations of physical, logical, biological, social phenomena.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch06/s003.webp" alt="Slide 3"><figcaption>Slide 3</figcaption></figure></div></section>
+<section class="frame cont has-fig" id="s4"><div class="frame-tools"><span class="slide-badge">Slide 4</span></div><div class="frame-body"><div class="center">
+<p><strong>“Networks are present everywhere.</strong></p>
+<p><strong>All we need is an eye for them.”</strong></p>
+</div>
+<p>– Albert László Barabási</p>
+<p>Networks are the “language” of complex systems:</p>
+<div class="colgroup">
+<div class="colitem">
+<ul>
+<li><p>social networks;</p></li>
+<li><p>transportation networks;</p></li>
+<li><p>communications networks;</p></li>
+</ul>
+</div>
+<div class="colitem">
+<ul>
+<li><p>power networks;</p></li>
+<li><p>biological networks;</p></li>
+<li><p>and many, <em>many</em> more.</p></li>
+</ul>
+</div>
+</div>
+<p>In the above systems, we are presented with <strong>entities</strong> and their <strong>interactions</strong>.</p>
+<div class="center">
+
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch06/s004.webp" alt="Slide 4"><figcaption>Slide 4</figcaption></figure></div></section>
+<section class="frame" id="s5"><h3 class="frame-title">Who cares about networks?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch06/s005.webp" data-n="5" aria-expanded="false" title="Show the original slide">Slide 5</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<ul>
+<li><p>Engineers, including:</p>
+<ul>
+<li><p>Civil (transportation, infrastructure, energy-water nexus, etc.).</p></li>
+<li><p>Electrical (communication, power, microchip design).</p></li>
+<li><p>Of course Industrial &amp; Systems!</p></li>
+</ul></li>
+<li><p>Political scientists, social scientists, sociologists, criminal justice.</p></li>
+<li><p>Bioinformaticians, biostatisticians, biologists, pharmacologists.</p></li>
+<li><p>Mathematicians, computer scientists, physicists.</p></li>
+</ul>
+<p>Each of these communities have their own preferred <em>languages</em> and their own preferred <em>tools</em>.</p>
+</div>
+<div class="colitem">
+<figure>
+<img loading="lazy" src="img/ch06/Figures_coauthorship.webp" style="width:77%" />
+<figcaption> Co-authorship network for network science papers. Taken from Molontay, R., Nagy, M. (2021). <strong>Twenty Years of Network Science: A Bibliographic and Co-authorship Network Analysis.</strong> In: Çak<span>ı</span>rtaş, M., Ozdemir, M.K. (eds) Big Data and Social Media Analytics. Lecture Notes in Social Networks. Springer, Cham.</figcaption>
+</figure>
+</div>
+</div></div></section>
+<section class="frame" id="s6"><h3 class="frame-title">Network literacy</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch06/s006.webp" data-n="6" aria-expanded="false" title="Show the original slide">Slide 6</button></div><div class="frame-body"><p><strong>Network literacy</strong> can be summarized to:</p>
+<ol>
+<li><p>developing an intuition for networks, the phenomena surrounding them, and the tools to visualize, analyze, and design them.</p></li>
+</ol>
+<p>We would like more advanced users to be able to:</p>
+<ol>
+<li><p>Recognize real-life problems as network problems.</p></li>
+<li><p>Use proper network representations, terminology, concepts in their research and/or applied work.</p></li>
+<li><p>Solve network flow problems and combinatorial optimization problems using specialized techniques (such as decomposition, combinatorial branch-and-bound, primal-dual techniques).</p></li>
+<li><p>Rank entities and structures as far as their “importance” in a network. Identify “important” entities and structures.</p></li>
+<li><p>Identify structures of interest (such as communities, partitions, cliques) in their networks.</p></li>
+</ol></div></section>
+<section class="frame" id="s7"><h3 class="frame-title">Opportunities and threats for network literacy</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch06/s007.webp" data-n="7" aria-expanded="false" title="Show the original slide">Slide 7</button></div><div class="frame-body"><p><strong>Opportunities</strong></p>
+<ul>
+<li><p>More and more societal grand challenges include operations that are inherently operations “on a network!”</p>
+<ul>
+<li><p>Concepts like spanning trees, minimum cost network flows, centrality are easy to relate to real-life examples.</p></li>
+</ul></li>
+<li><p>Open-source network software packages are easier to use and access than ever and data is more accessible.</p>
+<ul>
+<li><p><code>networkx</code>, <code>osmnx</code>, <code>Gephi</code>, <code>igraph</code>..</p></li>
+</ul></li>
+<li><p>Generative AI can help “cut through” some of the noise more easily and help write code to visualize network data.</p></li>
+</ul>
+<p><strong>Threats</strong></p>
+<ul>
+<li><p>No easy point of entry.</p>
+<ul>
+<li><p>Due to the popularity of network science and optimization, there is a notation/terminology gap, which makes it inaccessible to the interested non-STEM user.</p></li>
+</ul></li>
+<li><p><em>Too</em> many metrics.</p>
+<ul>
+<li><p>For example, take centrality!</p></li>
+<li><p>We need some way to parse the important aspects of our network problem and focus on only the more useful metrics.</p></li>
+</ul></li>
+<li><p>No textbook that combines network science and optimization from an applied perspective.</p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s8"><h3 class="frame-title">Why networks?</h3><div class="frame-tools"><span class="slide-badge">Slide 8</span></div><div class="frame-body"><p>Networks provide us with a different, <em>more intuitive</em> way of viewing system dynamics and interactions.</p>
+<p>Let’s see that with a game! Can you swap the positions of the knights in this weird chessboard? That is, can you move the red knights where the blue are and vice-versa? <a href="#ch06-6-fn1" class="footnote-ref" id="ch06-6-fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div class="colgroup">
+<div class="colitem">
+
+<p>The chessboard.</p>
+</div>
+<div class="colitem">
+
+<p>Allowed move.</p>
+</div>
+<div class="colitem">
+
+<p>Disallowed move.</p>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch06/s008.webp" alt="Slide 8"><figcaption>Slide 8</figcaption></figure><section id="ch06-6-footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="ch06-6-fn1"><p>Puzzle taken from the <a href="https://en.wikipedia.org/wiki/The_11th_Hour_(video_game)">11th Hour video game</a> (1995).<a href="#ch06-6-fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></section>
+<section class="frame has-fig" id="s9"><h3 class="frame-title">Why networks? A small puzzle</h3><div class="frame-tools"><span class="slide-badge">Slide 9</span></div><div class="frame-body"><p>As humans, we like visual representations. Here though, the visual chessboard hinders our understanding!</p>
+
+<ul>
+<li><p>Let’s create a node for every position on the board (10 of them).</p></li>
+<li><p>Let’s connect two nodes if a knight is allowed to move between them (a4 to c3, a4 to b2, etc.).</p></li>
+</ul>
+<figure class="slide"><img loading="lazy" src="slides/ch06/s009.webp" alt="Slide 9"><figcaption>Slide 9</figcaption></figure></div></section>
+<section class="frame cont has-fig" id="s10"><div class="frame-tools"><span class="slide-badge">Slide 10</span></div><div class="frame-body"><figure class="slide"><img loading="lazy" src="slides/ch06/s010.webp" alt="Slide 10"><figcaption>Slide 10</figcaption></figure></div></section>
+<section class="frame" id="s11"><h3 class="frame-title">Networks in “OR for social good”</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch06/s011.webp" data-n="11" aria-expanded="false" title="Show the original slide">Slide 11</button></div><div class="frame-body"><p>Networks in the form of infrastructure appear everywhere in applications of OR for social good:</p>
+<ul>
+<li><p>New investments for infrastructure.</p></li>
+<li><p>Identifying critical elements in infrastructure adoption and use.</p></li>
+<li><p>Healthcare expansion, rural access to healthcare.</p></li>
+<li><p>Identifying food deserts and healthcare deserts.</p></li>
+<li><p>Evacuation management.</p></li>
+<li><p>Routing for infrastructure inspection, for patrolling, for snow plowing...</p></li>
+</ul></div></section>
+<section class="frame" id="s12"><h3 class="frame-title">Network flow problems and combinatorial optimization on networks</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch06/s012.webp" data-n="12" aria-expanded="false" title="Show the original slide">Slide 12</button></div><div class="frame-body"><p>Many problems can be formulated as <strong>optimization problems on networks</strong> and have natural interpretations in practice:</p>
+<ol>
+<li><p>Spanning trees and Steiner trees minimize the <strong>total cost</strong> of access and reach.</p></li>
+<li><p>Maximum flows try to maximize the <strong>throughput</strong> in the network.</p></li>
+<li><p>Minimum cuts identify the critical <strong>bottlenecks</strong> in our network.</p></li>
+<li><p>Minimum cost network flows minimize the cost of satisfying all demands, under <strong>capacity</strong> considerations.</p></li>
+</ol>
+<p>What is absent in these discussions?</p></div></section>
+<section class="frame" id="s13"><h3 class="frame-title">Transportation networks and interdependence with infrastructure expansion</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch06/s013.webp" data-n="13" aria-expanded="false" title="Show the original slide">Slide 13</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p><img loading="lazy" src="img/ch06/Figures_WV.webp" style="width:100%" alt="" /></p>
+</div>
+<div class="colitem">
+<p><img loading="lazy" src="img/ch06/Figures_WV_broadband.webp" style="width:100%" alt="" /></p>
+</div>
+</div>
+<p><strong>Problem context</strong>: connect all communities at minimum cost.</p>
+<p><strong>Network model</strong></p>
+<ul>
+<li><p>Nodes: communities to be connected.</p></li>
+<li><p>Edges: possible connections with costs.</p></li>
+<li><p>Objective: minimum subgraph that connects all.</p></li>
+</ul>
+<div class="box box-block">
+<div class="box-title">Equitable access (example of fairness)</div>
+<p>Ensure every underserved community is within a maximum distance: <span class="math display">\[d(i,\text{grid}) \leq D_{\max}   \forall i \in \text{Underserved}\]</span></p>
+</div></div></section>
+<section class="frame" id="s14"><h3 class="frame-title">Evacuation planning and management</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch06/s014.webp" data-n="14" aria-expanded="false" title="Show the original slide">Slide 14</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p><img loading="lazy" src="img/ch06/Figures_evacmap.webp" style="width:100%" alt="" /></p>
+</div>
+<div class="colitem">
+<p><img loading="lazy" src="img/ch06/Figures_evac.webp" style="width:50%" alt="" /></p>
+</div>
+</div>
+<p><strong>Problem context</strong>: evacuate people from danger zones to safety.</p>
+<p><strong>Network model</strong></p>
+<ul>
+<li><p>Source: disaster zones</p></li>
+<li><p>Sink: shelters</p></li>
+<li><p>Objective: maximize total evacuated number</p></li>
+</ul>
+<div class="box box-block">
+<div class="box-title">Priority evacuation (example of fairness)</div>
+<p>Ensure vulnerable populations are evacuated first: <span class="math display">\[\text{Flow}_{\text{vulnerable}} \geq \beta \cdot \text{Population}_{\text{vulnerable}}\]</span></p>
+</div></div></section>
+<section class="frame" id="s15"><h3 class="frame-title">Minimum-cost flows: Food bank distribution</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch06/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><div class="center">
+<p><img loading="lazy" src="img/ch06/Figures_foodbank.webp" style="width:33%" alt="" /></p>
+</div>
+<p><strong>Problem context</strong>: ship food from warehouses to food pantries under both cost and capacity considerations.</p>
+<p><strong>Network model</strong></p>
+<ul>
+<li><p>Nodes: warehouses and pantries.</p>
+<ul>
+<li><p>Note the distinction to supply nodes and demand nodes!</p></li>
+</ul></li>
+<li><p>Objective: minimize total transportation cost</p></li>
+</ul>
+<div class="box box-block">
+<div class="box-title">Demand protection (example of fairness)</div>
+<p>Guarantee minimum service levels: <span class="math display">\[\text{Flow}_j \geq \alpha_j \cdot \text{Demand}_j
+  \forall j \in \text{High-Need Areas}\]</span></p>
+</div></div></section>
+<section class="frame" id="s16"><h3 class="frame-title">Protecting critical infrastructure</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch06/s016.webp" data-n="16" aria-expanded="false" title="Show the original slide">Slide 16</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p><img loading="lazy" src="img/ch06/Figures_interdependent.webp" style="width:100%" alt="" /></p>
+</div>
+<div class="colitem">
+<p><img loading="lazy" src="img/ch06/Figures_hybrid.webp" style="width:100%" alt="" /></p>
+</div>
+</div></div></section>
+<section class="frame" id="s17"><h3 class="frame-title">Building a healthcare network</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch06/s017.webp" data-n="17" aria-expanded="false" title="Show the original slide">Slide 17</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p><strong>Full coverage</strong></p>
+<p><img loading="lazy" src="img/ch06/Figures_illinois_spanning.webp" style="width:85%" alt="" /></p>
+</div>
+<div class="colitem">
+<p><strong>Coverage of main cities</strong></p>
+<p><img loading="lazy" src="img/ch06/Figures_illinois_Steiner.webp" style="width:85%" alt="" /></p>
+</div>
+</div>
+<div class="center">
+<p><strong>Minimum cost coverage with referrals</strong></p>
+<p><img loading="lazy" src="img/ch06/Figures_illinois_group_Steiner.webp" style="width:42%" alt="" /></p>
+</div></div></section>
+<h2 class="part-heading" id="an-intro-to-network-problems-eulerian-and-hamiltonian-paths">An intro to network problems: Eulerian and Hamiltonian paths</h2>
+<section class="frame has-fig" id="s19"><h3 class="frame-title">Where to begin</h3><div class="frame-tools"><span class="slide-badge">Slide 19</span></div><div class="frame-body"><ul>
+<li><p>The “Seven Bridges of Königsberg”.</p></li>
+<li><p>Leonhard Euler in 1736.</p></li>
+<li><p>In the city of Königsberg in Prussia (now Kaliningrad, Russia):</p>
+<div class="center">
+<p>“Can we cross every bridge <strong>exactly once</strong></p>
+<p>and end up back where we started?”</p>
+</div></li>
+</ul>
+<div class="colgroup">
+<div class="colitem">
+<p><img loading="lazy" src="img/ch06/Figures_koningsberg.webp" style="width:100%" alt="" /></p>
+</div>
+<p><span> <span class="math inline">\(\Rightarrow\)</span></span></p>
+
+</div>
+<ul>
+<li><p>This negative result gave birth to the field of graph theory.</p></li>
+</ul>
+<figure class="slide"><img loading="lazy" src="slides/ch06/s019.webp" alt="Slide 19"><figcaption>Slide 19</figcaption></figure></div></section>
+<section class="frame has-fig" id="s20"><h3 class="frame-title">Network notation: fundamentals</h3><div class="frame-tools"><span class="slide-badge">Slide 20</span></div><div class="frame-body"><p>Given graph (sometimes termed network) <span class="math inline">\(G(V,E)\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(V\)</span>: set of vertices (sometimes nodes), usually labeled <span class="math inline">\(1,\ldots,n\)</span>.</p></li>
+<li><p><span class="math inline">\(E\)</span>: set of edges (sometimes arcs), usually labeled <span class="math inline">\(1,\ldots,m\)</span>. Note that <span class="math inline">\(E\subseteq V\times V\)</span>.</p></li>
+<li><p><em>undirected edge/arc</em>: unordered pair of nodes <span class="math inline">\(\left(i,j\right)=\left(j,i\right)\)</span>.</p></li>
+<li><p><em>directed edge/arc</em>: ordered pair of nodes <span class="math inline">\(\left(i,j\right) \neq \left(j,i\right)\)</span>.</p></li>
+<li><p><em>multigraph</em>: graph with multiple edges connecting the same two nodes.</p></li>
+<li><p><em>self-loop</em>: an edge <span class="math inline">\(\left(i,i\right)\)</span>.</p></li>
+<li><p><em>weighted</em> graph: a graph with weights on the edges/vertices.</p></li>
+</ul>
+
+<figure class="slide"><img loading="lazy" src="slides/ch06/s020.webp" alt="Slide 20"><figcaption>Slide 20</figcaption></figure></div></section>
+<section class="frame has-fig" id="s21"><h3 class="frame-title">Simple graphs</h3><div class="frame-tools"><span class="slide-badge">Slide 21</span></div><div class="frame-body"><p>A graph without self-loops or multi-edges is called <strong>simple</strong>. Most graphs in our class will be simple (directed and undirected).</p>
+<ul>
+<li><p>weighted/unweighted, attributed.</p></li>
+<li><p>weighted/unweighted, directed/undirected, attributed (e.g., signed), multi-edges.</p></li>
+<li><p>sparse/dense, connected/disconnected, tree, acyclic, hypergraph, multiplex, <span class="math inline">\(k\)</span>-partite (e.g., bipartite).</p></li>
+</ul>
+<div class="colgroup">
+<div class="colitem">
+<figure>
+
+<figcaption>A directed, <strong>acyclic</strong> graph.</figcaption>
+</figure>
+</div>
+<div class="colitem">
+<figure>
+
+<figcaption>A directed but <strong>not</strong> acyclic graph.</figcaption>
+</figure>
+</div>
+<div class="colitem">
+<figure>
+
+<figcaption>A tree (always acyclic).</figcaption>
+</figure>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch06/s021.webp" alt="Slide 21"><figcaption>Slide 21</figcaption></figure></div></section>
+<section class="frame has-fig" id="s22"><h3 class="frame-title">Directed/undirected</h3><div class="frame-tools"><span class="slide-badge">Slide 22</span></div><div class="frame-body"><p>A directed/undirected edge has two <strong>endpoints</strong>: node <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>.</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch06/s022.webp" alt="Slide 22"><figcaption>Slide 22</figcaption></figure>
+</div>
+<p>We can express the directed relationship in a number of ways:</p>
+<ul>
+<li><p><span class="math inline">\(i\)</span> is called the tail and <span class="math inline">\(j\)</span> the head of the edge;</p></li>
+<li><p>edge <span class="math inline">\((i,j)\)</span> emanates from node <span class="math inline">\(i\)</span> and terminates at node <span class="math inline">\(j\)</span>;</p></li>
+<li><p>edge <span class="math inline">\((i,j)\)</span> is outgoing from node <span class="math inline">\(i\)</span> and incoming to node <span class="math inline">\(j\)</span>.</p></li>
+</ul>
+<p>For both directed and undirected graphs, we also say that:</p>
+<ul>
+<li><p>edge <span class="math inline">\((i,j)\)</span> is incident to nodes <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>;</p></li>
+<li><p>nodes <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> are adjacent.</p></li>
+</ul></div></section>
+<section class="frame cont has-fig" id="s23"><div class="frame-tools"><span class="slide-badge">Slide 23</span></div><div class="frame-body"><p>Graphs can be directed or undirected:</p>
+<ol>
+<li><p>undirected graphs: with symmetric (reciprocal) edges.</p>
+<p>Typically represented by an <strong>adjacency</strong> matrix <span class="math inline">\(A\)</span>, where <span class="math inline">\(a_{ij}=1\)</span> if nodes <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> are connected by an edge.</p></li>
+<li><p>directed graphs: with directed edges.</p>
+<p>Typically represented by a <strong>node-arc</strong> incidence matrix <span class="math inline">\(A\)</span>, where for every (<em>directed</em>) edge <span class="math inline">\(e=(i,j)\)</span>, we have <span class="math inline">\(a_{ei}=1\)</span>, <span class="math inline">\(a_{ej}=-1\)</span>, <span class="math inline">\(a_{ek}=0\)</span>, for <span class="math inline">\(k\neq i,j\)</span>.</p></li>
+</ol>
+
+<figure class="slide"><img loading="lazy" src="slides/ch06/s023.webp" alt="Slide 23"><figcaption>Slide 23</figcaption></figure></div></section>
+<section class="frame has-fig" id="s24"><h3 class="frame-title">Representing directed and undirected networks</h3><div class="frame-tools"><span class="slide-badge">Slide 24</span></div><div class="frame-body"><div class="colgroup">
+
+<div class="colitem">
+<p><span class="math display">\[A = \left(\begin{array}{cccccccc}
+    &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 \\
+    1 &amp; 0 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 
+    2 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 
+    3 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 
+    4 &amp;1 &amp; 1 &amp; 0 &amp; 0 &amp; 1 &amp; 1 &amp; 1 \\ 
+    5 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0  \\
+    6 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0  \\
+    7 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 
+    \end{array}\right)\]</span></p>
+</div>
+</div>
+<div class="colgroup">
+
+<div class="colitem">
+<p><span class="math display">\[A = \left(\begin{array}{cccccccc}
+    &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 \\
+    a &amp; 0 &amp; 1 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ b&amp; 1 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ c&amp; 1 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ d &amp; 0 &amp; -1 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ e &amp; -1 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0  \\ f &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; -1 &amp; 0 &amp; 0  \\ g &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; -1 &amp; 0 \\ h &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; -1
+  \end{array}\right)\]</span></p>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch06/s024.webp" alt="Slide 24"><figcaption>Slide 24</figcaption></figure></div></section>
+<section class="frame has-fig" id="s25"><h3 class="frame-title">Degree and neighborhoods</h3><div class="frame-tools"><span class="slide-badge">Slide 25</span></div><div class="frame-body"><ul>
+<li><p>The <strong>degree</strong> of a node is the <strong>number of edges</strong> the node is incident to.</p>
+<ul>
+<li><p>It can be further divided into <strong>in-degree</strong> and <strong>out-degree</strong> (for incoming and outgoing connections) for directed graphs.</p></li>
+</ul></li>
+</ul>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[A = \left(\begin{array}{cccccccc}
+    &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 \\
+    1 &amp; 0 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 
+    \textcolor{red}{2} &amp; \textcolor{blue}{1} &amp; 0 &amp; \textcolor{blue}{1} &amp; \textcolor{blue}{1} &amp; 0 &amp; 0 &amp; 0 \\ 
+    3 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 
+    4 &amp;1 &amp; 1 &amp; 0 &amp; 0 &amp; 1 &amp; 1 &amp; 1 \\ 
+    5 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0  \\
+    6 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0  \\
+    7 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 
+  \end{array}\right)\]</span></p>
+<div class="center">
+<p>The node 2 degree is equal to <span class="math inline">\(3\)</span>.</p>
+</div>
+</div>
+<div class="colitem">
+<p><span class="math display">\[A = \left(\begin{array}{cccccccc}
+    &amp; 1 &amp; \textcolor{red}{2} &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 \\
+    a &amp; 0 &amp; \textcolor{blue}{1} &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ b&amp; 1 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ c&amp; 1 &amp; \textcolor{green!60!black}{-1} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ d &amp; 0 &amp; \textcolor{green!60!black}{-1} &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ e &amp; -1 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0  \\ f &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; -1 &amp; 0 &amp; 0  \\ g &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; -1 &amp; 0 \\ h &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; -1
+  \end{array}\right)\]</span></p>
+<div class="center">
+<p>The node 2 <span class="tc tc-blue">out-degree</span> is equal to <span class="math inline">\(1\)</span>.</p>
+<p>The node 2 <span class="tc tc-green">in-degree</span> is equal to <span class="math inline">\(2\)</span>.</p>
+</div>
+</div>
+</div>
+<ul>
+<li><p><strong>Open neighborhood</strong> of a node: <span class="math inline">\(N(i)=\{j\in V: (i,j)\in E\}\)</span>.</p></li>
+<li><p><strong>Closed neighborhood</strong> of a node: <span class="math inline">\(N[i]=N(i)\cup \{i\}\)</span>.</p></li>
+<li><p>Nodes reachable within <span class="math inline">\(k\)</span> hops from <span class="math inline">\(i\)</span>: <span class="math inline">\(N^k(i)\)</span>.</p></li>
+</ul>
+<figure class="slide"><img loading="lazy" src="slides/ch06/s025.webp" alt="Slide 25"><figcaption>Slide 25</figcaption></figure></div></section>
+<section class="frame" id="s26"><h3 class="frame-title">More notation: walks, paths, cycles</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch06/s026.webp" data-n="26" aria-expanded="false" title="Show the original slide">Slide 26</button></div><div class="frame-body"><ul>
+<li><p><strong>Walk</strong> (or chain): a series of edges, such that each edge has exactly one node in common with the previous one without any respect for directions.</p>
+<p><span class="math display">\[v_1v_2\ldots v_k, \text{~such that~} \left(v_i, v_{i+1}\right)\in E.\]</span></p></li>
+<li><p><strong>Directed walk</strong>: a version of the walk where we respect all directions.</p></li>
+<li><p><strong>Path</strong>: a walk, without any repetitions of nodes.</p>
+<p><span class="math display">\[v_1 v_2 \ldots v_k, \text{~such that~} v_i\neq v_j.\]</span></p></li>
+<li><p><strong>Directed path</strong>: a directed version of a path.</p></li>
+<li><p><strong>Cycle</strong>: a path where the starting and ending nodes are the same.</p>
+<p><span class="math display">\[v_1 v_2 \ldots v_k, \text{~such that~} v_1= v_k.\]</span></p></li>
+<li><p><strong>Directed cycle</strong>: a directed path where the starting and ending nodes are the same.</p></li>
+</ul>
+<p>A directed graph without any directed cycles is called acyclic.</p></div></section>
+<section class="frame has-fig" id="s27"><h3 class="frame-title">More notation: connectivity</h3><div class="frame-tools"><span class="slide-badge">Slide 27</span></div><div class="frame-body"><p>A graph is <em>connected</em> if there exists at least one path from every node to every other node.</p>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+
+<p><span class="math inline">\(G_1\)</span>: <span class="tc tc-green"><strong>connected</strong></span></p>
+<p>1 component</p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+
+<p><span class="math inline">\(G_2\)</span>: <span class="tc tc-red"><strong>disconnected</strong></span></p>
+<p>2 components</p>
+</div>
+</div>
+</div>
+<p>The maximal, connected subgraphs of a graph are its <strong>components</strong>.</p>
+<ul>
+<li><p><strong>maximal</strong>: cannot be made any larger by adding more nodes. Mathematically: for any property <span class="math inline">\(\Pi\)</span>, <span class="math inline">\(S\subseteq \Omega\)</span> is maximal if <span class="math inline">\(S\)</span> satisfies <span class="math inline">\(\Pi\)</span> but <span class="math inline">\(\nexists i\in \Omega\setminus S\)</span> such that <span class="math inline">\(S\cup\left\{i\right\}\)</span> satisfies <span class="math inline">\(\Pi\)</span>.</p></li>
+<li><p>In <span class="math inline">\(G_2\)</span> <span class="math inline">\(\left\{1,2,3,4\right\}\)</span> is maximal and connected – so it is a component.</p></li>
+<li><p>In <span class="math inline">\(G_2\)</span> <span class="math inline">\(\left\{5,6\right\}\)</span> is not maximal – not a component.</p></li>
+</ul>
+<figure class="slide"><img loading="lazy" src="slides/ch06/s027.webp" alt="Slide 27"><figcaption>Slide 27</figcaption></figure></div></section>
+<section class="frame has-fig" id="s28"><h3 class="frame-title">Connectivity for directed networks</h3><div class="frame-tools"><span class="slide-badge">Slide 28</span></div><div class="frame-body"><ul>
+<li><p>A directed graph is connected if there exists a path (no direction requirement) from every node to every other node.</p></li>
+<li><p>A directed graph is <em>strongly connected</em> if there exists a directed path from every node to every other node.</p></li>
+</ul>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+
+<p><strong>Strongly connected.</strong></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+
+<p><strong>Not strongly connected.</strong></p>
+</div>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch06/s028.webp" alt="Slide 28"><figcaption>Slide 28</figcaption></figure></div></section>
+<section class="frame" id="s29"><h3 class="frame-title">Installing <code>networkx</code></h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch06/s029.webp" data-n="29" aria-expanded="false" title="Show the original slide">Slide 29</button></div><div class="frame-body"><p>Assuming you have anaconda, you may type:</p>
+<div class="center">
+<p><code>conda install -c anaconda networkx</code></p>
+</div>
+<p>Otherwise, please navigate to <a href="https://networkx.github.io/documentation/stable/install.html" class="uri">https://networkx.github.io/documentation/stable/install.html</a> and follow the instructions for installing on your system.</p>
+<p>Once done, let us move to the <code>intro.ipynb</code> Jupyter notebook.</p></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch05.html"><span>Previous · Chapter 5</span>Facility location problems (II)</a><a class="next" href="ch07.html"><span>Next · Chapter 7</span>Robust optimization</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl3"><a href="#s2">Plan for the next lessons</a></li><li class="lvl3"><a href="#s3">Network science and optimization</a></li><li class="lvl3"><a href="#s5">Who cares about networks?</a></li><li class="lvl3"><a href="#s6">Network literacy</a></li><li class="lvl3"><a href="#s7">Opportunities and threats for network literacy</a></li><li class="lvl3"><a href="#s8">Why networks?</a></li><li class="lvl3"><a href="#s9">Why networks? A small puzzle</a></li><li class="lvl3"><a href="#s11">Networks in “OR for social good”</a></li><li class="lvl3"><a href="#s12">Network flow problems and combinatorial optimization on networks</a></li><li class="lvl3"><a href="#s13">Transportation networks and interdependence with infrastructure expansion</a></li><li class="lvl3"><a href="#s14">Evacuation planning and management</a></li><li class="lvl3"><a href="#s15">Minimum-cost flows: Food bank distribution</a></li><li class="lvl3"><a href="#s16">Protecting critical infrastructure</a></li><li class="lvl3"><a href="#s17">Building a healthcare network</a></li><li class="lvl2"><a href="#an-intro-to-network-problems-eulerian-and-hamiltonian-paths">An intro to network problems: Eulerian and Hamiltonian paths</a></li><li class="lvl3"><a href="#s19">Where to begin</a></li><li class="lvl3"><a href="#s20">Network notation: fundamentals</a></li><li class="lvl3"><a href="#s21">Simple graphs</a></li><li class="lvl3"><a href="#s22">Directed/undirected</a></li><li class="lvl3"><a href="#s24">Representing directed and undirected networks</a></li><li class="lvl3"><a href="#s25">Degree and neighborhoods</a></li><li class="lvl3"><a href="#s26">More notation: walks, paths, cycles</a></li><li class="lvl3"><a href="#s27">More notation: connectivity</a></li><li class="lvl3"><a href="#s28">Connectivity for directed networks</a></li><li class="lvl3"><a href="#s29">Installing <code>networkx</code></a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

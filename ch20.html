@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network analysis: centrality metrics and social good · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html" aria-current="page"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 20 · Lecture 21 · April 21, 2026</div>
+  <h1>Network analysis: centrality metrics and social good</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch20.pdf" download>Download slides (PDF)</a></div>
+</header>
+<section class="frame" id="s2"><h3 class="frame-title">Review</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s002.webp" data-n="2" aria-expanded="false" title="Show the original slide">Slide 2</button></div><div class="frame-body"><p>Last time, we spent our time discussing <em>interesting</em> network structures:</p>
+<div class="colgroup">
+<div class="colitem">
+<p><strong>Cliques</strong>: where all nodes in the structure are adjacent to each other.</p>
+</div>
+<div class="colitem">
+<p><strong>Independent sets</strong>: where all nodes in the structure are <strong>not</strong> adjacent to each other.</p>
+</div>
+<div class="colitem">
+<p><strong>Stars</strong>: where all nodes in the structure are adjacent to a center, but to no other node.</p>
+</div>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<p><img loading="lazy" src="img/ch20/Figures_clique_2.webp" style="width:90%" alt="" /></p>
+</div>
+<div class="colitem">
+<p><img loading="lazy" src="img/ch20/Figures_independentset_2.webp" style="width:90%" alt="" /></p>
+</div>
+<div class="colitem">
+<p><img loading="lazy" src="img/ch20/Figures_star_2.webp" style="width:90%" alt="" /></p>
+</div>
+</div></div></section>
+<section class="frame" id="s3"><h3 class="frame-title">Clique relaxations</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s003.webp" data-n="3" aria-expanded="false" title="Show the original slide">Slide 3</button></div><div class="frame-body"><ul>
+<li><p><strong>Diameter/Reachability</strong>:</p>
+<ul>
+<li><p>cliques have diameter 1.</p></li>
+<li><p><span class="math inline">\(k\)</span>-clubs have diameter <span class="math inline">\(\leq k\)</span>.</p></li>
+</ul></li>
+<li><p><strong>Edge density/Familiarity</strong>:</p>
+<ul>
+<li><p>cliques have density equal to 1 (all possible edges are present).</p></li>
+<li><p><span class="math inline">\(\gamma\)</span>-quasi-cliques have density <span class="math inline">\(\geq \gamma\)</span>.</p></li>
+</ul></li>
+<li><p><strong>Degree/Composition</strong>:</p>
+<ul>
+<li><p>clique nodes are adjacent to all other nodes in the clique.</p></li>
+<li><p><span class="math inline">\(k\)</span>-plex nodes are adjacent to <span class="math inline">\(\geq |S|-k\)</span> nodes in the <span class="math inline">\(k\)</span>-plex.</p></li>
+</ul></li>
+<li><p><strong>Connectivity/Robustness</strong>:</p>
+<ul>
+<li><p>need to remove all clique nodes to disconnect.</p></li>
+<li><p>need to remove <span class="math inline">\(\geq k\)</span> nodes from a <span class="math inline">\(k\)</span>-block to disconnect.</p></li>
+</ul></li>
+</ul></div></section>
+<h2 class="part-heading" id="centrality-metrics">Centrality metrics</h2>
+<section class="frame" id="s5"><h3 class="frame-title">Running Case Study: Food Bank Distribution Network</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s005.webp" data-n="5" aria-expanded="false" title="Show the original slide">Slide 5</button></div><div class="frame-body"><p><strong>Setting:</strong></p>
+<ul>
+<li><p>Nodes = communities (towns, neighborhoods)</p></li>
+<li><p>Edges = transportation links (roads, travel time)</p></li>
+<li><p>Goal = improve access to food and emergency supplies</p></li>
+</ul>
+<p><strong>Key Decisions (Using Centrality):</strong></p>
+<ul>
+<li><p><strong>Degree:</strong> Which communities can distribute food locally to the most neighbors?</p></li>
+<li><p><strong>Betweenness:</strong> Which locations act as bridges between regions (critical for flow)?</p></li>
+<li><p><strong>Closeness:</strong> Where should we place warehouses to minimize total travel distance?</p></li>
+<li><p><strong>Eccentricity:</strong> How do we ensure no community is too far from aid?</p></li>
+<li><p><strong>Centralization:</strong> Is the system overly dependent on a few hubs?</p></li>
+</ul>
+<p><strong>Takeaway:</strong></p>
+<ul>
+<li><p>Different centrality metrics <span class="math inline">\(\Rightarrow\)</span> different policy decisions</p></li>
+<li><p>OR models help us <em>optimize</em> these decisions under constraints</p></li>
+</ul></div></section>
+<section class="frame" id="s6"><h3 class="frame-title">Motivation from organization theory</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s006.webp" data-n="6" aria-expanded="false" title="Show the original slide">Slide 6</button></div><div class="frame-body"><p>How do we organize a large-scale network?</p>
+<ul>
+<li><p>Internet: how do we get trustworthy information?</p></li>
+<li><p>Social networks: how do we connect to important people?</p></li>
+<li><p>Transportation networks: where do we install traffic lights?</p></li>
+<li><p>Sensor networks: where are the necessary sensors to collect all information?</p></li>
+</ul>
+<p>Or, how do we assign importance?</p>
+<ul>
+<li><p>How to tell the most influential actors in a social network?</p></li>
+<li><p>How big of an authority is a website or a twitter account?</p></li>
+<li><p>Which are the most “essential” proteins?</p></li>
+<li><p>What is the most critical line in a subway system?</p></li>
+</ul></div></section>
+<section class="frame" id="s7"><h3 class="frame-title">Attempt 1: manual curation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s007.webp" data-n="7" aria-expanded="false" title="Show the original slide">Slide 7</button></div><div class="frame-body"><ul>
+<li><p>Manually look for the “important” entities of a network.</p></li>
+<li><p>First attempts at organizing the internet were like this!</p></li>
+</ul>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch20/Figures_star.webp" style="width:90%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<ul>
+<li><p>There is one node that is connected to multiple leafs.</p></li>
+<li><p>That same node also connects two of the paths.</p></li>
+<li><p>This node appear to be <strong>central</strong>; compared to the leafs that are all <strong>remote</strong>.</p></li>
+</ul>
+</div>
+</div>
+<div class="center">
+<p>This does not scale well.</p>
+<p><img loading="lazy" src="img/ch20/Figures_er.webp" style="width:50%" alt="" /></p>
+</div></div></section>
+<section class="frame" id="s8"><h3 class="frame-title">Attempt 2: degree centrality</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s008.webp" data-n="8" aria-expanded="false" title="Show the original slide">Slide 8</button></div><div class="frame-body"><ul>
+<li><p>Node/vertex centrality aims to quantify this importance.</p></li>
+<li><p>For example, we could use the degree: <span class="math display">\[d_i=\left|N(i)\right|.\]</span></p></li>
+<li><p>Typically in its normalized version: <span class="math display">\[d_i=\frac{\left|N(i)\right|}{|V|-1}.\]</span></p></li>
+<li><p>It is a simple, but naive and local metric of importance.</p></li>
+</ul>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch20/Figures_star.webp" style="width:90%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch20/Figures_star_degree.webp" style="width:90%" alt="" /></p>
+</div>
+</div>
+</div></div></section>
+<section class="frame cont" id="s9"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s009.webp" data-n="9" aria-expanded="false" title="Show the original slide">Slide 9</button></div><div class="frame-body"><p>Why naive? Well, it is not always the nodes with the biggest number of neighbors that are important..</p>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch20/Figures_communities.webp" style="width:90%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch20/Figures_communities_degree.webp" style="width:100%" alt="" /></p>
+</div>
+</div>
+</div></div></section>
+<section class="frame" id="s10"><h3 class="frame-title">Attempt 3: betweenness centrality</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s010.webp" data-n="10" aria-expanded="false" title="Show the original slide">Slide 10</button></div><div class="frame-body"><p>Betweenness is calculated based on all geodesic/shortest paths.</p>
+<ul>
+<li><p>Because of this, it is a global metric.</p></li>
+<li><p>Take a node <span class="math inline">\(i\)</span>, see how many shortest paths use it!</p></li>
+<li><p>We typically may expect that the bigger that number, the more “important” that node is.</p></li>
+<li><p>A more intuitive way: the node with the biggest betweenness is the one controlling <strong>most information flow</strong>.</p></li>
+</ul>
+<p>We define then:</p>
+<ul>
+<li><p>total number of shortest paths connecting node <span class="math inline">\(k\)</span> and <span class="math inline">\(\ell\)</span>: <span class="math inline">\(g_{k\ell}\)</span>.</p></li>
+<li><p>total number of shortest paths connecting <span class="math inline">\(k\)</span> and <span class="math inline">\(\ell\)</span> passing through <span class="math inline">\(i\)</span>: <span class="math inline">\(g_{k\ell}^i\)</span>.</p></li>
+<li><p>betweenness: <span class="math display">\[b_i=\frac{\sum_{k,\ell\in V\setminus\left\{i\right\}}g_{k\ell}^i}{\sum_{k,\ell\in V\setminus\left\{i\right\}}g_{k\ell}}.\]</span></p></li>
+</ul></div></section>
+<section class="frame cont" id="s11"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s011.webp" data-n="11" aria-expanded="false" title="Show the original slide">Slide 11</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch20/Figures_communities.webp" style="width:90%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch20/Figures_communities_betweenness.webp" style="width:100%" alt="" /></p>
+</div>
+</div>
+</div>
+<p>Again, a counter example would be that the lone node below the central one is also very centralized, even though betweenness would not show it.</p>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch20/Figures_fake1.webp" style="width:90%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch20/Figures_fake_bet1.webp" style="width:100%" alt="" /></p>
+</div>
+</div>
+</div></div></section>
+<section class="frame" id="s12"><h3 class="frame-title">Attempt 4: closeness centrality</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s012.webp" data-n="12" aria-expanded="false" title="Show the original slide">Slide 12</button></div><div class="frame-body"><p>Closeness is also calculated based on all shortest paths.</p>
+<ul>
+<li><p>It is also a global metric.</p></li>
+<li><p>Take a node <span class="math inline">\(i\)</span>, see how “close” it is to every other node</p></li>
+<li><p>We can expect that the smaller that number, the more “important” that node is.</p></li>
+<li><p>A more intuitive way: the node with the smallest total distance is the most <strong>approachable</strong>.</p></li>
+</ul>
+<p>We define then:</p>
+<ul>
+<li><p>distance from node <span class="math inline">\(i\)</span> to every other node <span class="math inline">\(j\)</span>: <span class="math inline">\(d_{ij}\)</span>.</p></li>
+<li><p>closeness: <span class="math display">\[c_i=\sum_j d_{ij}.\]</span></p></li>
+</ul>
+<p>A problem with this definition is that it is undefined for disconnected graphs. A better definition then, is <span class="math display">\[c_i=\left(\sum_j d_{ij}\right)^{-1} \implies c_i=\frac{n-1}{\sum_j d_{ij}} (\text{normalized}).\]</span></p></div></section>
+<section class="frame cont" id="s13"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s013.webp" data-n="13" aria-expanded="false" title="Show the original slide">Slide 13</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch20/Figures_fake1.webp" style="width:90%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch20/Figures_fake_close1.webp" style="width:100%" alt="" /></p>
+</div>
+</div>
+</div>
+<p>Closeness can also be defined as the <em>maximum</em> distance of a node to any other node. The inverse of that is called <strong>eccentricity</strong>: <span class="math display">\[e_i=\left(\max_j d_{ij}\right)^{-1}.\]</span></p>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch20/Figures_fake_ecc1.webp" style="width:100%" alt="" /></p>
+</div>
+</div>
+</div></div></section>
+<section class="frame" id="s14"><h3 class="frame-title">Centrality so far</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s014.webp" data-n="14" aria-expanded="false" title="Show the original slide">Slide 14</button></div><div class="frame-body"><p>Quick summary of the <u>basic</u> centrality metrics:</p>
+<ul>
+<li><p>Degree centrality: # neighbors of a node.</p>
+<p>local metric <span class="math display">\[d_i=\frac{\left|N(i)\right|}{n-1}\]</span></p></li>
+<li><p>Betweenness centrality: # shortest paths using a node.</p>
+<p>global metric <span class="math display">\[b_i=\frac{\sum_{k,\ell\in V\setminus\left\{i\right\}}g_{k\ell}^i}{g_{k\ell}}\]</span></p></li>
+<li><p>Closeness centrality: inverse of distance to all other nodes.</p>
+<p>global metric <span class="math display">\[c_i=\frac{n-1}{\sum_j d_{ij}}\]</span></p>
+<ul>
+<li><p>Eccentricity: inverse of maximum distance to any other node. <span class="math display">\[e_i=\left(\max_j d_{ij}\right)^{-1}\]</span></p></li>
+</ul></li>
+</ul></div></section>
+<section class="frame" id="s15"><h3 class="frame-title">Computation and limitations</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><p><strong>Degree centrality</strong>:</p>
+<ul>
+<li><p>Very easy to calculate: <span class="math inline">\(\mathcal{O}(n)\)</span>.</p></li>
+<li><p>Limiting; too many nodes with the same value; who says you get all of the <em>attention</em> of your neighbors?</p></li>
+<li><p>Robust. Small changes in the network do not affect the degree.</p></li>
+</ul>
+<p><strong>Betweenness centrality</strong>:</p>
+<ul>
+<li><p>More complicated to compute: <span class="math inline">\(\mathcal{O}(nm)\)</span>.</p></li>
+<li><p>Only considers shortest paths; all paths are equally important?</p></li>
+<li><p>Unreliable in noisy data/networks.</p></li>
+</ul>
+<p><strong>Closeness centrality</strong>:</p>
+<ul>
+<li><p>Again need all shortest paths to compute: also <span class="math inline">\(\mathcal{O}(nm)\)</span>.</p></li>
+<li><p>Only considers shortest paths.</p></li>
+<li><p>More reliable even in noisy data.</p></li>
+</ul></div></section>
+<section class="frame" id="s16"><h3 class="frame-title"><code>networkx</code> and centrality metrics</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s016.webp" data-n="16" aria-expanded="false" title="Show the original slide">Slide 16</button></div><div class="frame-body"><ul>
+<li><p>Degree: <code>nx.degree_centrality(G)</code>.</p></li>
+<li><p>Betweenness: <code>nx.betweenness_centrality(G)</code>.</p></li>
+<li><p>Closeness: <code>nx.closeness_centrality(G)</code></p>
+<ul>
+<li><p>Eccentricity: <code>nx.eccentricity(G)</code></p></li>
+</ul></li>
+</ul>
+<p>And many others (see <a href="https://networkx.github.io/documentation/stable/reference/algorithms/centrality.html" class="uri">https://networkx.github.io/documentation/stable/reference/algorithms/centrality.html</a>)</p></div></section>
+<section class="frame" id="s17"><h3 class="frame-title">Centrality of random graphs</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s017.webp" data-n="17" aria-expanded="false" title="Show the original slide">Slide 17</button></div><div class="frame-body"><p>Let us turn to our Jupyter notebooks to see if we can derive any insights for the centrality of Erd<span>ő</span>s-Rényi graphs as the probability of connection increases.</p>
+<div class="colgroup">
+<div class="colitem">
+<p><u>Degree centrality</u></p>
+<ul>
+<li><p>small <span class="math inline">\(p\)</span>: most nodes have very small degrees with high variation.</p></li>
+<li><p><span class="math inline">\(p\)</span> increases: expected degree increases linearly.</p></li>
+<li><p><span class="math inline">\(p\rightarrow 1\)</span>: identical degree for all.</p></li>
+</ul>
+</div>
+<div class="colitem">
+<p><u>Closeness centrality</u></p>
+<ul>
+<li><p>small <span class="math inline">\(p\)</span>: disconnected graph possibly.</p></li>
+<li><p><span class="math inline">\(p\)</span> increases: closeness starts increasing sharply as paths get shorter and shorter.</p></li>
+<li><p><span class="math inline">\(p\rightarrow 1\)</span>: identical closeness for all.</p></li>
+</ul>
+</div>
+<div class="colitem">
+<p><u>Betweenness centrality</u></p>
+<ul>
+<li><p>small <span class="math inline">\(p\)</span>: few paths, means betweenness is high and varies.</p></li>
+<li><p><span class="math inline">\(p\)</span> increases: more alternative paths start forming, betweenness drops sharply.</p></li>
+<li><p><span class="math inline">\(p\rightarrow 1\)</span>: identical betweenness of <span class="math inline">\(0\)</span> for all.</p></li>
+</ul>
+</div>
+</div>
+<p>As <span class="math inline">\(p\)</span> increases, no node is structurally interesting any more. All centralities converge to looking the same. So:</p>
+<ol>
+<li><p>Small <span class="math inline">\(p\implies\)</span> more randomness, differentiated centralities.</p></li>
+<li><p>Bigger <span class="math inline">\(p\implies\)</span> shorter distances, more connections, all centralities converge.</p></li>
+</ol></div></section>
+<section class="frame" id="s18"><h3 class="frame-title">Centralization</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s018.webp" data-n="18" aria-expanded="false" title="Show the original slide">Slide 18</button></div><div class="frame-body"><p>Wait? Why is this different?</p>
+<p>Centralization measures how evenly or unevenly a centrality metric behaves throughout the network.</p>
+<ul>
+<li><p>Let <span class="math inline">\(C^*\)</span> be the maximum centrality value in the network.</p></li>
+<li><p>Then, we define centralization as: <span class="math display">\[C_D=\frac{\sum\limits_{i\in V} \left(C_G^*-C_i\right)}{\max\limits_{H}\sum\limits_{i\in V} \left(C_H^*-C_i\right)}.\]</span></p></li>
+<li><p>The denominator is the maximum possible such summation we may have <strong>over all possible networks</strong> of the same size.</p></li>
+</ul></div></section>
+<section class="frame" id="s19"><h3 class="frame-title">Centralization for degree</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s019.webp" data-n="19" aria-expanded="false" title="Show the original slide">Slide 19</button></div><div class="frame-body"><p>We have: <span class="math display">\[\begin{align*}
+        C_D=\frac{\sum\limits_{i\in V} \left(C_G^*-C_i\right)}{\max_{H}\sum\limits_{i\in V} \left(C_H^*-C_i\right)}.
+    
+\end{align*}\]</span></p>
+<ul>
+<li><p>What is the structure that maximizes this summation?</p></li>
+<li><p>A star!</p>
+<ul>
+<li><p>One node has degree <span class="math inline">\(n-1\)</span>; everyone else 1.</p></li>
+<li><p>Or degree centrality <span class="math inline">\(\frac{n-1}{n-1}=1\)</span>; everyone else <span class="math inline">\(\frac{1}{n-1}\)</span>.</p></li>
+</ul></li>
+</ul>
+<p><span class="math display">\[\text{For a star:}~ \sum\limits_{i\in V} \left(C^*-C_i\right)=\left(1-1\right)+\left(n-1\right)\left(1-\frac{1}{n-1}\right)=\left(n-2\right).\]</span></p>
+<p>which leads to:</p>
+<p><span class="math display">\[C_D=\frac{\sum\limits_{i\in V} \left(C^*-C_i\right)}{\left(n-2\right)}.\]</span> Careful: this assumes normalized degree centrality.</p></div></section>
+<section class="frame" id="s20"><h3 class="frame-title">Centralization for betweenness</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s020.webp" data-n="20" aria-expanded="false" title="Show the original slide">Slide 20</button></div><div class="frame-body"><p>Again, recall that: <span class="math display">\[\begin{align*}
+        C_D=\frac{\sum\limits_{i\in V} \left(C_G^*-C_i\right)}{\max_{H}\sum\limits_{i\in V} \left(C_H^*-C_i\right)}.
+    
+\end{align*}\]</span></p>
+<ul>
+<li><p>What is the structure that maximizes this summation now?</p></li>
+<li><p>A structure where one node is in-between any two other nodes.</p>
+<ul>
+<li><p>The star is one such graph again!</p></li>
+<li><p>Center has betweenness equal to 1; everyone else equal to 0.</p></li>
+</ul></li>
+</ul>
+<p><span class="math display">\[\text{For a star:}~ \sum\limits_{i\in V} \left(C^*-C_i\right)=\left(1-1\right)+\left(n-1\right)\left(1-0\right)=\left(n-2\right).\]</span> which leads to:</p>
+<p><span class="math display">\[C_D=\frac{\sum\limits_{i\in V} \left(C^*-C_i\right)}{n-1}.\]</span></p></div></section>
+<section class="frame" id="s21"><h3 class="frame-title">Centralization for closeness</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s021.webp" data-n="21" aria-expanded="false" title="Show the original slide">Slide 21</button></div><div class="frame-body"><p>One last time: <span class="math display">\[\begin{align*}
+        C_D=\frac{\sum\limits_{i\in V} \left(C_G^*-C_i\right)}{\max_{H}\sum\limits_{i\in V} \left(C_H^*-C_i\right)}.
+    
+\end{align*}\]</span></p>
+<ul>
+<li><p>What is the structure that maximizes the summation in the denominator for closeness?</p></li>
+<li><p>The star structure again maximizes it.</p>
+<ul>
+<li><p>One node has distance 1 to everyone else: closeness of <span class="math inline">\(\frac{n-1}{n-1}=1\)</span>.</p></li>
+<li><p>Everyone else needs to traverse a path of distance 2 to communicate: closeness of <span class="math inline">\(\frac{n-1}{1+\left(n-2\right)2}=\frac{n-1}{2n-3}.\)</span></p></li>
+</ul></li>
+</ul>
+<p><span class="math display">\[\text{For a star:}~ \sum\limits_{i\in V} \left(C^*-C_i\right)=\left(1-1\right)+\left(n-1\right)\cdot \left(1-\frac{n-1}{2n-3}\right)= \frac{\left(n-1\right)\left(n-2\right)}{2n-3}.\]</span></p>
+<p>which leads to:</p>
+<p><span class="math display">\[C_D=\frac{\sum\limits_{i\in V} \left(C^*-C_i\right)}{\frac{\left(n-1\right)\left(n-2\right)}{2n-3}}.\]</span></p></div></section>
+<section class="frame" id="s22"><h3 class="frame-title">Centralization: summary</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s022.webp" data-n="22" aria-expanded="false" title="Show the original slide">Slide 22</button></div><div class="frame-body"><p><strong>Centralization:</strong> a measure of how unevenly centrality is distributed.</p>
+<p><strong>Interpretation:</strong></p>
+<ul>
+<li><p>High centralization <span class="math inline">\(\Rightarrow\)</span> vulnerable (possibly only a single point of failure).</p></li>
+<li><p>Low centralization <span class="math inline">\(\Rightarrow\)</span> more robust, decentralized system.</p></li>
+</ul>
+<p><strong>Social good application:</strong></p>
+<ul>
+<li><p>Infrastructure resilience (power grids, transportation).</p></li>
+<li><p>Identifying fragile, hub-dependent systems.</p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s23"><h3 class="frame-title">Small in-class activity</h3><div class="frame-tools"><span class="slide-badge">Slide 23</span></div><div class="frame-body"><ul>
+<li><p>What are the nodes of maximum degree/closeness/betweenness centrality and what are these values?</p></li>
+<li><p>What is the centralization for each measure?</p></li>
+</ul>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch20/s023.webp" alt="Slide 23"><figcaption>Slide 23</figcaption></figure>
+</div>
+<p>Let’s go to our Jupyter notebooks!</p></div></section>
+<section class="frame" id="s24"><h3 class="frame-title">Coding in-class activity</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s024.webp" data-n="24" aria-expanded="false" title="Show the original slide">Slide 24</button></div><div class="frame-body"><p>What do we observe about betweenness centralization:</p>
+<ol>
+<li><p>As <span class="math inline">\(p\)</span>, starting from <span class="math inline">\(0\)</span>, increases and reaches 1 in an Erdős-Rényi network with <span class="math inline">\(n=100\)</span> nodes?</p>
+<p>Recall that this will make our graph denser.</p></li>
+<li><p>As <span class="math inline">\(k\)</span> increases and reaches 10 in a Barabási-Albert network with <span class="math inline">\(n=100\)</span> nodes?</p>
+<p>Recall that this will make hubs less difficult to identify.</p></li>
+</ol>
+<p>Generate 10 random networks for <span class="math inline">\(p\in\left\{0.2,0.4,0.6,0.8,1\right\}\)</span> and report the average betweenness centralization in each value.</p>
+<p>Then, generate 10 random networks for <span class="math inline">\(k\in\left\{2,4,6,8,10\right\}\)</span> and report the average betweenness centralization in each value.</p></div></section>
+<section class="frame" id="s25"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s025.webp" data-n="25" aria-expanded="false" title="Show the original slide">Slide 25</button></div><div class="frame-body"><p><strong>Brand new topic of research</strong>: group and structure centrality.</p>
+<div class="center">
+<p><img loading="lazy" src="img/ch20/Figures_visual.webp" style="width:70%" alt="" /></p>
+</div></div></section>
+<h2 class="part-heading" id="group-centrality">Group centrality</h2>
+<section class="frame" id="s27"><h3 class="frame-title">Group centrality</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s027.webp" data-n="27" aria-expanded="false" title="Show the original slide">Slide 27</button></div><div class="frame-body"><p>As discussed, nodal centrality metrics are often limited.</p>
+<ul>
+<li><p>What is the most central group on a social network?</p></li>
+<li><p>Which university department is the most interdisciplinary?</p></li>
+<li><p>Are researchers who identify as female central in bioinformatics research?</p></li>
+<li><p>What are the most influential songs of all time?</p></li>
+</ul>
+<p>In the next few minutes, we will discuss about extending the definitions of degree, betweenness, and closeness for a <strong>set of nodes</strong> <span class="math inline">\(S\subseteq V\)</span>.</p></div></section>
+<section class="frame" id="s28"><h3 class="frame-title">Group degree</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s028.webp" data-n="28" aria-expanded="false" title="Show the original slide">Slide 28</button></div><div class="frame-body"><p>Let us first propose an extension to the original definition of degree centrality. As a reminder, we define the neighborhood of a node as <span class="math inline">\(N(i)=\left\{jL \left(i,j\right)\in E\right\}\)</span>, which leads to: <span class="math display">\[\mathcal{C}_d(v)=\frac{\left|N\left(v\right)\right|}{\left|V\right|-1}.\]</span></p>
+<p>An easy extension here is to consider the open neighborhood of <span class="math inline">\(S\)</span>: <span class="math display">\[N\left(S\right)=\left\{j: \left(i,j\right)\in E, i\in S, j\notin S\right\}.\]</span></p>
+<p>Notice how we need to make sure that we do not consider any neighbors of a node in <span class="math inline">\(S\)</span> that are also in <span class="math inline">\(S\)</span>.</p>
+<p>This leads to: <span class="math display">\[\mathcal{C}_d(S)=\frac{\left|N\left(S\right)\right|}{\left|V\setminus S\right|}=\frac{\left|N\left(S\right)\right|}{\left|V\right|-\left|S\right|}.\]</span></p></div></section>
+<section class="frame" id="s29"><h3 class="frame-title">Group betweenness</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s029.webp" data-n="29" aria-expanded="false" title="Show the original slide">Slide 29</button></div><div class="frame-body"><p>Group betweenness requires one more level of care.</p>
+<ul>
+<li><p>First of all, we still need access to all the shortest/geodesic paths connecting any two nodes <span class="math inline">\(k, \ell\)</span>: let their number be <span class="math inline">\(\gamma_{k\ell}\)</span>. For simplicity, we may assume that we only find one such path.</p></li>
+<li><p>Then, as in the case of nodal betweenness, let <span class="math inline">\(\gamma_{k\ell}^{i}\)</span> be the number of shortest paths that include <span class="math inline">\(i\)</span>. For simplicity, let again this be a binary parameter, i.e., <span class="math inline">\(\gamma_{k\ell}^{i}=1\)</span> if <span class="math inline">\(i\)</span> lies in the shortest path connecting <span class="math inline">\(k\)</span> and <span class="math inline">\(\ell\)</span>.</p></li>
+<li><p>Now, extend that last definition to a set of nodes <span class="math inline">\(S\)</span>: <span class="math inline">\(\gamma_{k\ell}^S=1\)</span>, if there exists at least one node in <span class="math inline">\(S\)</span> that lies in the shortest path connecting <span class="math inline">\(k\)</span> and <span class="math inline">\(\ell\)</span>.</p>
+<ul>
+<li><p>Mathematically: <span class="math inline">\(g^{S}_{k\ell}=\max\limits_{i\in S}\left\{g_{k\ell}^{i}\right\}.\)</span></p></li>
+</ul></li>
+</ul>
+<p>Combining, we get: <span class="math display">\[\mathcal{C}_b(S)=\frac{\sum\limits_{k,\ell\in V\setminus S} g_{k\ell}^{S}}{\sum\limits_{k,\ell\in V\setminus S} g_{k\ell}}.\]</span></p></div></section>
+<section class="frame" id="s30"><h3 class="frame-title">Group closeness</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s030.webp" data-n="30" aria-expanded="false" title="Show the original slide">Slide 30</button></div><div class="frame-body"><p>Last, we make a similar argument for group closeness.</p>
+<ul>
+<li><p>Define <span class="math inline">\(d(i, S)\)</span> as the distance of node <span class="math inline">\(i\)</span> to <span class="math inline">\(S\)</span>.</p></li>
+<li><p>Specifically: <span class="math inline">\(d(i,S)=\min\limits_{j\in S}\left\{d_{ij}\right\}.\)</span></p></li>
+<li><p>Finally, assuming a connected network, we get <span class="math display">\[\mathcal{C}(S)=\sum\limits_{i\in V} d_{i,S}.\]</span></p></li>
+</ul></div></section>
+<section class="frame" id="s31"><h3 class="frame-title">Group degree: formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s031.webp" data-n="31" aria-expanded="false" title="Show the original slide">Slide 31</button></div><div class="frame-body"><p><u><strong>Variables</strong></u></p>
+<p>As with all groups, we will need a form of a binary decision variable: <span class="math display">\[x_i=\begin{cases}1, &amp; \text{if $i$ is in $S$} \\ 0, &amp; \text{otherwise.} \end{cases}\]</span></p>
+<p>That said, we need to keep track of whether a node is adjacent to at least one node in <span class="math inline">\(S\)</span>. We do that through another binary variable: <span class="math display">\[y_i=\begin{cases}1, &amp; \text{if $i$ is in $N\left(S\right)$} \\ 0, &amp; \text{otherwise.} \end{cases}\]</span></p>
+<p><u><strong>Constraints</strong></u></p>
+<ul>
+<li><p>Cardinality constraint: the group needs to have cardinality <span class="math inline">\(k\)</span>: <span class="math display">\[\sum\limits_{i\in V} x_i=k.\]</span></p></li>
+<li><p>Neighbor constraint: a node can only be a neighbor if it is adjacent to at least one node in <span class="math inline">\(S\)</span>: <span class="math display">\[y_i\leq \sum\limits_{j\in N(i)} x_j.\]</span></p></li>
+<li><p>“Either in <span class="math inline">\(S\)</span> or outside <span class="math inline">\(S\)</span>”: we need to take care not to count neighbors in <span class="math inline">\(S\)</span> as actual neighbors: <span class="math display">\[x_i+y_i\leq 1.\]</span></p></li>
+</ul>
+<p><u><strong>Objective function</strong></u></p>
+<p><span class="math display">\[\max \frac{\sum\limits_{i\in V} y_i}{|V|-k} \Rightarrow \max \sum\limits_{i\in V} y_i.\]</span></p></div></section>
+<section class="frame" id="s32"><h3 class="frame-title">Group degree: targeting for maximum coverage/reach</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s032.webp" data-n="32" aria-expanded="false" title="Show the original slide">Slide 32</button></div><div class="frame-body"><p><strong>Idea:</strong> Nodes with more neighbors can directly influence many others.</p>
+<p><strong>Social good application:</strong></p>
+<ul>
+<li><p>Targeting individuals for vaccination, outreach, or information campaigns.</p></li>
+<li><p>Example: selecting community leaders to spread public health information.</p></li>
+</ul>
+<p><strong>Full formulation:</strong> <span class="math display">\[\begin{align*}
+\max   &amp; \sum_{i \in V} y_i \\
+\text{s.t.}   
+&amp; \sum_{i \in V} x_i = k \\
+&amp; y_i \le \sum_{j \in N(i)} x_j   \forall i \in V \\
+&amp; x_i + y_i \le 1   \forall i \in V \\
+&amp; x_i \in \{0,1\}, \; y_i \in \{0,1\}
+\end{align*}\]</span></p>
+<p><strong>Interpretation:</strong> Choose <span class="math inline">\(k\)</span> nodes to maximize immediate coverage.</p></div></section>
+<section class="frame" id="s33"><h3 class="frame-title">Group degree: Les Misérables</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s033.webp" data-n="33" aria-expanded="false" title="Show the original slide">Slide 33</button></div><div class="frame-body"><p><span class="math display">\[\begin{align*}
+        \max~~&amp; \sum\limits_{i\in V} y_i \\
+        \text{s.t.}~~&amp;\sum\limits_{i\in V} x_i=k, \\
+        ~~&amp; y_i\leq \sum\limits_{j\in N(i)} x_j, &amp; \forall i\in V, \\
+        ~~&amp; x_i+y_i\leq 1, &amp; \forall i \in V, \\
+        ~~&amp;x_i\in\left\{0,1\right\}, y_i\geq 0, &amp; \forall i\in V.
+    
+\end{align*}\]</span></p>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p><span class="math inline">\(k=1\)</span></p>
+<p><img loading="lazy" src="img/ch20/Figures_degree1.webp" style="width:100%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p><span class="math inline">\(k=2\)</span></p>
+<p><img loading="lazy" src="img/ch20/Figures_degree2.webp" style="width:100%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p><span class="math inline">\(k=5\)</span></p>
+<p><img loading="lazy" src="img/ch20/Figures_degree5.webp" style="width:100%" alt="" /></p>
+</div>
+</div>
+</div></div></section>
+<section class="frame" id="s34"><h3 class="frame-title">Group closeness: formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s034.webp" data-n="34" aria-expanded="false" title="Show the original slide">Slide 34</button></div><div class="frame-body"><p><u><strong>Variables</strong></u></p>
+<p>We will change up the definition <em>slightly</em>:</p>
+<p><span class="math display">\[x^\ell_i=\begin{cases}1, &amp; \text{if $i$ is \textit{at a distance of $\ell$} from $S$} \\ 0, &amp; \text{otherwise.} \end{cases}\]</span></p>
+<p>Note that this definition would hold earlier too for <span class="math inline">\(\ell=0\)</span> (<span class="math inline">\(x_i\)</span>) and <span class="math inline">\(\ell=1\)</span> (<span class="math inline">\(y_i\)</span>). Now, we extend it for all <span class="math inline">\(\ell=0, 1, \ldots, \Delta\)</span>, where <span class="math inline">\(\Delta\)</span> is the diameter of the graph.</p>
+<p><u><strong>Constraints</strong></u></p>
+<ul>
+<li><p>Cardinality constraint: the group needs to have cardinality <span class="math inline">\(k\)</span>: <span class="math display">\[\sum\limits_{i\in V} x^0_i=k.\]</span></p></li>
+<li><p>Neighbor constraint: a node can only be at a distance of <span class="math inline">\(\ell\)</span> from <span class="math inline">\(S\)</span> if it has at least one neighbor at a distance of <span class="math inline">\(\ell-1\)</span>: <span class="math display">\[x_i^\ell \leq \sum\limits_{j\in N(i)} x_j^{\ell-1}.\]</span></p></li>
+<li><p>“Distance” constraint: every node should be at some distance <span class="math inline">\(\ell\)</span> from <span class="math inline">\(S\)</span>: <span class="math display">\[\sum\limits_{\ell=0}^\Delta x_i^\ell = 1.\]</span></p></li>
+</ul>
+<p><u><strong>Objective function</strong></u></p>
+<p><span class="math display">\[\min \sum\limits_{\ell=0}^\Delta \sum\limits_{i\in V}\ell \cdot x_i^\ell\]</span></p></div></section>
+<section class="frame" id="s35"><h3 class="frame-title">Group closeness: efficient access</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s035.webp" data-n="35" aria-expanded="false" title="Show the original slide">Slide 35</button></div><div class="frame-body"><p><strong>Idea:</strong> Important nodes are close to all others in the network.</p>
+<p><strong>Social good application:</strong></p>
+<ul>
+<li><p>Locating hospitals, food banks, or emergency facilities.</p></li>
+<li><p>Ensuring fast access to essential services.</p></li>
+</ul>
+<p><strong>Full formulation:</strong> <span class="math display">\[\begin{align*}
+        \min~~&amp; \sum\limits_{\ell=0}^\Delta \sum\limits_{i\in V}\ell \cdot x_i^\ell \\
+        \text{s.t.}~~&amp;\sum\limits_{i\in V} x^0_i=k, \\
+        ~~&amp; x_i^\ell \leq \sum\limits_{j\in N(i)} x^{\ell-1}_j, &amp; \forall i\in V, \forall \ell=1, 2, \ldots, \Delta \\
+        ~~&amp; \sum\limits_{\ell=0}^\Delta x_i^\ell = 1, &amp; \forall i \in V, \\
+        ~~&amp; x_i^\ell\in\left\{0,1\right\}, &amp; \forall i\in V, \forall \ell=0,1,\ldots, \Delta.
+    
+\end{align*}\]</span></p>
+<p>Equivalent formulation: like a <span class="math inline">\(k\)</span>-median facility location!</p>
+<p><strong>Interpretation:</strong> Choose <span class="math inline">\(k\)</span> nodes to minimize total distance to all nodes.</p></div></section>
+<section class="frame" id="s36"><h3 class="frame-title">Eccentricity: worst-case access</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s036.webp" data-n="36" aria-expanded="false" title="Show the original slide">Slide 36</button></div><div class="frame-body"><p><strong>Idea:</strong> Important nodes minimize the maximum distance to others.</p>
+<p><strong>Social good application:</strong></p>
+<ul>
+<li><p>Emergency response planning (ambulances, fire stations), with equity considerations.</p></li>
+<li><p>Ensuring no community is too far from help.</p></li>
+</ul>
+<p><strong>Full formulation (<span class="math inline">\(\boldsymbol{k}\)</span>-center problem):</strong> <span class="math display">\[\begin{align*}
+\min   &amp; \max_{i \in V} d(i, S)
+\end{align*}\]</span></p>
+<p><strong>Interpretation:</strong> Choose <span class="math inline">\(k\)</span> nodes to minimize worst-case distance.</p>
+<p><strong>Key Insight:</strong></p>
+<ul>
+<li><p>Closeness = efficiency (average/total distance)</p></li>
+<li><p>Eccentricity = equity (max distance/worst-case guarantee)</p></li>
+</ul></div></section>
+<section class="frame" id="s37"><h3 class="frame-title">Group closeness: Les Misérables</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s037.webp" data-n="37" aria-expanded="false" title="Show the original slide">Slide 37</button></div><div class="frame-body"><p><span class="math display">\[\begin{align*}
+        \min~~&amp; \sum\limits_{\ell=0}^\Delta \sum\limits_{i\in V}\ell \cdot x_i^\ell \\
+        \text{s.t.}~~&amp;\sum\limits_{i\in V} x^0_i=k, \\
+        ~~&amp; x_i^\ell \leq \sum\limits_{j\in N(i)} x^{\ell-1}_j, &amp; \forall i\in V, \forall \ell=1, 2, \ldots, \Delta \\
+        ~~&amp; \sum\limits_{\ell=0}^\Delta x_i^\ell = 1, &amp; \forall i \in V, \\
+        ~~&amp; x_i^\ell\in\left\{0,1\right\}, &amp; \forall i\in V, \forall \ell=0,1,\ldots, \Delta.
+    
+\end{align*}\]</span></p>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p><span class="math inline">\(k=1\)</span></p>
+<p><img loading="lazy" src="img/ch20/Figures_closeness1.webp" style="width:100%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p><span class="math inline">\(k=2\)</span></p>
+<p><img loading="lazy" src="img/ch20/Figures_closeness2.webp" style="width:100%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p><span class="math inline">\(k=5\)</span></p>
+<p><img loading="lazy" src="img/ch20/Figures_closeness5.webp" style="width:100%" alt="" /></p>
+</div>
+</div>
+</div></div></section>
+<section class="frame" id="s38"><h3 class="frame-title">Group betweenness: formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s038.webp" data-n="38" aria-expanded="false" title="Show the original slide">Slide 38</button></div><div class="frame-body"><p><u><strong>Variables</strong></u></p>
+<p>On top of the usual <span class="math inline">\(x_i\)</span> variables (for the nodes), we also need <span class="math inline">\(y_{ij}\)</span> variables for each pair of nodes <span class="math inline">\(i, j\)</span>:</p>
+<p><span class="math display">\[x_i=\begin{cases}1, &amp; \text{if $i$ is in $S$} \\ 0, &amp; \text{otherwise.} \end{cases}\]</span></p>
+<p><span class="math display">\[y_{ij}=\begin{cases}1, &amp; \text{if the SP from $i$ to $j$ uses at least one node in $S$} \\ 0, &amp; \text{otherwise.} \end{cases}\]</span></p>
+<p><u><strong>Constraints</strong></u></p>
+<ul>
+<li><p>Cardinality constraint: the group needs to have cardinality <span class="math inline">\(k\)</span>: <span class="math display">\[\sum\limits_{i\in V} x_i=k.\]</span></p></li>
+<li><p>Path covering constraint: a shortest path is covered if it uses at least one node in <span class="math inline">\(S\)</span>: <span class="math display">\[y_{ij} \leq \sum\limits_{t\in SP_{ij}} x_t.\]</span></p></li>
+<li><p>Omitting shortest paths from or to nodes in <span class="math inline">\(S\)</span>: <span class="math display">\[y_{ij}\leq 1-x_i,~y_{ij} \leq 1-x_j.\]</span></p></li>
+</ul>
+<p><u><strong>Objective function</strong></u></p>
+<p><span class="math display">\[\max \sum\limits_{i\in V}\sum\limits_{j\in V} y_{ij}\]</span></p></div></section>
+<section class="frame" id="s39"><h3 class="frame-title">Group betweenness: controlling flow</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s039.webp" data-n="39" aria-expanded="false" title="Show the original slide">Slide 39</button></div><div class="frame-body"><p><strong>Idea:</strong> Important nodes lie on many shortest paths and control flow.</p>
+<p><strong>Social good application:</strong></p>
+<ul>
+<li><p>Identifying individuals to monitor or isolate during disease spread.</p></li>
+<li><p>Detecting bridges between communities in misinformation networks.</p></li>
+<li></li>
+</ul>
+<p><strong>Full formulation:</strong> <span class="math display">\[\begin{align*}
+\max   &amp; \sum_{i \in V} \sum_{j \in V} y_{ij} \\
+\text{s.t.}   
+&amp; \sum_{i \in V} x_i = k \\
+&amp; y_{ij} \le \sum_{t \in SP_{ij}} x_t   \forall i,j \in V \\
+&amp; y_{ij} \le 1 - x_i,\;\; y_{ij} \le 1 - x_j \\
+&amp; x_i, y_{ij} \in \{0,1\}
+\end{align*}\]</span></p>
+<p><strong>Interpretation:</strong> Choose <span class="math inline">\(k\)</span> nodes to intercept the most shortest paths.</p></div></section>
+<section class="frame" id="s40"><h3 class="frame-title">Group betweenness: Les Misérables</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s040.webp" data-n="40" aria-expanded="false" title="Show the original slide">Slide 40</button></div><div class="frame-body"><p><span class="math display">\[\begin{align*}
+        \max~~&amp; \sum\limits_{i\in V}\sum\limits_{j\in V} y_{ij} \\
+        \text{s.t.}~~&amp;\sum\limits_{i\in V} x_i=k, \\
+        ~~&amp; y_{ij} \leq \sum\limits_{t\in SP_{ij}} x_t, &amp; \forall i\in V, \forall j\in V, \\
+        ~~&amp; y_{ij}\leq 1-x_i,~y_{ij} \leq 1-x_j, &amp; \forall i \in V, \forall j\in V, \\
+        ~~&amp;x_i\in\left\{0,1\right\}, &amp; \forall i\in V, \\
+        ~~&amp;y_{ij} \in\left\{0,1\right\}, &amp; \forall i\in V, \forall j\in V.
+    
+\end{align*}\]</span></p>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p><span class="math inline">\(k=1\)</span></p>
+<p><img loading="lazy" src="img/ch20/Figures_degree1.webp" style="width:100%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p><span class="math inline">\(k=2\)</span></p>
+<p><img loading="lazy" src="img/ch20/Figures_degree2.webp" style="width:100%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p><span class="math inline">\(k=5\)</span></p>
+<p><img loading="lazy" src="img/ch20/Figures_degree5.webp" style="width:100%" alt="" /></p>
+</div>
+</div>
+</div></div></section>
+<section class="frame has-fig" id="s41"><h3 class="frame-title">Betweenness variants</h3><div class="frame-tools"><span class="slide-badge">Slide 41</span></div><div class="frame-body"><p>We just considered a “simple” betweenness version, where we assumed one shortest path between any pair of nodes. In reality, though, we may have multiple alternative shortest paths to consider.</p>
+<p>We can define three versions of group betweenness:</p>
+<ol>
+<li><p>Optimistic: if at least one shortest path between <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> uses at least one node in <span class="math inline">\(S\)</span>, then that path is covered.</p></li>
+<li><p>Pessimistic: if at least one shortest path between <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> does not use any node in <span class="math inline">\(S\)</span>, then that path is not covered.</p></li>
+<li><p>Probabilistic: we consider the ratio of shortest paths using at least one node <span class="math inline">\(S\)</span> versus all the paths connecting nodes <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>.</p></li>
+</ol>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+<div class="colitem">
+<p>For the SP between <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>:</p>
+<ul>
+<li><p>Optimistic: <span class="math inline">\(y_{ij}=1\)</span>.</p></li>
+<li><p>Pessimistic: <span class="math inline">\(y_{ij}=0\)</span>.</p></li>
+<li><p>Probabilistic: <span class="math inline">\(y_{ij}=\frac{2}{3}\)</span>.</p></li>
+</ul>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch20/s041.webp" alt="Slide 41"><figcaption>Slide 41</figcaption></figure></div></section>
+<section class="frame" id="s42"><h3 class="frame-title">Betweenness variants: constraints</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s042.webp" data-n="42" aria-expanded="false" title="Show the original slide">Slide 42</button></div><div class="frame-body"><p>Calculate in advance all <span class="math inline">\(P_{k\ell}\)</span> shortest paths: let the set be <span class="math inline">\(\mathcal{P}_{k\ell}\)</span>.</p>
+<p>Then, we have:</p>
+<ul>
+<li><p>Optimistic: we want a constraint that states that if at least one shortest path passes through some node <span class="math inline">\(i\in S\)</span>, then we count the path: <span class="math display">\[y_{k\ell}\geq \frac{\sum\limits_{i\in P_{k\ell}} x_i}{k}, ~\forall P_{k\ell}\in \mathcal{P}_{k\ell}.\]</span></p></li>
+<li><p>Pessimistic: we want to ensure that if at least one shortest path does not pass through some node <span class="math inline">\(i\in S\)</span>, then we do not count the path: <span class="math display">\[y_{k\ell}\leq \sum\limits_{i\in P_{k\ell}} x_i, ~\forall P_{k\ell}\in \mathcal{P}_{k\ell}.\]</span></p></li>
+<li><p>Probabilistic: we first need to update <span class="math inline">\(y_{k\ell}\)</span> to <span class="math inline">\(y_{k\ell}^p\)</span>: that is a binary variable telling us whether to count path <span class="math inline">\(p\)</span> connecting <span class="math inline">\(k\)</span> and <span class="math inline">\(\ell\)</span>. Finally, we update the objective function to <span class="math display">\[\sum\limits_{i\in V}\sum\limits_{j\in V}\sum\limits_{p\in \mathcal{P}_{ij}} \frac{y^p_{ij}}{\left|\mathcal{P}_{ij}\right|}.\]</span></p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s43"><h3 class="frame-title">Clique centrality (and others..)</h3><div class="frame-tools"><span class="slide-badge">Slide 43</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+<div class="colitem">
+<ul>
+<li><p>Subgraph centrality.</p></li>
+<li><p>Clique centrality.</p></li>
+<li><p>Star centrality.</p></li>
+<li><p>Path/Cycle centrality.</p></li>
+</ul>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch20/s043.webp" alt="Slide 43"><figcaption>Slide 43</figcaption></figure></div></section>
+<section class="frame" id="s44"><h3 class="frame-title">In-class activity: finding the group of highest centrality</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s044.webp" data-n="44" aria-expanded="false" title="Show the original slide">Slide 44</button></div><div class="frame-body"><p>How about we turn to optimization to help us write code to identify the group of highest centrality?</p>
+<ul>
+<li><p>We need one variable family in the form of <span class="math inline">\(x_i=1\)</span>, iff node <span class="math inline">\(i\)</span> is in <span class="math inline">\(S\)</span>.</p></li>
+<li><p>Also, we make one more assumption: that we know the cardinality of the set we are looking for. Let <span class="math inline">\(|S|=k\)</span>, or equivalently: <span class="math display">\[\sum\limits_{i\in V} x_i=k.\]</span></p></li>
+</ul>
+<p>How about we find the groups of size <span class="math inline">\(k=2,5,10\)</span> that have the highest degree, betweenness, and closeness in the Les Misérables network?</p>
+<p>Let us code this together!</p></div></section>
+<h2 class="part-heading" id="critical-nodes">Critical nodes</h2>
+<section class="frame" id="s46"><h3 class="frame-title">The critical node detection problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s046.webp" data-n="46" aria-expanded="false" title="Show the original slide">Slide 46</button></div><div class="frame-body"><ul>
+<li><p>A fundamental problem over the last two decades.</p></li>
+<li><p>What are the entities (nodes, edges, groups) that are responsible for network cohesion?</p></li>
+<li><p>Useful for studying:</p>
+<ul>
+<li><p>robustness, attack tolerance, vulnerability;</p></li>
+<li><p>importance of entities.</p></li>
+</ul></li>
+</ul>
+<p>In the next few slides, we will focus on the critical <u>node</u> detection problem.</p></div></section>
+<section class="frame has-fig" id="s47"><h3 class="frame-title">Critical nodes in different contexts</h3><div class="frame-tools"><span class="slide-badge">Slide 47</span></div><div class="frame-body"><p>The metric we choose is dictated by the problem at hand. For example, after removing <span class="math inline">\(k\)</span> nodes:</p>
+<ul>
+<li><p>what is the <strong>shortest path</strong> from node <span class="math inline">\(s\)</span> to node <span class="math inline">\(t\)</span>?</p></li>
+<li><p>how many <strong>components</strong> does the graph have?</p></li>
+<li><p>what is the size of the <strong>maximum component</strong>?</p></li>
+<li><p>what is the <strong>pairwise connectivity</strong>?</p></li>
+</ul>
+<p>Say <span class="math inline">\(k=1\)</span>:</p>
+<div class="colgroup">
+<div class="colitem">
+
+<p><br />
+</p>
+</div>
+<div class="colitem">
+
+<p><br />
+</p>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch20/s047.webp" alt="Slide 47"><figcaption>Slide 47</figcaption></figure></div></section>
+<section class="frame" id="s48"><h3 class="frame-title">Pairwise connectivity and the critical node problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s048.webp" data-n="48" aria-expanded="false" title="Show the original slide">Slide 48</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> <em>Pairwise connectivity is calculated as the number of pairs of nodes that are connected through some path (no matter its length).</em></p>
+</div>
+<ul>
+<li><p>A connected graph has maximum pairwise connectivity.</p></li>
+<li><p>It is equal to <span class="math inline">\(\binom{|V|}{2}\)</span>, as all pairs of nodes are connected by at least one path.</p></li>
+<li><p>A useful extension: weighted pairwise connectivity.</p></li>
+</ul>
+<div class="definition">
+<p><strong>Definition</strong> (Pairwise connectivity critical node problem).  <em>Given a graph <span class="math inline">\(G(V,E)\)</span> and a “budget” <span class="math inline">\(k\)</span>, what is the set of nodes <span class="math inline">\(S\)</span> such that <span class="math inline">\(|S|\leq k\)</span> whose removal leads to the smallest pairwise connectivity?</em></p>
+</div></div></section>
+<section class="frame" id="s49"><h3 class="frame-title">Formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s049.webp" data-n="49" aria-expanded="false" title="Show the original slide">Slide 49</button></div><div class="frame-body"><p><strong>Data:</strong> A graph <span class="math inline">\(G(V,E)\)</span>, an integer <span class="math inline">\(k&gt;0\)</span>.</p>
+<p><strong>Variables:</strong> Two sets of variables: <span class="math display">\[v_{i}=\begin{cases}1, &amp; \text{if node $i$ is in $S$ (i.e., to be removed)}, \\ 0, &amp; \text{otherwise.} \end{cases}\]</span></p>
+<p><span class="math display">\[u_{ij}=\begin{cases}1, &amp; \text{if $i$ and $j$ are connected in $G\left[V\setminus S\right]$}, \\ 0, &amp; \text{otherwise.} \end{cases}\]</span></p>
+<p><strong>Constraints:</strong> Budget constraint: <span class="math display">\[\sum\limits_{i\in V} v_i \leq k.\]</span></p></div></section>
+<section class="frame" id="s50"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s050.webp" data-n="50" aria-expanded="false" title="Show the original slide">Slide 50</button></div><div class="frame-body"><p><strong>Constraints (cont’d):</strong> “Connectivity triangle” constraints: for any three nodes <span class="math inline">\(i,j,\ell\)</span> if <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> are connected and <span class="math inline">\(j\)</span> and <span class="math inline">\(\ell\)</span> are connected, then <span class="math inline">\(i\)</span> and <span class="math inline">\(\ell\)</span> must be connected.</p>
+<p>Mathematically:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(u_{ij}+u_{j\ell}-u_{i\ell}\leq 1\)</span></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(u_{ij}-u_{j\ell}+u_{i\ell}\leq 1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\forall i,j,\ell \in V\)</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(-u_{ij}+u_{j\ell}+u_{i\ell}\leq 1\)</span></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>Also: for any edge <span class="math inline">\(\left(i,j\right)\in E\)</span>, if we pick either <span class="math inline">\(i\)</span> or <span class="math inline">\(j\)</span> to remove, then these two are no longer connected: <span class="math display">\[u_{ij}+v_i+v_j \geq1, ~~\forall \left(i,j\right)\in E.\]</span></p>
+<p><strong>Objective function:</strong> Minimizing the pairwise connectivity: <span class="math display">\[\min~~\sum\limits_{i,j\in V} u_{ij}.\]</span></p></div></section>
+<section class="frame has-fig" id="s51"><h3 class="frame-title">An example</h3><div class="frame-tools"><span class="slide-badge">Slide 51</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p><span class="math inline">\(k=1\)</span></p>
+</div>
+
+<p><br />
+</p>
+<div class="center">
+<p><span class="math inline">\(k=3\)</span></p>
+</div>
+
+</div>
+<div class="colitem">
+<div class="center">
+<p><span class="math inline">\(k=2\)</span></p>
+</div>
+
+<p><br />
+</p>
+<div class="center">
+<p><span class="math inline">\(k=4\)</span></p>
+</div>
+
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch20/s051.webp" alt="Slide 51"><figcaption>Slide 51</figcaption></figure></div></section>
+<section class="frame has-fig" id="s52"><h3 class="frame-title">A more indicative example</h3><div class="frame-tools"><span class="slide-badge">Slide 52</span></div><div class="frame-body"><div class="center">
+<p>The optimal critical node set for <span class="math inline">\(k\)</span> does not necessarily belong to the optimal set for <span class="math inline">\(k^\prime&gt;k\)</span>.</p>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p><span class="math inline">\(k=1\)</span></p>
+</div>
+
+</div>
+<div class="colitem">
+<div class="center">
+<p><span class="math inline">\(k=2\)</span></p>
+</div>
+
+</div>
+</div>
+<p>This lack of the <strong>hereditary</strong> property makes this a deviously difficult problem to solve iteratively.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch20/s052.webp" alt="Slide 52"><figcaption>Slide 52</figcaption></figure></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch19.html"><span>Previous · Chapter 19</span>Network subgraphs and structures</a><a class="next" href="ch21.html"><span>Next · Chapter 21</span>Spectral properties</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl3"><a href="#s2">Review</a></li><li class="lvl3"><a href="#s3">Clique relaxations</a></li><li class="lvl2"><a href="#centrality-metrics">Centrality metrics</a></li><li class="lvl3"><a href="#s5">Running Case Study: Food Bank Distribution Network</a></li><li class="lvl3"><a href="#s6">Motivation from organization theory</a></li><li class="lvl3"><a href="#s7">Attempt 1: manual curation</a></li><li class="lvl3"><a href="#s8">Attempt 2: degree centrality</a></li><li class="lvl3"><a href="#s10">Attempt 3: betweenness centrality</a></li><li class="lvl3"><a href="#s12">Attempt 4: closeness centrality</a></li><li class="lvl3"><a href="#s14">Centrality so far</a></li><li class="lvl3"><a href="#s15">Computation and limitations</a></li><li class="lvl3"><a href="#s16"><code>networkx</code> and centrality metrics</a></li><li class="lvl3"><a href="#s17">Centrality of random graphs</a></li><li class="lvl3"><a href="#s18">Centralization</a></li><li class="lvl3"><a href="#s19">Centralization for degree</a></li><li class="lvl3"><a href="#s20">Centralization for betweenness</a></li><li class="lvl3"><a href="#s21">Centralization for closeness</a></li><li class="lvl3"><a href="#s22">Centralization: summary</a></li><li class="lvl3"><a href="#s23">Small in-class activity</a></li><li class="lvl3"><a href="#s24">Coding in-class activity</a></li><li class="lvl2"><a href="#group-centrality">Group centrality</a></li><li class="lvl3"><a href="#s27">Group centrality</a></li><li class="lvl3"><a href="#s28">Group degree</a></li><li class="lvl3"><a href="#s29">Group betweenness</a></li><li class="lvl3"><a href="#s30">Group closeness</a></li><li class="lvl3"><a href="#s31">Group degree: formulation</a></li><li class="lvl3"><a href="#s32">Group degree: targeting for maximum coverage/reach</a></li><li class="lvl3"><a href="#s33">Group degree: Les Misérables</a></li><li class="lvl3"><a href="#s34">Group closeness: formulation</a></li><li class="lvl3"><a href="#s35">Group closeness: efficient access</a></li><li class="lvl3"><a href="#s36">Eccentricity: worst-case access</a></li><li class="lvl3"><a href="#s37">Group closeness: Les Misérables</a></li><li class="lvl3"><a href="#s38">Group betweenness: formulation</a></li><li class="lvl3"><a href="#s39">Group betweenness: controlling flow</a></li><li class="lvl3"><a href="#s40">Group betweenness: Les Misérables</a></li><li class="lvl3"><a href="#s41">Betweenness variants</a></li><li class="lvl3"><a href="#s42">Betweenness variants: constraints</a></li><li class="lvl3"><a href="#s43">Clique centrality (and others..)</a></li><li class="lvl3"><a href="#s44">In-class activity: finding the group of highest centrality</a></li><li class="lvl2"><a href="#critical-nodes">Critical nodes</a></li><li class="lvl3"><a href="#s46">The critical node detection problem</a></li><li class="lvl3"><a href="#s47">Critical nodes in different contexts</a></li><li class="lvl3"><a href="#s48">Pairwise connectivity and the critical node problem</a></li><li class="lvl3"><a href="#s49">Formulation</a></li><li class="lvl3"><a href="#s51">An example</a></li><li class="lvl3"><a href="#s52">A more indicative example</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

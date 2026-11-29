@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benders decomposition · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html" aria-current="page"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 15 · Lecture 15 · March 24, 2026</div>
+  <h1>Benders decomposition</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch15.pdf" download>Download slides (PDF)</a></div>
+</header>
+<h2 class="part-heading" id="minimum-cost-network-flows-with-fixed-costs">Minimum cost network flows with fixed costs</h2>
+<section class="frame" id="s3"><h3 class="frame-title">Formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s003.webp" data-n="3" aria-expanded="false" title="Show the original slide">Slide 3</button></div><div class="frame-body"><p>First of all, we need to define one new set of variables: <span class="math display">\[y_{ij}=\begin{cases}1, \text{if $(i,j)$ is used} \\ 0, \text{otherwise.} \end{cases}\]</span> and one new set of parameters <span class="math display">\[f_{ij}=\text{cost for using arc $\left(i,j\right)$.}\]</span></p>
+<p>Overall: <span class="math display">\[\begin{align*}
+ \min~~~&amp; \sum\limits_{\left(i,j\right)\in A}(c_{ij}x_{ij}\color{red}{+f_{ij}y_{ij})} \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ij} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\color{red}{\cdot y_{ij}}, &amp; \forall \left(i,j\right)\in A, \\ &amp; y_{ij} \in\left\{0,1\right\}, &amp; \forall \left(i,j\right)\in A. 
+\end{align*}\]</span></p></div></section>
+<section class="frame" id="s4"><h3 class="frame-title">Budgetary constraints</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s004.webp" data-n="4" aria-expanded="false" title="Show the original slide">Slide 4</button></div><div class="frame-body"><p>We sometimes are interested in a <em>similar</em> problem: one where we are given a budget <span class="math inline">\(B\)</span> to lease/form connections, and then we can use them as in the typical minimum cost flow setting.</p>
+<p>In essence, the fixed cost component becomes a budgetary constraint, rather than an objective function component:<span class="math display">\[\begin{align*}
+ \min~~~&amp; \sum\limits_{\left(i,j\right)\in A}c_{ij}x_{ij} \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ij} =b_i, &amp; \forall i \in V, \\ &amp;\sum\limits_{\left(i,j\right)\in A}f_{ij}y_{ij} \leq B,  \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot y_{ij}, &amp; \forall \left(i,j\right)\in A, \\ &amp; y_{ij} \in\left\{0,1\right\}, &amp; \forall \left(i,j\right)\in A. 
+\end{align*}\]</span></p></div></section>
+<section class="frame" id="s5"><h3 class="frame-title">Problem complexity</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s005.webp" data-n="5" aria-expanded="false" title="Show the original slide">Slide 5</button></div><div class="frame-body"><p>Despite its simplicity in its description and its similarity to the (poly-time solvable) minimum cost flow problem, introducing fixed costs renders the problem <span class="math inline">\(\mathcal{NP}\)</span>-hard.</p>
+<p>The uncapacitated version (where we can replace <span class="math inline">\(u_{ij}=M\)</span>) generalizes the Steiner tree problem.</p>
+<p>Specifically, the problem we are dealing with here belongs to a very interesting set of problems called <em>network design</em> problems.</p></div></section>
+<section class="frame" id="s6"><h3 class="frame-title">Network design problems</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s006.webp" data-n="6" aria-expanded="false" title="Show the original slide">Slide 6</button></div><div class="frame-body"><p>Suppose you want to go from Urbana-Champaign, IL to Fresno, CA. Clearly, the best thing for you would be to get a straight flight from here to Fresno! Alas, this does not exist.</p>
+<p>Instead, you need to go to Chicago first, at which point you will be asked to take another flight to San Francisco, and then another flight from there to Fresno.</p>
+<p>There is a reason for this specific design: a network where every flight is available is convenient to the user, but prohibitively expensive for the flight companies.</p>
+<ul>
+<li><p>Designing the airport network, a biomass supply chain network, or a food bank operation network are not too different.</p></li>
+<li><p>The same thing happens when we are creating a new communications, computer, or ecological corridor network.</p></li>
+<li><p>For existing networks, there is a notion of network management/planning cycle: first, design the network, then improve it by decreasing its costs or increasing its capacities, before updating it to include new connections.</p></li>
+</ul></div></section>
+<section class="frame" id="s7"><h3 class="frame-title">Solving problems with <em>complicating</em> variables</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s007.webp" data-n="7" aria-expanded="false" title="Show the original slide">Slide 7</button></div><div class="frame-body"><p>The big difficulty of the problem comes from a single entity: <span class="math inline">\(y_{ij}\)</span>!</p>
+<ul>
+<li><p>Assume that <span class="math inline">\(y_{ij}\)</span> is known and set to <span class="math inline">\(\hat{y}_{ij}\)</span>: <span class="math display">\[\begin{align*}
+ \min~~~&amp; \sum\limits_{\left(i,j\right)\in A}c_{ij}x_{ij} \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ij} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot \hat{y}_{ij}, &amp; \forall \left(i,j\right)\in A. 
+\end{align*}\]</span> This is a simple minimum cost flow problem!</p></li>
+<li><p>In other cases, a complicating variable is one that does not allow us to decompose the problem into smaller subproblems, as in <span class="math inline">\(Ax=b\)</span> has matrix <span class="math inline">\(A\)</span> the form of <span class="math display">\[\begin{bmatrix} x &amp; x &amp; x &amp; x &amp; &amp; &amp; &amp; \\x &amp; x &amp; x &amp; x &amp; &amp; &amp; &amp; \\ x &amp; x &amp;  &amp;  &amp; x &amp; x &amp; x &amp; \\ x &amp; x &amp;  &amp;  &amp; x &amp; x &amp; x &amp; \\ x &amp; x &amp;  &amp;  &amp; x &amp; x &amp; x  &amp; \\ x &amp; x &amp;  &amp;  &amp;  &amp;  &amp;  &amp; x   \end{bmatrix}\]</span></p></li>
+</ul></div></section>
+<section class="frame" id="s8"><h3 class="frame-title">Benders decomposition: popularity and spread</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s008.webp" data-n="8" aria-expanded="false" title="Show the original slide">Slide 8</button></div><div class="frame-body"><p>Benders decomposition is arguably the most prominent method used to solve large-scale optimization problems:</p>
+<ul>
+<li><p>A Google Scholar search returns more than 90 pages of results (<span class="math inline">\(\sim\)</span> 2500 papers) when searching for Benders decomposition..</p>
+<p>in 2025 alone!</p></li>
+<li><p>Applications include (again from this year alone):</p>
+<ul>
+<li><p>Facility location problems.</p></li>
+<li><p>Supply chain and transportation.</p></li>
+<li><p>Energy analytics and power distribution.</p></li>
+<li><p>Disaster relief.</p></li>
+<li><p>Home healthcare delivery.</p></li>
+<li><p>Criminal network interdiction.</p></li>
+</ul></li>
+</ul></div></section>
+<section class="frame" id="s9"><h3 class="frame-title">Motivating linear program</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s009.webp" data-n="9" aria-expanded="false" title="Show the original slide">Slide 9</button></div><div class="frame-body"><p><span class="math display">\[\begin{alignat*}
+{17}
+LP: &amp; \min &amp;4x_1 &amp;&amp;+5x_2 &amp;&amp; +x_3  &amp;&amp;+6x_4&amp;&amp;+16x_5 &amp;&amp;+5x_6 &amp;&amp;+3x_7&amp;&amp; \\
+&amp;s.t.&amp;x_1&amp;&amp;+2x_2 &amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;\geq 20 \\
+&amp;&amp;-x_1&amp;&amp;+3x_2 &amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp; \geq 22 \\
+&amp;&amp; 2x_1&amp;&amp;+3x_2&amp;&amp;-x_3&amp;&amp;-x_4&amp;&amp;+2x_5&amp;&amp;&amp;&amp;&amp;\geq 10 \\
+&amp;&amp; x_1&amp;&amp;-2x_2&amp;&amp; +x_3&amp;&amp;+3x_4&amp;&amp;+x_5 &amp;&amp;&amp;&amp;&amp; \geq 6 \\
+&amp;&amp; -2x_1&amp;&amp;+x_2&amp;&amp; &amp;&amp;&amp;&amp;&amp;&amp;-2x_6&amp;&amp;+x_7 &amp; \geq 8 \\
+&amp;&amp; x_1&amp;&amp;+x_2 &amp;&amp;&amp;&amp; &amp;&amp;&amp;&amp;+x_6&amp;&amp;-3x_7 &amp; \geq 10 \\
+&amp;&amp; x_1, &amp;&amp; x_2, &amp;&amp; x_3, &amp;&amp;x_4,&amp;&amp; x_5,&amp;&amp; x_6,&amp; &amp;x_7 &amp;\geq0.
+\end{alignat*}\]</span></p>
+<p><em>If</em> <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> were <em>fixed</em>, then we could <em>separate</em> LP into two subproblems:</p>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{9}
+LP_1: &amp; \min~ &amp;x_3  &amp;&amp;+6x_4&amp;&amp;+16x_5 &amp; \\
+&amp;s.t.&amp; -x_3&amp;&amp;-x_4&amp;&amp;+2x_5&amp;\geq 10 - 2x_1-3x_2 \\
+&amp;&amp; x_3&amp;&amp;+3x_4&amp;&amp;+x_5 &amp; \geq 6-x_1+2x_2 \\
+&amp;&amp; x_3, &amp;&amp;x_4, &amp;&amp;x_5 &amp;\geq0.
+\end{alignat*}\]</span></p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{4}
+LP_2: &amp; \min~ &amp; 5x_6 &amp;&amp;+3x_7&amp; \\
+&amp;s.t.&amp;-2x_6&amp;&amp;+x_7 &amp; \geq 8+2x_1-x_2 \\
+&amp;&amp; x_6&amp;&amp;-3x_7 &amp; \geq 10-x_1-x_2 \\
+&amp;&amp; x_6, &amp;&amp;x_7 &amp; \geq0.
+\end{alignat*}\]</span></p>
+</div>
+</div>
+<p>In this context, <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> are referred to as <strong>complicating</strong> variables.</p></div></section>
+<section class="frame" id="s10"><h3 class="frame-title">Subproblem duals</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s010.webp" data-n="10" aria-expanded="false" title="Show the original slide">Slide 10</button></div><div class="frame-body"><p>Let us take the dual of each subproblem:</p>
+<p><span class="math display">\[\begin{alignat*}
+{6}
+D_1: &amp; \max~&amp;(10-2x_1-3x_2)\pi_1 &amp;&amp;+ (6-x_1+2x_2)\pi_2 &amp; \\
+&amp;s.t.&amp;-\pi_1&amp;&amp;+\pi_2 &amp;\leq 1 \\
+&amp;&amp; -\pi_1&amp;&amp;+3\pi_2 &amp; \leq 6 \\
+&amp;&amp; 2\pi_1&amp;&amp;+\pi_2 &amp; \leq 16 \\
+&amp;&amp; \pi_1, \pi_2 \geq 0.
+\end{alignat*}\]</span></p>
+<p><span class="math display">\[\begin{alignat*}
+{6}
+D_2: &amp; \max~&amp;(8+2x_1-x_2)\pi_3 &amp;&amp;+ (10-x_1-x_2)\pi_4 &amp; \\
+&amp;s.t.&amp;-2\pi_3&amp;&amp;+\pi_4 &amp;\leq 5 \\
+&amp;&amp; \pi_3&amp;&amp;-3\pi_4 &amp; \leq 3 \\
+&amp;&amp; \pi_3, \pi_4 \geq 0.
+\end{alignat*}\]</span></p>
+<p>We note something interesting:</p>
+<ul>
+<li><p><span>both subproblems have feasible areas that do <strong>not</strong> depend on the selection of <span class="math inline">\(x_1, x_2\)</span>.</span></p></li>
+<li><p><span>The objective functions, on the other hand, do depend on the selection of <span class="math inline">\(x_1, x_2\)</span>.</span></p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s11"><h3 class="frame-title">Graphically</h3><div class="frame-tools"><span class="slide-badge">Slide 11</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<figure id="ch15-9-feasible_area_D1">
+
+<figcaption>Feasible area of <span class="math inline">\(D_1\)</span>. <span id="ch15-9-feasible_area_D1" data-label="feasible_area_D1"></span></figcaption>
+</figure>
+</div>
+<div class="colitem">
+<figure id="ch15-9-feasible_area_D2">
+
+<figcaption>Feasible area of <span class="math inline">\(D_2\)</span>. <span id="ch15-9-feasible_area_D2" data-label="feasible_area_D2"></span></figcaption>
+</figure>
+</div>
+</div>
+<p>Observations:</p>
+<ol>
+<li><p>The feasible area for the first dual is <strong>closed</strong> and <strong>bounded</strong> (the extreme points are marked).</p></li>
+<li><p>The feasible area for the second dual is <strong>unbounded</strong> (the extreme points, and the two extreme rays <span class="math inline">\(\hat{d_1}=(1,2)\)</span> and <span class="math inline">\(\hat{d_2}=(3,1)\)</span> are marked).</p></li>
+</ol>
+<figure class="slide"><img loading="lazy" src="slides/ch15/s011.webp" alt="Slide 11"><figcaption>Slide 11</figcaption></figure></div></section>
+<section class="frame" id="s12"><h3 class="frame-title">Main problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s012.webp" data-n="12" aria-expanded="false" title="Show the original slide">Slide 12</button></div><div class="frame-body"><p>We have forgotten about <span class="math inline">\(x_1, x_2\)</span>. We have been treating them as <em>given</em>, but they are not.</p>
+<p>Let <span class="math inline">\(z_1, z_2\)</span> be the objective function values of <span class="math inline">\(SP_1\)</span> and <span class="math inline">\(SP_2\)</span>. Then: <span class="math display">\[\begin{alignat*}
+{7}
+MP: &amp; \min &amp;4x_1 &amp;+5x_2 &amp; +z_1&amp;+z_2 &amp; \\
+&amp;s.t.&amp;x_1&amp;+2x_2 &amp;&amp;&amp;&amp;\geq 20 \\
+&amp;&amp;-x_1&amp;+3x_2 &amp;&amp;&amp;&amp; \geq 22 \\
+&amp;&amp;&amp; x_1, x_2, &amp;&amp;z_1, z_2 &amp;&amp;\geq0.
+\end{alignat*}\]</span></p>
+<p>Solving this <span class="math inline">\(MP\)</span> will give us a<br />
+<span> <strong>lower bound</strong>.</span></p>
+<p>What is the optimal solution?<br />
+<span> <span class="math inline">\(\left(x_1^*,x_2^*, z_1^*, z_2^*\right)=\left(0,10,0,0\right)\)</span>.</span></p>
+<p>What is our first lower bound?<br />
+<span> <span class="math inline">\(LB=4\cdot0 + 5\cdot 10 + 0 + 0 = 50\)</span>.</span></p></div></section>
+<section class="frame has-fig" id="s13"><h3 class="frame-title">Back to the subproblems</h3><div class="frame-tools"><span class="slide-badge">Slide 13</span></div><div class="frame-body"><p>Now that we have a <em>solution</em> <span class="math inline">\(\left(x_1^*,x_2^*, z_1^*, z_2^*\right)=\left(0,10,0,0\right)\)</span>, we can use <span class="math inline">\(x_1^*, x_2^*\)</span> to build the dual objective functions:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((10-2x_1-3x_2)\pi_1+ (6-x_1+2x_2)\pi_2=-20\pi_1+26\pi_2,\)</span></td>
+<td style="text-align: center;">for <span class="math inline">\(D_1\)</span></td>
+<td style="text-align: right;"><p>direction:</p>
+<figure class="slide"><img loading="lazy" src="slides/ch15/s013.webp" alt="Slide 13"><figcaption>Slide 13</figcaption></figure></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((8+2x_1-x_2)\pi_3+ (10-x_1-x_2)\pi_4=-2\pi_3,\)</span></td>
+<td style="text-align: center;">for <span class="math inline">\(D_2\)</span></td>
+<td style="text-align: right;"><p>direction:</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p>Remember that <span class="math inline">\(z_1^*=0, z_2^*=0\)</span>. Are they the objective function values we get here?</p>
+<p><span> Not for both!</span></p>
+<ul>
+<li><p><span class="math inline">\(D_1\)</span>: <span class="math inline">\(z_1=35\)</span>. We got a different solution.</p></li>
+<li><p><span class="math inline">\(D_2\)</span>: <span class="math inline">\(z_2=0\)</span>. We got the same solution.</p></li>
+</ul></div></section>
+<section class="frame" id="s14"><h3 class="frame-title">Using the dual information</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s014.webp" data-n="14" aria-expanded="false" title="Show the original slide">Slide 14</button></div><div class="frame-body"><p>Since for subproblem 1 we got a different solution, we need to update <span class="math inline">\(z_1\)</span> in the main problem.</p>
+<ul>
+<li><p>Since the solution was optimal, we will add what is called an <strong>optimality cut</strong> in the form of: <span class="math display">\[z_1 \geq (10-2x_1-3x_2)\cdot \pi_1 + (6-x_1+2x_2)\cdot \pi_2 \implies \mathbf{z_1\geq 30 -5.5x_1+0.5x_2}.\]</span></p></li>
+</ul>
+<p>Moreover, due to the subproblem information, we now have an <strong>upper bound</strong>, based on <span class="math inline">\(x_1^*=0, x_2^*=10\)</span> (from the MP), <span class="math inline">\(z_1^*=35, z_2^*=0\)</span> (from the SPs):</p>
+<p><span class="math display">\[UB=4\cdot0 + 5\cdot 10 + 35 + 0 = 85.\]</span></p>
+<p>Quick note for later: we will stop when <span class="math inline">\(LB\)</span> and <span class="math inline">\(UB\)</span> get “close enough”.</p></div></section>
+<section class="frame" id="s15"><h3 class="frame-title">New MP</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><p>We have a new main problem:</p>
+<p><span class="math display">\[\begin{alignat*}
+{7}
+MP: &amp; \min &amp;4x_1 &amp;+5x_2 &amp; +z_1&amp;+z_2 &amp; \\
+&amp;s.t.&amp;x_1&amp;+2x_2 &amp;&amp;&amp;&amp;\geq 20 \\
+&amp;&amp;-x_1&amp;+3x_2 &amp;&amp;&amp;&amp; \geq 22 \\
+&amp;&amp;\textcolor{blue}{5.5x_1}&amp;\textcolor{blue}{-0.5x_2}&amp;\textcolor{blue}{+z_1}&amp;&amp;&amp;\textcolor{blue}{\geq 30} \\
+&amp;&amp;&amp; x_1, x_2, &amp;&amp;z_1, z_2 &amp;&amp;\geq0.
+\end{alignat*}\]</span></p>
+<p>Solving it, we get: <span class="math inline">\(\left(x_1^*,x_2^*, z_1^*, z_2^*\right)=\left(3.2, 8.4, 16.6, 0\right)\)</span>.</p>
+<p>This leads to a new LB: <span class="math inline">\(4\cdot 3.2+ 5\cdot 8.4 + 16.6 + 0 = 71.4.\)</span></p></div></section>
+<section class="frame has-fig" id="s16"><h3 class="frame-title">Back to the subproblems again</h3><div class="frame-tools"><span class="slide-badge">Slide 16</span></div><div class="frame-body"><p>Our <em>solution</em> now has become <span class="math inline">\(\left(x_1^*,x_2^*, z_1^*, z_2^*\right)=\left(3.2, 8.4, 16.6, 0\right)\)</span>, so the new dual objective functions are:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((10-2x_1-3x_2)\pi_1+ (6-x_1+2x_2)\pi_2=-21.6\pi_1+19.6\pi_2,\)</span></td>
+<td style="text-align: center;">for <span class="math inline">\(D_1\)</span></td>
+<td style="text-align: right;"><p>direction:</p>
+<figure class="slide"><img loading="lazy" src="slides/ch15/s016.webp" alt="Slide 16"><figcaption>Slide 16</figcaption></figure></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((8+2x_1-x_2)\pi_3+ (10-x_1-x_2)\pi_4=6\pi_3-1.6\pi_4,\)</span></td>
+<td style="text-align: center;">for <span class="math inline">\(D_2\)</span></td>
+<td style="text-align: right;"><p>direction:</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p>Remember that <span class="math inline">\(z_1^*=16.6, z_2^*=0\)</span>. Are they the objective function values we get here?</p>
+<p><span> No!</span></p>
+<ul>
+<li><p><span class="math inline">\(D_1\)</span>: <span class="math inline">\(z_1=19.6\)</span>. We got a different solution.</p></li>
+<li><p><span class="math inline">\(D_2\)</span>: <span class="math inline">\(z_2=+\infty\)</span>. We got a different (unbounded) solution.</p></li>
+</ul></div></section>
+<section class="frame" id="s17"><h3 class="frame-title">Using the new dual information</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s017.webp" data-n="17" aria-expanded="false" title="Show the original slide">Slide 17</button></div><div class="frame-body"><ul>
+<li><p>Since the solution to the first subproblem was optimal, we will add another <strong>optimality cut</strong> in the form of: <span class="math display">\[z_1 \geq (10-2x_1-3x_2)\cdot \pi_1 + (6-x_1+2x_2)\cdot \pi_2 \implies \mathbf{z_1 \geq 6-x_1+2x_2}.\]</span></p></li>
+<li><p>Since the solution to the second subproblem was unbounded, we will add what is called a <strong>feasibility cut</strong> in the form of: <span class="math display">\[(8+2x_1-x_2)\cdot \underbrace{\overline{\pi}_3}_3 + (10-x_1-x_2)\cdot \underbrace{\overline{\pi}_4}_1 \leq 0 \implies \mathbf{-5x_1+4x_2\geq 34.}\]</span></p>
+<p>where <span class="math inline">\(\left(\overline{\pi}_3,\overline{\pi}_4\right)=\left(3,1\right)\)</span> is the extreme ray from the subproblem.</p></li>
+</ul>
+<p>Finally, due to SP 2’s unboundedness, we do not have an upper bound.</p></div></section>
+<section class="frame" id="s18"><h3 class="frame-title">Back to the main problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s018.webp" data-n="18" aria-expanded="false" title="Show the original slide">Slide 18</button></div><div class="frame-body"><p>Adding the new cuts to the main problem:</p>
+<p><span class="math display">\[\begin{alignat*}
+{7}
+MP: &amp; \min &amp;4x_1 &amp;+5x_2 &amp; +z_1&amp;+z_2 &amp; \\
+&amp;s.t.&amp;x_1&amp;+2x_2 &amp;&amp;&amp;&amp;\geq 20 \\
+&amp;&amp;-x_1&amp;+3x_2 &amp;&amp;&amp;&amp; \geq 22 \\
+&amp;&amp;-5.5x_1&amp;+0.5x_2 &amp;+z_1&amp;&amp;&amp;\geq 30 \\
+&amp;&amp;x_1&amp;-2x_2&amp;+z_1 &amp;&amp;&amp;\geq 6 \\
+&amp;&amp;-5x_1&amp;+4x_2 &amp;&amp;&amp;&amp;\geq 34 \\
+&amp;&amp;&amp; x_1, x_2, &amp;z_1, z_2 &amp;&amp;&amp;\geq0.
+\end{alignat*}\]</span></p>
+<p>with an optimal solution of <span class="math inline">\((x_1^*, x_2^*, z_1^*, z_2^*)=(0.857, 9.572, 30.071, 0).\)</span></p>
+<p>We also have a new LB: <span class="math display">\[LB = 4\cdot 0.857 + 5\cdot 9.572 + 30.071+0=81.357.\]</span></p>
+<p>Note how much closer to the UB the LB is getting.</p></div></section>
+<section class="frame has-fig" id="s19"><h3 class="frame-title">Next iteration</h3><div class="frame-tools"><span class="slide-badge">Slide 19</span></div><div class="frame-body"><p>Using the newest solution, we obtain the new objective functions for the SPs as:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-20.43\pi_1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+24.29\pi_2\)</span>,</td>
+<td style="text-align: left;">for <span class="math inline">\(D_1\)</span></td>
+<td style="text-align: left;"><p>(direction:</p>
+<figure class="slide"><img loading="lazy" src="slides/ch15/s019.webp" alt="Slide 19"><figcaption>Slide 19</figcaption></figure>
+<p>);</p></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1/7\pi_3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3/7\pi_4\)</span>,</td>
+<td style="text-align: left;">for <span class="math inline">\(D_2\)</span></td>
+<td style="text-align: left;"><p>(direction:</p>
+
+<p> ).</p></td>
+</tr>
+</tbody>
+</table>
+<p>with optimal solutions <span class="math inline">\((1.5,2.5)\)</span> for <span class="math inline">\(D_1\)</span> and <span class="math inline">\((3,0)\)</span> for <span class="math inline">\(D_2\)</span>.</p>
+<ul>
+<li><p><span class="math inline">\(z_1^*\)</span> has stayed the same. no cut needed.</p></li>
+<li><p><span class="math inline">\(z_2*\)</span> is different. optimality cut: <span class="math inline">\(\mathbf{z_2\geq 24+6x_1-3x_2}\)</span>.</p></li>
+</ul>
+<p>Moreover, newest UB: 81.786.</p>
+<p>Adding to the MP: <span class="math display">\[\begin{alignat*}
+{7}
+MP: &amp; \min &amp;4x_1 &amp;+5x_2 &amp; +z_1&amp;+z_2 &amp; \\
+&amp;s.t.&amp;x_1&amp;+2x_2 &amp;&amp;&amp;&amp;\geq 20 \\
+&amp;&amp;-x_1&amp;+3x_2 &amp;&amp;&amp;&amp; \geq 22 \\
+&amp;&amp;-5.5x_1&amp;+0.5x_2 &amp;+z_1&amp;&amp;&amp;\geq 30 \\
+&amp;&amp;x_1&amp;-2x_2&amp;+z_1 &amp;&amp;&amp;\geq 6 \\
+&amp;&amp;-5x_1&amp;+4x_2 &amp;&amp;&amp;&amp;\geq 34 \\
+&amp;&amp;-6x_1&amp;+3x_2&amp;&amp;+z_2&amp;&amp;\geq 24 \\
+&amp;&amp;&amp; x_1, x_2, &amp;z_1, z_2 &amp;&amp;&amp;\geq0.
+\end{alignat*}\]</span> with optimal solution: <span class="math inline">\((x^*_1, x^*_2, z^*_1, z^*_2)=(0.8, 9.6, 30.4, 0)\)</span> and new LB: <span class="math inline">\(LB=4\cdot 0.8+5\cdot 9.6+30.4+0=81.6.\)</span></p></div></section>
+<section class="frame has-fig" id="s20"><h3 class="frame-title">Last iteration</h3><div class="frame-tools"><span class="slide-badge">Slide 20</span></div><div class="frame-body"><p>Finally, the subproblem objectives become:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-20.4\pi_1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+24.4\pi_2\)</span>,</td>
+<td style="text-align: left;">for <span class="math inline">\(D_1\)</span></td>
+<td style="text-align: left;"><p>(direction:</p>
+<figure class="slide"><img loading="lazy" src="slides/ch15/s020.webp" alt="Slide 20"><figcaption>Slide 20</figcaption></figure>
+<p>);</p></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><span class="math inline">\(-0.4\pi_4\)</span>,</td>
+<td style="text-align: left;">for <span class="math inline">\(D_2\)</span></td>
+<td style="text-align: left;"><p>(direction:</p>
+
+<p> ).</p></td>
+</tr>
+</tbody>
+</table>
+<p>The optimal solutions of the two subproblems are:</p>
+<ul>
+<li><p><span class="math inline">\((1.5, 2.5)\)</span> for <span class="math inline">\(D_1\)</span>;</p></li>
+<li><p>and <span class="math inline">\((0,0)\)</span> (or any point between <span class="math inline">\((0,0)\)</span> and <span class="math inline">\((3,0)\)</span>) for <span class="math inline">\(D_2\)</span>.</p></li>
+</ul>
+<p>We have then that <span class="math inline">\(z^*(D_1)= -20.4\cdot 1.5+24.4\cdot 2.5 = 30.4=z^*_1\)</span> and <span class="math inline">\(z^*(D_2)=0=z_2^*\)</span>, which means that <strong>no cuts are to be added</strong>.</p>
+<p>That is, we are at an optimal solution: <span class="math inline">\((0.8, 9.6, 30.4, 0)\)</span>!</p></div></section>
+<section class="frame" id="s21"><h3 class="frame-title">Formally..</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s021.webp" data-n="21" aria-expanded="false" title="Show the original slide">Slide 21</button></div><div class="frame-body"><p>Consider the following problem:</p>
+<p><span class="math display">\[\begin{align*}
+    &amp;&amp;\min &amp;~ c^Tx+f(y) \\
+    &amp;&amp;s.t. &amp;~Ax+F(y)\geq b \\
+    &amp;&amp;&amp; x\geq 0 \\
+    &amp;&amp;&amp; y\in \mathbb{Y}
+\end{align*}\]</span></p>
+<p>Further assume that the variables <span class="math inline">\(y\)</span> are “difficult" for any reason:</p>
+<ul>
+<li><p>maybe <span class="math inline">\(\mathbb{Y}\)</span> is a discrete set;</p></li>
+<li><p>maybe <span class="math inline">\(f(\cdot)\)</span> or <span class="math inline">\(F(\cdot)\)</span> are nonlinear;</p></li>
+<li><p>maybe <span class="math inline">\(F(y)\)</span> is present in all rows, while the problem is separable in <span class="math inline">\(x\)</span>.</p></li>
+</ul></div></section>
+<section class="frame cont" id="s22"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s022.webp" data-n="22" aria-expanded="false" title="Show the original slide">Slide 22</button></div><div class="frame-body"><p>For the last point (of separability, like our previous example), consider: <span class="math display">\[\begin{alignat*}
+{6}
+    \min &amp;~ c_1^Tx_1+&amp;c_2^Tx_2+&amp;\dots+&amp;c_n^Tx_n+&amp;f(y) \\
+    s.t. &amp;~A_1x_1&amp;&amp;&amp;+&amp;F_1(y)\geq b_1 \\
+    &amp;~&amp;A_2x_2&amp;&amp;+&amp;F_2(y)\geq b_2 \\
+    &amp;~&amp;&amp;\ddots \\
+    &amp;~&amp;&amp;&amp;A_nx_n+&amp;F_n(y)\geq b_n \\
+    &amp; x\geq 0 \\
+    &amp; y\in \mathbb{Y}
+\end{alignat*}\]</span>These kinds of problems arise all the time in operations research. Typical applications include:</p>
+<ol>
+<li><p>Multi-stage stochastic programming.</p></li>
+<li><p>Bilevel programs.</p></li>
+<li><p>Uncertainty in data.</p></li>
+<li><p>Consensus problems.</p></li>
+</ol>
+<p><em>Benders decomposition</em> is a <strong>divide-and-conquer</strong> method that solves smaller, easier subproblems to find the optimal solution of a large-scale problem.</p></div></section>
+<section class="frame" id="s23"><h3 class="frame-title">Steps</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s023.webp" data-n="23" aria-expanded="false" title="Show the original slide">Slide 23</button></div><div class="frame-body"><ul>
+<li><p>Subproblem(s): the (smaller) problem(s) obtained after considering the complicating variables <em>fixed</em>.</p></li>
+<li><p>Main problem: the problem on the complicating variables with their constraints and restrictions (if any) and variables for each subproblem objective function value.</p></li>
+<li><p>Lower bound: every time we solve the main problem, we obtain a lower bound.</p></li>
+<li><p>Upper bound: every time we solve the dual subproblem(s), we may obtain an upper bound.</p></li>
+<li><p>Cuts: the constraints we obtain for the main problem, after solving the subproblem(s).</p></li>
+<li><p>We stop: when the lower bound is equal to the upper bound.</p></li>
+</ul></div></section>
+<section class="frame" id="s24"><h3 class="frame-title">Methodology</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s024.webp" data-n="24" aria-expanded="false" title="Show the original slide">Slide 24</button></div><div class="frame-body"><p>Let us focus only on the linear case: <span class="math display">\[\begin{align*}
+    &amp;&amp;LP: \min &amp;~ c^Tx+d^Ty \\
+    &amp;&amp;s.t. &amp;~Ax+By\geq b  \\
+    &amp;&amp;&amp; x\geq 0, y\in\mathbb{Y}.
+\end{align*}\]</span></p>
+<p>Now, consider the problem for some given <span class="math inline">\(\hat{y}\)</span>. Rewrite the original problem as: <span class="math display">\[\begin{align*}
+    &amp;&amp;LP(\hat y): \min &amp;~ c^Tx+d^T\hat y \\
+    &amp;&amp;s.t. &amp;~Ax\geq b - B\hat y \\
+    &amp;&amp;&amp; x\geq 0 
+\end{align*}\]</span> for a given <span class="math inline">\(\hat y\in\mathbb{Y}\)</span>.</p></div></section>
+<section class="frame" id="s25"><h3 class="frame-title">Methodology (cont’d)</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s025.webp" data-n="25" aria-expanded="false" title="Show the original slide">Slide 25</button></div><div class="frame-body"><p>As <span class="math inline">\(d^T\hat{y}\)</span> is given, we focus only on the subproblem on <span class="math inline">\(x\)</span>: <span class="math display">\[\begin{align*}
+    &amp;&amp;SP(\hat y): \min &amp;~ c^Tx \\
+    &amp;&amp;s.t. &amp;~Ax\geq b - B\hat y \\
+    &amp;&amp;&amp; x\geq 0 
+\end{align*}\]</span> Taking the dual of the subproblem, we obtain: <span class="math display">\[\begin{align*}
+    &amp;&amp;DSP(\hat y): \max &amp;~ (b-B\hat y)^T\pi \\
+    &amp;&amp;s.t. &amp;~A^T\pi \leq c  \\
+    &amp;&amp;&amp; \pi\geq 0 
+\end{align*}\]</span></p></div></section>
+<section class="frame" id="s26"><h3 class="frame-title">Main problem step</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s026.webp" data-n="26" aria-expanded="false" title="Show the original slide">Slide 26</button></div><div class="frame-body"><p>Remove all components that depend on the subproblem variables, <span class="math inline">\(x\)</span>:</p>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[\begin{align*}
+    &amp;&amp;LP: \min &amp;~ c^Tx+d^Ty \\
+    &amp;&amp;s.t. &amp;~Ax\geq b - B(y) \\
+    &amp;&amp;&amp; x\geq 0 , y\in \mathbb{Y}.
+\end{align*}\]</span></p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{align*}
+    &amp;&amp;MP: \min &amp;~ d^Ty+\textcolor{red}{z} \\
+    &amp;&amp;s.t. &amp;~ y\in \mathbb{Y}.
+\end{align*}\]</span></p>
+</div>
+</div>
+<p>Then, add into the objective function each subproblem component..</p>
+<p>.. where <span class="tc tc-red"><span class="math inline">\(z\)</span></span> is the optimal solution of the subproblems <a href="#ch15-24-fn1" class="footnote-ref" id="ch15-24-fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
+<p>Finally, solve <span class="math inline">\(MP\)</span> to get the optimal solution <span class="math inline">\(\hat{y}\)</span> along with <span class="math inline">\(\hat{z}\)</span> (see footnote for more than one subproblems).</p>
+<section id="ch15-24-footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="ch15-24-fn1"><p>If there are more than one subproblems, name them <span class="math inline">\(z_1, z_2,\ldots\)</span><a href="#ch15-24-fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></section>
+<section class="frame" id="s27"><h3 class="frame-title">Subproblem step</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s027.webp" data-n="27" aria-expanded="false" title="Show the original slide">Slide 27</button></div><div class="frame-body"><p>Given <span class="math inline">\(\hat{y}\)</span>, solve <span class="math inline">\(DSP\left(\hat{y}\right)\)</span>. There are two cases:</p>
+<ol>
+<li><p>optimal solution: obtain extreme point <span class="math inline">\(\pi^*\)</span> add <strong>optimality cut</strong>.</p>
+<p><br />
+<span class="math inline">\(z\geq f\left(\hat{y}\right)+\left(b-B\hat{y}\right)\pi^*.\)</span></p>
+<p><br />
+<br />
+</p></li>
+<li><p>unbounded: obtain extreme ray <span class="math inline">\(\overline{\pi}\)</span> add <strong>feasibility cut</strong>.</p>
+<p><br />
+<span class="math inline">\(\left(b-B\hat{y}\right)\overline{\pi} \leq 0.\)</span></p></li>
+</ol>
+<p>Take the cut(s) and add them to the <span class="math inline">\(MP\)</span> (if any).</p>
+<p>If we had an optimal solution, update the upper bound, if it is better than the already obtained upper bound.</p></div></section>
+<section class="frame" id="s28"><h3 class="frame-title">Iteration</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s028.webp" data-n="28" aria-expanded="false" title="Show the original slide">Slide 28</button></div><div class="frame-body"><p>We are now back to the Main Problem, with the newly added cuts. Before adding the cuts, compare the upper bound to the current lower bound.</p>
+<ul>
+<li><p>If the lower bound is equal to our upper bound, we can stop. The current solution is optimal.</p></li>
+<li><p>Otherwise, add the cuts and solve the problem again to obtain a new lower bound. Use the optimal solutions to go back to creating and solving the “new” subproblem(s).</p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s29"><h3 class="frame-title">The full algorithm</h3><div class="frame-tools"><span class="slide-badge">Slide 29</span></div><div class="frame-body"><div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch15/s029.webp" alt="Slide 29"><figcaption>Slide 29</figcaption></figure>
+</div></div></section>
+<section class="frame has-fig" id="s30"><h3 class="frame-title">Flow diagram</h3><div class="frame-tools"><span class="slide-badge">Slide 30</span></div><div class="frame-body"><p>= [diamond, draw, fill=blue!20, text width=6.5em, text badly centered, node distance=3cm, inner sep=0pt] = [rectangle, draw, fill=blue!20, text width=5em, text centered, rounded corners, minimum height=4em] = [draw, -latex’] = [draw, ellipse,fill=blue!20, node distance=3cm, minimum height=2em]</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch15/s030.webp" alt="Slide 30"><figcaption>Slide 30</figcaption></figure>
+</div></div></section>
+<section class="frame" id="s31"><h3 class="frame-title">The transportation problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s031.webp" data-n="31" aria-expanded="false" title="Show the original slide">Slide 31</button></div><div class="frame-body"><p>Remember the transportation problem?</p>
+<ul>
+<li><p><span class="math inline">\(m\)</span> suppliers, each providing up to <span class="math inline">\(u_i\)</span> items;</p></li>
+<li><p><span class="math inline">\(n\)</span> customers, each needing <span class="math inline">\(d_j\)</span> items;</p></li>
+<li><p>every transportation of goods has a per unit cost of <span class="math inline">\(c_{ij}\)</span>.</p></li>
+</ul>
+<p><span class="math display">\[\begin{align*}
+            \min &amp; \sum\limits_{i=1}^m \sum\limits_{j=1}^n c_{ij}x_{ij} \\
+            s.t.    &amp; \sum\limits_{i=1}^m x_{ij} = d_j, &amp;\forall j=1,\ldots,n, \\
+                &amp; \sum\limits_{j=1}^n x_{ij} = u_i, &amp;\forall i=1,\ldots,m, \\
+                &amp; x_{ij}\in\mathbb{Z}^+, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n. 
+        
+\end{align*}\]</span></p>
+<p>Remember: this is an “easy” problem to solve.</p></div></section>
+<section class="frame" id="s32"><h3 class="frame-title">The transportation problem with fixed charges</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s032.webp" data-n="32" aria-expanded="false" title="Show the original slide">Slide 32</button></div><div class="frame-body"><p>A tougher version of the transportation problem is the one with <em>fixed charges</em>:</p>
+<ul>
+<li><p>Before you send items from <span class="math inline">\(i\)</span> to <span class="math inline">\(j\)</span>, you need to pay a charge (no matter how many items you may end up sending).</p></li>
+<li><p>More realistic in the sense of companies needing to rent or buy trucks/transportation to send items.</p></li>
+<li><p>However, it comes with added difficulty from the binary variables signaling the fixed charge.</p></li>
+</ul>
+<p><span class="math display">\[\begin{align*}
+            \min~~~ &amp; \color{blue}{\sum\limits_{i=1}^m \sum\limits_{j=1}^n} \color{black}{(}\color{blue}{c_{ij}x_{ij}} \color{black}{+f_{ij}y_{ij})}
+             \\
+            s.t.~~~     &amp; \color{blue}{\sum\limits_{i=1}^m x_{ij} = d_j}, &amp;\forall j=1,\ldots,n, \\ 
+                &amp; \color{blue}{\sum\limits_{j=1}^n x_{ij} = u_i}, &amp;\forall i=1,\ldots,m, \\
+                &amp; x_{ij} \leq u_i y_{ij}, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n, \\
+                &amp; \color{blue}{x_{ij}\in\mathbb{Z}^+}, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n, \\ 
+                &amp; y_{ij}\in\left\{0,1\right\}, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n.
+        
+\end{align*}\]</span></p></div></section>
+<section class="frame" id="s33"><h3 class="frame-title">Setting up Benders</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s033.webp" data-n="33" aria-expanded="false" title="Show the original slide">Slide 33</button></div><div class="frame-body"><p><strong>Identifying the complicating variables</strong>:<span class="math inline">\(y_{ij}\)</span> is the complicating variable. If it were fixed (say, <span class="math inline">\(\hat{y}_{ij}\)</span>), then the problem is a simple transportation problem.</p>
+<p><strong>Setting up the subproblem(s)</strong><span class="math display">\[\begin{align*}
+ \min~~~ &amp; \sum\limits_{i=1}^m \sum\limits_{j=1}^n c_{ij}x_{ij} \\
+    s.t. ~~~ &amp; \sum\limits_{i=1}^m x_{ij} = d_j, &amp;\forall j=1,\ldots,n, \\ &amp;\sum\limits_{j=1}^n x_{ij} = u_i, &amp;\forall i=1,\ldots,m, \\ &amp; x_{ij} \leq u_i \hat{y}_{ij}, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n, \\  &amp;x_{ij}\in\mathbb{Z}^+, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n. 
+\end{align*}\]</span> <strong>Setting up the Main problem</strong> <span class="math display">\[\begin{align*}
+ \min~~~ &amp; \sum\limits_{i=1}^m \sum\limits_{j=1}^n f_{ij}y_{ij} + z  \\ s.t.~~~&amp; y_{ij}\in\left\{0,1\right\}, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n.  
+\end{align*}\]</span></p></div></section>
+<section class="frame cont" id="s34"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s034.webp" data-n="34" aria-expanded="false" title="Show the original slide">Slide 34</button></div><div class="frame-body"><p><strong>Setting up the dual of the subproblem</strong></p>
+<p><span class="math display">\[\begin{align*}
+ \min~~~ &amp; \sum\limits_{i=1}^m \sum\limits_{j=1}^n c_{ij}x_{ij} \\
+    s.t. ~~~ &amp; \sum\limits_{i=1}^m x_{ij} = d_j, &amp;\forall j=1,\ldots,n, &amp;&amp; \textcolor{red}{\lambda_j} \\ &amp;\sum\limits_{j=1}^n x_{ij} = u_i, &amp;\forall i=1,\ldots,m, &amp;&amp; \textcolor{red}{\mu_i} \\ &amp; x_{ij} \leq u_i \hat{y}_{ij}, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n, &amp; &amp; \textcolor{red}{\pi_{ij}}  \\  &amp;x_{ij}\in\mathbb{Z}^+, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n. 
+\end{align*}\]</span> <span class="math display">\[\begin{align*}
+ \max~~~ &amp; \sum\limits_{i=1}^m u_i \mu_i + \sum\limits_{j=1}^n d_j\lambda_j+-\sum\limits_{i=1}^m\sum\limits_{j=1}^n\left(u_i\hat{y}_{ij}\right)\pi_{ij} \\
+    s.t. ~~~ &amp; \mu_i+\lambda_j+\pi_{ij}-\pi_{ij}\leq c_{ij}\\ &amp; \pi_{ij}\leq\geq 0. 
+\end{align*}\]</span></p></div></section>
+<section class="frame" id="s35"><h3 class="frame-title">General idea</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s035.webp" data-n="35" aria-expanded="false" title="Show the original slide">Slide 35</button></div><div class="frame-body"><p>To sum up:</p>
+<ol>
+<li><p>Solve the MP (first optimal solution will be <span class="math inline">\(\hat{y}=\left[0~0~\ldots~0\right]\)</span> and <span class="math inline">\(z=0\)</span>). Update the lower bound <span class="math inline">\(LB\)</span>.</p></li>
+<li><p>Use <span class="math inline">\(\hat{y}\)</span> in the dual of the subproblem:</p>
+<ol>
+<li><p>Optimal <span class="math inline">\(\mu^*, \lambda^*, \pi^*\)</span>? Add <span class="math inline">\(z\geq \sum\limits_{i=1}^m u_i \mu^*_i + \sum\limits_{j=1}^n d_j\lambda^*_j-\sum\limits_{i=1}^m\sum\limits_{j=1}^n\left(u_i y_{ij}\right)\pi^*_{ij}\)</span> to MP. Update the upper bound <span class="math inline">\(UB\)</span> (if better than the current <span class="math inline">\(UB\)</span>).</p></li>
+<li><p>Unbounded <span class="math inline">\(\overline{\mu}, \overline{\lambda}, \overline{\pi}\)</span>? Add <span class="math inline">\(\sum\limits_{i=1}^m u_i \overline{\mu}_i + \sum\limits_{j=1}^n d_j \overline{\lambda}_j-\sum\limits_{i=1}^m\sum\limits_{j=1}^n\left(u_i y_{ij}\right)\overline{\pi}_{ij} \leq 0\)</span> to MP.</p></li>
+</ol></li>
+<li><p>Are the <span class="math inline">\(LB\)</span> and the <span class="math inline">\(UB\)</span> the same? If yes, stop; otherwise, add the cuts to the MP and go back to 1.</p></li>
+</ol></div></section>
+<section class="frame" id="s36"><h3 class="frame-title">Benders example</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s036.webp" data-n="36" aria-expanded="false" title="Show the original slide">Slide 36</button></div><div class="frame-body"><p>Consider the optimization problem below:</p>
+<p><span class="math display">\[\begin{alignat*}
+{13}
+LP: &amp; \min~~ &amp;4x_1 &amp;&amp;+6x_2 &amp;&amp; +2x_3  &amp;&amp;+4x_4&amp;&amp;-x_5  \\
+&amp;s.t.~~&amp;x_1&amp;&amp;+2x_2 &amp;&amp; &amp;&amp; &amp;&amp;+x_5 &amp;\geq 3 \\
+&amp;~~&amp;2x_1&amp;&amp;-x_2 &amp;&amp;&amp;&amp;&amp;&amp;+3x_5&amp; \geq 4 \\
+&amp;~~&amp; &amp;&amp;&amp;&amp;x_3&amp;&amp;+x_4&amp;&amp;-x_5&amp;\geq 5 \\
+&amp;~~&amp; &amp;&amp; &amp;&amp; 2x_3&amp;&amp; &amp;&amp;-x_5 &amp; \leq 10 \\
+&amp;~~&amp; &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp;x_5 &amp; \leq 100 \\
+&amp;~~&amp; x_1, &amp;&amp; x_2, &amp;&amp; x_3, &amp;&amp;x_4,&amp;&amp; x_5 &amp;\geq0.
+\end{alignat*}\]</span></p>
+<ol>
+<li><p>What are the complicating variables?</p></li>
+<li><p>What are the subproblems?</p></li>
+<li><p>What is the main problem?</p></li>
+<li><p>Write the duals of the subproblems.</p></li>
+</ol></div></section>
+<section class="frame cont" id="s37"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s037.webp" data-n="37" aria-expanded="false" title="Show the original slide">Slide 37</button></div><div class="frame-body"><p>The subproblems are:</p>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{7}
+        SP_1: &amp; \min~~ &amp;4x_1 &amp;&amp;+6x_2   \\
+        &amp;s.t.~~&amp;x_1&amp;&amp;+2x_2 &amp;\geq 3-x_5 \\
+        &amp;~~&amp;2x_1&amp;&amp;-x_2 &amp; \geq 4 -3x_5 \\
+        &amp;~~&amp; x_1, &amp;&amp; x_2  &amp;\geq0.
+        
+\end{alignat*}\]</span></p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{7}
+        SP_2: &amp; \min~~ &amp;2x_3  &amp;&amp;+4x_4  \\
+        &amp;s.t.~~&amp;x_3&amp;&amp;+x_4 &amp;\geq 5+x_5 \\
+        &amp;~~&amp; 2x_3&amp;&amp;  &amp; \leq 10+x_5 \\
+        &amp;~~&amp; x_3, &amp;&amp;x_4 &amp;\geq0.
+        
+\end{alignat*}\]</span></p>
+</div>
+</div>
+<p>The main problem is:<span class="math display">\[\begin{alignat*}
+{9}
+        MP: &amp; \min~~ &amp;z_1 &amp;&amp;+z_2&amp;&amp;-x_5   \\
+        &amp;s.t.~~&amp;&amp;&amp;&amp;&amp;x_5&amp;\leq 100 \\
+        &amp;~~&amp; z_1, &amp;&amp; z_2, &amp;&amp; x_5  &amp;\geq0.
+        
+\end{alignat*}\]</span></p>
+<p>The dual of the subproblems are:</p>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{7}
+        D_1: &amp; \max~~ &amp;\left(3-x_5\right)\pi_1 &amp;&amp;+\left(4-3x_3\right)\pi_2   \\
+        &amp;s.t.~~&amp;\pi_1&amp;&amp;+2\pi_2 &amp;\leq 4 \\
+        &amp;~~&amp;2\pi_1&amp;&amp;-\pi_2 &amp; \leq 6 \\
+        &amp;~~&amp; \pi_1, &amp;&amp; \pi_2  &amp;\geq0.
+        
+\end{alignat*}\]</span></p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{7}
+        D_2: &amp; \max~~ &amp;\left(5+x_5\right)\pi_3  &amp;&amp;+-\left(10+x_5\right)\pi_4  \\
+        &amp;s.t.~~&amp;\pi_3&amp;&amp;+-2\pi_4 &amp;\leq 2 \\
+        &amp;~~&amp; \pi_3&amp;&amp;  &amp; \leq 4 \\
+        &amp;~~&amp; \pi_3 &amp;&amp; &amp;\geq 0 \\
+        &amp;~~&amp;  &amp;&amp;\pi_4 &amp;\leq\geq 0.
+        
+\end{alignat*}\]</span></p>
+</div>
+</div></div></section>
+<section class="frame cont" id="s38"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s038.webp" data-n="38" aria-expanded="false" title="Show the original slide">Slide 38</button></div><div class="frame-body"><p><span class="math display">\[\begin{alignat*}
+{9}
+        MP: &amp; \min~~ &amp;z_1 &amp;&amp;+z_2&amp;&amp;-x_5   \\
+        &amp;s.t.~~&amp;&amp;&amp;&amp;&amp;x_5&amp;\leq 100 \\
+        &amp;~~&amp; z_1, &amp;&amp; z_2, &amp;&amp; x_5  &amp;\geq0.
+    
+\end{alignat*}\]</span></p>
+<p>Solving the first main problem, you get an optimal solution of <span class="math display">\[\left(z_1, z_2, x_5\right)=\left(0,0,100\right).\]</span></p>
+<ol>
+<li><p>What is the lower bound obtained?</p></li>
+<li><p>What is the objective function of the first dual?</p></li>
+<li><p>What is the objective function of the second dual?</p></li>
+<li><p>What are the optimal solutions?<br />
+We must have gotten <span class="math inline">\(\pi_1^*=\pi_2^*=0\)</span> and <span class="math inline">\(\pi_3^*=4, \pi_4^*=1\)</span>.</p></li>
+<li><p><span>What is the upper bound obtained?</span></p></li>
+</ol>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{7}
+        D_1: &amp; \max~~ &amp;\left(3-x_5\right)\pi_1 &amp;&amp;+\left(4-3x_3\right)\pi_2   \\
+        &amp;s.t.~~&amp;\pi_1&amp;&amp;+2\pi_2 &amp;\leq 4 \\
+        &amp;~~&amp;2\pi_1&amp;&amp;-\pi_2 &amp; \leq 6 \\
+        &amp;~~&amp; \pi_1, &amp;&amp; \pi_2  &amp;\geq0.
+        
+\end{alignat*}\]</span></p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{7}
+        D_2: &amp; \max~~ &amp;\left(5+x_5\right)\pi_3  &amp;&amp;+-\left(10+x_5\right)\pi_4  \\
+        &amp;s.t.~~&amp;\pi_3&amp;&amp;+-2\pi_4 &amp;\leq 2 \\
+        &amp;~~&amp; \pi_3&amp;&amp;  &amp; \leq 4 \\
+        &amp;~~&amp; \pi_3 &amp;&amp; &amp;\geq 0 \\
+        &amp;~~&amp;  &amp;&amp;\pi_4 &amp;\leq\geq 0.
+        
+\end{alignat*}\]</span></p>
+</div>
+</div></div></section>
+<section class="frame cont" id="s39"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s039.webp" data-n="39" aria-expanded="false" title="Show the original slide">Slide 39</button></div><div class="frame-body"><p>Remember that: <span class="math inline">\(\pi_1^*=\pi_2^*=0\)</span> and <span class="math inline">\(\pi_3^*=4, \pi_4^*=1\)</span>.</p>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{7}
+        D_1: &amp; \max~~ &amp;\left(3-x_5\right)\pi_1 &amp;&amp;+\left(4-3x_3\right)\pi_2   \\
+        &amp;s.t.~~&amp;\pi_1&amp;&amp;+2\pi_2 &amp;\leq 4 \\
+        &amp;~~&amp;2\pi_1&amp;&amp;-\pi_2 &amp; \leq 6 \\
+        &amp;~~&amp; \pi_1, &amp;&amp; \pi_2  &amp;\geq0.
+        
+\end{alignat*}\]</span></p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{7}
+        D_2: &amp; \max~~ &amp;\left(5+x_5\right)\pi_3  &amp;&amp;-\left(10+x_5\right)\pi_4  \\
+        &amp;s.t.~~&amp;\pi_3&amp;&amp;-2\pi_4 &amp;\leq 2 \\
+        &amp;~~&amp; \pi_3&amp;&amp;  &amp; \leq 4 \\
+        &amp;~~&amp; \pi_3 &amp;&amp; &amp;\geq 0 \\
+        &amp;~~&amp;  &amp;&amp;\pi_4 &amp;\geq 0.
+        
+\end{alignat*}\]</span></p>
+</div>
+</div>
+<ol>
+<li><p>Do we add a cut from <span class="math inline">\(D_1\)</span>? From <span class="math inline">\(D_2\)</span>?</p></li>
+<li><p>What cut do we add? Optimality/Feasibility?</p></li>
+<li><p>Write the cut.</p>
+<p><span class="math inline">\(z_2 \geq 10+3x_5\)</span>.</p></li>
+</ol></div></section>
+<section class="frame" id="s40"><h3 class="frame-title">Back to the min cost flow problem with fixed costs</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s040.webp" data-n="40" aria-expanded="false" title="Show the original slide">Slide 40</button></div><div class="frame-body"><p><span class="math display">\[\begin{align*}
+ \min~~~&amp; \sum\limits_{\left(i,j\right)\in A}(c_{ij}x_{ij}+f_{ij}y_{ij}) \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ij} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot y_{ij}, &amp; \forall \left(i,j\right)\in A, \\ &amp; y_{ij} \in\left\{0,1\right\}, &amp; \forall \left(i,j\right)\in A. 
+\end{align*}\]</span></p>
+<p>Assume <span class="math inline">\(y\)</span> is known and given to be <span class="math inline">\(\hat{y}\)</span>. Then, the subproblem is formulated as: <span class="math display">\[\begin{align*}
+ \min~~~&amp; \sum\limits_{\left(i,j\right)\in A} c_{ij}x_{ij} \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ij} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot \hat{y}_{ij}, &amp; \forall \left(i,j\right)\in A.  
+\end{align*}\]</span></p></div></section>
+<section class="frame" id="s41"><h3 class="frame-title">Subproblem dual</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s041.webp" data-n="41" aria-expanded="false" title="Show the original slide">Slide 41</button></div><div class="frame-body"><p>The subproblem (primal) is given by: <span class="math display">\[\begin{align*}
+ \min~~~&amp; \sum\limits_{\left(i,j\right)\in A} c_{ij}x_{ij} \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ij} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot \hat{y}_{ij}, &amp; \forall \left(i,j\right)\in A.  
+\end{align*}\]</span></p>
+<p>Its dual is: <span class="math display">\[\begin{align*}
+ \max~~~&amp; \sum\limits_{i\in V} b_i\lambda_i+\sum\limits_{\left(i,j\right)\in A}u_{ij}\hat{y}_{ij}\mu_{ij} \\ s.t.~~~&amp; \lambda_j-\lambda_i-\mu_{ij} \leq c_{ij}, &amp; \forall \left(i,j\right) \in A, \\ &amp; \mu_{ij}\geq0.  
+\end{align*}\]</span></p></div></section>
+<section class="frame" id="s42"><h3 class="frame-title">Cuts</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s042.webp" data-n="42" aria-expanded="false" title="Show the original slide">Slide 42</button></div><div class="frame-body"><ul>
+<li><p><span>For an optimal dual solution <span class="math inline">\(\left(\lambda^*, \mu^*\right)\)</span>, we have an optimality cut of: <span class="math display">\[z\geq  \sum\limits_{i\in V} b_i\lambda^*_i+\sum\limits_{\left(i,j\right)\in A}u_{ij}{y}_{ij}\mu^*_{ij}\]</span></span></p></li>
+<li><p><span>For an unbounded ray (extreme direction) <span class="math inline">\(\left(\overline{\lambda}, \overline{\mu}\right)\)</span>, we have a feasibility cut in the form of: <span class="math display">\[\left(\sum\limits_{i\in V} b_i \overline{\lambda}_i+\sum\limits_{\left(i,j\right)\in A}u_{ij}\hat{y}_{ij}\overline{\mu}_{ij}\right)y\leq 0\]</span></span></p></li>
+</ul></div></section>
+<section class="frame" id="s43"><h3 class="frame-title">Main problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s043.webp" data-n="43" aria-expanded="false" title="Show the original slide">Slide 43</button></div><div class="frame-body"><p>Finally, the main problem is of the form: <span class="math display">\[\begin{align*}
+ \min~~~&amp; \sum\limits_{\left(i,j\right)\in A} f_{ij}y_{ij}+z \\ s.t.~~~&amp; y_{ij}\in\left\{0,1\right\}, &amp; \forall \left(i,j\right)\in A, \\ &amp;z\geq 0.  
+\end{align*}\]</span></p>
+<p>The first optimal solution would be <span class="math inline">\(\left(y, z\right)=\left(\mathbf{0},0\right)\)</span>.</p>
+<p>How to continue? Left as an exercise!</p></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch14.html"><span>Previous · Chapter 14</span>Minimum cost network flows in disaster management (II)</a><a class="next" href="ch16.html"><span>Next · Chapter 16</span>Column generation (I)</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl2"><a href="#minimum-cost-network-flows-with-fixed-costs">Minimum cost network flows with fixed costs</a></li><li class="lvl3"><a href="#s3">Formulation</a></li><li class="lvl3"><a href="#s4">Budgetary constraints</a></li><li class="lvl3"><a href="#s5">Problem complexity</a></li><li class="lvl3"><a href="#s6">Network design problems</a></li><li class="lvl3"><a href="#s7">Solving problems with <em>complicating</em> variables</a></li><li class="lvl3"><a href="#s8">Benders decomposition: popularity and spread</a></li><li class="lvl3"><a href="#s9">Motivating linear program</a></li><li class="lvl3"><a href="#s10">Subproblem duals</a></li><li class="lvl3"><a href="#s11">Graphically</a></li><li class="lvl3"><a href="#s12">Main problem</a></li><li class="lvl3"><a href="#s13">Back to the subproblems</a></li><li class="lvl3"><a href="#s14">Using the dual information</a></li><li class="lvl3"><a href="#s15">New MP</a></li><li class="lvl3"><a href="#s16">Back to the subproblems again</a></li><li class="lvl3"><a href="#s17">Using the new dual information</a></li><li class="lvl3"><a href="#s18">Back to the main problem</a></li><li class="lvl3"><a href="#s19">Next iteration</a></li><li class="lvl3"><a href="#s20">Last iteration</a></li><li class="lvl3"><a href="#s21">Formally..</a></li><li class="lvl3"><a href="#s23">Steps</a></li><li class="lvl3"><a href="#s24">Methodology</a></li><li class="lvl3"><a href="#s25">Methodology (cont’d)</a></li><li class="lvl3"><a href="#s26">Main problem step</a></li><li class="lvl3"><a href="#s27">Subproblem step</a></li><li class="lvl3"><a href="#s28">Iteration</a></li><li class="lvl3"><a href="#s29">The full algorithm</a></li><li class="lvl3"><a href="#s30">Flow diagram</a></li><li class="lvl3"><a href="#s31">The transportation problem</a></li><li class="lvl3"><a href="#s32">The transportation problem with fixed charges</a></li><li class="lvl3"><a href="#s33">Setting up Benders</a></li><li class="lvl3"><a href="#s35">General idea</a></li><li class="lvl3"><a href="#s36">Benders example</a></li><li class="lvl3"><a href="#s40">Back to the min cost flow problem with fixed costs</a></li><li class="lvl3"><a href="#s41">Subproblem dual</a></li><li class="lvl3"><a href="#s42">Cuts</a></li><li class="lvl3"><a href="#s43">Main problem</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

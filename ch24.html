@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing ecological corridors · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html" aria-current="page"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 24 · Project idea</div>
+  <h1>Designing ecological corridors</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch24.pdf" download>Download slides (PDF)</a></div>
+</header>
+<section class="frame" id="s2"><h3 class="frame-title">Motivation: Habitat Connectivity</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch24/s002.webp" data-n="2" aria-expanded="false" title="Show the original slide">Slide 2</button></div><div class="frame-body"><ul>
+<li><p>Habitat fragmentation reduces biodiversity and species mobility.</p></li>
+<li><p>Goal: connect protected habitat patches via ecological corridors.</p></li>
+<li><p>Competing objectives:</p>
+<ul>
+<li><p>minimize land acquisition (parcels) and restoration cost.</p></li>
+<li><p>minimize ecological resistance (urban areas, roads).</p></li>
+</ul></li>
+<li><p>From an “OR for social good” perspective, this is a <strong>network design</strong> problem.</p>
+<ul>
+<li><p>Compare minimum spanning trees and Steiner trees.</p></li>
+<li><p>Add side constraints to ensure safety/fairness? Or to limit the number of parcels used?</p></li>
+<li><p>Robust optimization to hedge against unknown future land use?</p></li>
+</ul></li>
+</ul></div></section>
+<section class="frame" id="s3"><h3 class="frame-title">Basic network model</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch24/s003.webp" data-n="3" aria-expanded="false" title="Show the original slide">Slide 3</button></div><div class="frame-body"><p>We model the region as a weighted graph:</p>
+<ul>
+<li><p><span class="math inline">\(T\)</span>: set of protected habitat patches (terminal nodes).</p></li>
+<li><p><span class="math inline">\(S\)</span>: set of candidate restoration parcels (Steiner nodes).</p></li>
+<li><p><span class="math inline">\(V= T \cup S\)</span> (set of all nodes).</p></li>
+<li><p><span class="math inline">\(E\)</span>: set of potential corridors (set of all edges).</p></li>
+</ul>
+<p>I am thinking the edges can be <em>weighted</em>:</p>
+<p><span class="math display">\[w_{ij}=\text{species movement resistance}.\]</span></p>
+<p>In plain terms, how “tough” or dangerous the movement would be for specific species. Perhaps we can do more with that weight, though.</p></div></section>
+<section class="frame" id="s4"><h3 class="frame-title">Movement resistance</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch24/s004.webp" data-n="4" aria-expanded="false" title="Show the original slide">Slide 4</button></div><div class="frame-body"><ol>
+<li><p>Idea 1: acquisition cost.</p></li>
+<li><p>Idea 2: safety for species? For example: <span class="math display">\[w_{ij}=\alpha \cdot \text{urban density}+\beta\cdot\text{interstate proximity}+\gamma\cdot\text{agricultural intensity}\]</span></p></li>
+<li><p>Idea 3: species-dependent?</p></li>
+</ol>
+<ul>
+<li><p>Ideally, we’d have a <span class="math inline">\(w_{ij}\)</span> that has high resistance to urban areas (cities) and interstates, low resistance to natural areas, and species-dependent resistance to wetlands.</p></li>
+<li><p>We can experiment with different values for <span class="math inline">\(\alpha, \beta, \gamma, \ldots\)</span> to simulate different species or to account for different possible urban expansion models.</p></li>
+</ul></div></section>
+<section class="frame" id="s5"><h3 class="frame-title">Steiner tree formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch24/s005.webp" data-n="5" aria-expanded="false" title="Show the original slide">Slide 5</button></div><div class="frame-body"><p>Let <span class="math display">\[x_{ij} =
+\begin{cases}
+1 &amp; \text{if edge } (i,j) \text{ is selected} \\
+0 &amp; \text{otherwise}
+\end{cases}\]</span> and <span class="math display">\[f_{ij}^k=\text{flow on edge $\left(i,j\right)$ originating from terminal $k$}\]</span></p>
+<p>Then, we can formulate the Steiner tree problem as:</p>
+<p><span class="math display">\[\begin{align*}
+    \min~ &amp; \sum\limits_{\left(i,j\right)\in E} w_{ij}x_{ij} \\
+     \text{s.t.} &amp;
+\sum_{j:(i,j)\in E} f_{ij}^k - \sum_{j:(j,i)\in E} f_{ji}^k =
+\begin{cases}
+1 &amp; \text{if } i = r \\
+-1 &amp; \text{if } i = k \\
+0 &amp; \text{otherwise}
+\end{cases}, &amp; \forall k\in T\setminus \left\{r\right\} \\
+&amp; f_{ij}^k \le x_{ij}, &amp; \forall (i,j)\in E,\ \forall k \in T \setminus \{r\} \\
+&amp; x_{ij} \in \{0,1\}, &amp; \forall (i,j)\in E, \\
+&amp; f_{ij}^k \geq 0, &amp; \forall (i,j)\in E, \forall k \in T \setminus \{r\}.
+\end{align*}\]</span></p></div></section>
+<section class="frame" id="s6"><h3 class="frame-title">What we can do</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch24/s006.webp" data-n="6" aria-expanded="false" title="Show the original slide">Slide 6</button></div><div class="frame-body"><p>Initially, we should:</p>
+<ol>
+<li><p>Construct the graph from GIS or land-cover data (available for Illinois, perhaps for other states too).</p></li>
+<li><p>Compute MST baseline (connecting only the terminals).</p></li>
+</ol>
+<p>With that, we can now solve the Steiner tree problem and investigate:</p>
+<ul>
+<li><p>how different is the Steiner tree to the MST?</p></li>
+<li><p>how does <span class="math inline">\(w_{ij}\)</span> affect our results?</p></li>
+</ul>
+<p>Additional questions to consider:</p>
+<ul>
+<li><p>Costs vs. corridor quality. Possible budget constraints?</p></li>
+<li><p>Environmental and equity/fairness implications.</p></li>
+<li><p>“How much biodiversity gain per dollar invested?”</p></li>
+</ul>
+<p>Finally, our goal should be to do something “extra:”</p>
+<ol>
+<li><p>Perhaps investigate robustness under climate uncertainty or future expansions?</p></li>
+<li><p>Additional side constraints?</p></li>
+</ol></div></section>
+<section class="frame" id="s7"><h3 class="frame-title">Initial reading</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch24/s007.webp" data-n="7" aria-expanded="false" title="Show the original slide">Slide 7</button></div><div class="frame-body"><ul>
+<li><p>Sefair, J.A. (2023). Optimization for Conservation Planning. In: Pardalos, P.M., Prokopyev, O.A. (eds) Encyclopedia of Optimization. Springer, Cham. <a href="https://doi.org/10.1007/978-3-030-54621-2_821-1" class="uri">https://doi.org/10.1007/978-3-030-54621-2_821-1</a></p></li>
+<li><p>Urban, D. and Keitt, T. (2001), Landscape connectivity: a graph-theoretic perspective. Ecology, 82: 1205-1218. <a href="https://doi.org/10.1890/0012-9658(2001)082[1205:LCAGTP]2.0.CO;2" class="uri">https://doi.org/10.1890/0012-9658(2001)082[1205:LCAGTP]2.0.CO;2</a>.</p></li>
+<li><p>Bunn, A. G., Urban, D. L., &amp; Keitt, T. H. (2000). Landscape connectivity: A conservation application of graph theory. Journal of Environmental Management, 59(4), 265–278. <a href="https://doi.org/10.1006/jema.2000.0373" class="uri">https://doi.org/10.1006/jema.2000.0373</a></p></li>
+</ul></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch23.html"><span>Previous · Chapter 23</span>Spectral properties: linear algebra review</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl3"><a href="#s2">Motivation: Habitat Connectivity</a></li><li class="lvl3"><a href="#s3">Basic network model</a></li><li class="lvl3"><a href="#s4">Movement resistance</a></li><li class="lvl3"><a href="#s5">Steiner tree formulation</a></li><li class="lvl3"><a href="#s6">What we can do</a></li><li class="lvl3"><a href="#s7">Initial reading</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

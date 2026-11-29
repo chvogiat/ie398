@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routing problems · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}", "depot": "\\mathbf{0}", "highlighter": ["\\textcolor{accent}{\\textbf{#1}}", 1], "good": ["\\textcolor{green1}{\\textbf{#1}}", 1], "info": ["\\textcolor{medblue}{\\textbf{#1}}", 1], "arraystretch": "1.3"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html" aria-current="page"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 22 · Lecture 24 · May 5, 2026</div>
+  <h1>Routing problems</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch22.pdf" download>Download slides (PDF)</a></div>
+</header>
+<h2 class="part-heading" id="motivation-routing-for-social-good">Motivation: Routing for Social Good</h2>
+<section class="frame" id="s2"><h3 class="frame-title">Routing and its connection to social good</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s002.webp" data-n="2" aria-expanded="false" title="Show the original slide">Slide 2</button></div><div class="frame-body"><ul>
+<li><p><strong>Humanitarian logistics</strong></p>
+<ul>
+<li><p>Disaster relief: food, water, medicine delivery after earthquakes, floods, pandemics</p></li>
+<li><p>Last-mile distribution to isolated or underserved communities</p></li>
+<li><p>Refugee camp supply chain management</p></li>
+</ul></li>
+<li><p><strong>Healthcare</strong></p>
+<ul>
+<li><p>Mobile health clinic routing</p></li>
+<li><p>Blood and organ transport under time windows</p></li>
+<li><p>Vaccine cold-chain distribution</p></li>
+<li><p>Home-care nurse scheduling</p></li>
+</ul></li>
+<li><p><strong>Food systems</strong></p>
+<ul>
+<li><p>Food bank collection and delivery</p></li>
+<li><p>Farm-to-table supply chains</p></li>
+<li><p>Urban food waste redistribution</p></li>
+</ul></li>
+<li><p><strong>Environment</strong></p>
+<ul>
+<li><p>Waste collection and recycling routes</p></li>
+<li><p>Clean energy infrastructure siting</p></li>
+<li><p>School bus routing in low-income districts</p></li>
+<li><p>Electric vehicle (EV) charging network design</p></li>
+</ul></li>
+</ul></div></section>
+<section class="frame" id="s3"><h3 class="frame-title">Why “routing for social good?”</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s003.webp" data-n="3" aria-expanded="false" title="Show the original slide">Slide 3</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p><strong>Traditional OR objectives:</strong><br />
+</p>
+<ul>
+<li><p>Minimize total distance/cost.</p></li>
+<li><p>Minimize number of vehicles.</p></li>
+<li><p>Minimize makespan.</p></li>
+</ul>
+</div>
+<div class="colitem">
+<p><strong>“OR for social good” objectives:</strong><br />
+</p>
+<ul>
+<li><p>Maximize coverage.</p></li>
+<li><p>Minimize max deprivation.</p></li>
+<li><p>Balance worker workload.</p></li>
+<li><p>Prioritize vulnerable populations.</p></li>
+</ul>
+</div>
+</div>
+<p>Problems we will see today:<br />
+</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>TSP</strong></td>
+<td style="text-align: left;">Traveling Salesperson Problem</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>VRP</strong></td>
+<td style="text-align: left;">Vehicle Routing Problem</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>IRP</strong></td>
+<td style="text-align: left;">Inventory Routing Problem</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2E-VRP</strong></td>
+<td style="text-align: left;">Two-Echelon VRP</td>
+</tr>
+</tbody>
+</table></div></section>
+<h2 class="part-heading" id="traveling-salesperson-problem-tsp">Traveling Salesperson Problem (TSP)</h2>
+<section class="frame" id="s4"><h3 class="frame-title">The traveling salesperson problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s004.webp" data-n="4" aria-expanded="false" title="Show the original slide">Slide 4</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> (TSP).  <em>Given a set of <span><span class="math inline">\(n\)</span> locations</span> (nodes) and pairwise travel costs/distances between them, the <span class="tc tc-orange"><strong>Traveling Salesperson Problem (TSP)</strong></span> asks for the <strong>minimum-cost Hamiltonian cycle</strong>: a tour that visits every node <em>exactly once</em> and returns to the origin.</em></p>
+</div>
+<p><strong>Key characteristics:</strong><br />
+</p>
+<ul>
+<li><p>Single agent / single route.</p></li>
+<li><p>All nodes must be visited.</p></li>
+<li><p>No capacity constraints in its simplest form.</p></li>
+<li><p><strong>NP-hard</strong>.</p></li>
+<li><p>Symmetric TSP: <span class="math inline">\(c_{ij} = c_{ji}\)</span>; Asymmetric TSP: <span class="math inline">\(c_{ij} \neq c_{ji}\)</span></p></li>
+</ul>
+<p><strong>Possible applications:</strong></p>
+<ul>
+<li><p>A health worker visiting all rural clinics in minimum total time.</p></li>
+<li><p>An inspector auditing a predetermined set of infrastructure locations.</p></li>
+</ul>
+<p>The problem is combinatorial in size and increases quite fast with the number of nodes <span class="math inline">\(n\)</span>.</p>
+<ul>
+<li><p>Symmetric TSP: <span class="math inline">\((n-1)!/2\)</span> distinct tours.</p></li>
+</ul></div></section>
+<section class="frame" id="s5"><h3 class="frame-title">Mathematical formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s005.webp" data-n="5" aria-expanded="false" title="Show the original slide">Slide 5</button></div><div class="frame-body"><p><strong>Sets &amp; Parameters:</strong></p>
+<ul>
+<li><p><span class="math inline">\(V = \{0,1,\ldots,n-1\}\)</span>: set of nodes (<span class="math inline">\(0\)</span> = depot/start)</p></li>
+<li><p><span class="math inline">\(c_{ij} \geq 0\)</span>: travel cost from <span class="math inline">\(i\)</span> to <span class="math inline">\(j\)</span>, <span class="math inline">\((i,j)\in A = V\times V,\ i\neq j\)</span></p></li>
+</ul>
+<p><strong>Decision Variables:</strong> <span class="math display">\[x_{ij} = \begin{cases} 1 &amp; \text{if arc } (i \to j) \text{ is in the tour} \\ 0 &amp; \text{otherwise} \end{cases}\]</span></p>
+<p><strong>Miller-Tucker-Zemlin (MTZ) formulation:</strong> <span class="math display">\[\begin{align}
+    \min_{x,u}   &amp; \sum_{i \in V}\sum_{j \in V,\, j\neq i} c_{ij}\, x_{ij} \tag{P1}\\
+    \text{s.t.}  
+      &amp; \sum_{j \in V,\, j\neq i} x_{ij} = 1   \forall i \in V \tag{out-degree}\\
+      &amp; \sum_{i \in V,\, i\neq j} x_{ij} = 1   \forall j \in V \tag{in-degree}\\
+      &amp; u_i - u_j + n\,x_{ij} \leq n-1   \forall i,j \in V\setminus\{0\},\, i\neq j \tag{subtour elim.}\\
+      &amp; x_{ij} \in \{0,1\},  u_i \geq 0 \tag{integrality}
+  
+\end{align}\]</span></p>
+<p><span class="math inline">\(u_i\)</span> is the position of node <span class="math inline">\(i\)</span> in the tour (MTZ auxiliary variable).</p></div></section>
+<section class="frame" id="s6"><h3 class="frame-title">Solution techniques</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s006.webp" data-n="6" aria-expanded="false" title="Show the original slide">Slide 6</button></div><div class="frame-body"><ul>
+<li><p>Exact methods (such as the ones used in Concorde).</p>
+<ol>
+<li><p>Branch-and-bound (and combinatorial branch-and-bound).</p></li>
+<li><p>Branch-and-cut (so-called “lazy” constraints for the subtour elimination).</p></li>
+<li><p>Dynamic programming (e.g., Held-Karp algorithm running in <span class="math inline">\(\mathcal{O}\left(2^n n^2\right)\)</span> time).</p></li>
+</ol></li>
+<li><p>Heuristic and metaheuristic approaches.</p>
+<ol>
+<li><p>Approximation algorithms.</p>
+<ul>
+<li><p>greedy heuristic (nearest neighbor) with an <span class="math inline">\(\mathcal{O}\left(\log n\right)\)</span> approximation.</p></li>
+<li><p>Christofides-Serdyukov algorithm with an <span class="math inline">\(\mathcal{O}\left(1.5\right)\)</span> guaranteed for metric TSP.</p></li>
+</ul></li>
+<li><p>Local search, such as 2-exchange or 3-exchange: swap the order of edges in a local search of pairs or triplets.</p></li>
+<li><p>Metaheuristics, including simulated annealing, genetic algorithms, etc.</p></li>
+</ol></li>
+</ul></div></section>
+<h2 class="part-heading" id="vehicle-routing-problem-vrp">Vehicle Routing Problem (VRP)</h2>
+<section class="frame" id="s7"><h3 class="frame-title">The vehicle routing problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s007.webp" data-n="7" aria-expanded="false" title="Show the original slide">Slide 7</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> (VRP).  <em>The <span class="tc tc-orange"><strong>Vehicle Routing Problem (VRP)</strong></span> generalizes the TSP to <span>multiple vehicles</span>: given a depot, a fleet of <span class="math inline">\(K\)</span> vehicles each with capacity <span class="math inline">\(Q\)</span>, and <span class="math inline">\(n\)</span> customers each with demand <span class="math inline">\(d_i\)</span>, find a set of routes (one per vehicle, each starting and ending at the depot) that collectively serve all customers at <strong>minimum total travel cost</strong> without violating vehicle capacity.</em></p>
+</div>
+<div class="colgroup">
+<p><strong>Important variants:</strong></p>
+<ul>
+<li><p><strong>CVRP</strong>: Capacitated VRP (classic)</p></li>
+<li><p><strong>VRPTW</strong>: VRP with time windows</p></li>
+<li><p><strong>VRPB</strong>: VRP with backhauls (pickups &amp; deliveries)</p></li>
+<li><p><strong>VRPPD</strong>: Pickup and delivery problem</p></li>
+<li><p><strong>HFVRP</strong>: Heterogeneous fleet VRP</p></li>
+<li><p><strong>SVRP</strong>: Stochastic VRP (uncertain demands)</p></li>
+</ul>
+<p><strong>Social good examples:</strong></p>
+<ul>
+<li><p>Fleet of aid trucks distributing food after a disaster</p></li>
+<li><p>Mobile vaccination units with daily quotas</p></li>
+<li><p>Garbage trucks with load capacity</p></li>
+<li><p>School buses with student capacity</p></li>
+</ul>
+</div></div></section>
+<section class="frame" id="s8"><h3 class="frame-title">Mathematical formulation (CVRP)</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s008.webp" data-n="8" aria-expanded="false" title="Show the original slide">Slide 8</button></div><div class="frame-body"><p><strong>Sets &amp; Parameters:</strong></p>
+<ul>
+<li><p><span class="math inline">\(V = \{0,1,\ldots,n\}\)</span> (<span class="math inline">\(0\)</span> = depot), <span class="math inline">\(\ K\)</span> = vehicles, <span class="math inline">\(\ Q\)</span> = capacity, <span class="math inline">\(\ d_i\)</span> = demand of customer <span class="math inline">\(i\)</span></p></li>
+<li><p><span class="math inline">\(c_{ij}\)</span>: cost of arc <span class="math inline">\((i,j)\)</span></p></li>
+</ul>
+<p><strong>Decision Variables:</strong> <span class="math display">\[x_{ijk} = \begin{cases}1 &amp; \text{vehicle } k \text{ traverses arc }(i,j)\\0 &amp; \text{otherwise}\end{cases},  
+    y_{ik} = \begin{cases}1 &amp; \text{vehicle }k\text{ serves customer }i\\0 &amp; \text{otherwise}\end{cases}\]</span></p>
+<p><span class="math display">\[\begin{align}
+    \min   &amp; \sum_{k=1}^{K}\sum_{i\in V}\sum_{j\in V} c_{ij}\,x_{ijk} \tag{P2}\\
+    \text{s.t.} 
+      &amp; \sum_{k=1}^{K} y_{ik} = 1   \forall i \in V\setminus\{0\} \tag{every customer served}\\
+      &amp; \sum_{i\in V\setminus\{0\}} d_i\,y_{ik} \leq Q   \forall k \tag{capacity}\\
+      &amp; \sum_{j\in V} x_{0jk} = \sum_{j\in V} x_{j0k} = 1   \forall k \tag{depot in/out}\\
+      &amp; \sum_{j\in V} x_{ijk} = \sum_{j\in V} x_{jik} = y_{ik}   \forall i,k \tag{flow conservation}\\
+      &amp; \text{Subtour elim.} + x_{ijk}\in\{0,1\},\ y_{ik}\in\{0,1\} \notag
+  
+\end{align}\]</span></p></div></section>
+<section class="frame" id="s9"><h3 class="frame-title">Solution techniques</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s009.webp" data-n="9" aria-expanded="false" title="Show the original slide">Slide 9</button></div><div class="frame-body"><ul>
+<li><p>Exact methods.</p>
+<ol>
+<li><p>Branch-and-price and branch-and-cut-and-price.</p></li>
+<li><p>Column generation.</p></li>
+</ol></li>
+<li><p>Heuristic and metaheuristic approaches.</p>
+<ol>
+<li><p>Clarke-Wright savings: merge routes if savings <span class="math inline">\(s_{ij} = c_{0i}+c_{0j}-c_{ij} &gt; 0\)</span></p></li>
+<li><p>Sweep algorithm: radially sweep into routes (cluster and route).</p></li>
+<li><p>Metaheuristics, including adaptive large neighborhood search (state-of-the-art in practice).</p></li>
+</ol></li>
+</ul></div></section>
+<section class="frame has-fig" id="s10"><h3 class="frame-title">Visually</h3><div class="frame-tools"><span class="slide-badge">Slide 10</span></div><div class="frame-body"><div class="colgroup">
+<p><span> TSP</span></p>
+
+<p><br />
+<span> Covering TSP</span></p>
+
+<p><span> VRP</span></p>
+
+<p><br />
+<span> <strong>2E-VRP</strong></span></p>
+
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch22/s010.webp" alt="Slide 10"><figcaption>Slide 10</figcaption></figure></div></section>
+<h2 class="part-heading" id="inventory-routing-problem-irp">Inventory Routing Problem (IRP)</h2>
+<section class="frame" id="s11"><h3 class="frame-title">Inventory routing problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s011.webp" data-n="11" aria-expanded="false" title="Show the original slide">Slide 11</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> (IRP).  <em>The <span class="tc tc-orange"><strong>Inventory Routing Problem (IRP)</strong></span> integrates <span>inventory management</span> with <span>vehicle routing</span> over a <span>multi-period planning horizon</span> <span class="math inline">\(T\)</span>. A supplier operates a fleet of vehicles to replenish customers whose inventories deplete over time. The goal is to minimize <strong>total transportation and inventory holding costs</strong> while preventing stockouts.</em></p>
+</div>
+<div class="colgroup">
+<p><strong>IRP vs. VRP:</strong></p>
+<ul>
+<li><p>Decisions span <em>multiple time periods</em></p></li>
+<li><p>Supplier decides <em>when</em> and <em>how much</em> to deliver (not just how)</p></li>
+<li><p>Inventory dynamics: <span class="math inline">\(I_i^{t+1} = I_i^t + q_i^t - d_i^t\)</span></p></li>
+<li><p>Trade-off: fewer trips (save transport cost) vs. larger deliveries (higher inventory cost)</p></li>
+</ul>
+<p><strong>Social good examples:</strong></p>
+<ul>
+<li><p>Medical supply replenishment to health posts</p></li>
+<li><p>Food bank inventory + distribution scheduling</p></li>
+<li><p>Strategic stockpiling for disaster preparedness</p></li>
+<li><p>Water tank refilling in rural areas</p></li>
+</ul>
+</div></div></section>
+<section class="frame" id="s12"><h3 class="frame-title">Mathematical formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s012.webp" data-n="12" aria-expanded="false" title="Show the original slide">Slide 12</button></div><div class="frame-body"><p><strong>Parameters:</strong> <span class="math inline">\(T\)</span> periods; <span class="math inline">\(n\)</span> customers; <span class="math inline">\(K\)</span> vehicles; capacity <span class="math inline">\(Q\)</span>; demand <span class="math inline">\(d_i^t\)</span>; holding cost <span class="math inline">\(h_i\)</span>; initial inventory <span class="math inline">\(I_i^0\)</span>; <span class="math inline">\([L_i, U_i]\)</span> = inventory bounds.</p>
+<p><strong>Decision variables:</strong> <span class="math inline">\(x_{ij}^{kt}\)</span> (routing), <span class="math inline">\(q_i^t \geq 0\)</span> (delivery quantity), <span class="math inline">\(I_i^t \geq 0\)</span> (inventory level).</p>
+<p><span class="math display">\[\begin{align}
+    \min   &amp; \sum_{t=1}^{T}\sum_{k=1}^{K}\sum_{i,j} c_{ij}\,x_{ij}^{kt}
+                + \sum_{t=1}^{T}\sum_{i=1}^{n} h_i\, I_i^t \tag{P3}\\
+    \text{s.t.} 
+      &amp; I_i^t = I_i^{t-1} + q_i^t - d_i^t   \forall i,t \tag{inventory balance}\\
+      &amp; L_i \leq I_i^t \leq U_i   \forall i,t \tag{stock bounds}\\
+      &amp; q_i^t \leq (U_i - I_i^{t-1})\,y_i^t   \forall i,t \tag{ML policy (opt.)}\\
+      &amp; \sum_{i=1}^{n} q_i^t \cdot z_{ik}^t \leq Q   \forall k,t \tag{vehicle capacity}\\
+      &amp; \text{Routing constraints (as in VRP)} \notag\\
+      &amp; x_{ij}^{kt}\in\{0,1\},\; q_i^t\geq 0,\; I_i^t\geq 0 \notag
+  
+\end{align}\]</span></p>
+<p><strong>ML</strong> = Maximum Level replenishment policy: fill inventory up to <span class="math inline">\(U_i\)</span> when visited.</p></div></section>
+<section class="frame" id="s13"><h3 class="frame-title">Solution techniques</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s013.webp" data-n="13" aria-expanded="false" title="Show the original slide">Slide 13</button></div><div class="frame-body"><ul>
+<li><p>Exact methods.</p>
+<ol>
+<li><p>Branch-and-cut.</p></li>
+<li><p>Benders decomposition! Separate routing (main problem) and inventory (subproblem).</p></li>
+<li><p>Lagrangian relaxation: relax the coupling constraints between routing and inventory decisions.</p></li>
+</ol></li>
+<li><p>Heuristic and metaheuristic approaches.</p>
+<ol>
+<li><p>Fix and micro-optimize: fix some routes and optimize over inventory, iterating.</p></li>
+<li><p>Cluster-then-route: group by geographical region, then solve an (easier) VRP over the groups.</p></li>
+<li><p>Metaheuristics, like adaptive large neighborhood search (similar to VRP).</p></li>
+</ol></li>
+</ul></div></section>
+<h2 class="part-heading" id="two-echelon-vehicle-routing-problem-2e-vrp">Two-Echelon Vehicle Routing Problem (2E-VRP)</h2>
+<section class="frame" id="s14"><h3 class="frame-title">2 echelon-vehicle routing problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s014.webp" data-n="14" aria-expanded="false" title="Show the original slide">Slide 14</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> (2E-VRP).  <em>The <span class="tc tc-orange"><strong>Two-Echelon VRP (2E-VRP)</strong></span> models a <em>two-level distribution network</em>:</em></p>
+<ol>
+<li><p><em><strong>First echelon</strong>: Large vehicles route from a <em>central depot</em> to <em>intermediate satellites</em> (urban consolidation centers, transfer points).</em></p></li>
+<li><p><em><strong>Second echelon</strong>: Small vehicles route from satellites to <em>end customers</em>.</em></p></li>
+</ol>
+<p><em>The goal is to minimize total cost across both echelons while synchronizing loads transferred at satellites.</em></p>
+</div>
+<div class="colgroup">
+<p><strong>Key characteristics:</strong></p>
+<ul>
+<li><p>Hierarchical network: depot <span class="math inline">\(\to\)</span> satellites <span class="math inline">\(\to\)</span> customers</p></li>
+<li><p>Different vehicle types per echelon (cargo vans vs. micro-vehicles)</p></li>
+<li><p>Flow conservation at each satellite: goods in <span class="math inline">\(=\)</span> goods out</p></li>
+<li><p>Satellites may have limited throughput capacity</p></li>
+<li><p>Generalization of VRP (when <span class="math inline">\(|\text{satellites}|=0\)</span>, reduces to VRP)</p></li>
+</ul>
+<p><strong>Social good examples:</strong></p>
+<ul>
+<li><p>Humanitarian last-mile delivery in urban disaster zones</p></li>
+<li><p>Vaccine distribution: national hub <span class="math inline">\(\to\)</span> district stores <span class="math inline">\(\to\)</span> clinics</p></li>
+<li><p>Food bank network: warehouse <span class="math inline">\(\to\)</span> pantries <span class="math inline">\(\to\)</span> recipients</p></li>
+<li><p>Parcel delivery with micro-hubs to cut congestion</p></li>
+</ul>
+</div></div></section>
+<section class="frame" id="s15"><h3 class="frame-title">Mathematical formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><p><strong>Sets:</strong> depot <span class="math inline">\(\{0\}\)</span>; satellites <span class="math inline">\(S\)</span>; customers <span class="math inline">\(C\)</span>; 1st-echelon vehicles <span class="math inline">\(K^1\)</span> (capacity <span class="math inline">\(Q^1\)</span>); 2nd-echelon vehicles <span class="math inline">\(K^2\)</span> (capacity <span class="math inline">\(Q^2\)</span>).</p>
+<p><strong>Variables:</strong> <span class="math inline">\(x_{ij}^{1k}\)</span> (1st echelon arcs), <span class="math inline">\(x_{ij}^{2k}\)</span> (2nd echelon arcs), <span class="math inline">\(f_s\)</span> (flow through satellite <span class="math inline">\(s\)</span>).</p>
+<p><span class="math display">\[\begin{align}
+    \min   &amp; \underbrace{\sum_{k\in K^1}\sum_{i,j} c_{ij}^1\,x_{ij}^{1k}}_{\text{1st echelon cost}}
+                + \underbrace{\sum_{k\in K^2}\sum_{i,j} c_{ij}^2\,x_{ij}^{2k}}_{\text{2nd echelon cost}} \tag{P5}\\
+    \text{s.t.} 
+      &amp; \sum_{k\in K^1}\sum_{j}x_{0j}^{1k} \leq |K^1| \tag{depot departure}\\
+      &amp; \sum_{i\in V^2,\,i\neq s}\sum_{j\in V^2,\,j\neq s}x_{ij}^{2k}\text{ routes start/end at }s,\;\forall s,k \tag{satellite origin}\\
+      &amp; \sum_{k\in K^2}\sum_{j}x_{sj}^{2k}\cdot q_j \leq f_s \leq \text{Cap}_s   \forall s \tag{satellite flow}\\
+      &amp; f_s = \sum_{k\in K^1}\sum_{j}x_{js}^{1k}\cdot Q^1\cdot(\text{fill ratio})   \forall s \tag{echelon coupling}\\
+      &amp; \sum_{k} x_{ij}^{1k}\leq Q^1\text{ (cap.)}, \sum_{k} x_{ij}^{2k}\leq Q^2 \notag\\
+      &amp; \text{Subtour elimination + integrality} \notag
+  
+\end{align}\]</span></p></div></section>
+<section class="frame" id="s16"><h3 class="frame-title">Solution techniques</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s016.webp" data-n="16" aria-expanded="false" title="Show the original slide">Slide 16</button></div><div class="frame-body"><ul>
+<li><p>Exact methods.</p>
+<ol>
+<li><p>Benders decomposition: first echelon (main problem); second echelon (subproblem).</p></li>
+<li><p>Branch-and-cut and branch-and-price.</p></li>
+</ol></li>
+<li><p>Heuristics and metaheuristics.</p>
+<ol>
+<li><p>Decomposition:</p>
+<ul>
+<li><p>Solve each echelon separately: after knowing satellites, solve a VRP for each satellite.</p></li>
+</ul></li>
+<li><p>Generic metaheuristics (simulated annealing, tabu search, genetic algorithm)</p></li>
+</ol></li>
+</ul></div></section>
+<h2 class="part-heading" id="routing-under-uncertainty">Routing under uncertainty</h2>
+<section class="frame" id="s17"><h3 class="frame-title">Routing under uncertainty</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s017.webp" data-n="17" aria-expanded="false" title="Show the original slide">Slide 17</button></div><div class="frame-body"><p>As we have established from the beginning of class, most if not all “OR for social good” problems are not deterministic.</p>
+<p><strong>Where does uncertainty enter in routing?</strong></p>
+<ul>
+<li><p><span class="tc tc-blue"><strong>Demand</strong></span>: how much aid is needed, at which communities?</p></li>
+<li><p><span class="tc tc-blue"><strong>Travel time</strong></span>: traffic, weather, infrastructure availability.</p></li>
+<li><p><span class="tc tc-blue"><strong>Resource availability</strong></span>: vehicle breakdowns, staff turnover, absenteeism.</p></li>
+<li><p><span class="tc tc-blue"><strong>Customer presence</strong></span>: in dial-a-ride or home-care, will the user even be at home?</p></li>
+</ul>
+<p><strong>Two dominant paradigms:</strong></p>
+<ul>
+<li><p><span class="tc tc-orange"><strong>Stochastic optimization</strong></span>: a probability distribution over scenarios is known (or estimable).</p></li>
+<li><p><span class="tc tc-orange"><strong>Robust optimization</strong></span>: only a <em>set</em> of plausible scenarios is known; we hedge against the worst case.</p></li>
+</ul></div></section>
+<section class="frame" id="s18"><h3 class="frame-title">Two-stage stochastic VRP</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s018.webp" data-n="18" aria-expanded="false" title="Show the original slide">Slide 18</button></div><div class="frame-body"><p>Let customer demands be random with known distribution, i.e., some radnom vector <span class="math inline">\(\xi = (d_1,\ldots,d_n)\)</span>.</p>
+<p><strong>Two-stage stochastic VRP:</strong> <span class="math display">\[\min_{x \in \mathcal{X}}\; c^\top x \;+\; \mathbb{E}_{\xi}\bigl[\,Q(x,\xi)\,\bigr]\]</span></p>
+<ul>
+<li><p><strong>First stage</strong>: design <em>a priori</em> routes <span class="math inline">\(x\)</span> before observing <span class="math inline">\(\xi\)</span>.</p></li>
+<li><p><strong>Recourse</strong> <span class="math inline">\(\boldsymbol{Q(x,\xi)}\)</span>: cost of corrective action when <span class="math inline">\(\xi\)</span> is revealed (skip customer, reassign, send new vehicle).</p></li>
+</ul>
+<p><strong>Solution techniques:</strong></p>
+<ul>
+<li><p><strong>Sample Average Approximation (SAA)</strong>: replace <span class="math inline">\(\mathbb{E}\)</span> by an average over <span class="math inline">\(N\)</span> sampled scenarios.</p></li>
+<li><p><strong><span class="math inline">\(L\)</span>-shaped / Benders decomposition</strong>: feasibility + optimality cuts on <span class="math inline">\(x\)</span>.</p></li>
+<li><p><strong>Stochastic column generation</strong>: generate routes that are good <em>across</em> scenarios.</p></li>
+</ul>
+<p><strong>A big caveat</strong> is that it requires a credible distribution: not always the case, especially after a disaster.</p></div></section>
+<section class="frame" id="s19"><h3 class="frame-title">Robust vehicle routing</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s019.webp" data-n="19" aria-expanded="false" title="Show the original slide">Slide 19</button></div><div class="frame-body"><p>When the demand distribution is not reliably known, we can turn back to robust optimization!</p>
+<p>That is, we let model demand be <span class="math inline">\(\tilde d \in \mathcal{U}\)</span> for some uncertainty set <span class="math inline">\(\mathcal{U}\)</span>.</p>
+<p>Quick reminder of the uncertainty budget: <span class="math display">\[\mathcal{U}_\Gamma = \Bigl\{\,\tilde d : \tilde d_i = \bar d_i + y_i \hat d_i,\;\; y_i \in \{0,1\},\;\; \sum_{i} y_i \leq \Gamma \,\Bigr\}.\]</span></p>
+<ul>
+<li><p><span class="math inline">\(\bar d_i\)</span> = nominal demand; <span class="math inline">\(\hat d_i\)</span> = max deviation; <span class="math inline">\(\Gamma\)</span> = how many can deviate <em>at the same time</em>.</p></li>
+<li><p><span class="math inline">\(\Gamma=0\)</span> recovers the deterministic problem; <span class="math inline">\(\Gamma=n\)</span> is fully adversarial.</p></li>
+</ul>
+<p><strong>Two-stage robust VRP:</strong> <span class="math display">\[\min_{x \in \mathcal{X}} \;\Bigl\{\, c^\top x \;+\; \max_{\tilde d \in \mathcal{U}} \min_{y \in \mathcal{Y}(x,\tilde d)} q^\top y \,\Bigr\}.\]</span></p>
+<ul>
+<li><p>The most prominent solution technique is <strong>Column-and-Constraint Generation (C&amp;CG)</strong>: iteratively grow scenario set until the gap closes.</p></li>
+</ul></div></section>
+<h2 class="part-heading" id="deep-dive-2e-vrp-for-humanitarian-logistics">Deep dive: 2E-VRP for Humanitarian Logistics</h2>
+<section class="frame has-fig" id="s20"><h3 class="frame-title">Novel 2E-VRP with drones</h3><div class="frame-tools"><span class="slide-badge">Slide 20</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p>During a <span class="tc tc-red"><strong>disaster</strong></span>, we have:</p>
+<ul>
+<li><p>medical emergencies;</p></li>
+<li><p>infrastructure failures;</p></li>
+<li><p>uncertainty in demand;</p></li>
+<li><p>trapped populations.</p></li>
+</ul>
+</div>
+<div class="colitem">
+<figure>
+
+</figure>
+</div>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<figure>
+<p><span> Data taken by the FCC.</span></p>
+
+</figure>
+</div>
+<div class="colitem">
+<p>With the advent of <span class="tc tc-green"><strong>UAVs</strong></span>:</p>
+<ul>
+<li><p>mitigate infrastructure failures:</p>
+<ul>
+<li><p>in <strong>transportation</strong>.</p></li>
+<li><p>in <strong>communication/power</strong>.</p></li>
+</ul></li>
+<li><p>deliver first aid <u>and</u> collect data for the ongoing disaster.</p></li>
+<li><p><u>without</u> endangering first responders.</p></li>
+</ul>
+</div>
+</div>
+<div class="box box-block">
+<div class="box-title">2E-VRP with UAVs</div>
+<p><strong>Trucks</strong> carry drones along usable roads to <strong>satellite</strong> stations; <strong>drones</strong> fan out from satellites to <strong>communities</strong>.</p>
+<p><span class="math inline">\(\Longrightarrow\)</span> this is the <span class="tc tc-orange"><strong>2E-VRP with UAVs</strong></span>.</p>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch22/s020.webp" alt="Slide 20"><figcaption>Slide 20</figcaption></figure></div></section>
+<section class="frame has-fig" id="s21"><h3 class="frame-title">The 2E-VRP-UAV framework</h3><div class="frame-tools"><span class="slide-badge">Slide 21</span></div><div class="frame-body"><div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch22/s021.webp" alt="Slide 21"><figcaption>Slide 21</figcaption></figure>
+</div>
+<p>Two-stage decision framework:</p>
+<ul>
+<li><p>Stage 1: Truck routing + hotspot drones for signal coverage.</p></li>
+<li><p>Demand revealed.</p></li>
+<li><p>Stage 2: Delivery drone routing to satisfy demand.</p></li>
+</ul></div></section>
+<section class="frame" id="s22"><h3 class="frame-title">2E-VRP-UAV: model skeleton</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s022.webp" data-n="22" aria-expanded="false" title="Show the original slide">Slide 22</button></div><div class="frame-body"><p>I omit the full MILP (it is large), but will present its general structure.</p>
+<p><strong>Sets:</strong> depot <span class="math inline">\(\{0\}\)</span>; satellites <span class="math inline">\(S\)</span>; hotspot locations <span class="math inline">\(B\)</span>; communities <span class="math inline">\(C\)</span>.</p>
+<p><strong>Drones:</strong> hotspot drones <span class="math inline">\(H_s\)</span> and delivery drones <span class="math inline">\(D_s\)</span> at each satellite <span class="math inline">\(s\)</span>.</p>
+<p><strong>Decisions:</strong></p>
+<ul>
+<li><p><span class="math inline">\(x_{ij} \in \{0,1\}\)</span>: truck arc usage in first echelon.</p></li>
+<li><p><span class="math inline">\(y_p^{sk} \in \{0,1\}\)</span>: hotspot drone <span class="math inline">\(k \in H_s\)</span> uses route <span class="math inline">\(p \in U_s\)</span>.</p></li>
+<li><p><span class="math inline">\(z_p^{sk} \in \{0,1\}\)</span>: delivery drone <span class="math inline">\(k \in D_s\)</span> uses route <span class="math inline">\(p \in V_s\)</span>.</p></li>
+<li><p><span class="math inline">\(J_c \in \{0,1\}\)</span>: community <span class="math inline">\(c\)</span> is <em>not</em> served (penalty).</p></li>
+</ul>
+<p><strong>Objective:</strong> <span class="math display">\[\min \;\; \sum_{s \in S}\sum_{c \in C} F_c^T \, T_{sc}^d \;+\; \sum_{c \in C} F_c^R \, J_c\]</span> where <span class="math inline">\(T_{sc}^d\)</span> is the time at which a delivery drone reaches <span class="math inline">\(c\)</span> from <span class="math inline">\(s\)</span>, <span class="math inline">\(F_c^T\)</span> is per-minute delay cost, and <span class="math inline">\(F_c^R\)</span> is the penalty for missing <span class="math inline">\(c\)</span>.</p>
+<p>The objective is not just distance, but it includes <em>time-to-aid plus missed demand penalty</em>.</p></div></section>
+<section class="frame" id="s23"><h3 class="frame-title">2E-VRP-UAV: the coupling constraints</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s023.webp" data-n="23" aria-expanded="false" title="Show the original slide">Slide 23</button></div><div class="frame-body"><p>Beyond standard VRP-style constraints, the model has <span class="tc tc-orange"><strong>three coupling structures</strong></span>:</p>
+<ol>
+<li><p><strong>Truck–drone coupling:</strong> a drone can only launch from a satellite that a truck has visited. <span class="math display">\[\sum_{l \in U_s}\sum_{k \in H_s} y_l^{sk} \;\leq\; m^h \sum_{(i,s)\in E^o} x_{is},   \forall s.\]</span></p></li>
+<li><p><strong>Coverage coupling:</strong> a community <span class="math inline">\(c\)</span> can be served by a delivery drone from satellite <span class="math inline">\(s\)</span> only if a hotspot drone from <em>the same</em> <span class="math inline">\(s\)</span> has covered <span class="math inline">\(c\)</span>. <span class="math display">\[\underbrace{\sum_{l,k} a^l_p \cdot y^{sk}_l}_{\text{covered by HD}} \;\;-\;\; \underbrace{\sum_{l,k} z^{sk}_l\, b^l_c}_{\text{served by DD}} \;\geq\; 0.\]</span></p></li>
+<li><p><strong>Time coupling:</strong> truck idle time at <span class="math inline">\(s\)</span> must accommodate <em>all</em> drone trips. <span class="math display">\[\sum_{l \in U_s} \Pi^h_{sl} \, y^{sk}_l \;\leq\; \Delta^h_s,   \sum_{l \in V_s} \Pi^d_{sl}\, z^{sk}_l \;\leq\; \Delta^d_s.\]</span></p></li>
+</ol>
+<p><span class="alert">The MILP is too expensive even for <span class="math inline">\(|C|=20\)</span> communities — we need decomposition.</span></p></div></section>
+<section class="frame" id="s24"><h3 class="frame-title">Reformulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s024.webp" data-n="24" aria-expanded="false" title="Show the original slide">Slide 24</button></div><div class="frame-body"><p>The most notable change: move from <em>arc</em>-based to <em>route</em>-based.</p>
+<ul>
+<li><p><strong>New parameters and sets</strong>:</p>
+<ul>
+<li><p><span class="math inline">\(U^\prime_s, V^\prime_s\)</span>: restricted route sets for hotspot/delivery UAVs.</p></li>
+<li><p><span class="math inline">\(\pi_{sk}^h, \pi_{sp}^d\)</span>: route time length for hotspot delivery route <span class="math inline">\(k\in U^\prime_s\)</span> or <span class="math inline">\(p\in V^\prime_s\)</span>.</p></li>
+<li><p><span class="math inline">\(\alpha_h^k=1\)</span>, if hotspot location <span class="math inline">\(h\in B\)</span> is present in route <span class="math inline">\(k\in U^\prime_s\)</span>.</p></li>
+<li><p><span class="math inline">\(\beta_c^k=1\)</span>, if customers <span class="math inline">\(c\in C\)</span> is present in route <span class="math inline">\(p\in V^\prime_s\)</span>.</p></li>
+</ul></li>
+<li><p><strong>New decision variables</strong>:</p>
+<ul>
+<li><p><span class="math inline">\(y_p^sk=1\)</span>, iff hotspot UAV <span class="math inline">\(k\in H_s\)</span> travels route <span class="math inline">\(p\in U^\prime_s\)</span> starting from <span class="math inline">\(s\in S\)</span>.</p></li>
+<li><p><span class="math inline">\(z_p^sk=1\)</span>, iff delivery UAV <span class="math inline">\(\ell\in D_s\)</span> travels route <span class="math inline">\(p\in V^\prime_s\)</span> starting from <span class="math inline">\(s\in S\)</span>.</p></li>
+</ul></li>
+</ul>
+<p>Finally, we reformulate the original first stage problem to admit the new route decision variables and refer to it as the <span class="math inline">\(\left(RMP\right)\)</span>.</p></div></section>
+<section class="frame" id="s25"><h3 class="frame-title">General column generation matheuristic</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s025.webp" data-n="25" aria-expanded="false" title="Show the original slide">Slide 25</button></div><div class="frame-body"><ol>
+<li><p>Generate <strong>restricted set</strong> of hotspot UAV and delivery UAV routes.</p></li>
+<li><p><strong>Solve the reformulation</strong> <span class="math inline">\((RMP)\)</span> after relaxing its integrality constraints.</p></li>
+<li><p>Obtain dual variables and solve a <strong>hotspot route pricing subproblem</strong><span class="math inline">\(^*\)</span>. Add new hotspot UAV routes.</p></li>
+<li><p><strong>Solve again</strong> <span class="math inline">\((RMP)\)</span> after relaxing the integrality constraints.</p></li>
+<li><p>Obtain new dual variables and solve a <strong>delivery route pricing subproblem</strong>. Add new delivery routes.</p></li>
+<li><p>If all <strong>reduced costs</strong> in steps 3 and 5 are positive, solve the reformulation with the integrality constraints to obtain a solution. If any reduced cost is negative, go back to step 2.</p></li>
+</ol>
+<p><span class="math inline">\(^*\)</span> We may opt to solve the pricing subproblems per satellite station <span class="math inline">\(s\)</span> or both per satellite station and per specific UAV.</p></div></section>
+<section class="frame" id="s26"><h3 class="frame-title">Case study: Hurricane Maria, Puerto Rico</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s026.webp" data-n="26" aria-expanded="false" title="Show the original slide">Slide 26</button></div><div class="frame-body"><div class="colgroup">
+<p><strong>Instance generation:</strong></p>
+<ul>
+<li><p><span class="math inline">\(|C| \in \{60, 80, 100, 120\}\)</span> ZIPs.</p></li>
+<li><p><span class="math inline">\(|S| = 10\)</span> satellites; <span class="math inline">\(|B| = 40\)</span> hotspots.</p></li>
+<li><p>Demands <span class="math inline">\(\in [2,15]\)</span> (normalized).</p></li>
+</ul>
+<p><strong>Vehicle setup:</strong></p>
+<ul>
+<li><p>4 trucks; 1 HD + 4–10 DDs each.</p></li>
+<li><p>Range <span class="math inline">\(W_h = W_d = 35\)</span> mi; payload 25 units.</p></li>
+<li><p>Velocity 60 mph.</p></li>
+</ul>
+<div class="center">
+<p><img loading="lazy" src="img/ch22/Figures_UAV_PR_DATA.webp" style="width:90%" alt="" /></p>
+</div>
+</div></div></section>
+<section class="frame" id="s27"><h3 class="frame-title">Computational results (averages over 5 instances)</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s027.webp" data-n="27" aria-expanded="false" title="Show the original slide">Slide 27</button></div><div class="frame-body"><div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="math inline">\(|C|\)</span></th>
+<th style="text-align: center;">coverage radius</th>
+<th style="text-align: right;">CPU (s)</th>
+<th style="text-align: right;">cost ($)</th>
+<th style="text-align: right;">unfulfilled (%)</th>
+<th style="text-align: right;">avg. delay (min)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">12 mi</td>
+<td style="text-align: right;">399</td>
+<td style="text-align: right;">13<span>,</span>805</td>
+<td style="text-align: right;">11.0</td>
+<td style="text-align: right;">89.9</td>
+</tr>
+<tr>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">16 mi</td>
+<td style="text-align: right;">241</td>
+<td style="text-align: right;">5<span>,</span>766</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">96.1</td>
+</tr>
+<tr>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">20 mi</td>
+<td style="text-align: right;">255</td>
+<td style="text-align: right;">5<span>,</span>360</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">89.3</td>
+</tr>
+<tr>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">12 mi</td>
+<td style="text-align: right;">2255</td>
+<td style="text-align: right;">16<span>,</span>645</td>
+<td style="text-align: right;">7.0</td>
+<td style="text-align: right;">91.5</td>
+</tr>
+<tr>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">16 mi</td>
+<td style="text-align: right;">1072</td>
+<td style="text-align: right;">8<span>,</span>787</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">87.9</td>
+</tr>
+<tr>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">20 mi</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: right;">8<span>,</span>429</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">84.3</td>
+</tr>
+<tr>
+<td style="text-align: center;">120</td>
+<td style="text-align: center;">12 mi</td>
+<td style="text-align: right;">3183</td>
+<td style="text-align: right;">12<span>,</span>623</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">104.2</td>
+</tr>
+<tr>
+<td style="text-align: center;">120</td>
+<td style="text-align: center;">16 mi</td>
+<td style="text-align: right;">2359</td>
+<td style="text-align: right;">10<span>,</span>518</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">87.7</td>
+</tr>
+<tr>
+<td style="text-align: center;">120</td>
+<td style="text-align: center;">20 mi</td>
+<td style="text-align: right;">2940</td>
+<td style="text-align: right;">10<span>,</span>100</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">84.2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Insights</strong>:</p>
+<ul>
+<li><p>Larger hotspot radius <span class="math inline">\(\Rightarrow\)</span> fewer drones needed and lower delay.</p></li>
+<li><p>At 16-mile radius and above, we already get <span class="tc tc-green"><strong>0% unfulfilled demand</strong></span>.</p></li>
+<li><p>Beyond 16 miles, gains are marginal.</p></li>
+</ul></div></section>
+<section class="frame" id="s28"><h3 class="frame-title">From stochastic to robust: why?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s028.webp" data-n="28" aria-expanded="false" title="Show the original slide">Slide 28</button></div><div class="frame-body"><p>Up to now we treated demand as <em>revealed</em> between Stage 1 and Stage 2.</p>
+<p><strong>Implicit assumption:</strong> hotspot drones eventually report <em>exact</em> demand. However, in reality:</p>
+<ul>
+<li><p>Some communities still cannot communicate (signal never received, no devices powered).</p></li>
+<li><p>Demand at a community can spike unpredictably (more injuries, a power outage).</p></li>
+<li><p>Estimates from census data still have errors/biases.</p></li>
+</ul>
+<p>We want routes that perform well <strong>across a set of plausible demand realizations</strong>, with <em>no</em> probability distribution required.</p></div></section>
+<section class="frame" id="s29"><h3 class="frame-title">Uncertainty set with regional budgets</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s029.webp" data-n="29" aria-expanded="false" title="Show the original slide">Slide 29</button></div><div class="frame-body"><p><strong>Community-wide</strong> demand uncertainty: <span class="math display">\[\tilde Q_c \;=\; \bar Q_c \,+\, y_c \, \hat Q_c,   y_c \in \{0,1\}.\]</span></p>
+<ul>
+<li><p><span class="math inline">\(\bar Q_c\)</span>: nominal demand at community <span class="math inline">\(c\)</span>.</p></li>
+<li><p><span class="math inline">\(\hat Q_c\)</span>: max deviation (e.g., <span class="math inline">\(0.5\bar Q_c\)</span>).</p></li>
+<li><p><span class="math inline">\(y_c = 1\)</span> iff <span class="math inline">\(c\)</span> experiences max deviation in the scenario.</p></li>
+</ul>
+<p><strong>Budget constraints:</strong> <span class="math display">\[\sum_{c \in C} y_c \;\le\; \Gamma   \text{(global budget)},  
+    \sum_{c \in C^a} y_c \;\le\; \Gamma^a   \forall a \in A \;\;\text{(regional)}.\]</span></p>
+<div class="box box-exampleblock">
+<div class="box-title">Why regional budgets?</div>
+<p>A hurricane moving <em>east-to-west</em> affects the eastern coast harder than the south. Encoding <span class="math inline">\(\Gamma^a\)</span> per region <span class="math inline">\(a\)</span> (e.g., 10 regions across Puerto Rico) prevents pathological adversarial scenarios where, say, only the unaffected southern communities all deviate.</p>
+</div></div></section>
+<section class="frame" id="s30"><h3 class="frame-title">Two-stage robust formulation: structure</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s030.webp" data-n="30" aria-expanded="false" title="Show the original slide">Slide 30</button></div><div class="frame-body"><p><span class="math display">\[\min_{\substack{x,\, y^{h},\, z^{d} \\\text{(routes)}}}\;
+    \underbrace{\sum_{s,c} F^T_c\, T^d_{sc} \;+\; \sum_c F^R_c\, J_c}_{\text{deterministic part}}
+    \;+\;
+    \underbrace{\max_{\tilde Q \in \mathcal{U}_\Gamma}\;
+    \min_{R \ge 0}\;
+    \sum_{c} F^D_c\, R_c}_{\text{worst-case recourse}}\]</span> subject to standard 2E-VRP-UAV constraints, plus: <span class="math display">\[\sum_{s,k,p} z^{sk}_p\, d^{p}_{sc} \;+\; R_c \;\ge\; \tilde Q_c,   \forall c, \forall \tilde Q \in \mathcal{U}_\Gamma.\]</span></p>
+<ul>
+<li><p><span class="math inline">\(R_c\)</span> = unmet demand at community <span class="math inline">\(c\)</span> (recourse, paid at <span class="math inline">\(F^D_c\)</span>/unit).</p></li>
+<li><p>Innermost <span class="math inline">\(\min_R\)</span> has <span class="alert">simple recourse</span> structure: closed-form per scenario.</p></li>
+<li><p>Outer <span class="math inline">\(\max\)</span> is over the uncertainty set; this is the <em>adversary</em>.</p></li>
+</ul></div></section>
+<section class="frame" id="s31"><h3 class="frame-title">Column-and-Constraint Generation (C&amp;CG)</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s031.webp" data-n="31" aria-expanded="false" title="Show the original slide">Slide 31</button></div><div class="frame-body"><p><strong>Idea:</strong> the worst case is realized by very few extreme scenarios. Discover them iteratively.</p>
+<p><strong>C&amp;CG outline:</strong></p>
+<ol>
+<li><p>Start with <span class="math inline">\(\Omega_0 = \{\bar Q\}\)</span> (nominal demand).</p></li>
+<li><p>Solve restricted master <span class="math inline">\(\rightarrow\)</span> lower bound <span class="math inline">\(LB\)</span>.</p></li>
+<li><p>Solve adversarial subproblem <span class="math inline">\(\max_{\tilde Q \in \mathcal{U}_\Gamma} \cdots\)</span> <span class="math inline">\(\rightarrow\)</span> worst case <span class="math inline">\(\tilde Q^\star\)</span> and upper bound <span class="math inline">\(UB\)</span>.</p></li>
+<li><p>If <span class="math inline">\(UB - LB &gt; \varepsilon\)</span>, add scenario <span class="math inline">\(\tilde Q^\star\)</span> to <span class="math inline">\(\Omega_0\)</span> <em>and</em> a new copy of recourse variables/constraints. Goto 2.</p></li>
+<li><p>Else terminate.</p></li>
+</ol></div></section>
+<section class="frame" id="s32"><h3 class="frame-title">Robust optimization model insights</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s032.webp" data-n="32" aria-expanded="false" title="Show the original slide">Slide 32</button></div><div class="frame-body"><ul>
+<li><p>Number of UAVs: with more UAVs per truck, we get</p>
+<ul>
+<li><p>unfulfilled demand goes down.</p></li>
+<li><p>average delay goes down (until the UAV range/radius becomes a factor).</p></li>
+</ul></li>
+<li><p>Flying range: increasing the range, we get:</p>
+<ul>
+<li><p>cheaper access to remote communities.</p></li>
+<li><p>increases wait time/average delay!</p></li>
+</ul></li>
+<li><p>Geography and density impacts:</p>
+<ul>
+<li><p>East-heavy disasters hit denser populations and benefit from more drones!</p></li>
+<li><p>West-heavy disasters hit sparser locations and benefit from more range.</p></li>
+</ul></li>
+</ul></div></section>
+<section class="frame has-fig" id="s33"><h3 class="frame-title">Bringing it together: the modeling spectrum</h3><div class="frame-tools"><span class="slide-badge">Slide 33</span></div><div class="frame-body"><figure class="slide"><img loading="lazy" src="slides/ch22/s033.webp" alt="Slide 33"><figcaption>Slide 33</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Problem</strong></th>
+<th style="text-align: center;"><strong>Vehicles</strong></th>
+<th style="text-align: center;"><strong>Periods</strong></th>
+<th style="text-align: center;"><strong>Location</strong></th>
+<th style="text-align: center;"><strong>Complexity</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">TSP</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">Fixed</td>
+<td style="text-align: center;">NP-hard</td>
+</tr>
+<tr>
+<td style="text-align: left;">VRP</td>
+<td style="text-align: center;"><span class="math inline">\(\geq 1\)</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">Fixed</td>
+<td style="text-align: center;">NP-hard</td>
+</tr>
+<tr>
+<td style="text-align: left;">IRP</td>
+<td style="text-align: center;"><span class="math inline">\(\geq 1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(T &gt; 1\)</span></td>
+<td style="text-align: center;">Fixed</td>
+<td style="text-align: center;">NP-hard</td>
+</tr>
+<tr>
+<td style="text-align: left;">2E-VRP</td>
+<td style="text-align: center;"><span class="math inline">\(\geq 1\)</span> per echelon</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">Decision</td>
+<td style="text-align: center;">Strongly NP-hard</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hierarchy of problems</strong></p>
+<p>TSP <span class="math inline">\(\subset\)</span> VRP <span class="math inline">\(\subset\)</span> IRP<br />
+VRP <span class="math inline">\(\subset\)</span> 2E-VRP<br />
+2E-VRP <span class="math inline">\(\Rightarrow\)</span> <strong>2E-VRP extensions</strong></p></div></section>
+<section class="frame" id="s34"><h3 class="frame-title">Brief discussion</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s034.webp" data-n="34" aria-expanded="false" title="Show the original slide">Slide 34</button></div><div class="frame-body"><p>What is next?</p>
+<ul>
+<li><p>...</p></li>
+<li><p>...</p></li>
+</ul>
+<p>The <strong>best</strong> routing solution for social good is not always the <em>cheapest</em> one: it is the one that is <em>feasible, equitable, and explainable</em> to the communities it serves.</p></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch21.html"><span>Previous · Chapter 21</span>Spectral properties</a><a class="next" href="ch23.html"><span>Next · Chapter 23</span>Spectral properties: linear algebra review</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl2"><a href="#motivation-routing-for-social-good">Motivation: Routing for Social Good</a></li><li class="lvl3"><a href="#s2">Routing and its connection to social good</a></li><li class="lvl3"><a href="#s3">Why “routing for social good?”</a></li><li class="lvl2"><a href="#traveling-salesperson-problem-tsp">Traveling Salesperson Problem (TSP)</a></li><li class="lvl3"><a href="#s4">The traveling salesperson problem</a></li><li class="lvl3"><a href="#s5">Mathematical formulation</a></li><li class="lvl3"><a href="#s6">Solution techniques</a></li><li class="lvl2"><a href="#vehicle-routing-problem-vrp">Vehicle Routing Problem (VRP)</a></li><li class="lvl3"><a href="#s7">The vehicle routing problem</a></li><li class="lvl3"><a href="#s8">Mathematical formulation (CVRP)</a></li><li class="lvl3"><a href="#s9">Solution techniques</a></li><li class="lvl3"><a href="#s10">Visually</a></li><li class="lvl2"><a href="#inventory-routing-problem-irp">Inventory Routing Problem (IRP)</a></li><li class="lvl3"><a href="#s11">Inventory routing problem</a></li><li class="lvl3"><a href="#s12">Mathematical formulation</a></li><li class="lvl3"><a href="#s13">Solution techniques</a></li><li class="lvl2"><a href="#two-echelon-vehicle-routing-problem-2e-vrp">Two-Echelon Vehicle Routing Problem (2E-VRP)</a></li><li class="lvl3"><a href="#s14">2 echelon-vehicle routing problem</a></li><li class="lvl3"><a href="#s15">Mathematical formulation</a></li><li class="lvl3"><a href="#s16">Solution techniques</a></li><li class="lvl2"><a href="#routing-under-uncertainty">Routing under uncertainty</a></li><li class="lvl3"><a href="#s17">Routing under uncertainty</a></li><li class="lvl3"><a href="#s18">Two-stage stochastic VRP</a></li><li class="lvl3"><a href="#s19">Robust vehicle routing</a></li><li class="lvl2"><a href="#deep-dive-2e-vrp-for-humanitarian-logistics">Deep dive: 2E-VRP for Humanitarian Logistics</a></li><li class="lvl3"><a href="#s20">Novel 2E-VRP with drones</a></li><li class="lvl3"><a href="#s21">The 2E-VRP-UAV framework</a></li><li class="lvl3"><a href="#s22">2E-VRP-UAV: model skeleton</a></li><li class="lvl3"><a href="#s23">2E-VRP-UAV: the coupling constraints</a></li><li class="lvl3"><a href="#s24">Reformulation</a></li><li class="lvl3"><a href="#s25">General column generation matheuristic</a></li><li class="lvl3"><a href="#s26">Case study: Hurricane Maria, Puerto Rico</a></li><li class="lvl3"><a href="#s27">Computational results (averages over 5 instances)</a></li><li class="lvl3"><a href="#s28">From stochastic to robust: why?</a></li><li class="lvl3"><a href="#s29">Uncertainty set with regional budgets</a></li><li class="lvl3"><a href="#s30">Two-stage robust formulation: structure</a></li><li class="lvl3"><a href="#s31">Column-and-Constraint Generation (C&amp;CG)</a></li><li class="lvl3"><a href="#s32">Robust optimization model insights</a></li><li class="lvl3"><a href="#s33">Bringing it together: the modeling spectrum</a></li><li class="lvl3"><a href="#s34">Brief discussion</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

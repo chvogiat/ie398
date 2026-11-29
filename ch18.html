@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Political districting · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html" aria-current="page"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 18 · Lecture 19 · April 9, 2026</div>
+  <h1>Political districting</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch18.pdf" download>Download slides (PDF)</a></div>
+</header>
+<section class="frame" id="s2"><h3 class="frame-title">Review</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch18/s002.webp" data-n="2" aria-expanded="false" title="Show the original slide">Slide 2</button></div><div class="frame-body"><ul>
+<li><p>Multicommodity network flows</p>
+<ul>
+<li><p>Network flow problems with multiple commodities.</p></li>
+<li><p>The difficult in solving them arose from the coupling capacity constraints.</p></li>
+<li><p>Today, I will use MCNFs to model a slightly new problem: <strong>political districting</strong>!</p></li>
+</ul></li>
+<li><p><code>OSMnx</code> and <code>geopandas</code></p>
+<ul>
+<li><p>Last time we introduced <code>OSMnx</code>: a Python tool that allows us to use open-source mapping data to create networks.</p></li>
+<li><p>Today, I will also introduce another open-source tool, in the form of <code>geopandas</code>.</p></li>
+</ul></li>
+</ul></div></section>
+<h2 class="part-heading" id="political-districting-example-and-codes-adapted-from-austin-">Political districting Example and codes adapted from Austin Buchanan .</h2>
+<section class="frame" id="s4"><h3 class="frame-title">Example 4: political districting</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch18/s004.webp" data-n="4" aria-expanded="false" title="Show the original slide">Slide 4</button></div><div class="frame-body"><p>Political districting is the problem of partitioning a region (a state, a country, etc.) into electoral districts, such as each district is assigned a political representative.</p>
+<p>In the US, congressional districts are (by the Constitution):</p>
+<ol>
+<li><p>compact (i.e., electors should live close to each other),</p></li>
+<li><p>contiguous (i.e., electors should be able to travel within the district without having to visit a different district),</p></li>
+<li><p>balanced (i.e., of similar populations).</p></li>
+</ol>
+<p>The US allows redistricting (under normal<span class="math inline">\(^*\)</span> circumstances) every 10 years based on the census data.</p></div></section>
+<section class="frame" id="s5"><h3 class="frame-title">The census of 2020 and political districting</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch18/s005.webp" data-n="5" aria-expanded="false" title="Show the original slide">Slide 5</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p><strong>Iowa Public Radio</strong> <img loading="lazy" src="img/ch18/Figures_ipr.webp" style="width:95%" alt="" /></p>
+<p><strong>Five Thirty Eight</strong> <img loading="lazy" src="img/ch18/Figures_538.webp" style="width:95%" alt="" /></p>
+</div>
+<div class="colitem">
+<p><strong>The New York Times</strong> <img loading="lazy" src="img/ch18/Figures_nyt.webp" style="width:95%" alt="" /></p>
+</div>
+</div></div></section>
+<section class="frame" id="s6"><h3 class="frame-title">Or.. in light of midterm elections in November</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch18/s006.webp" data-n="6" aria-expanded="false" title="Show the original slide">Slide 6</button></div><div class="frame-body"><div class="center">
+<p><img loading="lazy" src="img/ch18/Figures_gerrymandering_wp.webp" style="width:95%" alt="" /></p>
+</div>
+<p>A nice simulation tool from Washington Post: <a href="https://www.washingtonpost.com/politics/interactive/2022/algorithmic-redistricting/" class="uri">https://www.washingtonpost.com/politics/interactive/2022/algorithmic-redistricting/</a>.</p></div></section>
+<section class="frame has-fig" id="s7"><h3 class="frame-title">“Gerrymandering”</h3><div class="frame-tools"><span class="slide-badge">Slide 7</span></div><div class="frame-body"><p>Gerrymandering (a portmanteau of 19th century politician Elbridge <strong>Gerry</strong> plus the amphibian sala<strong>mander</strong>) is the practice of drawing electoral maps that benefit one party/politician over another.</p>
+<div class="colgroup">
+<div class="colitem">
+<p>Political preference:<br />
+60% blue, 40% orange.</p>
+
+</div>
+<div class="colitem">
+<p>wins the election (and all five districts).</p>
+
+</div>
+<div class="colitem">
+<p>wins three districts (and the election).</p>
+
+</div>
+</div>
+<p>But, does it happen?</p>
+<div class="colgroup">
+<div class="colitem">
+<p><img loading="lazy" src="img/ch18/Figures_md3.webp" style="width:100%" alt="" /></p>
+</div>
+<div class="colitem">
+<p><img loading="lazy" src="img/ch18/Figures_tx2.webp" style="width:100%" alt="" /></p>
+</div>
+<div class="colitem">
+<p><img loading="lazy" src="img/ch18/Figures_il4.webp" style="width:100%" alt="" /></p>
+</div>
+</div>
+<p>All district maps/images are taken from Wikipedia.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch18/s007.webp" alt="Slide 7"><figcaption>Slide 7</figcaption></figure></div></section>
+<section class="frame" id="s8"><h3 class="frame-title">Political districting: data</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch18/s008.webp" data-n="8" aria-expanded="false" title="Show the original slide">Slide 8</button></div><div class="frame-body"><p>Assume a set <span class="math inline">\(V\)</span> of “parcels” (counties, census tracts, zip codes, etc.). We need:</p>
+<ul>
+<li><p><span class="math inline">\(d_{ij}\)</span>: distance between parcels <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>.</p></li>
+<li><p><span class="math inline">\(p_i\)</span>: population of parcel <span class="math inline">\(i\)</span>.</p></li>
+</ul>
+<p>For example, we could think of parcels as counties (see Illinois):</p>
+<div class="colgroup">
+<div class="colitem">
+<p><img loading="lazy" src="img/ch18/Figures_illinois-counties.webp" style="width:60%" alt="" /></p>
+</div>
+<p><span class="math inline">\(\Rightarrow\)</span></p>
+<div class="colitem">
+<p><img loading="lazy" src="img/ch18/Figures_il_counties_graph.webp" style="width:80%" alt="" /></p>
+<p>Taken from <a href="http://people.csail.mit.edu/ddeford/COUNTY/17.html">Daryl DeFord</a>.</p>
+</div>
+</div></div></section>
+<section class="frame" id="s9"><h3 class="frame-title">Decision variables</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch18/s009.webp" data-n="9" aria-expanded="false" title="Show the original slide">Slide 9</button></div><div class="frame-body"><p>We only need one variable:</p>
+<p><span class="math display">\[x_{ij}=\begin{cases} 1, &amp; \text{if parcel $i$ is assigned to parcel $j$} \\ 0, &amp; \text{otherwise.} \end{cases}\]</span></p>
+<p>Note that the definition allows for <span class="math inline">\(x_{ii}\)</span> to be 1, too!</p>
+<p>What does this mean?</p>
+<ul>
+<li><p>Assume we declare a parcel <span class="math inline">\(j\)</span> as the “center” of a congressional district.</p></li>
+<li><p>Why would that help us? If <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> are assigned together and <span class="math inline">\(j\)</span> serves as the representative parcel, then we have a way to quantify compactness!</p></li>
+</ul></div></section>
+<section class="frame" id="s10"><h3 class="frame-title">Constraints: assignment</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch18/s010.webp" data-n="10" aria-expanded="false" title="Show the original slide">Slide 10</button></div><div class="frame-body"><ul>
+<li><p>Every parcel has to be in one (and only one!) congressional district.</p></li>
+<li><p>We need <span class="math inline">\(k\)</span> congressional districts.</p>
+<ul>
+<li><p><span class="math inline">\(k=17\)</span> in Illinois, <span class="math inline">\(k=2\)</span> in Montana, <span class="math inline">\(k=9\)</span> in Arizona, etc.</p></li>
+</ul></li>
+<li><p>We can only have a parcel <span class="math inline">\(i\)</span> be assigned to another parcel <span class="math inline">\(j\)</span>, if parcel <span class="math inline">\(j\)</span> is a “center”.</p></li>
+</ul>
+<p>One and only one: <span class="math display">\[\sum\limits_{j\in V}x_{ij}=1,~~~\forall i\in V.\]</span></p>
+<p>Need <span class="math inline">\(k\)</span> districts: <span class="math display">\[\sum\limits_{i\in V}x_{ii}=k.\]</span></p>
+<p>Only assign to centers: <span class="math display">\[x_{ij}\leq x_{jj}, ~~~\forall i\in V, \forall j\in V.\]</span></p></div></section>
+<section class="frame" id="s11"><h3 class="frame-title">Constraints: balanced</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch18/s011.webp" data-n="11" aria-expanded="false" title="Show the original slide">Slide 11</button></div><div class="frame-body"><ul>
+<li><p>The population of Nebraska (based on 2020 data) is 1961504.</p></li>
+<li><p>To be apportioned in <span class="math inline">\(k=3\)</span> congressional districts.</p></li>
+<li><p>The average per district should be <span class="math inline">\(\overline{p}=\frac{1961504}{3}=653834.67\)</span>.</p></li>
+<li><p>It is unrealistic to expect all districts to have the same population: maybe allow for <span class="math inline">\(\pm 0.5\%\)</span>? That would be up to a 1% deviation from least to most populous district.</p></li>
+</ul>
+<p>Let’s define <span class="math inline">\(L=0.995\cdot \overline{p}\)</span> and <span class="math inline">\(U=1.005\cdot \overline{p}\)</span>. We then have:</p>
+<p><span class="math display">\[L\cdot x_{ii}\leq \sum\limits_{j\in V}p_jx_{ji}\leq U\cdot x_{ii}, ~~~\forall i\in V.\]</span></p></div></section>
+<section class="frame" id="s12"><h3 class="frame-title">Objective function: compactness</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch18/s012.webp" data-n="12" aria-expanded="false" title="Show the original slide">Slide 12</button></div><div class="frame-body"><p>By definition of our variables, we have a natural way to measure compactness: simply add all assignment <em>costs</em> together, something like: <span class="math display">\[\min~~\sum\limits_{i\in V}\sum\limits_{j\in V}w_{ij}x_{ij}.\]</span></p>
+<p>What is <span class="math inline">\(w_{ij}\)</span>? We can use the Hess et al.<a href="#ch18-10-fn1" class="footnote-ref" id="ch18-10-fnref1" role="doc-noteref"><sup>1</sup></a> <strong>moment of inertia</strong> construct: <span class="math display">\[w_{ij}=p_id^2_{ij}.\]</span></p>
+<section id="ch18-10-footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="ch18-10-fn1"><p>SW Hess, JB Weaver, HJ Siegfeldt, JN Whelan, and PA Zitlau. Nonpartisan political redistricting by computer. Operations Research, 13(6):998–1006, 1965.<a href="#ch18-10-fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></section>
+<section class="frame" id="s13"><h3 class="frame-title">Solving the problem (for NE)</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch18/s013.webp" data-n="13" aria-expanded="false" title="Show the original slide">Slide 13</button></div><div class="frame-body"><p>Solving the problem using <strong>census tracts</strong> (counties results in infeasibility due to the large population of some counties) for the state of Nebraska<a href="#ch18-11-fn1" class="footnote-ref" id="ch18-11-fnref1" role="doc-noteref"><sup>1</sup></a>, we get the following setup:</p>
+<div class="center">
+<p><img loading="lazy" src="img/ch18/Figures_solution1.webp" style="width:100%" alt="" /></p>
+</div>
+<p>Remember that we did solve this <u>without</u> contiguity constraints and it shows.<br />
+Let’s go back and add them.</p>
+<section id="ch18-11-footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="ch18-11-fn1"><p>Not Illinois – it is too big a problem to solve in class! There are 17 congressional districts in IL.<a href="#ch18-11-fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></section>
+<section class="frame" id="s14"><h3 class="frame-title">Dealing with contiguity</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch18/s014.webp" data-n="14" aria-expanded="false" title="Show the original slide">Slide 14</button></div><div class="frame-body"><p>This is a difficult problem. <em>One</em> possible way<a href="#ch18-12-fn1" class="footnote-ref" id="ch18-12-fnref1" role="doc-noteref"><sup>1</sup></a> to deal with it is the following:</p>
+<ul>
+<li><p>Have each “center” parcel of a district send flow to other parcels.</p></li>
+<li><p>If the other parcel is assigned to the “center”, then it consumes one unit of flow.</p></li>
+<li><p>That said, the neighboring parcels can only receive flow if they are assigned to the one serving as a “center”.</p></li>
+</ul>
+<p>Mathematically:</p>
+<p>Let <span class="math inline">\(f_{ij}^v\geq 0\)</span> be the flow on edge <span class="math inline">\(\left(i,j\right)\)</span> originating from parcel <span class="math inline">\(v\)</span>. Then: <span class="math display">\[\begin{align*}
+ &amp; \sum\limits_{j: (j,i)\in E} f_{ji}^v- \sum\limits_{j: (i,j)\in E} f_{ij}^v=x_{iv}, ~~\forall i\in V\setminus\left\{v\right\}, \forall v\in V. \\ &amp;\sum\limits_{j: (j,i)\in E} f_{ji}^v=\left(n-1\right)x_{iv}, ~~\forall i\in V\setminus\left\{v\right\}, \forall v\in V. \\ &amp;\sum\limits_{j: (j,v)\in E} f_{jv}^v=0, ~~\forall v\in V.  
+\end{align*}\]</span></p>
+<p>Note that this is a <strong>multicommodity network flow problem</strong>!</p>
+<section id="ch18-12-footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="ch18-12-fn1"><p>Shirabe, T. (2005), A Model of Contiguity for Spatial Unit Allocation. Geographical Analysis, 37: 2-16. <a href="https://doi.org/10.1111/j.1538-4632.2005.00605.x" class="uri">https://doi.org/10.1111/j.1538-4632.2005.00605.x</a><a href="#ch18-12-fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></section>
+<section class="frame" id="s15"><h3 class="frame-title">Solving the problem (including contiguity)</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch18/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><div class="center">
+<p><img loading="lazy" src="img/ch18/Figures_solution2.webp" style="width:100%" alt="" /></p>
+</div></div></section>
+<section class="frame" id="s16"><h3 class="frame-title">Before you go</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch18/s016.webp" data-n="16" aria-expanded="false" title="Show the original slide">Slide 16</button></div><div class="frame-body"><p>Here are the three districts in Nebraska:<br />
+</p>
+<div class="center">
+<p><img loading="lazy" src="img/ch18/Figures_NE.webp" style="width:80%" alt="" /></p>
+</div></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch17.html"><span>Previous · Chapter 17</span>Column generation (II)</a><a class="next" href="ch19.html"><span>Next · Chapter 19</span>Network subgraphs and structures</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl3"><a href="#s2">Review</a></li><li class="lvl2"><a href="#political-districting-example-and-codes-adapted-from-austin-">Political districting Example and codes adapted from Austin Buchanan .</a></li><li class="lvl3"><a href="#s4">Example 4: political districting</a></li><li class="lvl3"><a href="#s5">The census of 2020 and political districting</a></li><li class="lvl3"><a href="#s6">Or.. in light of midterm elections in November</a></li><li class="lvl3"><a href="#s7">“Gerrymandering”</a></li><li class="lvl3"><a href="#s8">Political districting: data</a></li><li class="lvl3"><a href="#s9">Decision variables</a></li><li class="lvl3"><a href="#s10">Constraints: assignment</a></li><li class="lvl3"><a href="#s11">Constraints: balanced</a></li><li class="lvl3"><a href="#s12">Objective function: compactness</a></li><li class="lvl3"><a href="#s13">Solving the problem (for NE)</a></li><li class="lvl3"><a href="#s14">Dealing with contiguity</a></li><li class="lvl3"><a href="#s15">Solving the problem (including contiguity)</a></li><li class="lvl3"><a href="#s16">Before you go</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

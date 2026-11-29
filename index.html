@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations Research for Social Good · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content home" id="content">
+<header class="cover">
+  <div class="kicker">IE 398 lecture notes · Spring 2026</div>
+  <h1>Operations Research for Social Good</h1>
+  <p class="byline">Chrysafis Vogiatzis<br><span>Department of Industrial and Enterprise Systems Engineering, University of Illinois Urbana-Champaign</span></p>
+  <p class="about">These notes are built directly from the course slides: 24 chapters drawn from
+  857 slides. Text and mathematics are reproduced from the slides; figures appear as the original slide.
+  Every section has a <em>Slide</em> button that shows the slide it came from, and each chapter links to the full slide deck.</p>
+</header>
+<section class="toc-part"><div class="toc-part-head"><span>Part I</span><h2>Modeling and facility location</h2></div><ol class="toc-chapters"><li><a href="ch01.html"><span class="n">1</span><span class="t">Welcome to IE 398: OR for social good</span><span class="m">Lecture 1 · January 20, 2026</span></a></li><li><a href="ch02.html"><span class="n">2</span><span class="t">Introduction to mathematical modeling</span><span class="m">Lecture 2 · January 22, 2026</span></a></li><li><a href="ch03.html"><span class="n">3</span><span class="t">Integer programming and facility location problems</span><span class="m">Lecture 3 · January 27, 2026</span></a></li><li><a href="ch04.html"><span class="n">4</span><span class="t">Facility location problems (I)</span><span class="m">Lecture 4 · January 29, 2026</span></a></li><li><a href="ch05.html"><span class="n">5</span><span class="t">Facility location problems (II)</span><span class="m">Lecture 5 · February 3, 2026</span></a></li></ol></section><section class="toc-part"><div class="toc-part-head"><span>Part II</span><h2>Networks, uncertainty, and combinatorial structures</h2></div><ol class="toc-chapters"><li><a href="ch06.html"><span class="n">6</span><span class="t">Networks &amp; social good</span><span class="m">Lecture 6 · February 5, 2026</span></a></li><li><a href="ch07.html"><span class="n">7</span><span class="t">Robust optimization</span><span class="m">Lecture 7 · February 10, 2026</span></a></li><li><a href="ch08.html"><span class="n">8</span><span class="t">Eulerian/Hamiltonian paths and matching in social good</span><span class="m">Lecture 8 · February 12, 2026</span></a></li><li><a href="ch09.html"><span class="n">9</span><span class="t">Matching problems in social good</span><span class="m">Lecture 9 · February 17, 2026</span></a></li><li><a href="ch10.html"><span class="n">10</span><span class="t">Spanning and Steiner trees</span><span class="m">Lecture 10 · February 19, 2026</span></a></li></ol></section><section class="toc-part"><div class="toc-part-head"><span>Part III</span><h2>Network flows in disaster management</h2></div><ol class="toc-chapters"><li><a href="ch11.html"><span class="n">11</span><span class="t">Network flows in disaster management</span><span class="m">Lecture 11 · February 24, 2026</span></a></li><li><a href="ch12.html"><span class="n">12</span><span class="t">Maximum flows in disaster management</span><span class="m">Lecture 12 · March 3, 2026</span></a></li><li><a href="ch13.html"><span class="n">13</span><span class="t">Minimum cost network flows in disaster management (I)</span><span class="m">Lecture 13 · March 5, 2026</span></a></li><li><a href="ch14.html"><span class="n">14</span><span class="t">Minimum cost network flows in disaster management (II)</span><span class="m">Lecture 14 · March 10, 2026</span></a></li></ol></section><section class="toc-part"><div class="toc-part-head"><span>Part IV</span><h2>Decomposition methods</h2></div><ol class="toc-chapters"><li><a href="ch15.html"><span class="n">15</span><span class="t">Benders decomposition</span><span class="m">Lecture 15 · March 24, 2026</span></a></li><li><a href="ch16.html"><span class="n">16</span><span class="t">Column generation (I)</span><span class="m">Lecture 16 · March 31, 2026</span></a></li><li><a href="ch17.html"><span class="n">17</span><span class="t">Column generation (II)</span><span class="m">Lecture 17 · April 2, 2026</span></a></li></ol></section><section class="toc-part"><div class="toc-part-head"><span>Part V</span><h2>Applications and network analysis</h2></div><ol class="toc-chapters"><li><a href="ch18.html"><span class="n">18</span><span class="t">Political districting</span><span class="m">Lecture 19 · April 9, 2026</span></a></li><li><a href="ch19.html"><span class="n">19</span><span class="t">Network subgraphs and structures</span><span class="m">Lecture 20 · April 14, 2026</span></a></li><li><a href="ch20.html"><span class="n">20</span><span class="t">Network analysis: centrality metrics and social good</span><span class="m">Lecture 21 · April 21, 2026</span></a></li><li><a href="ch21.html"><span class="n">21</span><span class="t">Spectral properties</span><span class="m">Lecture 23 · April 28, 2026</span></a></li><li><a href="ch22.html"><span class="n">22</span><span class="t">Routing problems</span><span class="m">Lecture 24 · May 5, 2026</span></a></li></ol></section><section class="toc-part"><div class="toc-part-head"><span>Appendix</span><h2>Supplemental material</h2></div><ol class="toc-chapters"><li><a href="ch23.html"><span class="n">23</span><span class="t">Spectral properties: linear algebra review</span><span class="m">Supplement</span></a></li><li><a href="ch24.html"><span class="n">24</span><span class="t">Designing ecological corridors</span><span class="m">Project</span></a></li></ol></section>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network flows in disaster management · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html" aria-current="page"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 11 · Lecture 11 · February 24, 2026</div>
+  <h1>Network flows in disaster management</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch11.pdf" download>Download slides (PDF)</a></div>
+</header>
+<section class="frame has-fig" id="s2"><h3 class="frame-title">Network flows</h3><div class="frame-tools"><span class="slide-badge">Slide 2</span></div><div class="frame-body"><p>Consider a network with two distinct nodes <span class="math inline">\(s\neq t\)</span>, serving as a <strong>source</strong> and a <strong>terminal</strong>.</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch11/s002.webp" alt="Slide 2"><figcaption>Slide 2</figcaption></figure>
+</div>
+<div class="definition">
+<p><strong>Definition</strong> (Network flow).  <em>A flow <span class="math inline">\(x\)</span> is an integer-valued vector on the edges of the network satisfying</em></p>
+<ol>
+<li><p><em><span class="math inline">\(0\leq x_{ij} \leq u_{ij}, \forall \left(i,j\right)\in E\)</span>,</em></p></li>
+<li><p><em><span class="math inline">\(\sum\limits_{j:(i,j)\in E} x_{ij} - \sum\limits_{j:(j,i)\in E} x_{ji} = \left\{\begin{tabular}{ll}\)</span>v<span class="math inline">\(, &amp; for\)</span>i=s<span class="math inline">\(, \\ \)</span>-v<span class="math inline">\(, &amp; for\)</span>i=t<span class="math inline">\(\\ 0, &amp; for all\)</span>iV{s,t}<span class="math inline">\(. \end{tabular}\right.\)</span></em></p></li>
+</ol>
+<p><em>In the definition <span class="math inline">\(v\)</span> is called the <strong>value of the flow</strong>.</em></p>
+</div></div></section>
+<section class="frame" id="s3"><h3 class="frame-title">Network flows and preservation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s003.webp" data-n="3" aria-expanded="false" title="Show the original slide">Slide 3</button></div><div class="frame-body"><div class="center">
+
+</div>
+<div class="itemize">
+<p>is <span class="math inline">\(\sum\limits_{j:(i,j)\in E} x_{ij}\)</span>?</p>
+<p><strong><span class="tc tc-green">all flows outgoing from <span class="math inline">\(i\)</span></span></strong> is <span class="math inline">\(\sum\limits_{j:(j,i)\in E} x_{ji}\)</span>?</p>
+<p><strong><span class="tc tc-red">all flows incoming to <span class="math inline">\(i\)</span></span></strong></p>
+</div>
+<p><strong>Flow preservation</strong> states that <strong><span class="tc tc-green">outgoing flows</span></strong> minus <strong><span class="tc tc-red">incoming flows</span></strong> have to be equal to:</p>
+<ol>
+<li><p>the amount produced at the source node <span class="math inline">\(s\)</span> (positive);</p></li>
+<li><p>the demand consumed at the terminal node <span class="math inline">\(t\)</span> (turned negative);</p></li>
+<li><p>or 0, for any other node.</p></li>
+</ol></div></section>
+<section class="frame" id="s4"><h3 class="frame-title">Why network flows for disaster management?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s004.webp" data-n="4" aria-expanded="false" title="Show the original slide">Slide 4</button></div><div class="frame-body"><ol>
+<li><p>Disasters and their impact on transportation and infrastructure can be modeled as <strong>network problems</strong>.</p>
+<ul>
+<li><p>Evacuation planning, humanitarian logistics, search and rescue...</p></li>
+</ul></li>
+<li><p>Decisions under pressure/time constraints.</p>
+<ul>
+<li><p>Disaster management problems need to be solved fast and to (near?) optimality.</p></li>
+</ul></li>
+<li><p>Network flow problems are (generally) <strong>scalable</strong>, meaning we can solve them efficiently and fast!</p></li>
+</ol>
+<p>Over the next three weeks, we will discuss three problems:</p>
+<ul>
+<li><p>Maximum flows.</p></li>
+<li><p>Minimum cost network flows.</p></li>
+<li><p>Multicommodity flows.</p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s5"><h3 class="frame-title">Maximum flows: an example</h3><div class="frame-tools"><span class="slide-badge">Slide 5</span></div><div class="frame-body"><div class="ex">
+<p><strong>Example</strong> <em>A hurricane is approaching and we are tasked with providing directions to the residents of a city so that they can be routed to a shelter or a safe location.</em></p>
+</div>
+<p>The network model is based on the transportation network:</p>
+<ul>
+<li><p>intersections, neighborhoods, shelters are the nodes of our network.</p></li>
+<li><p>the streets/road segments are our edges.</p></li>
+<li><p>we also have capacities on the streets to avoid traffic jams.</p></li>
+</ul>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch11/s005.webp" alt="Slide 5"><figcaption>Slide 5</figcaption></figure>
+</div></div></section>
+<section class="frame" id="s6"><h3 class="frame-title">Maximum flow and evacuation planning</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s006.webp" data-n="6" aria-expanded="false" title="Show the original slide">Slide 6</button></div><div class="frame-body"><p>There are a lot of interesting insights we can get from a maximum flow problem for modeling evacuation operations:</p>
+<ol>
+<li><p>Identify critical streets and road segments.</p>
+<p>Maximum flow <span class="math inline">\(\implies\)</span> minimum cut.</p></li>
+<li><p>Planning for contraflow.</p>
+<p>Streets to “reverse” for added capacity.</p></li>
+<li><p>Staged evacuation and time-expanded networks.</p>
+<p>Can solve the static version and extend.</p></li>
+</ol></div></section>
+<section class="frame" id="s7"><h3 class="frame-title">Minimum cost network flows: an example</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s007.webp" data-n="7" aria-expanded="false" title="Show the original slide">Slide 7</button></div><div class="frame-body"><div class="ex">
+<p><strong>Example</strong> <em>After an earthquake damages the water pipeline infrastructure, we are interested in routing water from water repositories to the affected neighborhoods.</em></p>
+</div>
+<p>The network model is (again) based on the transportation network (but it perhaps can also be combined with the surviving water distribution network):</p>
+<ul>
+<li><p>intersections, affected neighborhoods, water repositories.</p></li>
+<li><p>the streets/road segments are our edges.</p></li>
+<li><p>we again have capacities on the streets to avoid carrying too much water (more weight than the street can handle).</p></li>
+<li><p>we also have costs – in the form of distances or actual transportation costs.</p></li>
+</ul>
+<p>Our goal is to minimize the cost of operations while satisfying all water demands subject to capacities.</p></div></section>
+<section class="frame" id="s8"><h3 class="frame-title">Minimum cost network flows and humanitarian relief</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s008.webp" data-n="8" aria-expanded="false" title="Show the original slide">Slide 8</button></div><div class="frame-body"><p>Some of the insights we can get from solving MCNF problems for humanitarian relief supply chains are:</p>
+<ol>
+<li><p>Even if it is a simplification of the full problem, scalability matters.</p>
+<p>poly-time solvable.</p></li>
+<li><p>The dual variables reveal the marginal cost of each demand unit (shadow prices).</p>
+<p>resource allocation prioritization.</p></li>
+<li><p>Can easily accommodate imbalances in supply-demand.</p></li>
+</ol></div></section>
+<section class="frame" id="s9"><h3 class="frame-title">Multicommodity flows: an example</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s009.webp" data-n="9" aria-expanded="false" title="Show the original slide">Slide 9</button></div><div class="frame-body"><p>Why extend to multiple commodities at a time?</p>
+<ul>
+<li><p>Single-commodity models handle one item at a time.</p></li>
+<li><p>Real disasters require <em>simultaneously</em> routing multiple items/units (e.g., food, water, medicine, rescue teams) through the network.</p></li>
+<li><p>They have to share the same infrastructure (network nodes/edges) and its limited capacities.</p></li>
+</ul>
+<div class="box box-offwhitebox">
+<p><strong>Multicommodity flow</strong> (MCF) solves all commodities <em>jointly</em>, coupling them through coupling constraints.</p>
+</div>
+<div class="ex">
+<p><strong>Example</strong> <em>After an earthquake damages the water pipeline infrastructure and dislocates people from their homes, we are interested in routing water from water repositories, food from food banks, and medical supplies from warehouses to the affected neighborhoods.</em></p>
+</div></div></section>
+<section class="frame" id="s10"><h3 class="frame-title">Multicommodity flows and disaster management</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s010.webp" data-n="10" aria-expanded="false" title="Show the original slide">Slide 10</button></div><div class="frame-body"><p>The multiple commodities/types of flows can be:</p>
+<ol>
+<li><p>Different categories of people moving to different types of shelters.</p></li>
+<li><p>Different types of items being provided to different locations.</p></li>
+</ol>
+<p>Some of the insights we will discuss:</p>
+<ol>
+<li><p>The impact of shared resources to the difficulty of the problem.</p>
+<p>No longer LP.</p></li>
+<li><p>The need for smart decomposition techniques to address the added complexity.</p>
+<p>We will introduce both Benders decomposition and column generation.</p></li>
+<li><p>Possible parallelisms and other staging actions.</p></li>
+</ol></div></section>
+<section class="frame has-fig" id="s11"><h3 class="frame-title">Connecting the dots</h3><div class="frame-tools"><span class="slide-badge">Slide 11</span></div><div class="frame-body"><p>Let’s consider a disaster timeline to see how these models work in tandem:</p>
+<figure class="slide"><img loading="lazy" src="slides/ch11/s011.webp" alt="Slide 11"><figcaption>Slide 11</figcaption></figure>
+<div class="colgroup">
+<div class="colitem">
+<div class="box box-offwhitebox">
+<div class="box-title"><span class="math inline">\(\star\)</span> Preparedness</div>
+<p><span class="tc tc-gray"> Days before disaster</span><br />
+<strong>Max flow</strong><br />
+</p>
+<ul>
+<li><p>Plan for evacuation to shelters.</p></li>
+<li><p>Identify bottlenecks during evacuation planning.</p></li>
+<li><p>Invest in street capacity expansion.</p></li>
+</ul>
+</div>
+</div>
+<div class="colitem">
+<div class="box box-orangebox">
+<div class="box-title"><span class="math inline">\(\star\)</span> Response</div>
+<p><span class="tc tc-gray"> 1-2 days post-disaster</span><br />
+<strong>MCNF</strong><br />
+</p>
+<ul>
+<li><p>Ship supplies from pre-positioned warehouses to affected areas at minimum cost.</p></li>
+<li><p>Time-critical operation, hence treating all supplies as “one-type” kits.</p></li>
+</ul>
+</div>
+</div>
+<div class="colitem">
+<div class="box box-mintbox">
+<div class="box-title"><span class="math inline">\(\star\)</span> Restoration</div>
+<p><span class="tc tc-gray"> Days 3–30+</span><br />
+<strong>Multicommodity</strong><br />
+</p>
+<ul>
+<li><p>Simultaneously route multiple aid types (food, water, medicine, personnel) over shared, partially damaged infrastructure.</p></li>
+<li><p>Perhaps even restoration crews.</p></li>
+</ul>
+</div>
+</div>
+</div></div></section>
+<h2 class="part-heading" id="the-maximum-flow-problem">The maximum flow problem</h2>
+<section class="frame has-fig" id="s13"><div class="frame-tools"><span class="slide-badge">Slide 13</span></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> <em>What is the maximum amount of flow that can be sent from a source node <span class="math inline">\(s\)</span> to a terminal node <span class="math inline">\(t\)</span> without exceeding the capacity of any arc?</em></p>
+</div>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch11/s013.webp" alt="Slide 13"><figcaption>Slide 13</figcaption></figure>
+<p>The numbers on the arcs now denote <strong>capacities</strong> (not costs).</p>
+</div>
+<p>The <span><em>maximum flow</em></span> and the shortest path problems are complementary:</p>
+<ul>
+<li><p>both naturally appear in practice;</p></li>
+<li><p>both appear in <em>minimum cost flow problems</em>;</p></li>
+<li><p>differ in their parameters:</p>
+<ul>
+<li><p>shortest paths: <span class="tc tc-red"><strong>costs</strong></span></p></li>
+<li><p>maximum flow: <span class="tc tc-red"><strong>capacities</strong></span></p></li>
+</ul></li>
+</ul></div></section>
+<section class="frame" id="s14"><h3 class="frame-title">Mathematical formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s014.webp" data-n="14" aria-expanded="false" title="Show the original slide">Slide 14</button></div><div class="frame-body"><p>Overall: <span class="math display">\[\begin{eqnarray*}
+        &amp; \max &amp; z \\
+        &amp; s.t. &amp; \sum\limits_{j:(i,j)\in E} x_{ij} - \sum\limits_{j:(j,i)\in E} x_{ji} = \left\{\begin{tabular}{ll} z, &amp; \text{if $i=s$} \\ -z, &amp; \text{if $i=t$} \\ 0, &amp; $\forall i\in V\setminus\{s,t\}$, \end{tabular} \right. \\
+        &amp;&amp; 0\leq x_{ij} \leq u_{ij}, \forall (i,j)\in E, \\
+        &amp;&amp; x_{ij}\in\mathbb{Z}, \forall (i,j)\in E.
+    
+\end{eqnarray*}\]</span></p></div></section>
+<section class="frame has-fig" id="s15"><h3 class="frame-title">Example</h3><div class="frame-tools"><span class="slide-badge">Slide 15</span></div><div class="frame-body"><p>Example (assume all numbers are capacities):</p>
+<div class="colgroup">
+<div class="colitem">
+<figure>
+<div class="center">
+
+</div>
+</figure>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{15}
+            &amp; \max~~~ &amp;z&amp; &amp;  \\
+            &amp; s.t.~~~ &amp;-z&amp;+&amp; x_{12}&amp;+&amp;x_{13}&amp; &amp; &amp; &amp; &amp; &amp; &amp;~=~&amp; z,0, \\
+            &amp; &amp; &amp;&amp;-x_{12}&amp; &amp; &amp;+&amp;x_{23} &amp;+&amp; x_{24} &amp; &amp; &amp;~=~&amp;0, \\
+            &amp; &amp; &amp;&amp; &amp; &amp;-x_{13}&amp;-&amp;x_{23}&amp; &amp; &amp;+&amp;x_{34} &amp;~=~&amp;0, \\
+            &amp; &amp; z &amp;&amp; &amp; &amp; &amp; &amp; &amp;-&amp;x_{24} &amp;-&amp; x_{34} &amp;~=~&amp;-z,0, \\
+            &amp; &amp; &amp; &amp; x_{12} &amp;&amp;  &amp;&amp;  &amp;&amp;  &amp;&amp;  &amp;~\leq~&amp;1, \\
+            &amp; &amp; &amp;&amp; &amp;&amp; x_{13} &amp;&amp;  &amp;&amp;  &amp;&amp;  &amp;~\leq~&amp;6, \\
+            &amp; &amp; &amp;&amp;  &amp;&amp;  &amp;&amp; x_{23} &amp;&amp;  &amp;&amp;  &amp;~\leq~&amp;4, \\
+            &amp; &amp; &amp;&amp;  &amp;&amp;  &amp;&amp;  &amp;&amp; x_{24} &amp;&amp;  &amp;~\leq~&amp;7, \\
+            &amp; &amp; &amp;&amp;  &amp;&amp;  &amp;&amp;  &amp;&amp;  &amp;&amp; x_{34} &amp;~\leq~&amp;1, \\
+            &amp;&amp; &amp;&amp; x_{12}, &amp;&amp; x_{13}, &amp;&amp; x_{23}, &amp;&amp; x_{24}, &amp;&amp; x_{34} &amp;~\geq~&amp;0, \\
+            &amp;&amp; z &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; unr,\\
+            &amp;&amp; &amp;&amp; x_{12}, &amp;&amp; x_{13}, &amp;&amp; x_{23}, &amp;&amp; x_{24}, &amp;&amp; x_{34} &amp;~\in~&amp;\mathbb{Z}.
+        
+\end{alignat*}\]</span></p>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch11/s015.webp" alt="Slide 15"><figcaption>Slide 15</figcaption></figure></div></section>
+<section class="frame" id="s16"><h3 class="frame-title">Matrix form</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s016.webp" data-n="16" aria-expanded="false" title="Show the original slide">Slide 16</button></div><div class="frame-body"><p><span> <span class="math display">\[\begin{alignat*}
+{15}
+            &amp; \max~~~ &amp;z&amp; &amp;  \\
+            &amp; s.t.~~~ &amp;-z&amp;+&amp; x_{12}&amp;+&amp;x_{13}&amp; &amp; &amp; &amp; &amp; &amp; &amp;~=~&amp; 0, \\
+            &amp; &amp; &amp;&amp;-x_{12}&amp; &amp; &amp;+&amp;x_{23} &amp;+&amp; x_{24} &amp; &amp; &amp;~=~&amp;0, \\
+            &amp; &amp; &amp;&amp; &amp; &amp;-x_{13}&amp;-&amp;x_{23}&amp; &amp; &amp;+&amp;x_{34} &amp;~=~&amp;0, \\
+            &amp; &amp; z &amp;&amp; &amp; &amp; &amp; &amp; &amp;-&amp;x_{24} &amp;-&amp; x_{34} &amp;~=~&amp;0,  \\
+            &amp; &amp; &amp; &amp; x_{12} &amp;&amp;  &amp;&amp;  &amp;&amp;  &amp;&amp;  &amp;~\leq~&amp;1, \\
+            &amp; &amp; &amp;&amp; &amp;&amp; x_{13} &amp;&amp;  &amp;&amp;  &amp;&amp;  &amp;~\leq~&amp;6, \\
+            &amp; &amp; &amp;&amp;  &amp;&amp;  &amp;&amp; x_{23} &amp;&amp;  &amp;&amp;  &amp;~\leq~&amp;4, \\
+            &amp; &amp; &amp;&amp;  &amp;&amp;  &amp;&amp;  &amp;&amp; x_{24} &amp;&amp;  &amp;~\leq~&amp;7, \\
+            &amp; &amp; &amp;&amp;  &amp;&amp;  &amp;&amp;  &amp;&amp;  &amp;&amp; x_{34} &amp;~\leq~&amp;1, \\
+            &amp;&amp; &amp;&amp; x_{12}, &amp;&amp; x_{13}, &amp;&amp; x_{23}, &amp;&amp; x_{24}, &amp;&amp; x_{34} &amp;~\geq~&amp;0, \\
+            &amp;&amp; z &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; unr,\\
+            &amp;&amp; &amp;&amp; x_{12}, &amp;&amp; x_{13}, &amp;&amp; x_{23}, &amp;&amp; x_{24}, &amp;&amp; x_{34} &amp;~\in~&amp;\mathbb{Z}.
+        
+\end{alignat*}\]</span></span></p>
+<p>In matrix form we may write the problem as <span class="math display">\[\max \left\{z: A\left[z~x\right]=0, Ix\leq u, x\in\mathbb{Z}^m\right\}\]</span> where <span class="math inline">\(u\)</span> is the capacity vector, <span class="math inline">\(A\)</span> is the matrix of coefficients for the first set of constraints (equality), <span class="math inline">\(I\)</span> is the (identity) coefficient matrix for the second set of constraints (inequality), and <span class="math inline">\(m\)</span> is the number of edges.</p></div></section>
+<section class="frame" id="s17"><h3 class="frame-title">Total unimodularity</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s017.webp" data-n="17" aria-expanded="false" title="Show the original slide">Slide 17</button></div><div class="frame-body"><ul>
+<li><p>Observe how <span class="math inline">\(A\)</span> only contains +1, -1, and 0:</p>
+<ul>
+<li><p>if an edge “leaves” a node, then we have a +1.</p></li>
+<li><p>if an edge “enters” a node, then we have a -1.</p></li>
+<li><p><span class="math inline">\(z\)</span> appears with a -1 at the source; and with a +1 at the terminal.</p></li>
+</ul></li>
+<li><p>Finally, every column in <span class="math inline">\(A\)</span> has exactly two nonzero elements: a <span class="math inline">\(+1\)</span> and a <span class="math inline">\(-1\)</span>.</p></li>
+</ul>
+<div class="defn">
+<p><strong>Definition</strong> (<span class="smallcaps">Total Unimodularity</span>).  <em>A matrix <span class="math inline">\(A\)</span> is totally unimodular if every square submatrix has a determinant equal to <span class="math inline">\(+1, -1, 0\)</span>.</em></p>
+</div>
+<ul>
+<li><p>Every totally unimodular matrix contains only <span class="math inline">\(+1,-1,0\)</span> entries.</p></li>
+<li><p>The converse is not true.</p></li>
+</ul>
+<div class="theorem">
+<p><strong>Theorem</strong> <em>A totally unimodular matrix <span class="math inline">\(A\)</span> is invertible over the integers: that is, if <span class="math inline">\(Ax=b\)</span> and <span class="math inline">\(b\)</span> is integer, then <span class="math inline">\(\hat{x}=A^{-1}b\)</span> is also integer.</em></p>
+</div>
+<p><span> <strong>Proof</strong>: Consider <span class="math inline">\(P=\left\{x: Ax=b\right\}\)</span>. Let <span class="math inline">\(v\)</span> be an extreme point of <span class="math inline">\(P\)</span>. Then, there exists an invertible, square submatrix of <span class="math inline">\(A\)</span>, such that <span class="math inline">\(\widehat{A}v=b\)</span>. From Cramer’s rule, we get <span class="math inline">\(v_i=\frac{det\left(\widehat{A}_i\mid b\right)}{det\left(\widehat{A}\right)}\)</span>, which is integer for all <span class="math inline">\(i\)</span>.</span></p>
+<hr />
+<p>Why is this important? If we are guaranteed that any solution will be integer, then we can <strong>relax the integrality restrictions</strong> and solve a linear program instead!</p></div></section>
+<section class="frame" id="s18"><h3 class="frame-title">Maximum flow total unimodularity</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s018.webp" data-n="18" aria-expanded="false" title="Show the original slide">Slide 18</button></div><div class="frame-body"><div class="theorem">
+<p><strong>Theorem</strong> <em>Matrix <span class="math inline">\(A\)</span> of the maximum flow problem is totally unimodular.</em></p>
+</div>
+<p><strong>Proof</strong>: By induction on the dimension of the submatrices.</p>
+<ul>
+<li><p>: The determinant of a single element is the element itself which is <span class="math inline">\(+1,-1,0\)</span>.</p></li>
+<li><p>: Assume the determinant any <span class="math inline">\(k\times k\)</span> submatrix is <span class="math inline">\(+1, -1, 0\)</span>.</p></li>
+<li><p>: For every column in submatrix <span class="math inline">\(A_k\)</span>, we have three cases:</p>
+<ol>
+<li><p>there is at least one zero column <span class="math inline">\(\implies det(A_k)=0\)</span>.</p></li>
+<li><p>there is at least one column with exactly one non-zero element <span class="math inline">\(\implies det(A_k)=\pm det(A_{k-1})\)</span> and hence it is either <span class="math inline">\(+1,-1\)</span>, or <span class="math inline">\(0\)</span>.</p></li>
+<li><p>all columns have exactly two non-zero elements <span class="math inline">\(\implies det(A_k)=0\)</span> because summing the rows are linearly dependent (summing them gives 0).</p></li>
+</ol></li>
+</ul>
+<div class="theorem">
+<p><strong>Theorem</strong> <em>If <span class="math inline">\(A\)</span> is totally unimodular and <span class="math inline">\(I\)</span> is the identity matrix, then <span class="math inline">\(\begin{bmatrix} A \\ I \end{bmatrix}\)</span> is also totally unimodular.</em></p>
+</div>
+<p>In matrix form, the maximum flow problem constraints can be written as <span class="math inline">\(\begin{bmatrix} A \\ I \end{bmatrix}x=\widehat{b}\)</span>, where <span class="math inline">\(Ax=0\)</span> (flow preservation) and <span class="math inline">\(Ix\leq c\)</span> (capacity).</p>
+<hr />
+<p>Combining the two, we get that</p>
+<div class="center">
+<p><strong>the maximum flow problem is a linear program!</strong></p>
+</div></div></section>
+<h2 class="part-heading" id="duality">Duality</h2>
+<section class="frame" id="s20"><h3 class="frame-title">Duality</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s020.webp" data-n="20" aria-expanded="false" title="Show the original slide">Slide 20</button></div><div class="frame-body"><p>Associated with every mathematical program, called the primal <span class="math inline">\((P)\)</span>, is another problem, referred to as the dual <span class="math inline">\((D)\)</span>.</p>
+<p>As an example, consider the following linear program: <span class="math display">\[\begin{align*}
+        \max~~ &amp; 5x_1 + 2x_2 \\
+        s.t.~~  &amp; x_1+x_2 \leq 20 \\
+            &amp; x_1-x_2 \leq 10 \\
+            &amp; x_2 \geq 5 \\
+            &amp; x_1, x_2 \geq 0 
+    
+\end{align*}\]</span></p>
+<ul>
+<li><p>Can we find a lower bound to this problem?</p>
+<p>Yes! Find a feasible solution, e.g. (10,10).</p></li>
+<li><p>Can we find an upper bound to this problem?</p>
+<p>Derive bound from constraints maybe? For example: 5*C1+0*C2-3*C3=obj</p></li>
+</ul></div></section>
+<section class="frame" id="s21"><h3 class="frame-title">How to find the best possible upper bound?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s021.webp" data-n="21" aria-expanded="false" title="Show the original slide">Slide 21</button></div><div class="frame-body"><ol>
+<li><p>Assign a multiplier to each of the constraints.</p>
+<p><span> <span class="math inline">\(u_1, u_2, u_3\)</span></span></p></li>
+<li><p>Choose the sign of the multipliers so as to make every constraint “<span class="math inline">\(\leq\)</span>."</p>
+<p><span> <span class="math inline">\(u_1\geq 0, u_2\geq 0, u_3\leq 0\)</span></span></p></li>
+<li><p>Add up the weighted constraints.</p>
+<p><span> <span class="math inline">\((u_1+u_2)x_1+(u_1-u_2+u_3)x_2\leq 20u_1+10u_2+5u_3\)</span></span></p></li>
+<li><p>Require that the added up constraint is a bound on the objective.</p>
+<p><span> <span class="math inline">\(u_1+u_2\geq 5, u_1-u_2+u_3\geq 2\)</span></span></p></li>
+<li><p>Minimize the total value obtained.</p>
+<p><span> <span class="math inline">\(\min~~20u_1+10u_2+5u_3\)</span></span></p></li>
+</ol></div></section>
+<section class="frame cont" id="s22"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s022.webp" data-n="22" aria-expanded="false" title="Show the original slide">Slide 22</button></div><div class="frame-body"><p>Hence, associated with the <strong>primal</strong> problem: <span> <span class="math display">\[\begin{align*}
+        \max~~ &amp; 5x_1 + 2x_2 \\
+        s.t.~~  &amp; x_1+x_2 \leq 20 \\
+            &amp; x_1-x_2 \leq 10 \\
+            &amp; x_2 \geq 5 \\
+            &amp; x_1, x_2 \geq 0.
+    
+\end{align*}\]</span></span></p>
+<p>is the <strong>dual</strong> problem: <span> <span class="math display">\[\begin{align*}
+        \min~~ &amp; 20u_1+10u_2+5u_3 \\
+        s.t.~~  &amp; u_1+u_2\geq 5 \\
+            &amp; u_1-u_2+u_3\geq 2 \\
+            &amp; u_1\geq 0, u_2\geq 0, u_3\leq 0. 
+    
+\end{align*}\]</span> </span></p></div></section>
+<section class="frame" id="s23"><h3 class="frame-title">Duality of linear programs</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s023.webp" data-n="23" aria-expanded="false" title="Show the original slide">Slide 23</button></div><div class="frame-body"><div class="theorem">
+<p><strong>Theorem</strong> <em>The dual of a liner program is itself a linear program.</em></p>
+</div>
+<p>The relationship between the two in linear programming is:</p>
+<div id="ch11-21-lpcheatsheet">
+<table>
+<caption>Table of relationships between primal and dual linear programs. </caption>
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Primal (<span class="math inline">\(\min\)</span>)</td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;">Dual (<span class="math inline">\(\max\)</span>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">No. of variables</td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(m\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">No. of constraints</td>
+<td style="text-align: left;"><span class="math inline">\(m\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Objective function</td>
+<td style="text-align: left;"><span class="math inline">\(\min~~c^Tx\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\max~~b^Tw\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Constraints <span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(Ax\geq b\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(w\geq 0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Variable Restrictions</td>
+<td style="text-align: left;"><span class="math inline">\(Ax\leq b\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(w\leq 0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(Ax=b\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(w\)</span> unrestricted</td>
+</tr>
+<tr>
+<td style="text-align: left;">Variable Restrictions</td>
+<td style="text-align: left;"><span class="math inline">\(x\geq 0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(A^Tw\leq c\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\leftrightarrow\)</span> Constraints</td>
+<td style="text-align: left;"><span class="math inline">\(x\leq 0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(A^Tw\geq c\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(x\)</span> unrestricted</td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(A^Tw=c\)</span></td>
+</tr>
+</tbody>
+</table>
+</div></div></section>
+<section class="frame" id="s24"><h3 class="frame-title">LP duality</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s024.webp" data-n="24" aria-expanded="false" title="Show the original slide">Slide 24</button></div><div class="frame-body"><div class="center">
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Primal (<span class="math inline">\(\min\)</span>)</td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;">Dual (<span class="math inline">\(\max\)</span>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">No. of variables</td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(m\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">No. of constraints</td>
+<td style="text-align: left;"><span class="math inline">\(m\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Objective function</td>
+<td style="text-align: left;"><span class="math inline">\(\min~~c^Tx\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\max~~b^Tw\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Constraints <span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(Ax\geq b\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(w\geq 0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Variable Restrictions</td>
+<td style="text-align: left;"><span class="math inline">\(Ax\leq b\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(w\leq 0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(Ax=b\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(w\)</span> unrestricted</td>
+</tr>
+<tr>
+<td style="text-align: left;">Variable Restrictions</td>
+<td style="text-align: left;"><span class="math inline">\(x\geq 0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(A^Tw\leq c\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\leftrightarrow\)</span> Constraints</td>
+<td style="text-align: left;"><span class="math inline">\(x\leq 0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(A^Tw\geq c\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(x\)</span> unrestricted</td>
+<td style="text-align: center;"><span class="math inline">\(\leftrightarrow\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(A^Tw=c\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Example:</strong></p>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{6}
+            &amp; \min~~~ &amp;  3x_1&amp;+&amp;6x_2   \\
+            &amp; s.t.~~~ &amp; x_1 &amp;+&amp;x_2 &amp;~=~ &amp;1, \\
+            &amp; ~~~ &amp; -x_1 &amp;+&amp;2x_2 &amp;~\geq~ &amp;1, \\
+            &amp; ~~~ &amp;  &amp;&amp;x_2&amp;~\leq~ &amp;2, \\
+            &amp; ~~~ &amp; x_1 &amp;,&amp; x_2  &amp;~\geq~&amp; 0.
+        
+\end{alignat*}\]</span></p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{9}
+            &amp; \max~~~ &amp;  y_1&amp;+&amp;y_2&amp;+&amp;2y_3   \\
+            &amp; s.t.~~~ &amp; y_1 &amp;-&amp;y_2 &amp; &amp; &amp;~\leq~ &amp;3, \\
+            &amp; ~~~ &amp; y_1 &amp;+&amp;2y_2 &amp;+&amp;y_3 &amp;~\leq~ &amp;6, \\
+            &amp; ~~~ &amp; y_1 &amp;&amp;  &amp;&amp; &amp;~unr.~&amp; , \\
+            &amp; ~~~ &amp;  &amp;&amp;y_2  &amp;&amp; &amp;~\geq ~&amp;0,  \\
+            &amp; ~~~ &amp;  &amp;&amp;  &amp;&amp;y_3 &amp;~\leq~&amp;  0.
+        
+\end{alignat*}\]</span></p>
+</div>
+</div>
+<p>Quick sidenote:</p>
+<ul>
+<li><p>optimal solution is <span class="math inline">\(\left(x_1, x_2\right)=\left(\frac{1}{3}, \frac{2}{3}\right)\)</span>, with objective equal to 5.</p></li>
+<li><p>optimal solution is <span class="math inline">\(\left(y_1, y_2, y_3\right)=\left(4, 1, 0\right)\)</span>, with objective equal to 5.</p></li>
+</ul></div></section>
+<section class="frame" id="s25"><h3 class="frame-title">Weak duality</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s025.webp" data-n="25" aria-expanded="false" title="Show the original slide">Slide 25</button></div><div class="frame-body"><p>Let <span class="math inline">\(x\)</span> be a feasible solution to <span class="math display">\[P:\{\min ~c^Tx~~ s.t.~ Ax\geq b, x\geq 0\}\]</span> and let <span class="math inline">\(w\)</span> be a feasible solution <span class="math display">\[D:\{\max ~b^Tw~~ s.t.~ A^Tw \leq c, w\geq 0\}.\]</span></p>
+<ul>
+<li><p>What can you say about <span class="math inline">\(c^Tx\)</span> and <span class="math inline">\(b^Tw\)</span>?</p></li>
+</ul>
+<div class="theorem">
+<p><strong>Theorem</strong> <em>We have <span class="math inline">\(c^Tx \geq b^T w\)</span> for all feasible <span class="math inline">\(x, w\)</span>.</em></p>
+</div>
+<p><strong>Sketch of proof</strong>:</p>
+<ul>
+<li><p><span class="math inline">\(A^Tw \leq c \implies w^TA\leq c^T\)</span>.</p></li>
+<li><p>Since <span class="math inline">\(x\geq 0\)</span>, we have <span class="math inline">\(w^TAx\leq c^Tx\)</span>.</p></li>
+<li><p><span class="math inline">\(Ax\geq b\)</span>, hence <span class="math inline">\(w^TAx\geq w^Tb\)</span>.</p></li>
+<li><p>Also recall that <span class="math inline">\(w^Tb\)</span> is a scalar, so <span class="math inline">\(w^Tb=b^Tw\)</span>.</p></li>
+<li><p>Combining: <span class="math inline">\(b^Tw\leq c^Tx\)</span>.</p></li>
+</ul></div></section>
+<section class="frame" id="s26"><h3 class="frame-title">Strong duality</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s026.webp" data-n="26" aria-expanded="false" title="Show the original slide">Slide 26</button></div><div class="frame-body"><ul>
+<li><p>What can you say about feasible <span class="math inline">\(x\)</span> and <span class="math inline">\(w\)</span> if <span class="math inline">\(c^Tx=b^Tw\)</span>?</p></li>
+<li><p>What can you say about the dual if the primal is unbounded?</p></li>
+<li><p>What can you say about the dual if the primal is infeasible?</p></li>
+</ul>
+<div class="theorem">
+<p><strong>Theorem</strong> (The fundamental theorem of duality).  <em>Exactly one of the following is true:</em></p>
+<ol>
+<li><p><em>Both primal and dual possess optimal solutions and, for an optimal solution <span class="math inline">\(x^*\)</span>, <span class="math inline">\(w^*\)</span>, we must have that <span class="math inline">\(c^Tx^*=b^Tw^*\)</span> (<strong>strong duality</strong>).</em></p></li>
+<li><p><em>One problem is unbounded and the other is infeasible.</em></p></li>
+<li><p><em>Both are infeasible.</em></p></li>
+</ol>
+</div>
+<table>
+<caption>The “IOU” table.</caption>
+<thead>
+<tr>
+<th style="text-align: center;"></th>
+<th style="text-align: center;">I</th>
+<th style="text-align: center;">O</th>
+<th style="text-align: center;">U</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">x</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">x</td>
+</tr>
+<tr>
+<td style="text-align: center;">O</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">x</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">U</td>
+<td style="text-align: center;">x</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="frame" id="s27"><h3 class="frame-title">LP duality review</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s027.webp" data-n="27" aria-expanded="false" title="Show the original slide">Slide 27</button></div><div class="frame-body"><p>Every linear program <span class="math inline">\(P\)</span> is associated with a “pair” linear program <span class="math inline">\(D\)</span>.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="math inline">\(\text{min}\)</span> problem</th>
+<th style="text-align: center;"><span class="math inline">\(\text{max}\)</span> problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">obj</td>
+<td style="text-align: center;">rhs</td>
+</tr>
+<tr>
+<td style="text-align: center;">rhs</td>
+<td style="text-align: center;">obj</td>
+</tr>
+<tr>
+<td style="text-align: center;">constraint matrix</td>
+<td style="text-align: center;">transpose of constraint matrix</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\left\{\begin{array}{c} \geq 0 \\ \leq 0 \\ \text{unrestricted} \end{array}\right\}\)</span> variables</td>
+<td style="text-align: center;"><span class="math inline">\(\left\{\begin{array}{c} \leq  \\ \geq \\ = \end{array}\right\}\)</span> constraints</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\left\{\begin{array}{c} \geq  \\ \leq \\ = \end{array}\right\}\)</span> constraints</td>
+<td style="text-align: center;"><span class="math inline">\(\left\{\begin{array}{c} \geq 0 \\ \leq 0 \\ \text{unrestricted} \end{array}\right\}\)</span> variables</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For example, the following two problems are primal-dual:</p>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[\begin{align*}
+                \min~~ &amp; f^Tx_1 + &amp;&amp; g^Tx_2 + &amp;&amp; h^Tx_3 \\
+                \text{s.t.}~~ &amp; A_1x_1+&amp;&amp;A_2x_2+&amp;&amp;A_3x_3 \geq a \\ 
+                &amp; B_1x_1+&amp;&amp;B_2x_2+&amp;&amp;B_3x_3 \leq b \\
+                &amp; C_1x_1+&amp;&amp;C_2x_2+&amp;&amp;C_3x_3 = c \\
+                &amp; x_1 \geq 0, &amp;&amp; x_2 \leq 0, &amp;&amp; x_3~\text{unrestricted.}
+            
+\end{align*}\]</span></p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{align*}
+                \max~~ &amp; a^Ty_1 + &amp;&amp; b^Ty_2 + &amp;&amp; c^Ty_3 \\
+                \text{s.t.}~~ &amp; A_1^Ty_1+&amp;&amp;B_1^Ty_2+&amp;&amp;C_1^Ty_3 \geq f \\ 
+                &amp; A_2^Ty_1+&amp;&amp;B_2^Ty_2+&amp;&amp;C_2^Ty_3 \leq g \\
+                &amp; A_3^Ty_1+&amp;&amp;B_3^Ty_2+&amp;&amp;C_3^Ty_3 = h \\
+                &amp; y_1 \geq 0, &amp;&amp; y_2 \leq 0, &amp;&amp; y_3~\text{unrestricted.}
+            
+\end{align*}\]</span></p>
+</div>
+</div>
+<p>This is the <strong>primal-dual</strong> relationship for linear programs.</p></div></section>
+<h2 class="part-heading" id="the-minimum-cut-problem">The minimum cut problem</h2>
+<section class="frame" id="s29"><h3 class="frame-title">Dual of the max flow problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s029.webp" data-n="29" aria-expanded="false" title="Show the original slide">Slide 29</button></div><div class="frame-body"><p>Let us take the dual of the maximum flow example from earlier:</p>
+<p><span class="math display">\[\begin{alignat*}
+{21}
+            &amp; \min~~~ &amp; &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; v_{12}&amp;+&amp;6v_{13}&amp;+&amp;4v_{23}&amp;+&amp;7v_{24}&amp;+&amp;v_{34}   \\
+            &amp; s.t.~~~ &amp; -y_1 &amp;&amp; &amp;&amp; &amp;+&amp; y_4 &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; &amp;~=~ &amp;1, \\
+            &amp; ~~~ &amp; y_1 &amp;-&amp;y_2 &amp;&amp; &amp;&amp;  &amp;+&amp;v_{12} &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; &amp;~\geq~ &amp;0, \\
+            &amp; ~~~ &amp; y_1 &amp;&amp; &amp;-&amp;y_3 &amp;&amp;  &amp;&amp; &amp;+&amp;v_{13} &amp;&amp; &amp;&amp; &amp;&amp; &amp;~\geq~ &amp;0, \\
+            &amp; ~~~ &amp;  &amp;&amp;y_2 &amp;-&amp;y_3 &amp;&amp;  &amp;&amp; &amp;&amp; &amp;+&amp;v_{23} &amp;&amp; &amp;&amp; &amp;~\geq~ &amp;0, \\
+            &amp; ~~~ &amp;  &amp;&amp;y_2 &amp;&amp; &amp;-&amp;y_4  &amp;&amp; &amp;&amp; &amp;&amp; &amp;+&amp;v_{24} &amp;&amp; &amp;~\geq~ &amp;0, \\
+            &amp; ~~~ &amp;  &amp;&amp; &amp;&amp;y_3 &amp;-&amp;y_4  &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; &amp;+&amp;v_{34} &amp;~\geq~ &amp;0, \\
+            &amp; ~~~ &amp; y_1, &amp;&amp; y_2, &amp;&amp; y_3, &amp;&amp; y_4 &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; unrestricted,\\
+            &amp; ~~~ &amp;  &amp;&amp;  &amp;&amp;  &amp;&amp;  &amp;&amp; v_{12}, &amp;&amp;v_{13}, &amp;&amp; v_{23}, &amp;&amp;v_{24}, &amp;&amp;v_{34} &amp;~\geq~&amp; 0.
+    
+\end{alignat*}\]</span></p></div></section>
+<section class="frame has-fig" id="s30"><h3 class="frame-title">Cuts</h3><div class="frame-tools"><span class="slide-badge">Slide 30</span></div><div class="frame-body"><ul>
+<li><p>For a directed network <span class="math inline">\(G(V,E)\)</span>, a <strong>cut</strong> is a partition of the node set into two non-empty subsets, <span class="math inline">\(S\)</span> and <span class="math inline">\(\overline{S}=V\setminus S\)</span>.</p></li>
+<li><p>An <span class="math inline">\(\boldsymbol{(s,t)}\)</span><strong>-cut</strong> is a cut where one partition <span class="math inline">\(S\)</span> contains node <span class="math inline">\(s\)</span> and another partition <span class="math inline">\(\overline{S}\)</span> includes node <span class="math inline">\(t\)</span>.</p></li>
+<li><p>The set of arcs with exactly one endpoint in <span class="math inline">\(S\)</span> and one in <span class="math inline">\(\overline{S}\)</span> is called a cut-set. We denote it as <span class="math inline">\(cut\left[S, \overline{S}\right]\)</span>.</p></li>
+<li><p>The <span class="tc tc-green"><strong>forward</strong></span> arcs from <span class="math inline">\(S\)</span> to <span class="math inline">\(\overline{S}\)</span> are the ones leading <strong>from</strong> <span class="math inline">\(S\)</span> <strong>to</strong> <span class="math inline">\(\overline{S}\)</span> (sequence matters: if <span class="math inline">\(i\in S\)</span> and <span class="math inline">\(j\in\overline{S}\)</span>, then <span class="math inline">\(\left(i,j\right)\in E\)</span> is in the cut).</p></li>
+<li><p>The summation of the capacities of all <span class="tc tc-green"><strong>forward</strong></span> arcs in a cut is referred to as the <strong>value</strong> of the cut, and is calculated as: <span class="math display">\[u(S,\overline{S})=\sum\limits_{(i,j)\in E: i\in S, j\in\overline{S}}u_{ij}.\]</span></p></li>
+</ul>
+<div class="colgroup">
+<div class="colitem">
+<figure>
+<div class="center">
+
+</div>
+</figure>
+</div>
+<div class="colitem">
+<p>The value of the cut is 18.</p>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch11/s030.webp" alt="Slide 30"><figcaption>Slide 30</figcaption></figure></div></section>
+<section class="frame has-fig" id="s31"><h3 class="frame-title">Cut examples</h3><div class="frame-tools"><span class="slide-badge">Slide 31</span></div><div class="frame-body"><div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch11/s031.webp" alt="Slide 31"><figcaption>Slide 31</figcaption></figure>
+</div>
+<ul>
+<li><p><span class="tc tc-red"><strong>cut</strong></span>: <span class="math inline">\(S=\left\{1,2\right\}\)</span>, <span class="math inline">\(\overline{S}=\left\{3, 4, 5, 6 \right\}\)</span> with value 18.</p></li>
+<li><p><span class="tc tc-blue"><strong>cut</strong></span>: <span class="math inline">\(S=\left\{1,2,3\right\}\)</span>, <span class="math inline">\(\overline{S}=\left\{4, 5, 6 \right\}\)</span> with value 16.</p></li>
+<li><p><span class="tc tc-green"><strong>cut</strong></span>: <span class="math inline">\(S=\left\{1,2,3,5\right\}\)</span>, <span class="math inline">\(\overline{S}=\left\{4, 6 \right\}\)</span> with value 23.</p></li>
+</ul>
+<p>Note how all of them only include the <strong>forward</strong> arcs (strictly from <span class="math inline">\(S\)</span> to <span class="math inline">\(\overline{S}\)</span>).</p>
+<p>Additionally, all three cuts presented are <span class="math inline">\((s,t)\)</span>-cuts when <span class="math inline">\(s=1\)</span> and <span class="math inline">\(t=6\)</span>.</p></div></section>
+<section class="frame" id="s32"><h3 class="frame-title">Fundamental theorem of max flow-min cut</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s032.webp" data-n="32" aria-expanded="false" title="Show the original slide">Slide 32</button></div><div class="frame-body"><p>The dual of the maximum flow <strong>is</strong> the minimum cut problem. Now remember:</p>
+<ul>
+<li><p>The maximum flow problem is a linear programming problem.</p>
+<p><span> due to total unimodularity of the constraint matrix.</span></p></li>
+<li><p>For LP, the optimal solutions of the primal and dual need to <strong>match</strong>.</p></li>
+</ul>
+<div class="theorem">
+<p><strong>Theorem</strong> <em>The value of any feasible flow from <span class="math inline">\(s\)</span> to <span class="math inline">\(t\)</span> is less than or equal to the capacity of any <span class="math inline">\(s-t\)</span> cut.</em></p>
+</div></div></section>
+<section class="frame has-fig" id="s33"><h3 class="frame-title">Examples</h3><div class="frame-tools"><span class="slide-badge">Slide 33</span></div><div class="frame-body"><div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch11/s033.webp" alt="Slide 33"><figcaption>Slide 33</figcaption></figure>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<p><strong>Flows:</strong></p>
+<ol>
+<li><p>2 units on <span class="math inline">\(1\rightarrow 2\rightarrow 4\rightarrow 6\)</span>, 1 unit on <span class="math inline">\(1\rightarrow 3\rightarrow 5\rightarrow 6\)</span> for a flow of 3.</p></li>
+<li><p>2 units on <span class="math inline">\(1\rightarrow 3\rightarrow 4\rightarrow 6\)</span>, 3 units on <span class="math inline">\(1\rightarrow 3\rightarrow 5\rightarrow 6\)</span> for a flow of 5.</p></li>
+<li><p>2 units on <span class="math inline">\(1\rightarrow 2\rightarrow 4\rightarrow 6\)</span>, 5 units on <span class="math inline">\(1\rightarrow 2\rightarrow 4\rightarrow 5\rightarrow 6\)</span>, 3 units on <span class="math inline">\(1\rightarrow 3 \rightarrow 5 \rightarrow 6\)</span> for a flow of 10.</p></li>
+</ol>
+</div>
+<div class="colitem">
+<p><strong>Cuts:</strong></p>
+<ol>
+<li><p>Separate <span class="math inline">\(S=\left\{1,2,3\right\}\)</span> from <span class="math inline">\(\overline{S}=\left\{4,5,6\right\}\)</span> for a cut value of 21.</p></li>
+<li><p><span class="math inline">\(S=\left\{1,2,3,4,5\right\}\)</span> and <span class="math inline">\(\overline{S}=\left\{6\right\}\)</span> for a cut value of 14.</p></li>
+<li><p><span class="math inline">\(S=\left\{1,2,3,4\right\}\)</span> and <span class="math inline">\(\overline{S}=\left\{5, 6\right\}\)</span> for a cut value of 10.</p></li>
+</ol>
+</div>
+</div>
+<div class="center">
+<p>These last two are both optimal!</p>
+</div></div></section>
+<section class="frame has-fig" id="s34"><h3 class="frame-title">Equivalency of max flow and min cut</h3><div class="frame-tools"><span class="slide-badge">Slide 34</span></div><div class="frame-body"><div class="center">
+<p>What is the maximum flow you can send?</p>
+<p>=</p>
+<p>What is the minimum cut you can find?</p>
+</div>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch11/s034.webp" alt="Slide 34"><figcaption>Slide 34</figcaption></figure>
+</div>
+<p>The maximum flow is indeed 2!</p></div></section>
+<section class="frame" id="s35"><h3 class="frame-title">Max flow and Min cut: a quick review</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s035.webp" data-n="35" aria-expanded="false" title="Show the original slide">Slide 35</button></div><div class="frame-body"><p>The <span><em><strong>maximum flow</strong> problem</em></span>. Given:</p>
+<ol>
+<li><p>a source node <span class="math inline">\(s\)</span>,</p></li>
+<li><p>a terminal node <span class="math inline">\(t\)</span>,</p></li>
+<li><p>and capacities on the arcs,</p></li>
+</ol>
+<p>find the <strong>maximum flow</strong> that can be sent from <span class="math inline">\(s\)</span> to <span class="math inline">\(t\)</span>.</p>
+<p>We can formulate it as a linear program: its dual is the so-called <span><em><strong>minimum cut</strong> problem</em></span>. Given:</p>
+<ol>
+<li><p>a source node <span class="math inline">\(s\)</span>,</p></li>
+<li><p>a terminal node <span class="math inline">\(t\)</span>,</p></li>
+<li><p>and capacities on the arcs,</p></li>
+</ol>
+<p>find the <strong>minimum cut</strong> separating <span class="math inline">\(s\)</span> from <span class="math inline">\(t\)</span>.</p></div></section>
+<section class="frame has-fig" id="s36"><h3 class="frame-title">Greedy approach: An example</h3><div class="frame-tools"><span class="slide-badge">Slide 36</span></div><div class="frame-body"><p>Assume that each arc is associated with a tuple of the form <span class="math inline">\((f_{ij}, u_{ij})\)</span> showing the current flow on the arc and the capacity of the arc.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch11/s036.webp" alt="Slide 36"><figcaption>Slide 36</figcaption></figure>
+
+
+<p>Step 1: Send 10 units using <span class="math inline">\(1\rightarrow 2\rightarrow 4\)</span></p>
+<p>Step 2: Send 10 units using <span class="math inline">\(1\rightarrow 3\rightarrow 4\)</span></p>
+<p>Can we send more?</p></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch10.html"><span>Previous · Chapter 10</span>Spanning and Steiner trees</a><a class="next" href="ch12.html"><span>Next · Chapter 12</span>Maximum flows in disaster management</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl3"><a href="#s2">Network flows</a></li><li class="lvl3"><a href="#s3">Network flows and preservation</a></li><li class="lvl3"><a href="#s4">Why network flows for disaster management?</a></li><li class="lvl3"><a href="#s5">Maximum flows: an example</a></li><li class="lvl3"><a href="#s6">Maximum flow and evacuation planning</a></li><li class="lvl3"><a href="#s7">Minimum cost network flows: an example</a></li><li class="lvl3"><a href="#s8">Minimum cost network flows and humanitarian relief</a></li><li class="lvl3"><a href="#s9">Multicommodity flows: an example</a></li><li class="lvl3"><a href="#s10">Multicommodity flows and disaster management</a></li><li class="lvl3"><a href="#s11">Connecting the dots</a></li><li class="lvl2"><a href="#the-maximum-flow-problem">The maximum flow problem</a></li><li class="lvl3"><a href="#s14">Mathematical formulation</a></li><li class="lvl3"><a href="#s15">Example</a></li><li class="lvl3"><a href="#s16">Matrix form</a></li><li class="lvl3"><a href="#s17">Total unimodularity</a></li><li class="lvl3"><a href="#s18">Maximum flow total unimodularity</a></li><li class="lvl2"><a href="#duality">Duality</a></li><li class="lvl3"><a href="#s20">Duality</a></li><li class="lvl3"><a href="#s21">How to find the best possible upper bound?</a></li><li class="lvl3"><a href="#s23">Duality of linear programs</a></li><li class="lvl3"><a href="#s24">LP duality</a></li><li class="lvl3"><a href="#s25">Weak duality</a></li><li class="lvl3"><a href="#s26">Strong duality</a></li><li class="lvl3"><a href="#s27">LP duality review</a></li><li class="lvl2"><a href="#the-minimum-cut-problem">The minimum cut problem</a></li><li class="lvl3"><a href="#s29">Dual of the max flow problem</a></li><li class="lvl3"><a href="#s30">Cuts</a></li><li class="lvl3"><a href="#s31">Cut examples</a></li><li class="lvl3"><a href="#s32">Fundamental theorem of max flow-min cut</a></li><li class="lvl3"><a href="#s33">Examples</a></li><li class="lvl3"><a href="#s34">Equivalency of max flow and min cut</a></li><li class="lvl3"><a href="#s35">Max flow and Min cut: a quick review</a></li><li class="lvl3"><a href="#s36">Greedy approach: An example</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

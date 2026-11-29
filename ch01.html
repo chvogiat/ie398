@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to IE 398: OR for social good · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html" aria-current="page"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 1 · Lecture 1 · January 20, 2026</div>
+  <h1>Welcome to IE 398: OR for social good</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch01.pdf" download>Download slides (PDF)</a></div>
+</header>
+<section class="frame" id="s2"><h3 class="frame-title">Who I am</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch01/s002.webp" data-n="2" aria-expanded="false" title="Show the original slide">Slide 2</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p><br />
+     <img loading="lazy" src="img/ch01/Figures_chrysNew2.webp" style="width:60%" alt="" /></p>
+<div class="center">
+<p><img loading="lazy" src="img/ch01/Figures_whereIvebeen.png" style="width:100%" alt="" /></p>
+</div>
+</div>
+<div class="colitem">
+<ul>
+<li><p>Ph.D. in ISE @ UF.</p></li>
+<li><p>Worked at NDSU, NCAT.</p></li>
+<li><p>Teaching Associate Professor in ISE @ UIUC.</p></li>
+<li><p>OR, mathematical programming, combinatorial optimization, network optimization and analysis.</p></li>
+<li><p>Teaching IE 300 (Analysis of Data), IE 371 (Simulation), and IE 532 (Analysis of Network Data).</p></li>
+<li><p>I come from a small island in the Aegean Sea in Greece</p></li>
+</ul>
+</div>
+</div>
+<p><strong>What do you mean “in the middle of the sea”?</strong></p>
+<div class="colgroup">
+<div class="colitem">
+<p><img loading="lazy" src="img/ch01/Figures_road-6.webp" style="width:90%" alt="" /></p>
+</div>
+<div class="colitem">
+<p><img loading="lazy" src="img/ch01/Figures_road-13.webp" style="width:90%" alt="" /></p>
+</div>
+<div class="colitem">
+<p><img loading="lazy" src="img/ch01/Figures_road-18.webp" style="width:90%" alt="" /></p>
+</div>
+<div class="colitem">
+<p><img loading="lazy" src="img/ch01/Figures_road-22.webp" style="width:90%" alt="" /></p>
+</div>
+</div>
+<p>For my name:</p>
+<div class="center">
+<p>chree-SAH-fees  vo-yah-JEES<br />
+For the last name it helps to think of a misaccentuated “VOYAGES.”</p>
+</div></div></section>
+<section class="frame" id="s3"><h3 class="frame-title">My academic interests</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch01/s003.webp" data-n="3" aria-expanded="false" title="Show the original slide">Slide 3</button></div><div class="frame-body"><p><strong>Focus:</strong> the design and application of novel network optimization, network analysis, combinatorial optimization techniques.</p>
+<p>My academic interests include:</p>
+<ul>
+<li><p>Operations research.</p></li>
+<li><p>Network optimization and analysis.</p></li>
+<li><p>Operations research pedagogy.</p>
+<ul>
+<li><p>Broadening access and participation in operations research.</p></li>
+<li><p>Improving network science literacy.</p></li>
+</ul></li>
+</ul>
+<p><strong>Practical applications and domains:</strong> complex, large-scale socio-technical systems.</p>
+<ul>
+<li><p>In evacuation and disaster management.</p></li>
+<li><p>Illicit network interdiction.</p></li>
+<li><p>Food bank operations and supply chains.</p></li>
+<li><p>Novel supply chain network systems.</p></li>
+</ul></div></section>
+<section class="frame" id="s4"><h3 class="frame-title">Recognition and outreach: recent awards</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch01/s004.webp" data-n="4" aria-expanded="false" title="Show the original slide">Slide 4</button></div><div class="frame-body"><p><u>At University of Illinois Urbana-Champaign</u></p>
+<ul>
+<li><p><strong>Sharp outstanding teaching award</strong> in ISE (2020).</p></li>
+<li><p><strong>Best poster award</strong> at INFORMS Student Competition (2021).</p></li>
+<li><p><strong>Best DEI paper</strong> at ASEE Annual Conference, New Engineering Educators division (2022).</p></li>
+<li><p><strong>INFORMS 2022 Poster Competition Finalist<span class="math inline">\(\mathbf{\times2}\)</span></strong> (with Faith Idoko, Lauren Davis and with Denissa Purba, Eleftheria Kontou).</p></li>
+<li><p>North-Central <strong>IISE Student Chapter Advisor</strong> of the Year (2020, 2023, 2024).</p></li>
+<li><p><strong>IISE Rockwell Simulation competition winners</strong>: Illini Optimizers (2024).</p></li>
+<li><p>ASEE IL/IN <strong>Teacher</strong> of the year (2023).</p></li>
+<li><p><strong>Runner-up INFORMS Case Competition</strong> (2023).</p></li>
+<li><p><strong>MLK Jr. Champion</strong> (2024).</p></li>
+<li><p><strong>2025 IISE OR division best undergraduate paper</strong>: with Chris Raymon-Bertrand and Eleftheria Kontou.</p></li>
+<li><p><strong>2025 IISE OR Division Teaching Award</strong>.</p></li>
+<li><p><strong>2025 IISE Modeling and Simulation Division Teaching Award</strong>.</p></li>
+</ul></div></section>
+<section class="frame" id="s5"><h3 class="frame-title">Recognition and outreach</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch01/s005.webp" data-n="5" aria-expanded="false" title="Show the original slide">Slide 5</button></div><div class="frame-body"><p>Current outreach and service:</p>
+<ul>
+<li><p>Education Justice Project.</p></li>
+<li><p>Co-Chair of (now sunsetted) INFORMS DEIC; member of the ad-hoc committee for preserving our DEISJ advancements.</p></li>
+<li><p>Director of professional and online programs at ISE @ UIUC.</p></li>
+<li><p>Faculty advisor for the IISE Student Chapter.</p></li>
+<li><p>Faculty advisor for the simulation team.</p></li>
+<li><p>Founding member of the UDL/Accessibility Group at Illinois.</p></li>
+<li><p>Teaching pedagogy seminars, flipped classroom seminars, modalities for students with disabilities seminars.</p></li>
+</ul>
+<figure>
+<p><img loading="lazy" src="img/ch01/Figures_EJP.webp" style="width:40%" alt="" /> <img loading="lazy" src="img/ch01/Figures_udlteam.webp" style="width:47%" alt="" /></p>
+</figure></div></section>
+<section class="frame" id="s6"><h3 class="frame-title">Small introduction</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch01/s006.webp" data-n="6" aria-expanded="false" title="Show the original slide">Slide 6</button></div><div class="frame-body"><p>How about we introduce ourselves? Perhaps..</p>
+<ul>
+<li><p>Name, preferred name, pronouns.</p></li>
+<li><p>Industrial or Systems? Any minors? Track options/SFOs?</p></li>
+<li><p>What has been your favorite class so far?</p></li>
+<li><p>What are you hoping to learn in IE 398?</p></li>
+<li><p>Do you want to share the last “great” book/movie/series or any other art form you engaged with? What made it special?</p></li>
+</ul></div></section>
+<section class="frame" id="s7"><h3 class="frame-title">Operations research (OR) with a different lens</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch01/s007.webp" data-n="7" aria-expanded="false" title="Show the original slide">Slide 7</button></div><div class="frame-body"><p>Operations research is the “scientific process of transforming data into insights to make better decisions.” <a href="#ch01-5-fn1" class="footnote-ref" id="ch01-5-fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<ul>
+<li><p>Wide, wide array of applications for OR: from math to models, from models to practice, and from practice to the analysis of consequences/outcomes.</p></li>
+<li><p>There is a growing push<span class="math inline">\(^*\)</span> towards open-source data for transparent and replicable science in operations research.</p></li>
+<li><p>Inclusion of socio-economic factors in OR: urban operations research, doing good with good analytics, environmentalism-oriented classes.</p></li>
+</ul>
+<p>Moreover, the number of OR professionals in the United States has been steadily increasing and is projected to continue growing: “Employment of operations research analysts is projected to grow 21 percent from 2024 to 2034, much faster than the average for all occupations.” <a href="#ch01-5-fn2" class="footnote-ref" id="ch01-5-fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>With a different lens?</p>
+<section id="ch01-5-footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="ch01-5-fn1"><p>INFORMS: <a href="https://www.informs.org/Explore/Operations-Research-Analytics" class="uri">https://www.informs.org/Explore/Operations-Research-Analytics</a><a href="#ch01-5-fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="ch01-5-fn2"><p>Bureau of Labor Statistics 2025, <a href="https://www.bls.gov/ooh/math/operations-research-analysts.htm" class="uri">https://www.bls.gov/ooh/math/operations-research-analysts.htm</a><a href="#ch01-5-fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></section>
+<section class="frame" id="s8"><h3 class="frame-title">Opportunities and threats for OR and social good</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch01/s008.webp" data-n="8" aria-expanded="false" title="Show the original slide">Slide 8</button></div><div class="frame-body"><p><strong>Opportunities</strong></p>
+<ul>
+<li><p>More and more societal grand challenges are inherently operations research problems.</p>
+<ul>
+<li><p>Mathematical modeling is immediately tied to the discussion of equity/fairness vs. efficiency.</p></li>
+<li><p>Concepts like spanning trees, minimum cost network flows, centrality are easy to relate to societal issues.</p></li>
+</ul></li>
+<li><p>Open-source and commercial software packages are easier to use and access than ever and data is more accessible.</p>
+<ul>
+<li><p><code>Gurobi</code>, <code>CPLEX</code>, <code>networkx</code>, <code>osmnx</code>...</p></li>
+</ul></li>
+<li><p>Generative AI can help “cut through” some of the noise more easily and help interface with solvers.</p></li>
+</ul>
+<p><strong>Threats</strong></p>
+<ul>
+<li><p>No immediate point of entry.</p>
+<ul>
+<li><p>Need a lot of expertise in domain fields.</p></li>
+<li><p>Lack of clarity on what is the best “OR” tool for the job.</p></li>
+</ul></li>
+<li><p><em>Too</em> many objectives!</p>
+<ul>
+<li><p>Classical OR considers cost optimization.</p></li>
+<li><p>However, how do we quantify fairness?</p></li>
+</ul></li>
+<li><p>No <em>modern</em> textbook that combines operations research and societal problems from an applied perspective.</p></li>
+</ul></div></section>
+<section class="frame" id="s9"><h3 class="frame-title">Why now?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch01/s009.webp" data-n="9" aria-expanded="false" title="Show the original slide">Slide 9</button></div><div class="frame-body"><ol>
+<li><p>Better use of scarce resources.</p></li>
+<li><p>Making trade-offs explicit and understanding <em>unintended consequences</em>.</p></li>
+<li><p>Data-informed policy-making that considers “what-ifs” and worst-case scenarios (i.e., incorporating risk and uncertainty).</p></li>
+<li><p>Finally... theory of personal knowledge.</p></li>
+</ol>
+<p>Not all is perfect, though, and we need to be careful with our interpretations:</p>
+<ol>
+<li><p>Oversimplification of human behavior and the “human in the loop” (models are based on assumptions).</p></li>
+<li><p>Biased data (survivor bias, underrepresented/misrepresented populations) can amplify harm.</p></li>
+<li><p>Need for lived experiences: overcrowding with our technical expertise can marginalize communities and their voices.</p></li>
+</ol>
+<p>Take-away message:</p>
+<div class="center">
+<p><strong>OR is not value-neutral.</strong></p>
+</div>
+<p>This is why we need to have a focus on ethics, judgement, and keep an open mind throughout.</p></div></section>
+<section class="frame" id="s10"><h3 class="frame-title">Our framework</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch01/s010.webp" data-n="10" aria-expanded="false" title="Show the original slide">Slide 10</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p>Before we move to our second activity/discussion, let us discuss some rules of engagement/discussion for the class. Please check: <a href="https://go.ise.illinois.edu/IE398Groundrules" class="uri">https://go.ise.illinois.edu/IE398Groundrules</a></p>
+</div>
+<div class="colitem">
+<div class="center">
+<p><img loading="lazy" src="img/ch01/Figures_ie398groundrules.webp" style="width:80%" alt="" /></p>
+</div>
+</div>
+</div>
+<p><strong>How do we design OR models that inform decisions without replacing judgment?</strong> What tools could we use? What data/information do we need? Which people do we talk to?</p>
+<ol>
+<li><p>...</p></li>
+<li><p>...</p></li>
+<li><p>...</p></li>
+</ol></div></section>
+<section class="frame" id="s11"><h3 class="frame-title">Polanyi and the theory of personal knowledge</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch01/s011.webp" data-n="11" aria-expanded="false" title="Show the original slide">Slide 11</button></div><div class="frame-body"><p>Michael Polanyi’s view is that <strong>knowledge is personal, tacit, and context-dependent</strong>.</p>
+<ul>
+<li><p>Ethical responsibility of scientific and technical work/knowledge.</p></li>
+<li><p>Objective knowledge: knowledge outside personal beliefs, understandings, experiences. <span class="math display">\[e^{i\pi}+1=0\]</span></p></li>
+<li><p>Tacit knowledge: not all insights and understandings are formalized in math/science. Community expertise and lived experiences matter.</p></li>
+<li><p>Polanyi argues that all knowledge is deeply personal.</p></li>
+</ul>
+<p>This is our basis for the class, too: socioeconomic systems are embedded within society and norms, and their assumptions. Hence, we have a scientific responsibility to consider the use of OR in these societal settings/contexts.</p></div></section>
+<section class="frame" id="s12"><h3 class="frame-title">Class logistics</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch01/s012.webp" data-n="12" aria-expanded="false" title="Show the original slide">Slide 12</button></div><div class="frame-body"><ul>
+<li><p>We will meet twice a week: TR 3:30 pm – 4:50 pm.</p></li>
+<li><p>We will not *always* have lecture slides/notes.</p>
+<ul>
+<li><p>Instead, much of our class may be spent with a visitor lecturer, our own discussions, podcasts, etc.</p></li>
+<li><p>We will also have a few demo/tutorial lectures throughout the year, depending on needs.</p></li>
+</ul></li>
+<li><p>No exams: <strong>but</strong> two big projects and multiple in-class quizzes, write-ups, small activities.</p></li>
+</ul></div></section>
+<section class="frame" id="s13"><h3 class="frame-title">Projects</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch01/s013.webp" data-n="13" aria-expanded="false" title="Show the original slide">Slide 13</button></div><div class="frame-body"><p>I am envisioning us working on two big projects in either smaller groups or as a whole group:</p>
+<ol>
+<li><p>One in the middle of the semester. Potentially, one of the following two:</p>
+<ul>
+<li><p>the IISE Operations Research Division Undergraduate Student Case Competition (optimization) with a <strong>hackathon</strong> that takes place February 27–March 2 (weekend). The hackathon will focus on scheduling.</p></li>
+<li><p>the 2026 INFORMS Winter Simulation Conference (deadline April 5) with a focus on building resilience in the face of climate change. We can work on a <strong>paper</strong> (15-page limit) on evacuation planning and the necessary infrastructure to accommodate evacuation.</p></li>
+<li><p>any other ideas?</p></li>
+</ul></li>
+<li><p>A second in the end of the semester. I am thinking of:</p>
+<ul>
+<li><p>a <strong>position paper</strong> (individual work) on a topic that you would like to see addressed using OR. Ideally the problem should not have been solved using OR; it should point the need for lived experiences and community voices; and it should propose a solution approach based on the ideas of the class.</p></li>
+</ul></li>
+</ol></div></section>
+<section class="frame" id="s14"><h3 class="frame-title">Indicative topics</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch01/s014.webp" data-n="14" aria-expanded="false" title="Show the original slide">Slide 14</button></div><div class="frame-body"><ul>
+<li><p>Mathematical modeling and (simple) community consequences.</p></li>
+<li><p>Facility location for societal goods.</p></li>
+<li><p>Scheduling and healthcare operations.</p></li>
+<li><p>Evacuation planning and network flows.</p></li>
+<li><p>Illicit supply chains and trees on networks.</p></li>
+<li><p>Food bank operations and new technologies for logistics operations.</p></li>
+<li><p>Naloxone distribution and inventory management.</p></li>
+<li><p>Political districting.</p></li>
+<li><p>Automated traffic law enforcement.</p></li>
+<li><p>Network interdiction for mitigating harm of human trafficking.</p></li>
+<li><p>...</p></li>
+</ul>
+<p>What else would we like to see/discuss?</p></div></section>
+<section class="frame" id="s15"><h3 class="frame-title">Readings before next class</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch01/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><p>For today:</p>
+<ol>
+<li><p>An interpretation of Polanyi’s theory of personal knowledge (see Polanyi.pdf on Canvas).</p></li>
+<li><p>A special issue introduction on OR for humanitarian applications (from the now renamed Interfaces journal of INFORMS).</p></li>
+</ol>
+<p>For next class:</p>
+<ol>
+<li><p>Search for System Optimum vs. User Equilibrium solutions. What objectives does each approach subscribe to?</p>
+<div class="center">
+<p><a href="https://www.youtube.com/watch?v=6MiUgDktKf4" class="uri">https://www.youtube.com/watch?v=6MiUgDktKf4</a></p>
+</div></li>
+<li><p>What are behavioral “nudging” or incentives?</p>
+<div class="center">
+<p><a href="https://sites.lsa.umich.edu/mje/2025/03/09/behavioral-economics-nudge-theory/" class="uri">https://sites.lsa.umich.edu/mje/2025/03/09/behavioral-economics-nudge-theory/</a></p>
+</div></li>
+</ol></div></section>
+</article>
+<nav class="pager"><span></span><a class="next" href="ch02.html"><span>Next · Chapter 2</span>Introduction to mathematical modeling</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl3"><a href="#s2">Who I am</a></li><li class="lvl3"><a href="#s3">My academic interests</a></li><li class="lvl3"><a href="#s4">Recognition and outreach: recent awards</a></li><li class="lvl3"><a href="#s5">Recognition and outreach</a></li><li class="lvl3"><a href="#s6">Small introduction</a></li><li class="lvl3"><a href="#s7">Operations research (OR) with a different lens</a></li><li class="lvl3"><a href="#s8">Opportunities and threats for OR and social good</a></li><li class="lvl3"><a href="#s9">Why now?</a></li><li class="lvl3"><a href="#s10">Our framework</a></li><li class="lvl3"><a href="#s11">Polanyi and the theory of personal knowledge</a></li><li class="lvl3"><a href="#s12">Class logistics</a></li><li class="lvl3"><a href="#s13">Projects</a></li><li class="lvl3"><a href="#s14">Indicative topics</a></li><li class="lvl3"><a href="#s15">Readings before next class</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

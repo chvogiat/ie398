@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matching problems in social good · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html" aria-current="page"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 9 · Lecture 9 · February 17, 2026</div>
+  <h1>Matching problems in social good</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch09.pdf" download>Download slides (PDF)</a></div>
+</header>
+<section class="frame" id="s2"><h3 class="frame-title">Review</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch09/s002.webp" data-n="2" aria-expanded="false" title="Show the original slide">Slide 2</button></div><div class="frame-body"><p>Last time:</p>
+<ul>
+<li><p>We started discussing matching problems.</p></li>
+<li><p>We defined matchings and provided an application for kidney exchange programs.</p></li>
+<li><p>I asked you to watch a video: I will start there!</p></li>
+</ul>
+<div class="definition">
+<p><strong>Definition</strong> <em>Let <span class="math inline">\(I, J\)</span> be two sets of (without loss of generality) equal cardinality <span class="math inline">\(|I|=|J|=n\)</span>. Assume that <span class="math inline">\(w: I \times J \mapsto \mathbb{R}\)</span> is a real-valued weight on each pair <span class="math inline">\(\left(i,j\right)\in I \times J\)</span>. Then, the <strong>assignment problem</strong> involves finding the minimum weight assignment of each element in <span class="math inline">\(I\)</span> to each element in <span class="math inline">\(J\)</span>.</em></p>
+</div>
+<p>That said, we actually started our discussion about assignments and matchings from the <strong>maximum matching</strong> problem.</p></div></section>
+<section class="frame has-fig" id="s3"><h3 class="frame-title">Matching in graphs</h3><div class="frame-tools"><span class="slide-badge">Slide 3</span></div><div class="frame-body"><p>Given a graph <span class="math inline">\(G(V,E)\)</span>, a matching <span class="math inline">\(M\subseteq E\)</span> is a subset of the edges such that no two edges share any node.</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch09/s003.webp" alt="Slide 3"><figcaption>Slide 3</figcaption></figure>
+</div>
+<ul>
+<li><p>Equivalently, <span class="math inline">\(M\)</span> is a subgraph where all nodes have degree at most one.</p></li>
+<li><p>A matching is maximum if it has the maximum cardinality.</p></li>
+<li><p>A matching is maximal if no more edges can be added to the matching.</p></li>
+<li><p>A matching is perfect if all nodes participate in an edge.</p></li>
+</ul>
+<p>A graph is <strong>bipartite</strong> if there exist two partitions <span class="math inline">\(A, B\subseteq V\)</span> (with <span class="math inline">\(A\cap B=\emptyset\)</span>), such that <span class="math inline">\(V=A\cup B\)</span> and all edges in <span class="math inline">\(E\)</span> connect a node in <span class="math inline">\(A\)</span> to a node in <span class="math inline">\(B\)</span>.</p></div></section>
+<section class="frame has-fig" id="s4"><h3 class="frame-title">Algorithms for the maximum matching problem</h3><div class="frame-tools"><span class="slide-badge">Slide 4</span></div><div class="frame-body"><p><strong>Definitions:</strong> consider a matching <span class="math inline">\(M\)</span>. Then:</p>
+<ul>
+<li><p><strong>an alternating path</strong> for <span class="math inline">\(M\)</span> is a path where the edges <em>alternate</em> between ones outside <span class="math inline">\(M\)</span> and ones inside <span class="math inline">\(M\)</span>.</p>
+<ul>
+<li><p>if <span class="math inline">\(\left(i,j\right)\notin M\)</span>, then <span class="math inline">\(\left(i,j\right)\)</span> is free.</p></li>
+<li><p>if <span class="math inline">\(\left(i,j\right)\in M\)</span>, then <span class="math inline">\(\left(i,j\right)\)</span> is used.</p></li>
+</ul></li>
+<li><p><strong>an augmenting path</strong> for <span class="math inline">\(M\)</span> is an <em>alternating</em> path where the start and end node of the path are unmatched (i.e., it starts from a free edge).</p></li>
+<li><p>Both are defined for odd numbers of hops (that is, you need to start from one side and end in the other).</p></li>
+</ul>
+<p>For example, for <span class="math inline">\(M=\left\{a,d,g,i\right\}\)</span> below:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch09/s004.webp" alt="Slide 4"><figcaption>Slide 4</figcaption></figure>
+</div>
+<p>We have:</p>
+<ul>
+<li><p><span class="math inline">\(5\stackrel{\textcolor{red}{i}}{\rightarrow} 10 \stackrel{\textcolor{black}{h}}{\rightarrow} 4\stackrel{\textcolor{red}{g}}{\rightarrow} 8 \stackrel{\textcolor{black}{c}}{\rightarrow} 1 \stackrel{\textcolor{red}{a}}{\rightarrow} 6\)</span> is an alternating path.</p></li>
+<li><p><span class="math inline">\(9\stackrel{\textcolor{black}{e}}{\rightarrow} 2\stackrel{\textcolor{red}{d}}{\rightarrow} 7 \stackrel{\textcolor{black}{f}}{\rightarrow} 3\)</span> is an alternating path.</p></li>
+<li><p><span class="math inline">\(9\stackrel{\textcolor{black}{e}}{\rightarrow} 2\stackrel{\textcolor{red}{d}}{\rightarrow} 7 \stackrel{\textcolor{black}{f}}{\rightarrow} 3\)</span> is also an <u>augmenting path</u>.</p></li>
+</ul></div></section>
+<section class="frame" id="s5"><h3 class="frame-title">Maximum matchings and augmenting paths</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch09/s005.webp" data-n="5" aria-expanded="false" title="Show the original slide">Slide 5</button></div><div class="frame-body"><div class="theorem">
+<p><strong>Theorem</strong> (Berge’s theorem).  <em>A matching <span class="math inline">\(M\)</span> is maximum iff it contains no augmenting paths.</em></p>
+</div>
+<p><strong>Proof</strong>: (<span class="math inline">\(\Rightarrow\)</span>): Assume <span class="math inline">\(M\)</span> is maximum. For a contradiction, assume it contains an augmenting path, <span class="math inline">\(P\)</span>.</p>
+<ul>
+<li><p><span class="math inline">\(P_1=\left\{\left(i,j\right)\in P: \left(i,j\right)\in M\right\}\)</span>.</p></li>
+<li><p><span class="math inline">\(P_2=\left\{\left(i,j\right)\in P: \left(i,j\right)\notin M\right\}\)</span>.</p></li>
+</ul>
+<ul>
+<li><p><strong>Statement 1</strong>: <span class="math inline">\(|P_1|=|P_2|-1\)</span>.</p></li>
+<li><p><strong>Statement 2</strong>: <span class="math inline">\(\left(M\cup P_2\right)\setminus P_1\)</span> is a matching.</p></li>
+</ul>
+<p>Combining, we get:</p>
+<ul>
+<li><p><strong>Statement 3</strong>: <span class="math inline">\(\left(M\cup P_2\right)\setminus P_1\)</span> is a matching of cardinality <span class="math inline">\(|M|+1\)</span>,</p></li>
+</ul>
+<p>which is a contradiction.</p></div></section>
+<section class="frame has-fig" id="s6"><h3 class="frame-title">Maximum matchings and augmenting paths (cont’d)</h3><div class="frame-tools"><span class="slide-badge">Slide 6</span></div><div class="frame-body"><div class="theorem">
+<p><strong>Theorem</strong> (Berge’s theorem).  <em>A matching <span class="math inline">\(M\)</span> is maximum iff it contains no augmenting paths.</em></p>
+</div>
+<p><strong>Proof</strong>: (<span class="math inline">\(\Leftarrow\)</span>): Assume <span class="math inline">\(M\)</span> contains no augmenting paths. For a contradiction, assume it is not maximum: then there must exist some matching <span class="math inline">\(M^*\)</span> such that <span class="math inline">\(|M^*|&gt;|M|\)</span>.</p>
+<p>Now, construct a new graph that consists of all edges in <span class="math inline">\(M\)</span> and <span class="math inline">\(M^*\)</span>. For this new graph, every node may appear:</p>
+<div class="colgroup">
+<div class="colitem">
+<ul>
+<li><p>By itself (degree 0): this happens when a node is not in <span class="math inline">\(M\)</span> or <span class="math inline">\(M^*\)</span>.</p></li>
+<li><p>In a 2-cycle: this happens when an edge appears in both <span class="math inline">\(M\)</span> and <span class="math inline">\(M^*\)</span>.</p></li>
+<li><p>In a larger cycle of even length: same, but for more than one nodes.</p></li>
+<li><p>In an odd length path.</p></li>
+</ul>
+</div>
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+</div>
+<ul>
+<li><p><strong>Statement 1</strong>: There are strictly more odd length paths starting and ending with edges in <span class="math inline">\(M^*\)</span> than there are starting and ending in <span class="math inline">\(M\)</span>.</p></li>
+<li><p><strong>Statement 2</strong>: Let one of them (not in <span class="math inline">\(M\)</span>) be <span class="math inline">\(P\)</span>. <span class="math inline">\(P\)</span>, by definition, then is an augmenting path for <span class="math inline">\(M\)</span>.</p></li>
+</ul>
+<p>This last statement is the contradiction.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch09/s006.webp" alt="Slide 6"><figcaption>Slide 6</figcaption></figure></div></section>
+<section class="frame has-fig" id="s7"><h3 class="frame-title">Algorithm</h3><div class="frame-tools"><span class="slide-badge">Slide 7</span></div><div class="frame-body"><p>Let <span class="math inline">\(M\oplus P=\left\{\left(i,j\right)\in E: \left(i,j\right)\in M\setminus P~\text{or}~\left(i,j\right)\in P\setminus M\right\}\)</span>. Then:</p>
+<ol>
+<li><p><span class="math inline">\(M\leftarrow \emptyset\)</span></p></li>
+<li><p>while <span class="math inline">\(\exists\)</span> augmenting path <span class="math inline">\(P\)</span></p></li>
+<li><p>     <span class="math inline">\(M \leftarrow M\oplus P\)</span></p></li>
+<li><p>return <span class="math inline">\(M\)</span></p></li>
+</ol>
+<p><strong>Example</strong>:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch09/s007.webp" alt="Slide 7"><figcaption>Slide 7</figcaption></figure>
+</div>
+<ul>
+<li><p><span class="math inline">\(M=\left\{a, d, g, i\right\}\)</span>.</p></li>
+<li><p><span class="math inline">\(P=\left\{e, d, f\right\}\)</span>.</p></li>
+<li><p><span class="math inline">\(M\oplus P=\left\{a, e, f, g, i \right\}\)</span>.</p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s8"><h3 class="frame-title">How to find an augmenting path</h3><div class="frame-tools"><span class="slide-badge">Slide 8</span></div><div class="frame-body"><p>We can follow a “breadth first search” type of algorithm.</p>
+<ul>
+<li><p>Remember: nodes that do not participate in a matching are unmatched.</p></li>
+<li><p>Assume a bipartite <span class="math inline">\(G(V,E)\)</span> such that <span class="math inline">\(V=A\cup B\)</span>, and a matching <span class="math inline">\(M\)</span>.</p></li>
+<li><p>Now, define a directed <span class="math inline">\(G^\prime(V,E^\prime)\)</span>, with the same node set <span class="math inline">\(V\)</span> (as before) and <span class="math inline">\(E^\prime=\left\{\left(i,j\right)\in E\setminus M: i\in A, j\in B\right\}\cup \left\{\left(j,i\right)\in M: i\in A, j\in B\right\}\)</span>.</p></li>
+</ul>
+<p><strong>Example</strong>: <span class="math inline">\(M=\left\{a,d,g,i\right\}\)</span></p>
+
+<p><strong>Algorithm</strong>:<br />
+</p>
+<ol>
+<li><p>For each unmatched node <span class="math inline">\(i\in A\)</span></p></li>
+<li><p>     Build a path <span class="math inline">\(P\)</span> from <span class="math inline">\(i\)</span> towards some unmatched node <span class="math inline">\(j\in B\)</span>.</p></li>
+<li><p>     Return <span class="math inline">\(P\)</span></p></li>
+</ol>
+<div class="center">
+
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch09/s008.webp" alt="Slide 8"><figcaption>Slide 8</figcaption></figure></div></section>
+<section class="frame" id="s9"><h3 class="frame-title">The stable matching problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch09/s009.webp" data-n="9" aria-expanded="false" title="Show the original slide">Slide 9</button></div><div class="frame-body"><p>However, efficiency is not the only concern. Assume we have <span class="math inline">\(n\)</span> donors (<span class="math inline">\(A_1, A_2, \ldots, A_n\)</span>) and <span class="math inline">\(n\)</span> patients (<span class="math inline">\(J_1, J_2, \ldots, J_n\)</span>).</p>
+<ul>
+<li><p>For each donor, we have a list of preferences over the patients.</p></li>
+<li><p>For every patient, we have a list of preferences over the donors.</p></li>
+<li><p>Perhaps even internal hospital priorities/regulations?</p>
+<ul>
+<li><p>We will use <span class="math inline">\(\succ, \prec\)</span> to represent preferences (e.g., <span class="math inline">\(J_k\succ J_\ell\)</span> implies that an element in <span class="math inline">\(I\)</span> prefers the <span class="math inline">\(k\)</span>-th element from <span class="math inline">\(J\)</span> to the <span class="math inline">\(\ell\)</span>-th element).</p></li>
+</ul></li>
+</ul>
+<div class="defn">
+<p><strong>Definition</strong> <em>A stable matching is one where all donors are matched to a patient, and all patients are matched to a donor; additionally, there is no pair of (donor, patient) such that the donor prefers that patient and the patient prefers the donor, but are not matched in the current matching.</em></p>
+</div></div></section>
+<section class="frame" id="s10"><h3 class="frame-title">Blocking exchanges in kidney matching</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch09/s010.webp" data-n="10" aria-expanded="false" title="Show the original slide">Slide 10</button></div><div class="frame-body"><p>Suppose we have selected a matching <span class="math inline">\(M\)</span>.</p>
+<div class="definition">
+<p><strong>Definition</strong> (Blocking pair).  <em>A pair <span class="math inline">\((i,j)\in M\)</span> forms a <strong>blocking pair</strong> if both of the following hold:</em></p>
+<ul>
+<li><p><em>Node <span class="math inline">\(i\)</span> prefers node <span class="math inline">\(j\)</span> over their assigned node.</em></p></li>
+<li><p><em>Node <span class="math inline">\(j\)</span> prefers node <span class="math inline">\(i\)</span> over their assigned node.</em></p></li>
+</ul>
+</div>
+<p>If such a pair exists in the context of kidney matching:</p>
+<ul>
+<li><p>They may try to arrange a swap outside the system!</p></li>
+<li><p>The centralized solution becomes unstable, and hence difficult/impossible to implement.</p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s11"><h3 class="frame-title">The stable matching problem: an example</h3><div class="frame-tools"><span class="slide-badge">Slide 11</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<ul>
+<li><p>: <span class="math inline">\(J_2 \succ J_1 \succ J_3\)</span></p></li>
+<li><p>: <span class="math inline">\(J_2 \succ J_3 \succ J_1\)</span></p></li>
+<li><p>: <span class="math inline">\(J_1 \succ J_3 \succ J_2\)</span></p></li>
+</ul>
+</div>
+<div class="colitem">
+<ul>
+<li><p>: <span class="math inline">\(I_2 \succ I_1 \succ I_3\)</span></p></li>
+<li><p>: <span class="math inline">\(I_3 \succ I_1 \succ I_2\)</span></p></li>
+<li><p>: <span class="math inline">\(I_1 \succ I_2 \succ I_3\)</span></p></li>
+</ul>
+</div>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+
+<p><span> Unstable, because of <span class="math inline">\(\left(I_1, J_2\right)\)</span>.</span></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+
+<p><span> Unstable, because of <span class="math inline">\(\left(I_2, J_3\right)\)</span>.</span></p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+
+<p><span> Stable.</span></p>
+</div>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch09/s011.webp" alt="Slide 11"><figcaption>Slide 11</figcaption></figure></div></section>
+<section class="frame" id="s12"><h3 class="frame-title">Gale and Shapley algorithm</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch09/s012.webp" data-n="12" aria-expanded="false" title="Show the original slide">Slide 12</button></div><div class="frame-body"><p>Assume we need to match two sets <span class="math inline">\(I, J\)</span> to one another. Each element in <span class="math inline">\(I, J\)</span> has its own preference list over the elements on the other side. Then, we may show the following.</p>
+<div class="theorem">
+<p><strong>Theorem</strong> <em>For any preference lists between the two sets <span class="math inline">\(I, J\)</span>, we can always find a stable matching (potentially there exist many).</em></p>
+</div>
+<ul>
+<li><p><span class="math inline">\(M_I\leftarrow \emptyset\)</span></p></li>
+<li><p>While <span class="math inline">\(|M_I|&lt;|I|\)</span></p></li>
+<li><p>     all <span class="math inline">\(i\in I\setminus M_I\)</span> try the best preferred element in <span class="math inline">\(J\)</span> they have not attempted already</p></li>
+<li><p>     all <span class="math inline">\(j\in J\)</span> pick the best preferred element among its current match (if any) and all attempting <span class="math inline">\(i\)</span></p></li>
+<li><p>     update <span class="math inline">\(M_I\)</span> with the matched elements from <span class="math inline">\(i\)</span> so far</p></li>
+<li><p>return <span class="math inline">\(M_I\)</span></p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s13"><h3 class="frame-title">Gale and Shapley algorithm: small example</h3><div class="frame-tools"><span class="slide-badge">Slide 13</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<ul>
+<li><p>: <span class="math inline">\(J_2 \succ J_1 \succ J_3\)</span></p></li>
+<li><p>: <span class="math inline">\(J_2 \succ J_3 \succ J_1\)</span></p></li>
+<li><p>: <span class="math inline">\(J_1 \succ J_3 \succ J_2\)</span></p></li>
+</ul>
+</div>
+<div class="colitem">
+<ul>
+<li><p>: <span class="math inline">\(I_2 \succ I_1 \succ I_3\)</span></p></li>
+<li><p>: <span class="math inline">\(I_3 \succ I_1 \succ I_2\)</span></p></li>
+<li><p>: <span class="math inline">\(I_1 \succ I_2 \succ I_3\)</span></p></li>
+</ul>
+</div>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<ol>
+<li><p><span class="math inline">\(I_1\)</span> tries <span class="math inline">\(J_2\)</span>, <span class="math inline">\(I_2\)</span> tries <span class="math inline">\(J_2\)</span>, <span class="math inline">\(I_3\)</span> tries <span class="math inline">\(J_1\)</span>.</p></li>
+<li><p><span class="math inline">\(J_1\)</span> picks <span class="math inline">\(I_3\)</span>, <span class="math inline">\(J_2\)</span> picks <span class="math inline">\(I_1\)</span>.</p></li>
+<li><p><span class="math inline">\(M_I=\left\{I_3, I_1\right\}\)</span>.</p></li>
+<li><p><span class="math inline">\(I_2\)</span> tries <span class="math inline">\(J_3\)</span>.</p></li>
+<li><p><span class="math inline">\(J_3\)</span> picks <span class="math inline">\(I_2\)</span>.</p></li>
+<li><p><span class="math inline">\(M_I=\left\{I_3, I_1, I_2\right\}\)</span>. End.</p></li>
+</ol>
+</div>
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch09/s013.webp" alt="Slide 13"><figcaption>Slide 13</figcaption></figure></div></section>
+<section class="frame has-fig" id="s14"><h3 class="frame-title">Gale and Shapley algorithm: another example</h3><div class="frame-tools"><span class="slide-badge">Slide 14</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<ul>
+<li><p>: <span class="math inline">\(J_2 \succ J_1 \succ J_3\)</span></p></li>
+<li><p>: <span class="math inline">\(J_1 \succ J_3 \succ J_2\)</span></p></li>
+<li><p>: <span class="math inline">\(J_1 \succ J_2 \succ J_3\)</span></p></li>
+</ul>
+</div>
+<div class="colitem">
+<ul>
+<li><p>: <span class="math inline">\(I_2 \succ I_1 \succ I_3\)</span></p></li>
+<li><p>: <span class="math inline">\(I_3 \succ I_1 \succ I_2\)</span></p></li>
+<li><p>: <span class="math inline">\(I_1 \succ I_2 \succ I_3\)</span></p></li>
+</ul>
+</div>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<ol>
+<li><p><span class="math inline">\(I_1\)</span> tries <span class="math inline">\(J_2\)</span>, <span class="math inline">\(I_2\)</span> tries <span class="math inline">\(J_1\)</span>, <span class="math inline">\(I_3\)</span> tries <span class="math inline">\(J_1\)</span>.</p></li>
+<li><p><span class="math inline">\(J_1\)</span> picks <span class="math inline">\(I_2\)</span>, <span class="math inline">\(J_2\)</span> picks <span class="math inline">\(I_1\)</span>.</p></li>
+<li><p><span class="math inline">\(M_I=\left\{I_2, I_1\right\}\)</span>.</p></li>
+<li><p><span class="math inline">\(I_3\)</span> tries <span class="math inline">\(J_2\)</span>.</p></li>
+<li><p><span class="math inline">\(J_2\)</span> picks <span class="math inline">\(I_3\)</span> (and drops <span class="math inline">\(I_1\)</span>).</p></li>
+<li><p><span class="math inline">\(M_I=\left\{I_2, I_3\right\}\)</span>.</p></li>
+<li><p><span class="math inline">\(I_1\)</span> tries <span class="math inline">\(J_1\)</span>.</p></li>
+<li><p><span class="math inline">\(J_1\)</span> sticks with <span class="math inline">\(I_2\)</span>.</p></li>
+<li><p><span class="math inline">\(M_I=\left\{I_2, I_3\right\}\)</span>.</p></li>
+<li><p><span class="math inline">\(I_1\)</span> tries <span class="math inline">\(J_3\)</span>.</p></li>
+<li><p><span class="math inline">\(J_3\)</span> picks <span class="math inline">\(I_1\)</span>.</p></li>
+<li><p><span class="math inline">\(M_I=\left\{I_2, I_3, I_1\right\}\)</span>. End.</p></li>
+</ol>
+</div>
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch09/s014.webp" alt="Slide 14"><figcaption>Slide 14</figcaption></figure></div></section>
+<section class="frame" id="s15"><h3 class="frame-title">Correctness</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch09/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><ol>
+<li><p>The matching in the end is <em>perfect</em>.</p>
+<p><strong>Proof</strong>: Once an element from set <span class="math inline">\(J\)</span> gets assigned, it will stay assigned from then on. Assume that the matching in the end is not perfect. This means that there is some pair <span class="math inline">\(\left(i,j\right)\)</span> that is not matched. This can only happen if no element in <span class="math inline">\(I\)</span> ever wanted to get assigned to <span class="math inline">\(j\)</span>, a contradiction.</p></li>
+<li><p>The matching in the end is <em>stable</em>.</p>
+<p><strong>Proof</strong>: Assume that in the end the matching has <span class="math inline">\(\left(i_1, j_1\right)\)</span>, but <span class="math inline">\(i_1\)</span> prefers <span class="math inline">\(j_2\)</span> to <span class="math inline">\(j_1\)</span>; also assume that <span class="math inline">\(\left(i_2,j_2\right)\)</span> is in the matching, but <span class="math inline">\(j_2\)</span> also prefers <span class="math inline">\(i_1\)</span> to <span class="math inline">\(i_2\)</span>. Then:</p>
+<ul>
+<li><p><span class="math inline">\(i_1\)</span> is matched to <span class="math inline">\(j_1\)</span>, implying that <span class="math inline">\(i_1\)</span> attempted to get matched to <span class="math inline">\(j_1\)</span>.</p></li>
+<li><p><span class="math inline">\(j_2\)</span> prefers <span class="math inline">\(i_1\)</span> to <span class="math inline">\(i_2\)</span>, implying that <span class="math inline">\(i_1\)</span> never attempted to get matched to <span class="math inline">\(j_2\)</span>.</p></li>
+<li><p>This implies that <span class="math inline">\(i_1\)</span> attempted to connect to <span class="math inline">\(j_1\)</span> before <span class="math inline">\(j_2\)</span>, which only happens if they prefer <span class="math inline">\(j_1\)</span> to <span class="math inline">\(j_2\)</span>, a contradiction.</p></li>
+</ul></li>
+</ol></div></section>
+<section class="frame" id="s16"><h3 class="frame-title">Questions</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch09/s016.webp" data-n="16" aria-expanded="false" title="Show the original slide">Slide 16</button></div><div class="frame-body"><ol>
+<li><p>Does the opposite (elements in <span class="math inline">\(J\)</span> choosing) also work?</p></li>
+<li><p>Is the matching returned from Gale-Shapley “fair”?</p>
+<ol>
+<li><p>What can you say about the assignment obtained from the perspective of <span class="math inline">\(I\)</span> when elements from <span class="math inline">\(I\)</span> choose in order of preference?</p></li>
+<li><p>What can you say about the assignment obtained from the perspective of <span class="math inline">\(J\)</span> when elements from <span class="math inline">\(I\)</span> choose in order of preference?</p></li>
+</ol></li>
+<li><p>How many stable matchings are there after all?</p></li>
+<li><p>Can we organize in a similar manner three sets <span class="math inline">\(I, J, K\)</span>?</p></li>
+<li><p>How about a “roommate” problem, where we need to pairwise assign <span class="math inline">\(2n\)</span> elements to each other?</p></li>
+</ol></div></section>
+<section class="frame" id="s17"><h3 class="frame-title">Back to assignments</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch09/s017.webp" data-n="17" aria-expanded="false" title="Show the original slide">Slide 17</button></div><div class="frame-body"><p>Specifically for bipartite graphs, we can characterize the maximum weight matching:</p>
+<div class="theorem">
+<p><strong>Theorem</strong> (Egerv<span>á</span>ry’s theorem).  <em>Let <span class="math inline">\(G(V,E)\)</span> be a bipartite graph and let <span class="math inline">\(w: E\mapsto \mathbb{R}\)</span> be a weight function on the edges of the graph. Then, the maximum matching is equal to the minimum value of function <span class="math inline">\(y(V)=\sum\limits_{i\in V} y_i\)</span> such that <span class="math inline">\(y_i+y_j \geq w_{ij}\)</span>.</em></p>
+</div>
+<p><strong>Proof</strong>:</p>
+<ul>
+<li><p><span class="math inline">\(\sum\limits_{\left(i,j\right)\in M} w_{ij} \leq \sum\limits_{i,j: \left(i,j\right)\in M} \left(y_{i}+y_{j}\right) \leq \sum\limits_{i\in V} y_i.\)</span></p></li>
+<li><p>Now, assume <span class="math inline">\(y^*\)</span> such that <span class="math inline">\(y(V)\)</span> is minimum. Define:</p>
+<ul>
+<li><p><span class="math inline">\(M^\prime\)</span>: the set of edges <span class="math inline">\(\left(i,j\right)\)</span> with <span class="math inline">\(y^*_i+y^*_j = w_{ij}\)</span>.</p></li>
+<li><p><span class="math inline">\(S\)</span>: the set of nodes <span class="math inline">\(i\)</span> with <span class="math inline">\(y^*_i&gt;0\)</span>.</p></li>
+</ul></li>
+<li><p>If <span class="math inline">\(M^\prime\)</span> is a matching <a href="#ch09-15-fn1" class="footnote-ref" id="ch09-15-fnref1" role="doc-noteref"><sup>1</sup></a> covering the set of nodes <span class="math inline">\(S\)</span>, then we must have: <span class="math display">\[\sum\limits_{\left(i,j\right)\in M^\prime} w_{ij}=\sum\limits_{i\in S} y^*_i.\]</span></p></li>
+</ul>
+<section id="ch09-15-footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="ch09-15-fn1"><p>or contains a matching<a href="#ch09-15-fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></section>
+<section class="frame cont" id="s18"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch09/s018.webp" data-n="18" aria-expanded="false" title="Show the original slide">Slide 18</button></div><div class="frame-body"><div class="theorem">
+<p><strong>Theorem</strong> (Egerv<span>á</span>ry’s theorem).  <em>Let <span class="math inline">\(G(V,E)\)</span> be a bipartite graph and let <span class="math inline">\(w: E\mapsto \mathbb{R}\)</span> be a weight function on the edges of the graph. Then, the maximum matching is equal to the minimum value of function <span class="math inline">\(y(V)=\sum\limits_{i\in V} y_i\)</span> such that <span class="math inline">\(y_i+y_j \geq w_{ij}\)</span>.</em></p>
+</div>
+<p><strong>Proof</strong> (cont’d):</p>
+<ul>
+<li><p>Now, assume that <span class="math inline">\(M^\prime\)</span> is not a matching. We must have some <span class="math inline">\(S^\prime \subseteq S\)</span> such that no two nodes in <span class="math inline">\(S^\prime\)</span> are adjacent and such that <span class="math inline">\(\left|N\left(S^\prime\right)\right|\leq\left|S^\prime\right|\)</span>.</p></li>
+<li><p>Take some <span class="math inline">\(\epsilon&gt;0\)</span> and set:</p>
+<ul>
+<li><p><span class="math inline">\(\hat{y}_i\leftarrow y^*_i-\epsilon\)</span>, for all <span class="math inline">\(i \in S^\prime\)</span>.</p></li>
+<li><p><span class="math inline">\(\hat{y}_i\leftarrow y^*_i+\epsilon\)</span>, for all <span class="math inline">\(i \in N\left(S^\prime\right)\)</span>.</p></li>
+</ul></li>
+<li><p>This gives a better value for <span class="math inline">\(\sum\limits_{i \in S} \hat{y}_i&lt;\sum\limits_{i \in S} y^*_i\)</span>, which contradicts our assumption that the selected <span class="math inline">\(y^*\)</span> was optimal!</p></li>
+</ul>
+<p>leads to the famous <em>Hungarian algorithm</em> for solving assignment problems. In its initial form, the Hungarian algorithm is attributed to Kuhn.</p></div></section>
+<section class="frame has-fig" id="s19"><h3 class="frame-title">Feasible labelings and equality graphs</h3><div class="frame-tools"><span class="slide-badge">Slide 19</span></div><div class="frame-body"><p>Vector <span class="math inline">\(y\)</span> can be viewed as potential labels for our nodes. A <strong>feasible labeling</strong> will satisfy <span class="math display">\[y_i+y_j \geq w_{ij}, \forall \left(i,j\right)\in E.\]</span></p>
+<p>We can then define an <strong>equality graph</strong>, as <span class="math inline">\(G\left(V, E^y\right)\)</span> with <span class="math inline">\(E^y=\left\{\left(i,j\right)\in E: y_i+y_j=w_{ij}\right\}.\)</span></p>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p>Original graph:</p>
+
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>Feasible labeling:</p>
+
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>Equality graph:</p>
+
+</div>
+</div>
+</div>
+<p>We note here that if <span class="math inline">\(M\)</span> is a perfect matching and <span class="math inline">\(y\)</span> a feasible labeling, then <span class="math inline">\(M\)</span> is also a maximum weight matching.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch09/s019.webp" alt="Slide 19"><figcaption>Slide 19</figcaption></figure></div></section>
+<section class="frame" id="s20"><h3 class="frame-title">The Hungarian algorithm: main idea</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch09/s020.webp" data-n="20" aria-expanded="false" title="Show the original slide">Slide 20</button></div><div class="frame-body"><p><strong>Fundamentals</strong>: bipartite <span class="math inline">\(G(V,E)\)</span> with two sets/partitions <span class="math inline">\(I,J\)</span>, <span class="math inline">\(w:E\mapsto \mathbb{R}\)</span>.</p>
+<p><strong>Initialization</strong>: Let <span class="math inline">\(y=\begin{cases} y_i=0, &amp; \forall i\in I, \\
+    y_j=\max\limits_{i:\left(i,j\right)\in E} w_{ij}, &amp; \forall j \in J.\end{cases}\)</span></p>
+<p><strong>Graph construction</strong>: Create the equality graph, including all edges <span class="math inline">\(\left(i,j\right)\in E\)</span> such that <span class="math inline">\(y_i+y_j=w_{ij}\)</span>. Find a maximal matching <span class="math inline">\(M\)</span> in the equality graph. If <span class="math inline">\(M\)</span> that is perfect, stop.</p>
+<p><strong>Iteration</strong>: Find an alternating path <span class="math inline">\(P\)</span> using only edges in the equality graph.</p>
+<div class="colgroup">
+<div class="colitem">
+<ol>
+<li><p>Update <span class="math inline">\(y\)</span>.</p></li>
+<li><p>Update <span class="math inline">\(M \leftarrow M\oplus P\)</span>.</p></li>
+</ol>
+</div>
+</div></div></section>
+<section class="frame" id="s21"><h3 class="frame-title">Updating <span class="math inline">\(\boldsymbol{y}\)</span></h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch09/s021.webp" data-n="21" aria-expanded="false" title="Show the original slide">Slide 21</button></div><div class="frame-body"><p>Recall that we define the neighborhood of a node <span class="math inline">\(i\)</span> and a set of nodes <span class="math inline">\(S\)</span> as: <span class="math display">\[\begin{align*}
+        &amp; N\left(i\right)=\left\{j: \left(i,j\right)\in E \right\}, \\
+        &amp; N\left(S\right)=\left\{j: \left(i,j\right)\in E~\text{for some}~i\in S \right\}.
+    
+\end{align*}\]</span></p>
+<p>Specifically, for our current labels <span class="math inline">\(y\)</span>, we define neighborhoods: <span class="math display">\[\begin{align*}
+        &amp; N^y\left(i\right)=\left\{j: \left(i,j\right)\in E^y \right\}, \\
+        &amp; N^y\left(S\right)=\left\{j: \left(i,j\right)\in E^y~\text{for some}~i\in S \right\}.
+    
+\end{align*}\]</span></p>
+<p>Now, let <span class="math inline">\(S\subseteq I\)</span> consist of all “free” nodes and <span class="math inline">\(T=N^y\left(S\right)\)</span>. Then: <span class="math display">\[y^\prime_i=\begin{cases} y_i - \delta_y, &amp; ~\text{if}~i\in S \\ y_i + \delta_y, &amp; ~\text{if}~i\in T, \\ y_i, &amp; ~\text{otherwise} \end{cases}\]</span> is a feasible labeling when we set <span class="math display">\[\delta_y=\min\limits_{i\in S, j\notin T} \left\{y_i+y_j-w_{ij}\right\}.\]</span></p></div></section>
+<section class="frame" id="s22"><h3 class="frame-title">The Hungarian algorithm</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch09/s022.webp" data-n="22" aria-expanded="false" title="Show the original slide">Slide 22</button></div><div class="frame-body"><ol>
+<li><p>Generate an initial feasible labeling <span class="math inline">\(y\)</span> and the corresponding matching <span class="math inline">\(M\)</span> in <span class="math inline">\(G(V, E^y)\)</span>.</p></li>
+<li><p>If <span class="math inline">\(M\)</span> is perfect, stop; otherwise find some “free” (i.e., unmatched) node <span class="math inline">\(u\in I\)</span>. Set <span class="math inline">\(S=\left\{u\right\}\)</span> and <span class="math inline">\(T=\emptyset\)</span>.</p></li>
+<li><p>Check:</p>
+<ul>
+<li><p>if <span class="math inline">\(N^y(S)=T\)</span>, update <span class="math inline">\(y\)</span>.</p></li>
+<li><p>if <span class="math inline">\(N^y(S)\neq T\)</span>, then pick some <span class="math inline">\(v\in N^y(S)\setminus T\)</span>.</p>
+<ul>
+<li><p>If <span class="math inline">\(v\)</span> is also “free”, then <span class="math inline">\(u-v\)</span> is an augmenting path (that is, I can match <span class="math inline">\(v\)</span> and <span class="math inline">\(u\)</span> together in my current solution). Augment <span class="math inline">\(M\)</span> and go back to step 2.</p></li>
+<li><p>If <span class="math inline">\(v\)</span> is matched to node <span class="math inline">\(z\)</span>, then add <span class="math inline">\(v\)</span> to <span class="math inline">\(T\)</span> (i.e., <span class="math inline">\(T\gets T\cup \left\{v\right\}\)</span>) and append <span class="math inline">\(z\)</span> to <span class="math inline">\(S\)</span> (i.e., <span class="math inline">\(S\gets S\cup\left\{z\right\}\)</span>). With the updated <span class="math inline">\(S\)</span> and <span class="math inline">\(T\)</span>, go back to step 3.</p></li>
+</ul></li>
+</ul></li>
+</ol></div></section>
+<section class="frame has-fig" id="s23"><h3 class="frame-title">Example: initialization</h3><div class="frame-tools"><span class="slide-badge">Slide 23</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p>Original graph:</p>
+
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>Feasible labeling:</p>
+
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>Equality graph:</p>
+
+</div>
+</div>
+</div>
+<p>Initial matching: <span class="math inline">\(\left(I_1, J_1\right), \left(I_2, J_2\right)\)</span>.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch09/s023.webp" alt="Slide 23"><figcaption>Slide 23</figcaption></figure></div></section>
+<section class="frame has-fig" id="s24"><h3 class="frame-title">Example: updating <span class="math inline">\(\boldsymbol{y}\)</span></h3><div class="frame-tools"><span class="slide-badge">Slide 24</span></div><div class="frame-body"><p>We note that <span class="math inline">\(S=\left\{I_3\right\}\)</span> and <span class="math inline">\(T=\emptyset\)</span>. We also check <span class="math inline">\(N^y(S)\)</span> and find it equal to <span class="math inline">\(\emptyset\)</span>.</p>
+<p>Recall that <span class="math display">\[\delta_y=\min\limits_{i\in S, j\notin T} \left\{y_i+y_j-w_{ij}\right\}=\min\left\{0+7-4, 0+10-8, 0+7-3\right\}=2.\]</span></p>
+<p>Decrease/Increase all labels for nodes in <span class="math inline">\(S\)</span>/<span class="math inline">\(T\)</span> by 2 units.</p>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p>Full graph:</p>
+
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>Equality graph:</p>
+
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>New equality graph:</p>
+
+</div>
+</div>
+</div>
+<p>The matching is still <span class="math inline">\(\left(I_1, J_1\right), \left(I_2, J_2\right)\)</span>.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch09/s024.webp" alt="Slide 24"><figcaption>Slide 24</figcaption></figure></div></section>
+<section class="frame" id="s25"><h3 class="frame-title">Example: continuing</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch09/s025.webp" data-n="25" aria-expanded="false" title="Show the original slide">Slide 25</button></div><div class="frame-body"><p>In the new equality graph, we again build <span class="math inline">\(S=\left\{I_3\right\}\)</span>, but we note that we now have <span class="math inline">\(N^y(S)=\left\{J_2\right\}\neq T\)</span>.</p>
+<ul>
+<li><p><span class="math inline">\(J_2\)</span> is adjacent to <span class="math inline">\(I_2\)</span>, so we update our current sets: <span class="math inline">\(S\gets S\cup\left\{I_2\right\}=\left\{I_2, I_3\right\}\)</span> and <span class="math inline">\(T\gets T\cup \left\{J_2\right\}=\left\{J_2\right\}.\)</span></p></li>
+<li><p>We observe that again <span class="math inline">\(N^y(S)\neq T\)</span>, so we choose another node in <span class="math inline">\(N^y(S)\setminus T\)</span>. The one remaining is <span class="math inline">\(J_3\)</span>, which is free. Hence: <span class="math display">\[P=I_3\rightarrow J_2 \rightarrow I_2 \rightarrow J_3\]</span> is an augmenting path!</p></li>
+<li><p>Augment <span class="math inline">\(M\)</span> to obtain our new matching: <span class="math display">\[M\oplus P=\left(I_1, J_1\right), \left(I_2, J_3\right), \left(I_3, J_2\right).\]</span></p></li>
+<li><p>As the matching is perfect, the matching is also maximum!</p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s26"><h3 class="frame-title">A second example</h3><div class="frame-tools"><span class="slide-badge">Slide 26</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p>Original graph:<br />
+</p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>Feasible labeling:<br />
+</p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>Equality graph:<br />
+</p>
+</div>
+</div>
+</div>
+<p>Initial matching: <span class="math inline">\(\left(u_3, v_3\right), \left(u_4, v_2\right)\)</span> with a total weight of 22.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch09/s026.webp" alt="Slide 26"><figcaption>Slide 26</figcaption></figure></div></section>
+<section class="frame has-fig" id="s27"><h3 class="frame-title">Iteration 1</h3><div class="frame-tools"><span class="slide-badge">Slide 27</span></div><div class="frame-body"><p>We choose any of the unmatched nodes: let’s pick <span class="math inline">\(u_1\)</span>. Then:</p>
+<ul>
+<li><p>Build: <span class="math inline">\(S=\left\{u_1\right\}\)</span>, <span class="math inline">\(T=\emptyset\)</span>.</p></li>
+<li><p>Check: <span class="math inline">\(N^y(S)=\emptyset\)</span>, which is equal to <span class="math inline">\(T\)</span>.</p></li>
+<li><p>Hence: update labels to add <em>some</em> edge from <span class="math inline">\(S\)</span> to the rest of the nodes.</p></li>
+<li><p>Which edge to add?</p>
+<ul>
+<li><p>To add <span class="math inline">\(\left(u_1,v_1\right)\)</span>: we need to change <span class="math inline">\(y_{u_1}\)</span> to <span class="math inline">\(-1\)</span>.</p></li>
+<li><p>To add <span class="math inline">\(\left(u_1,v_2\right)\)</span>: we need to change <span class="math inline">\(y_{u_1}\)</span> to <span class="math inline">\(-5\)</span>.</p></li>
+<li><p>To add <span class="math inline">\(\left(u_1,v_3\right)\)</span>: we need to change <span class="math inline">\(y_{u_1}\)</span> to <span class="math inline">\(-4\)</span>.</p></li>
+</ul>
+<p>We pick the first one to add, as it is the only one that will keep <span class="math inline">\(y_i+y_j \geq w_{ij}\)</span> for all edges.</p></li>
+</ul>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p>Equality graph:<br />
+</p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>Potential edges:<br />
+</p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>New equality graph:<br />
+</p>
+</div>
+</div>
+</div>
+<p>Current matching: <span class="math inline">\(\left(u_1, v_1\right),\left(u_3, v_3\right), \left(u_4, v_2\right)\)</span> with a total weight of 29.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch09/s027.webp" alt="Slide 27"><figcaption>Slide 27</figcaption></figure></div></section>
+<section class="frame has-fig" id="s28"><h3 class="frame-title">Iteration 2</h3><div class="frame-tools"><span class="slide-badge">Slide 28</span></div><div class="frame-body"><p>Again, choose an unmatched node: only <span class="math inline">\(u_2\)</span> is unmatched.</p>
+<ul>
+<li><p>Once more: <span class="math inline">\(S=\left\{u_2\right\}\)</span>, <span class="math inline">\(T=\emptyset\)</span>.</p></li>
+<li><p>Again: <span class="math inline">\(N^y(S)=\emptyset=T\)</span>.</p></li>
+<li><p>Update labels to add <em>some</em> edge from <span class="math inline">\(S\)</span> to the rest of the nodes.</p></li>
+<li><p>Potential edges to add:</p>
+<ul>
+<li><p><span class="math inline">\(\left(u_2,v_2\right)\)</span>: we need to change <span class="math inline">\(y_{u_2}\)</span> to <span class="math inline">\(-5\)</span>.</p></li>
+<li><p><span class="math inline">\(\left(u_2,v_3\right)\)</span>: we need to change <span class="math inline">\(y_{u_2}\)</span> to <span class="math inline">\(-7\)</span>.</p></li>
+</ul>
+<p>We pick the first one to add, as it is the only one that will keep <span class="math inline">\(y_i+y_j \geq w_{ij}\)</span> for all edges.</p></li>
+</ul>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p>Equality graph:<br />
+</p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>Potential edges:<br />
+</p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>New equality graph:<br />
+</p>
+</div>
+</div>
+</div>
+<p>Current matching: <span class="math inline">\(\left(u_1, v_1\right),\left(u_3, v_3\right), \left(u_4, v_2\right)\)</span> with a total weight of 29.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch09/s028.webp" alt="Slide 28"><figcaption>Slide 28</figcaption></figure></div></section>
+<section class="frame has-fig" id="s29"><h3 class="frame-title">Iteration 3</h3><div class="frame-tools"><span class="slide-badge">Slide 29</span></div><div class="frame-body"><p><span class="math inline">\(u_2\)</span> remains free:</p>
+<ul>
+<li><p><span class="math inline">\(S=\left\{u_2\right\}\)</span>, <span class="math inline">\(T=\emptyset\)</span>.</p></li>
+<li><p><span class="math inline">\(N^y(S)=\left\{v_2\right\}\neq T\)</span>. Because <span class="math inline">\(T\neq N^y(S)\)</span>, we update <span class="math inline">\(T\leftarrow T\cup\left\{v_2\right\}\)</span>.</p></li>
+<li><p><span class="math inline">\(v_2\)</span> is matched to <span class="math inline">\(u_4\)</span>, so we append it to <span class="math inline">\(S\)</span>: <span class="math inline">\(S\leftarrow S\cup\left\{u_4\right\}=\left\{u_2,u_4\right\}\)</span>.</p></li>
+<li><p>Check again: <span class="math inline">\(N^y(S)=\left\{v_2\right\}\)</span>, which is equal to <span class="math inline">\(T\)</span>.</p></li>
+<li><p>We look at all the connections from <span class="math inline">\(S\)</span> to <span class="math inline">\(T\)</span> and decide to update the labels as shown.</p></li>
+</ul>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p>Equality graph:<br />
+</p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>Potential edges:<br />
+</p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>New equality graph:<br />
+</p>
+</div>
+</div>
+</div>
+<p>The matching is the same as before.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch09/s029.webp" alt="Slide 29"><figcaption>Slide 29</figcaption></figure></div></section>
+<section class="frame has-fig" id="s30"><h3 class="frame-title">Iteration 4</h3><div class="frame-tools"><span class="slide-badge">Slide 30</span></div><div class="frame-body"><p><span class="math inline">\(u_2\)</span> is still unmatched one more time:</p>
+<ul>
+<li><p><span class="math inline">\(S=\left\{u_2\right\}\)</span>, <span class="math inline">\(T=\emptyset\)</span>.</p></li>
+<li><p><span class="math inline">\(N^y(S)=\left\{v_2\right\}\neq T\)</span>. Because <span class="math inline">\(T\neq N^y(S)\)</span>, we update <span class="math inline">\(T\leftarrow T\cup\left\{v_2\right\}\)</span>.</p></li>
+<li><p><span class="math inline">\(v_2\)</span> is matched to <span class="math inline">\(u_4\)</span>, so we append it to <span class="math inline">\(S\)</span>: <span class="math inline">\(S\leftarrow S\cup\left\{u_4\right\}=\left\{u_2,u_4\right\}\)</span>.</p></li>
+<li><p><span class="math inline">\(N^y(S)=\left\{v_2, v_4\right\}\)</span>, which is still not equal to <span class="math inline">\(T\)</span>.</p></li>
+<li><p>Hence, we add <span class="math inline">\(v_4\)</span> to <span class="math inline">\(T\)</span>. Note how <span class="math inline">\(v_4\)</span> is also unmatched: this means that <span class="math display">\[u_2\rightarrow v_2 \rightarrow u_4\rightarrow v_4\]</span> is an augmenting path!</p></li>
+<li><p>Augment and get a perfect matching.</p></li>
+</ul>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p>Equality graph:<br />
+</p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>Augmenting path (in red):<br />
+</p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>Perfect matching:<br />
+</p>
+</div>
+</div>
+</div>
+<p>Perfect matching, so optimal! The weight is 33.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch09/s030.webp" alt="Slide 30"><figcaption>Slide 30</figcaption></figure></div></section>
+<section class="frame has-fig" id="s31"><h3 class="frame-title">Node redundancy in bipartite graphs</h3><div class="frame-tools"><span class="slide-badge">Slide 31</span></div><div class="frame-body"><p>Bipartite graphs are particularly interesting due to their structure and, of course, their applications in socio-technical systems. However, not all nodes of a bipartite graph are equally important. Consider the following graph:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch09/s031.webp" alt="Slide 31"><figcaption>Slide 31</figcaption></figure>
+</div>
+<p>It appears that one node is more important than others... Let us try to quantify it!</p></div></section>
+<section class="frame cont has-fig" id="s32"><div class="frame-tools"><span class="slide-badge">Slide 32</span></div><div class="frame-body"><p>We define the notion of <strong>node redundancy</strong> as a means to quantify how “replaceable” a node is. Specifically, for a node <span class="math inline">\(i\)</span>, we define:</p>
+<p><span class="math display">\[r_i=\frac{\left|\left\{\left\{u,v\right\}: u, v\in N(i), \exists i^\prime \left(i^\prime,u\right)\in E, \left(i^\prime,v\right)\in E\right\}\right|}{\binom{\left|N(i)\right|}{2}}.\]</span></p>
+<ul>
+<li><p>numerator: # pairs of nodes that are neighboring <span class="math inline">\(i\)</span> and are also neighboring another node <span class="math inline">\(i^\prime\)</span>.</p></li>
+<li><p>denominator: normalizing factor, # of pairs of neighbors.</p></li>
+</ul>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+<div class="colitem">
+<ul>
+<li><p>#neighbor pairs<span class="math inline">\(=1\)</span>, #neighbor pairs who share another common neighbor<span class="math inline">\(=1\)</span>, so <span class="math inline">\(r_{i_1}=1\)</span>.</p></li>
+<li><p>#neighbor pairs<span class="math inline">\(=\binom{5}{2}=10\)</span>, #neighbor pairs who share another common neighbor<span class="math inline">\(=4\)</span>, so <span class="math inline">\(r_{j_2}=0.4\)</span>.</p></li>
+</ul>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch09/s032.webp" alt="Slide 32"><figcaption>Slide 32</figcaption></figure></div></section>
+<section class="frame" id="s33"><h3 class="frame-title">Before we move on</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch09/s033.webp" data-n="33" aria-expanded="false" title="Show the original slide">Slide 33</button></div><div class="frame-body"><div class="center">
+<p><a href="https://www.youtube.com/watch?v=kiFfp-HAu64&amp;feature=youtu.be&amp;t=1324" class="uri">https://www.youtube.com/watch?v=kiFfp-HAu64&amp;feature=youtu.be&amp;t=1324</a></p>
+</div></div></section>
+<section class="frame" id="s34"><h3 class="frame-title">Realistic extensions</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch09/s034.webp" data-n="34" aria-expanded="false" title="Show the original slide">Slide 34</button></div><div class="frame-body"><p>In the video, you must have heard about “cycles” and “exchanges.”</p>
+<p>In our assumption so far, each donor <em>belongs to</em> a specific patient. What if.. we could have swaps?</p>
+<p>Our only requirement:</p>
+<ul>
+<li><p>A donor can only give if their paired patient receives.</p></li>
+</ul>
+<p>In network terms, this requires <strong>cycle detection</strong> in a directed graph.</p>
+<p>This means we move from matching in bipartite graphs (simpler) to cycle <em>packing</em> in directed graphs (tougher).</p></div></section>
+<section class="frame has-fig" id="s35"><h3 class="frame-title">Compatibility graph</h3><div class="frame-tools"><span class="slide-badge">Slide 35</span></div><div class="frame-body"><p>We define a <strong>compatibility graph</strong>, as follows:</p>
+<ul>
+<li><p>Nodes <span class="math inline">\(i\)</span>: donor-patient pairs.</p></li>
+<li><p>Edges <span class="math inline">\(\left(i,j\right)\)</span>: donor of pair <span class="math inline">\(i\)</span> is compatible with patient of pair <span class="math inline">\(j\)</span>.</p></li>
+</ul>
+<figure class="slide"><img loading="lazy" src="slides/ch09/s035.webp" alt="Slide 35"><figcaption>Slide 35</figcaption></figure>
+<p>Our new goal is to select cycles that are node-disjoint (share no nodes).</p></div></section>
+<section class="frame" id="s36"><h3 class="frame-title">Cycle-based model</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch09/s036.webp" data-n="36" aria-expanded="false" title="Show the original slide">Slide 36</button></div><div class="frame-body"><p><strong>Data:</strong></p>
+<ul>
+<li><p><span class="math inline">\(G(V,E)\)</span>: compatibility graph with possible self-loops.</p></li>
+<li><p><span class="math inline">\(\mathcal{C}\)</span>: set of feasible cycles (possibly of length <span class="math inline">\(\leq L\)</span>, for logistics purposes).</p></li>
+</ul>
+<p><strong>Decision variables</strong>: <span class="math display">\[z_c =
+\begin{cases}
+1 &amp; \text{if cycle } c\in\mathcal{C} \text{ is selected} \\
+0 &amp; \text{otherwise}.
+\end{cases}\]</span></p>
+<p><strong>Constraints</strong>: we need node disjoint cycles:</p>
+<p><span class="math display">\[\sum_{c\in \mathcal{C}: i\in c} z_c \le 1
+  \forall i\in V\]</span></p>
+<p><strong>Objective function</strong>: maximize compatibility score. <span class="math display">\[\max \sum_{c \in \mathcal{C}} w_c z_c\]</span></p>
+<div class="box box-block">
+<div class="box-title">Fairness in kidney exchange</div>
+<p>We may adapt the weights to include priorities: <span class="math display">\[\max \sum_{c} w_c z_c,\]</span> where <span class="math inline">\(w_c\)</span> perhaps weighs disadvantaged patients more.</p>
+</div></div></section>
+<section class="frame" id="s37"><h3 class="frame-title">Finishing thoughts</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch09/s037.webp" data-n="37" aria-expanded="false" title="Show the original slide">Slide 37</button></div><div class="frame-body"><p>Real trade-offs in real kidney exchange programs:</p>
+<div class="center">
+<p><strong>Efficiency</strong> vs. <strong>Stability</strong> vs. <strong>Seamlessness/Logistical constraints</strong></p>
+</div>
+<ul>
+<li><p>How about <strong>altruistic donors</strong> (<span class="math inline">\(\rightarrow\)</span> chains of nodes)?</p></li>
+<li><p>We just talked about robust optimization: can we do <strong>robust matching</strong> under edge failures?</p></li>
+<li><p>Dynamic matching (much like in on-demand systems)?</p></li>
+<li><p>Stochastic compatibility testing: perhaps the scores are probability measures?</p></li>
+</ul></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch08.html"><span>Previous · Chapter 8</span>Eulerian/Hamiltonian paths and matching in social good</a><a class="next" href="ch10.html"><span>Next · Chapter 10</span>Spanning and Steiner trees</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl3"><a href="#s2">Review</a></li><li class="lvl3"><a href="#s3">Matching in graphs</a></li><li class="lvl3"><a href="#s4">Algorithms for the maximum matching problem</a></li><li class="lvl3"><a href="#s5">Maximum matchings and augmenting paths</a></li><li class="lvl3"><a href="#s6">Maximum matchings and augmenting paths (cont’d)</a></li><li class="lvl3"><a href="#s7">Algorithm</a></li><li class="lvl3"><a href="#s8">How to find an augmenting path</a></li><li class="lvl3"><a href="#s9">The stable matching problem</a></li><li class="lvl3"><a href="#s10">Blocking exchanges in kidney matching</a></li><li class="lvl3"><a href="#s11">The stable matching problem: an example</a></li><li class="lvl3"><a href="#s12">Gale and Shapley algorithm</a></li><li class="lvl3"><a href="#s13">Gale and Shapley algorithm: small example</a></li><li class="lvl3"><a href="#s14">Gale and Shapley algorithm: another example</a></li><li class="lvl3"><a href="#s15">Correctness</a></li><li class="lvl3"><a href="#s16">Questions</a></li><li class="lvl3"><a href="#s17">Back to assignments</a></li><li class="lvl3"><a href="#s19">Feasible labelings and equality graphs</a></li><li class="lvl3"><a href="#s20">The Hungarian algorithm: main idea</a></li><li class="lvl3"><a href="#s21">Updating <span class="math inline">\(\boldsymbol{y}\)</span></a></li><li class="lvl3"><a href="#s22">The Hungarian algorithm</a></li><li class="lvl3"><a href="#s23">Example: initialization</a></li><li class="lvl3"><a href="#s24">Example: updating <span class="math inline">\(\boldsymbol{y}\)</span></a></li><li class="lvl3"><a href="#s25">Example: continuing</a></li><li class="lvl3"><a href="#s26">A second example</a></li><li class="lvl3"><a href="#s27">Iteration 1</a></li><li class="lvl3"><a href="#s28">Iteration 2</a></li><li class="lvl3"><a href="#s29">Iteration 3</a></li><li class="lvl3"><a href="#s30">Iteration 4</a></li><li class="lvl3"><a href="#s31">Node redundancy in bipartite graphs</a></li><li class="lvl3"><a href="#s33">Before we move on</a></li><li class="lvl3"><a href="#s34">Realistic extensions</a></li><li class="lvl3"><a href="#s35">Compatibility graph</a></li><li class="lvl3"><a href="#s36">Cycle-based model</a></li><li class="lvl3"><a href="#s37">Finishing thoughts</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

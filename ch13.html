@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimum cost network flows in disaster management (I) · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html" aria-current="page"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 13 · Lecture 13 · March 5, 2026</div>
+  <h1>Minimum cost network flows in disaster management (I)</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch13.pdf" download>Download slides (PDF)</a></div>
+</header>
+<section class="frame" id="s2"><h3 class="frame-title">Shortest path <span class="math inline">\(\boldsymbol{+}\)</span> maximum flow</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s002.webp" data-n="2" aria-expanded="false" title="Show the original slide">Slide 2</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p><strong>Shortest path problems</strong>:</p>
+<ul>
+<li><p><strong>Goal</strong>: to find the shortest path between one or more pairs of nodes (origin-destination pairs).</p></li>
+<li><p><strong>Parameters</strong>: arc costs.</p></li>
+<li><p><strong>Setup</strong>: directed network.</p></li>
+</ul>
+</div>
+<div class="colitem">
+<p><strong>Maximum flow problems</strong>:</p>
+<ul>
+<li><p><strong>Goal</strong>: to find the maximum amount of flow we can send from a source to a terminal.</p></li>
+<li><p><strong>Parameters</strong>: arc capacities.</p></li>
+<li><p><strong>Setup</strong>: directed network.</p></li>
+</ul>
+</div>
+</div>
+<p><strong>Minimum cost network flows</strong> are the combination of these two problems.</p>
+<ul>
+<li><p><strong>Goal</strong>: to find the minimum cost (<strong>shortest paths</strong>) amount of flows to satisfy all supply and demands (<strong>maximum flows</strong>).</p></li>
+<li><p><strong>Parameters</strong>: both arc costs and capacities.</p></li>
+<li><p>How much more difficult are minimum cost network flows to solve?</p></li>
+<li><p>Can we use strategies from earlier to solve them?</p></li>
+</ul></div></section>
+<section class="frame" id="s3"><h3 class="frame-title">Problem definition</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s003.webp" data-n="3" aria-expanded="false" title="Show the original slide">Slide 3</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> (Minimum cost network flows).  <em>Given a network <span class="math inline">\(G(V,E)\)</span> with a cost function on the arcs <span class="math inline">\(c: E\rightarrow \mathbb{R}\)</span> and capacities on the arcs <span class="math inline">\(u: E\rightarrow \mathbb{Z}\)</span>, and supplies/demands on the nodes <span class="math inline">\(b_i\)</span> (positive if supply, and negative if demand), how should we route units from supplies to demands with the minimum cost?</em></p>
+</div>
+<p>cost network flow problems require:</p>
+<ol>
+<li><p>Arc costs (<span class="math inline">\(c_{ij}\)</span>); shortest path problems.</p></li>
+<li><p>Arc capacities (<span class="math inline">\(u_{ij}\)</span>). maximum flow problems.</p></li>
+<li><p>Node demands and supplies (<span class="math inline">\(b_i\)</span>). We assume negative for demands and positive for supplies.</p></li>
+</ol></div></section>
+<section class="frame has-fig" id="s4"><h3 class="frame-title">Formulation</h3><div class="frame-tools"><span class="slide-badge">Slide 4</span></div><div class="frame-body"><p>Let <span class="math inline">\(x_{ij}\)</span> represent the flow on arc <span class="math inline">\(\left(i,j\right)\in E\)</span>. Then:</p>
+<p><span class="math display">\[\begin{align*}
+             \min~~~ &amp; \sum\limits_{(i,j)\in E} c_{ij}x_{ij} \\
+             s.t.~~~ &amp; \sum\limits_{j:(i,j)\in E} x_{ij} - \sum\limits_{j:(j,i)\in E} x_{ji} = b_i, &amp; \forall i\in V \\
+             ~~~&amp; 0\leq x_{ij} \leq u_{ij}, &amp; \forall (i,j)\in E.
+        
+\end{align*}\]</span></p>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+
+<p>Assume some capacities <span class="math inline">\(u_{ij}\)</span>.</p>
+</div>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{20}
+        &amp;\min~~~    &amp; 8x_{12}&amp;+&amp;4x_{24}&amp;+&amp;3x_{25}&amp;+&amp;x_{31}&amp;+&amp;2x_{32}&amp;+&amp;6x_{45}&amp;+&amp;7x_{53}&amp;+&amp;5x_{54} \\
+        &amp;s.t.~~~    &amp; x_{12}&amp; &amp; &amp; &amp; &amp; -&amp; x_{31} &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp;=&amp; -1 \\
+                &amp;&amp; -x_{12}&amp;+&amp;x_{24}&amp;+&amp;x_{25}&amp;&amp;&amp;-&amp;x_{32}&amp;&amp;&amp;&amp;&amp;&amp; &amp;=&amp; 0 \\
+                &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; x_{31}&amp;+&amp;x_{32}&amp;&amp;&amp;-&amp;x_{53} &amp;&amp; &amp;=&amp; 5 \\
+                &amp;&amp; &amp;&amp; -x_{24} &amp;&amp; &amp;&amp; &amp;&amp; &amp;+&amp;x_{45} &amp;&amp; &amp;-&amp;x_{54} &amp;=&amp;-2 \\
+                &amp;&amp; &amp;&amp; &amp;&amp; -x_{25}&amp;&amp; &amp;&amp; &amp;-&amp;x_{45} &amp;+&amp;x_{53}&amp;+&amp;x_{54} &amp;=&amp; -2 \\
+                &amp; &amp; 0 &amp;\leq&amp; x_{ij}&amp;\leq&amp; u_{ij}.
+                
+            
+\end{alignat*}\]</span></p>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch13/s004.webp" alt="Slide 4"><figcaption>Slide 4</figcaption></figure></div></section>
+<section class="frame" id="s5"><h3 class="frame-title">Assumptions and prerequisites</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s005.webp" data-n="5" aria-expanded="false" title="Show the original slide">Slide 5</button></div><div class="frame-body"><p>Our main assumptions are:</p>
+<ol>
+<li><p>All supplies, demands, capacities are integer.</p>
+<p><span> i.e., <span class="math inline">\(b\in\mathbb{Z}^n, c, u\in\mathbb{Z}^m\)</span>.</span></p></li>
+<li><p>The network is directed.</p>
+<p><span> if undirected, then simply add both directions.</span></p></li>
+<li><p>Supply matches demand.</p>
+<p><span> <span class="math inline">\(\sum_{i\in V} b_i=0\)</span></span></p></li>
+<li><p>The minimum cost network flow problem is <span><em>feasible</em></span>.</p></li>
+<li><p>No negative cost cycle.</p>
+<p><span> if undirected, this implies no negative cost arcs.</span></p></li>
+</ol>
+<p>We will also use two notions from previous classes:</p>
+<ul>
+<li><p>spanning trees;</p></li>
+<li><p>residual networks.</p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s6"><h3 class="frame-title">MCNF in disaster management</h3><div class="frame-tools"><span class="slide-badge">Slide 6</span></div><div class="frame-body"><p>In <strong>humanitarian logistics</strong>, we aim to provide a disaster zone with first aid items, food, water.</p>
+<p>Consider the following example:</p>
+<div class="ex">
+<p><strong>Example</strong> <em>After a disaster has hit three demand zones, we are planning on using two warehouses (a central and a local one) to reach them and provide them with the necessary items. The network infrastructure, with the travel times and capacities <span class="math inline">\(\left(c_{ij}, u_{ij}\right)\)</span> on the edges, and the supplies/demands (+/- for supply/demand on the nodes) are shown next.</em></p>
+<div class="center">
+<p><em></em></p>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch13/s006.webp" alt="Slide 6"><figcaption>Slide 6</figcaption></figure></div></section>
+<section class="frame cont has-fig" id="s7"><div class="frame-tools"><span class="slide-badge">Slide 7</span></div><div class="frame-body"><p>Even in <strong>evacuation management</strong>, instead of (or supplementing) the max flow problem:</p>
+<div class="ex">
+<p><strong>Example</strong> <em>In preparation of a severe hurricane, authorities must evacuate residents from a coastal area prior to the landfall. The goal is to route them (safely, efficiently) to inland shelters.</em></p>
+<p><em>Assume that we know the evacuation zones with their populations (sources <span class="math inline">\(s_i\)</span> with supplies <span class="math inline">\(b_i\)</span>), and assume that we know the shelters and their capacities (terminals <span class="math inline">\(t_i\)</span> with demands at most <span class="math inline">\(-\text{cap}_i\)</span>). Further assume that the network infrastructure includes travel times and capacities <span class="math inline">\(\left(c_{ij}, u_{ij}\right)\)</span> on the edges. In the figure, the “super”-terminal has demand equal to <span class="math inline">\(\sum\limits_{s_i} b_i\)</span> or <span class="math inline">\(\text{cap}_1+\text{cap}_2\)</span>, whichever is smaller.</em></p>
+<div class="center">
+<p><em></em></p>
+</div>
+<p><em>A few extensions that are worth investigating down the line:</em></p>
+<ol>
+<li><p><em><u>Contraflow</u>: increasing capacities to improve flow.</em></p></li>
+<li><p><em><u>Seamlessness</u>: including a network design component to make sure that people can follow directions easily.</em></p></li>
+<li><p><em><u>Robustness</u>: minimizing (eliminating?) conflicts between flows to shelters.</em></p></li>
+</ol>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch13/s007.webp" alt="Slide 7"><figcaption>Slide 7</figcaption></figure></div></section>
+<section class="frame has-fig" id="s8"><div class="frame-tools"><span class="slide-badge">Slide 8</span></div><div class="frame-body"><div class="center">
+<p>Back to the minimum cost network flow formulation</p>
+</div>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch13/s008.webp" alt="Slide 8"><figcaption>Slide 8</figcaption></figure>
+</div></div></section>
+<section class="frame" id="s9"><h3 class="frame-title">Minimum cost network flows: formulation observation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s009.webp" data-n="9" aria-expanded="false" title="Show the original slide">Slide 9</button></div><div class="frame-body"><p>Let’s go back to our original minimum cost network flow example: <span class="math display">\[\begin{alignat*}
+{19}
+        &amp;\min~~~    &amp; 8x_{12}&amp;+&amp;4x_{24}&amp;+&amp;3x_{25}&amp;+&amp;x_{31}&amp;+&amp;2x_{32}&amp;+&amp;6x_{45}&amp;+&amp;7x_{53}&amp;+&amp;5x_{54} \\
+        &amp;s.t.~~~    &amp; x_{12}&amp; &amp; &amp; &amp; &amp; -&amp; x_{31} &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp;=&amp; -1 \\
+                &amp;&amp; -x_{12}&amp;+&amp;x_{24}&amp;+&amp;x_{25}&amp;&amp;&amp;-&amp;x_{32}&amp;&amp;&amp;&amp;&amp;&amp; &amp;=&amp; 0 \\
+                &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; x_{31}&amp;+&amp;x_{32}&amp;&amp;&amp;-&amp;x_{53} &amp;&amp; &amp;=&amp; 5 \\
+                &amp;&amp; &amp;&amp; -x_{24} &amp;&amp; &amp;&amp; &amp;&amp; &amp;+&amp;x_{45} &amp;&amp; &amp;-&amp;x_{54} &amp;=&amp;-2 \\
+                &amp;&amp; &amp;&amp; &amp;&amp; -x_{25}&amp;&amp; &amp;&amp; &amp;-&amp;x_{45} &amp;+&amp;x_{53}&amp;+&amp;x_{54} &amp;=&amp; -2 \\
+                &amp;&amp; x_{12}, &amp;&amp; x_{24}, &amp;&amp; x_{25}, &amp;&amp; x_{31}, &amp;&amp; x_{32}, &amp;&amp; x_{45}, &amp;&amp; x_{53}, &amp;&amp; x_{54} &amp;\geq &amp; 0.
+    
+\end{alignat*}\]</span></p>
+<p>Also recall that, in general: <span class="math display">\[\begin{align*}
+ \min~~~&amp; \sum\limits_{\left(i,j\right)\in E}c_{ij}x_{ij} \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in E}x_{ij}- \sum\limits_{j:\left(j,i\right)\in E}x_{ij} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}, &amp; \forall \left(i,j\right)\in E. 
+\end{align*}\]</span></p></div></section>
+<section class="frame cont" id="s10"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s010.webp" data-n="10" aria-expanded="false" title="Show the original slide">Slide 10</button></div><div class="frame-body"><p><span class="math display">\[\begin{alignat*}
+{19}
+        &amp;\min~~~    &amp; 8x_{12}&amp;+&amp;4x_{24}&amp;+&amp;3x_{25}&amp;+&amp;x_{31}&amp;+&amp;2x_{32}&amp;+&amp;6x_{45}&amp;+&amp;7x_{53}&amp;+&amp;5x_{54} \\
+        &amp;s.t.~~~    &amp; x_{12}&amp; &amp; &amp; &amp; &amp; -&amp; x_{31} &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp;=&amp; -1 \\
+                &amp;&amp; -x_{12}&amp;+&amp;x_{24}&amp;+&amp;x_{25}&amp;&amp;&amp;-&amp;x_{32}&amp;&amp;&amp;&amp;&amp;&amp; &amp;=&amp; 0 \\
+                &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; x_{31}&amp;+&amp;x_{32}&amp;&amp;&amp;-&amp;x_{53} &amp;&amp; &amp;=&amp; 5 \\
+                &amp;&amp; &amp;&amp; -x_{24} &amp;&amp; &amp;&amp; &amp;&amp; &amp;+&amp;x_{45} &amp;&amp; &amp;-&amp;x_{54} &amp;=&amp;-2 \\
+                &amp;&amp; &amp;&amp; &amp;&amp; -x_{25}&amp;&amp; &amp;&amp; &amp;-&amp;x_{45} &amp;+&amp;x_{53}&amp;+&amp;x_{54} &amp;=&amp; -2 \\
+                &amp;&amp; x_{12}, &amp;&amp; x_{24}, &amp;&amp; x_{25}, &amp;&amp; x_{31}, &amp;&amp; x_{32}, &amp;&amp; x_{45}, &amp;&amp; x_{53}, &amp;&amp; x_{54} &amp;\geq &amp; 0.
+    
+\end{alignat*}\]</span></p>
+<p>Let’s add all the constraints. We have: <span class="math display">\[\begin{align*}
+x_{12}-x_{31}-x_{12}+x_{24}+x_{25}-x_{32}\ldots -x_{25}+x_{53}-x_{54}=-1+0+\ldots -2 \implies \\ 0=0.
+\end{align*}\]</span></p></div></section>
+<section class="frame cont" id="s11"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s011.webp" data-n="11" aria-expanded="false" title="Show the original slide">Slide 11</button></div><div class="frame-body"><p>This reveals that the constraints are linearly dependent and one of the constraints is <strong>redundant</strong>. <em>Any one</em> of them can be removed. For example, here we remove the last one:</p>
+<p><span class="math display">\[\begin{alignat*}
+{19}
+        &amp;\min~~~    &amp; 8x_{12}&amp;+&amp;4x_{24}&amp;+&amp;3x_{25}&amp;+&amp;x_{31}&amp;+&amp;2x_{32}&amp;+&amp;6x_{45}&amp;+&amp;7x_{53}&amp;+&amp;5x_{54} \\
+        &amp;s.t.~~~    &amp; x_{12}&amp; &amp; &amp; &amp; &amp; -&amp; x_{31} &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp;=&amp; -1 \\
+                &amp;&amp; -x_{12}&amp;+&amp;x_{24}&amp;+&amp;x_{25}&amp;&amp;&amp;-&amp;x_{32}&amp;&amp;&amp;&amp;&amp;&amp; &amp;=&amp; 0 \\
+                &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; x_{31}&amp;+&amp;x_{32}&amp;&amp;&amp;-&amp;x_{53} &amp;&amp; &amp;=&amp; 5 \\
+                &amp;&amp; &amp;&amp; -x_{24} &amp;&amp; &amp;&amp; &amp;&amp; &amp;+&amp;x_{45} &amp;&amp; &amp;-&amp;x_{54} &amp;=&amp;-2 \\
+                &amp;&amp; &amp;&amp; &amp;&amp; -x_{25}&amp;&amp; &amp;&amp; &amp;-&amp;x_{45} &amp;+&amp;x_{53}&amp;+&amp;x_{54} &amp;=&amp; -2 \\
+                &amp;&amp; x_{12}, &amp;&amp; x_{24}, &amp;&amp; x_{25}, &amp;&amp; x_{31}, &amp;&amp; x_{32}, &amp;&amp; x_{45}, &amp;&amp; x_{53}, &amp;&amp; x_{54} &amp;\geq &amp; 0.
+    
+\end{alignat*}\]</span></p>
+<p>The problem remains identical even upon this removal. Let’s keep that in our minds for later.</p></div></section>
+<section class="frame" id="s12"><h3 class="frame-title">Minimum cost network flows: a second formulation observation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s012.webp" data-n="12" aria-expanded="false" title="Show the original slide">Slide 12</button></div><div class="frame-body"><p><span class="math display">\[\begin{alignat*}
+{19}
+        &amp;\min~~~    &amp; 8x_{12}&amp;+&amp;4x_{24}&amp;+&amp;3x_{25}&amp;+&amp;x_{31}&amp;+&amp;2x_{32}&amp;+&amp;6x_{45}&amp;+&amp;7x_{53}&amp;+&amp;5x_{54} \\
+        &amp;s.t.~~~    &amp; x_{12}&amp; &amp; &amp; &amp; &amp; -&amp; x_{31} &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp;=&amp; -1 \\
+                &amp;&amp; -x_{12}&amp;+&amp;x_{24}&amp;+&amp;x_{25}&amp;&amp;&amp;-&amp;x_{32}&amp;&amp;&amp;&amp;&amp;&amp; &amp;=&amp; 0 \\
+                &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; x_{31}&amp;+&amp;x_{32}&amp;&amp;&amp;-&amp;x_{53} &amp;&amp; &amp;=&amp; 5 \\
+                &amp;&amp; &amp;&amp; -x_{24} &amp;&amp; &amp;&amp; &amp;&amp; &amp;+&amp;x_{45} &amp;&amp; &amp;-&amp;x_{54} &amp;=&amp;-2 \\
+                &amp;&amp; x_{12}, &amp;&amp; x_{24}, &amp;&amp; x_{25}, &amp;&amp; x_{31}, &amp;&amp; x_{32}, &amp;&amp; x_{45}, &amp;&amp; x_{53}, &amp;&amp; x_{54} &amp;\geq &amp; 0.
+    
+\end{alignat*}\]</span></p>
+<p>Observe the setup of the constraint matrix.. It is very similar to the maximum flow problem, that had a totally unimodular matrix!</p>
+<p>So, this is also a linear program. How to solve it? Can we solve it as an LP (say, using <em>Simplex</em>)?</p></div></section>
+<h2 class="part-heading" id="the-simplex-method-a-quick-review">The Simplex method: a quick review</h2>
+<section class="frame" id="s14"><h3 class="frame-title">Solving linear programs: the Simplex algorithm</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s014.webp" data-n="14" aria-expanded="false" title="Show the original slide">Slide 14</button></div><div class="frame-body"><p>Consider a linear program of the following form: <span class="math display">\[\begin{align*}
+        \min~~ &amp; c^Tx \\
+         s.t.~~ &amp; Ax=b \\
+         &amp; x\geq 0.
+    
+\end{align*}\]</span></p>
+<p>Without loss of generality, we will assume that <span class="math inline">\(A\in \mathbb{R}^{m\times n}\)</span> (i.e., our LP has <span class="math inline">\(m\)</span> constraints on <span class="math inline">\(n\)</span> variables) and that <span class="math inline">\(rank(A)=m\)</span> (i.e., no constraints are redundant).</p></div></section>
+<section class="frame" id="s15"><h3 class="frame-title">Solving systems of equations</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><p>Consider the special case for <span class="math inline">\(A\in\mathbb{R}^{m\times m}\)</span>. Then, <span class="math inline">\(Ax=b\)</span> is:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a_{11}x_{1}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a_{12}x_{2}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\ldots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a_{1k}x_{k}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\ldots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a_{1m}x_m\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(=\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a_{21}x_{1}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a_{22}x_{2}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\ldots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a_{2k}x_{k}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\ldots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a_{2m}x_m\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(=\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td colspan="3" style="text-align: center;"><span class="math inline">\(\ddots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a_{m1}x_{1}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a_{m2}x_{2}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\ldots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a_{mk}x_{k}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\ldots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a_{mm}x_m\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(=\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_m\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Solving , for <span class="math inline">\(A\in\mathbb{R}^{m\times m}\)</span> and <span class="math inline">\(b\in\mathbb{R}^m\)</span>, means finding a vector <span class="math inline">\(\hat{x}\in\mathbb{R}^m\)</span> such that <span class="math inline">\(A\hat{x}=b\)</span>. If a solution exists, the system is <span class="tc tc-green"><em>solvable</em></span>; otherwise the system is <span class="tc tc-red"><em>infeasible</em></span>.</p>
+<p><span><strong>Example:</strong></span> What is the solution to the following system of equations?</p>
+<p><span> <span class="math inline">\(\hat{x}=\left(\begin{tabular}{c}\)</span>2<span class="math inline">\(\\ \)</span>1<span class="math inline">\(\end{tabular}\right)\)</span></span><span class="math display">\[\begin{align*}
+        3x_1+4x_2=10\\
+        x_1-2x_2=0.
+    
+\end{align*}\]</span></p></div></section>
+<section class="frame cont has-fig" id="s16"><div class="frame-tools"><span class="slide-badge">Slide 16</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p><strong>System 1:</strong></p>
+<p><span id="ch13-14-onesol" data-label="onesol"></span> <span class="math display">\[\begin{align}
+            3x_1+4x_2=10\\
+            x_1-2x_2=0
+        
+\end{align}\]</span></p>
+</div>
+
+</div>
+<div class="colgroup">
+<div class="colitem">
+<p>What if we had <strong>System 2</strong>:</p>
+<p><span id="ch13-14-nosol" data-label="nosol"></span> <span class="math display">\[\begin{align}
+            3x_1+4x_2=10\\
+            3x_1+4x_2=4
+        
+\end{align}\]</span></p>
+</div>
+
+</div>
+<div class="colgroup">
+<div class="colitem">
+<p>Or, maybe <strong>System 3</strong>:</p>
+<p><span id="ch13-14-multisol" data-label="multisol"></span> <span class="math display">\[\begin{align}
+            3x_1+4x_2=10\\
+            6x_1+8x_2=20
+        
+\end{align}\]</span></p>
+</div>
+
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch13/s016.webp" alt="Slide 16"><figcaption>Slide 16</figcaption></figure></div></section>
+<section class="frame cont" id="s17"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s017.webp" data-n="17" aria-expanded="false" title="Show the original slide">Slide 17</button></div><div class="frame-body"><p>We have three cases:</p>
+<ol>
+<li><p>one solution: e.g., System <a href="#ch13-15-onesol" data-reference-type="ref" data-reference="onesol">[onesol]</a>;</p></li>
+<li><p>no solutions: e.g., System <a href="#ch13-15-nosol" data-reference-type="ref" data-reference="nosol">[nosol]</a>;</p></li>
+<li><p>multiple solutions: e.g., System <a href="#ch13-15-multisol" data-reference-type="ref" data-reference="multisol">[multisol]</a>.</p></li>
+</ol>
+<p>We keep in mind the following:</p>
+<ul>
+<li><p><span class="math inline">\(det(A)\neq 0 \implies\)</span> a single solution to the system <span class="math inline">\(Ax=b\)</span>.</p></li>
+<li><p><span class="math inline">\(det(A)=0\implies\begin{cases}\text{infeasible} \\ \text{infinite number of solutions.} \end{cases}\)</span></p></li>
+</ul>
+<p><strong>Cramer’s rule</strong>: <span class="math inline">\(x_i=\frac{det(A_i)}{det(A)}\)</span>, where <span class="math inline">\(A_i\)</span> is matrix <span class="math inline">\(A\)</span> with the <span class="math inline">\(i\)</span>-th column replaced by the right hand side <span class="math inline">\(b\)</span>.</p></div></section>
+<section class="frame cont" id="s18"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s018.webp" data-n="18" aria-expanded="false" title="Show the original slide">Slide 18</button></div><div class="frame-body"><p>Solving systems of equations using <span><em>Cramer’s rule</em></span> is not efficient. Instead, we can solve systems using the <span><strong>inverse of matrices</strong></span>.</p>
+<div class="definition">
+<p><strong>Definition</strong> <em>A matrix <span class="math inline">\(A\in\mathbb{R}^{n\times n}\)</span> is invertible if there exists a matrix <span class="math inline">\(B\in \mathbb{R}^{n\times n}\)</span> such that <span class="math inline">\(A\cdot B = B\cdot A=I\)</span> where <span class="math inline">\(I\)</span> is the identify matrix. We then denote <span class="math inline">\(B\)</span> as <span class="math inline">\(A^{-1}\)</span>.</em></p>
+</div>
+<ul>
+<li><p>If A is invertible, then <span class="math inline">\(A^{-1}\)</span> is unique.</p></li>
+<li><p><span class="math inline">\(\hat{x}=A^{-1} b\)</span> is a solution to <span class="math inline">\(Ax=b\)</span> when <span class="math inline">\(A\)</span> is invertible.</p></li>
+</ul>
+<ul>
+<li><p><span class="math inline">\((A^{-1})^{-1}=A\)</span>.</p></li>
+<li><p><span class="math inline">\((A^T)^{-1}=(A^{-1})^T\)</span>.</p></li>
+<li><p><span class="math inline">\(det(A^{-1})=1/det(A)\)</span>.</p></li>
+</ul>
+<ul>
+<li><p>When <span class="math inline">\(A^{-1}\)</span> exists, <span class="math inline">\(A\)</span>’s columns are linearly independent vectors.</p></li>
+</ul></div></section>
+<section class="frame" id="s19"><h3 class="frame-title">From <span class="math inline">\(\boldsymbol{\mathbb{R}^{m\times m}}\)</span> to <span class="math inline">\(\boldsymbol{\mathbb{R}^{m\times n}}\)</span></h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s019.webp" data-n="19" aria-expanded="false" title="Show the original slide">Slide 19</button></div><div class="frame-body"><p>In optimization problems, though, we usually have a set of feasible solutions rather than a single solution to a system of equations: this happens because <span class="math inline">\(A\in\mathbb{R}^{m\times n}\)</span>.</p>
+<ul>
+<li><p>Let <span class="math inline">\(rank(A,b)=rank(A)=m\)</span>.</p></li>
+<li><p>Let <span class="math inline">\(A=\left[B,N\right]\)</span>, where <span class="math inline">\(B\in \mathbb{R}^{m\times m}\)</span> and <span class="math inline">\(N\in \mathbb{R}^{m\times (n-m)}\)</span>.</p></li>
+<li><p>Then, <span class="math inline">\(x=\left(\begin{array}{c} x_B \\ x_N \end{array} \right)\)</span> is a <em>basic</em> <em>feasible</em> <em>solution</em> (BFS) to <span class="math inline">\(LP\)</span> if <span class="math inline">\(x_B=B^{-1}b\)</span>, <span class="math inline">\(x_N=0\)</span>.</p></li>
+</ul>
+<p>For example, consider the following system of equations. <span class="math display">\[\begin{array}{clclclclcr}
+        &amp;x_1&amp;+&amp;x_2&amp;+&amp;x_3 &amp;&amp;&amp; =&amp; 6 \\
+        &amp;   &amp;&amp;x_2&amp;&amp;&amp; +&amp;x_4 &amp; =&amp; 3 \\
+        &amp;x_1,&amp;&amp;x_2, &amp;&amp;x_3, &amp;&amp;x_4&amp; \geq&amp; 0
+    \end{array}\]</span></p>
+<p>All basic feasible solutions of the example: <span class="math inline">\(\left\{\left(x_1, x_2\right)=\left(3, 3\right), \left(x_1, x_4\right)=\left(6, 3\right), \left(x_2, x_3\right)=\left(3, 3\right), \left(x_3, x_4\right)=\left(6, 3\right)\right\}\)</span>.</p></div></section>
+<section class="frame" id="s20"><h3 class="frame-title">The Simplex method: main ideas</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s020.webp" data-n="20" aria-expanded="false" title="Show the original slide">Slide 20</button></div><div class="frame-body"><p>The Simplex method is a very common solution technique for solving LPs.</p>
+<p><strong>Main idea</strong>: check whether the current BFS is optimal by trying to find an improving direction.</p>
+<ol>
+<li><p>Find a BFS.</p></li>
+<li><p>Check if there is an improving direction. If there is none, stop with an optimal solution.</p></li>
+<li><p>If there is an improving direction, follow it until you find a better BFS.</p></li>
+<li><p>Go back to 2.</p></li>
+</ol></div></section>
+<section class="frame" id="s21"><h3 class="frame-title">The Simplex method: finding an improving direction</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s021.webp" data-n="21" aria-expanded="false" title="Show the original slide">Slide 21</button></div><div class="frame-body"><p>To look for an improving direction, we define the notion of <strong>reduced costs</strong>. The reduced cost aims to quantify how much we would gain by “entering” a variable.</p>
+<p>Consider a BFS <span class="math inline">\(\left[x_B, x_N\right]\)</span> and its current objective function value: <span class="math display">\[obj=c^Tx=c_B^Tx_B+c_N^Tx_N=c_B^TB^{-1}b+c_N^Tx_N.\]</span></p>
+<p>Also note: <span class="math inline">\(Ax=b \implies Bx_B+Nx_N=b \implies x_B=B^{-1}b - B^{-1}Nx_N.\)</span></p>
+<p>And letting <span class="math inline">\(\mathcal{J}\)</span> contain all non-basic columns: <span class="math display">\[x_B=B^{-1}b - \sum\limits_{j\in\mathcal{J}} B^{-1} a_jx_j\]</span></p></div></section>
+<section class="frame" id="s22"><h3 class="frame-title">The Simplex method: reduced costs</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s022.webp" data-n="22" aria-expanded="false" title="Show the original slide">Slide 22</button></div><div class="frame-body"><p>The objective function value is: <span class="math display">\[obj=c_B^TB^{-1}b+c_N^Tx_N=c_B^T B^{-1}b+\sum\limits_{j\in\mathcal{J}}\left(c_j-c_B^T B^{-1}a_j\right)x_j.\]</span></p>
+<ul>
+<li><p>The reduced cost is calculated as <span class="math inline">\(\left(c_j-c_B^T B^{-1}a_j\right)\)</span>.</p></li>
+<li><p>The reduced cost of a basic variable is 0.</p></li>
+<li><p>For a non-basic variable <span class="math inline">\(x_j\)</span>, the reduced cost is <span class="math inline">\(c_j-c_B^TB^{-1}a_j\)</span>, where <span class="math inline">\(a_j\)</span> is the column of <span class="math inline">\(A\)</span> corresponding to variable <span class="math inline">\(x_j\)</span>.</p></li>
+<li><p>If all <span class="math inline">\(c_j-c_B^TB^{-1}a_j\geq 0\)</span>, then we are at an optimal solution.</p></li>
+</ul></div></section>
+<section class="frame" id="s23"><h3 class="frame-title">Small example</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s023.webp" data-n="23" aria-expanded="false" title="Show the original slide">Slide 23</button></div><div class="frame-body"><p><span class="math display">\[\begin{array}{llrcrcrcrcrcrc}
+        &amp;\min   &amp; 3x_1 &amp;-&amp; 3x_2 &amp;+&amp; x_3 \\
+        &amp;s.t.   &amp; x_1 &amp;+&amp; 3x_2 &amp;-&amp; 2x_3 &amp;+&amp; x_4 &amp; &amp; &amp;= 5 \\
+            &amp;&amp; 2x_1 &amp;+&amp; x_2 &amp;+&amp; 3x_3 &amp; &amp; &amp;-&amp; x_5 &amp;= 2 \\
+            &amp;&amp; x_1, &amp;&amp; x_2, &amp;&amp; x_3, &amp;&amp; x_4, &amp;&amp; x_5 &amp; \geq 0 
+    \end{array}\]</span></p>
+<ul>
+<li><p>Our basis will have two columns (why?).</p></li>
+<li><p>Let us try <span class="math inline">\(B=\left[a_4, a_5\right]\)</span>.</p></li>
+<li><p>We can verify that <span class="math inline">\(x_B=B^{-1}b=\left[\begin{tabular}{cc} 1 &amp; 0 \\ 0 &amp; -1\end{tabular}\right]\cdot\left[\begin{tabular}{c} 5 \\ 2 \end{tabular}\right]=\left[\begin{tabular}{c} 5 \\ -2 \end{tabular}\right]\)</span></p></li>
+</ul>
+<p>Let us instead try <span class="math inline">\(B=\left[a_1, a_4\right]\)</span>. Again, verify that <span class="math inline">\(B=\left[\begin{tabular}{cc} 1 &amp; 4 \\ 2 &amp; 0 \end{tabular}\right]\)</span>, which yields that <span class="math display">\[x_B=B^{-1}b=\left[\begin{tabular}{cc} 0 &amp; 0.5 \\ 1 &amp; -0.5 \end{tabular}\right]\cdot\left[\begin{tabular}{c} 5 \\ 2 \end{tabular}\right]=\left[\begin{tabular}{c} 1 \\ 4 \end{tabular}\right], ~x_N=0\]</span></p></div></section>
+<section class="frame cont" id="s24"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s024.webp" data-n="24" aria-expanded="false" title="Show the original slide">Slide 24</button></div><div class="frame-body"><p><span class="math display">\[\begin{array}{llrcrcrcrcrcrc}
+        &amp;\min   &amp; 3x_1 &amp;-&amp; 3x_2 &amp;+&amp; x_3 \\
+        &amp;s.t.   &amp; x_1 &amp;+&amp; 3x_2 &amp;-&amp; 2x_3 &amp;+&amp; x_4 &amp; &amp; &amp;= 5 \\
+            &amp;&amp; 2x_1 &amp;+&amp; x_2 &amp;+&amp; 3x_3 &amp; &amp; &amp;-&amp; x_5 &amp;= 2 \\
+            &amp;&amp; x_1, &amp;&amp; x_2, &amp;&amp; x_3, &amp;&amp; x_4, &amp;&amp; x_5 &amp; \geq 0 
+    \end{array}\]</span></p>
+<p>We now calculate the <strong>reduced costs</strong>. We need <span class="math inline">\(B^{-1}, c_B^T=\left[3, 0\right]\)</span>, and each non-basic column <span class="math inline">\(a_j\)</span> and associated cost <span class="math inline">\(c_j\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(c_2-c_B^TB^{-1}a_2=-3-\left[3, 0\right]\left[\begin{tabular}{cc} 0 &amp; 0.5 \\ 1 &amp; -0.5 \end{tabular}\right]\left[\begin{tabular}{c} 3 \\ 1 \end{tabular}\right]=-4.5\)</span>.</p></li>
+<li><p><span class="math inline">\(c_3-c_B^TB^{-1}a_3=-1-\left[3, 0\right]\left[\begin{tabular}{cc} 0 &amp; 0.5 \\ 1 &amp; -0.5 \end{tabular}\right]\left[\begin{tabular}{c} -2 \\ 3 \end{tabular}\right]=-5.5\)</span>.</p></li>
+<li><p><span class="math inline">\(c_5-c_B^TB^{-1}a_5=0-\left[3, 0\right]\left[\begin{tabular}{cc} 0 &amp; 0.5 \\ 1 &amp; -0.5 \end{tabular}\right]\left[\begin{tabular}{c} 0 \\ -1 \end{tabular}\right]=1.5\)</span>.</p></li>
+</ul>
+<p>There exist at least one column with negative reduced cost, so we can choose <em>any</em> of the two to enter the basis.</p></div></section>
+<section class="frame" id="s25"><h3 class="frame-title">The Simplex method: finding the exiting variable</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s025.webp" data-n="25" aria-expanded="false" title="Show the original slide">Slide 25</button></div><div class="frame-body"><p>Let there be some nonbasic column <span class="math inline">\(k\)</span> such that <span class="math inline">\(c_k-c_B^TB^{-1}a_k &lt; 0\)</span>. Then:<span class="math display">\[z=c_B^TB^{-1}b + (c_k-c_B^TB^{-1}a_k)x_k\]</span></p>
+<p>In addition, <span class="math display">\[Ax=b\implies Bx_B+Nx_N=b \implies x_B+B^{-1}Nx_N=B^{-1}b.\]</span> To clean this up, let <span class="math inline">\(\overline{b}=B^{-1}b\)</span>, <span class="math inline">\(y_j=B^{-1}a_j\)</span> and get: <span class="math display">\[Ax=b\implies x_B+\sum\limits_{j\in\mathcal{J}} y_jx_j = \overline{b}.\]</span></p></div></section>
+<section class="frame cont" id="s26"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s026.webp" data-n="26" aria-expanded="false" title="Show the original slide">Slide 26</button></div><div class="frame-body"><ul>
+<li><p>Let there be some nonbasic column <span class="math inline">\(k\)</span> such that <span class="math inline">\(c_k-c_B^TB^{-1}a_k &lt; 0\)</span>. Then:<span class="math display">\[z=c_B^TB^{-1}b + (c_k-c_B^TB^{-1}a_k)x_k\]</span> and <span class="math display">\[\left[ \begin{array}{l} x_{B_1} \\ x_{B_2} \\ \vdots \\ x_{B_m} \end{array} \right] =  \left[ \begin{array}{l} \bar{b}_1 \\ \bar{b}_2 \\ \vdots \\ \bar{b}_m \end{array} \right] - \left[ \begin{array}{l} y_{1k} \\ y_{2k} \\ \vdots \\ y_{mk} \end{array} \right]x_k\]</span></p></li>
+<li><p>Remember: we want to increase <span class="math inline">\(x_k\)</span>! We have two cases:</p>
+<ol>
+<li><p><span class="math inline">\(y_{jk}\leq 0\)</span>: <span class="math inline">\(x_j\)</span> increases or stays the same.</p></li>
+<li><p><span class="math inline">\(y_{jk}&gt;0\)</span>: <span class="math inline">\(x_j\)</span> decreases.</p></li>
+</ol></li>
+<li><p><span class="math inline">\(x_j\)</span>, seeing as <span class="math inline">\(j\)</span> is basic, is nonnegative at the moment:</p>
+<ol>
+<li><p>if <span class="math inline">\(y_{jk}\leq 0\)</span>, then <span class="math inline">\(x_j\)</span> will definitely stay nonnegative.</p></li>
+<li><p>if <span class="math inline">\(y_{jk}&gt;0\)</span>, then <span class="math inline">\(x_j\)</span> <em>might</em> become negative.</p></li>
+</ol></li>
+</ul>
+<p>We should increase <span class="math inline">\(x_k\)</span> as much as possible before some basic variable <span class="math inline">\(x_j\)</span> becomes negative.</p></div></section>
+<section class="frame" id="s27"><h3 class="frame-title">The Simplex method: the ratio test</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s027.webp" data-n="27" aria-expanded="false" title="Show the original slide">Slide 27</button></div><div class="frame-body"><p>Finally, we can find the exiting variable by setting <span class="math display">\[x_k=\min\limits_{1\leq i\leq m}\left\{ \frac{\bar{b_i}}{y_{ik}}: y_{ik} &gt; 0\right\}\]</span> and finding the basic variable <span class="math inline">\(x_i\)</span> that has become 0.</p>
+<p>We could have more than one basic variables hitting 0 at the same time.</p>
+<ul>
+<li><p>Not all of them can or should exit!</p></li>
+<li><p>A BFS will <em>always</em> have <span class="math inline">\(m\)</span> basic variables, so only one of them is selected to exit the basis.</p></li>
+<li><p>If that happens, we have some basic variables that are equal to 0.</p></li>
+<li><p>This is called a degenerate BFS.</p></li>
+</ul>
+<p>We may have <em>no variables</em> hitting 0.</p>
+<ul>
+<li><p>Then, we have found an unbounded ray – a direction that will get us to <span class="math inline">\(-\infty\)</span>. Our problem is then unbounded.</p></li>
+</ul></div></section>
+<section class="frame" id="s28"><h3 class="frame-title">Back to our small example</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s028.webp" data-n="28" aria-expanded="false" title="Show the original slide">Slide 28</button></div><div class="frame-body"><p><span class="math display">\[\begin{array}{llrcrcrcrcrcrc}
+        &amp;\min   &amp; 3x_1 &amp;-&amp; 3x_2 &amp;+&amp; x_3 \\
+        &amp;s.t.   &amp; x_1 &amp;+&amp; 3x_2 &amp;-&amp; 2x_3 &amp;+&amp; x_4 &amp; &amp; &amp;= 5 \\
+            &amp;&amp; 2x_1 &amp;+&amp; x_2 &amp;+&amp; 3x_3 &amp; &amp; &amp;-&amp; x_5 &amp;= 2 \\
+            &amp;&amp; x_1, &amp;&amp; x_2, &amp;&amp; x_3, &amp;&amp; x_4, &amp;&amp; x_5 &amp; \geq 0 
+    \end{array}\]</span></p>
+<p>Say we picked <span class="math inline">\(x_3\)</span> to enter the basis. That would mean that we now have the following system of equations: <span class="math display">\[\begin{align*}
+        &amp;x_1-2x_3+x_4=5 \\
+        &amp;2x_1+3x_3=2.
+    
+\end{align*}\]</span></p>
+<p>What happens as <span class="math inline">\(x_3\)</span> increases?</p>
+<ul>
+<li><p>Does <span class="math inline">\(x_1\)</span></p>
+<ul>
+<li><p>increase?</p></li>
+<li><p>decrease?</p></li>
+<li><p>stay the same?</p></li>
+</ul></li>
+<li><p>How about <span class="math inline">\(x_4\)</span>? Does it</p>
+<ul>
+<li><p>increase?</p></li>
+<li><p>decrease?</p></li>
+<li><p>stay the same?</p></li>
+</ul></li>
+</ul></div></section>
+<section class="frame" id="s29"><h3 class="frame-title">Small example</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s029.webp" data-n="29" aria-expanded="false" title="Show the original slide">Slide 29</button></div><div class="frame-body"><p><span class="math display">\[\begin{array}{llrcrcrcrcrcrc}
+        &amp;\min   &amp; 3x_1 &amp;-&amp; 3x_2 &amp;+&amp; x_3 \\
+        &amp;s.t.   &amp; x_1 &amp;+&amp; 3x_2 &amp;-&amp; 2x_3 &amp;+&amp; x_4 &amp; &amp; &amp;= 5 \\
+            &amp;&amp; 2x_1 &amp;+&amp; x_2 &amp;+&amp; 3x_3 &amp; &amp; &amp;-&amp; x_5 &amp;= 2 \\
+            &amp;&amp; x_1, &amp;&amp; x_2, &amp;&amp; x_3, &amp;&amp; x_4, &amp;&amp; x_5 &amp; \geq 0 
+    \end{array}\]</span></p>
+<p>Let us perform the ratio test. We need <span class="math inline">\(y_3=B^{-1}a_3=\left[\begin{tabular}{cc} 0 &amp; 0.5 \\ 1 &amp; -0.5 \end{tabular}\right]\left[\begin{tabular}{c} -2 \\ 3 \end{tabular}\right]=\left[\begin{tabular}{c} 1.5 \\ -3.5 \end{tabular}\right].\)</span></p>
+<ul>
+<li><p><span class="math inline">\(y_{31}&gt;0\)</span>, so we calculate the ratio as <span class="math inline">\(\frac{1}{1.5}=\frac{2}{3}\)</span>.</p></li>
+<li><p><span class="math inline">\(y_{34}&lt;0\)</span>, so we cannot calculate the ratio.</p></li>
+</ul>
+<p>Hence, <span class="math inline">\(x_1\)</span> is set to exit and be replaced by <span class="math inline">\(x_3\)</span>.</p>
+<p>New basis: <span class="math inline">\(B=\left[a_3, a_4\right]\)</span>. New BFS: <span class="math inline">\(x_B=\left[\frac{2}{3}, \frac{11}{3}\right]\)</span>.</p></div></section>
+<section class="frame has-fig" id="s30"><h3 class="frame-title">Simplex fundamentals</h3><div class="frame-tools"><span class="slide-badge">Slide 30</span></div><div class="frame-body"><p>Assume an LP <span class="math inline">\(\min c^Tx~s.t.~Ax=b, x\geq 0\)</span>, with <span class="math inline">\(m\)</span> constraints on <span class="math inline">\(n\)</span> variables.</p>
+<ul>
+<li><p>At any given iteration of Simplex, you are provided with a solution <span class="math inline">\(x=\left[x_B~x_N\right]\)</span> with a basic part <span class="math inline">\(x_B\geq 0\)</span> and a non-basic part of the solution <span class="math inline">\(x_N=0\)</span>.</p></li>
+<li><p>For every non-basic variable, we can calculate its reduced cost as <span class="math inline">\(c_j-c_B^TB^{-1}a_j\)</span>. If all non-basic variables have a positive reduced cost, we are done.</p>
+<p>This part depends on the number of variables.</p></li>
+<li><p>After a non-basic variable is set to enter, <span><em>one</em></span> basic variable is set to exit the basis.</p>
+<p>This part depends on the number of constraints.</p></li>
+<li><p>Finally, remember that there are usually many more non-basic variables than there are basic variables.</p>
+<div class="center">
+
+</div></li>
+</ul>
+<figure class="slide"><img loading="lazy" src="slides/ch13/s030.webp" alt="Slide 30"><figcaption>Slide 30</figcaption></figure></div></section>
+<h2 class="part-heading" id="back-to-the-minimum-cost-network-flow-problem">Back to the minimum cost network flow problem</h2>
+<section class="frame has-fig" id="s32"><h3 class="frame-title">Questions for the minimum cost network flow problem</h3><div class="frame-tools"><span class="slide-badge">Slide 32</span></div><div class="frame-body"><p><strong>Motivating questions</strong>:</p>
+<ol>
+<li><p>For a network <span class="math inline">\(G(V,E)\)</span> with <span class="math inline">\(n\)</span> nodes and <span class="math inline">\(m\)</span> edges, do we need all of the <span class="math inline">\(n\)</span> constraints we get?</p>
+<p>No. We only need <span class="math inline">\(n-1\)</span> of the constraints.</p></li>
+<li><p>So, how many <span><em>basic</em></span> variables (edges on which to transport flow or at least try to transport folw) are there?</p>
+<p><span class="math inline">\(n-1\)</span> variables.</p></li>
+<li><p>Which network structure has <span class="math inline">\(n\)</span> nodes and <span class="math inline">\(n-1\)</span> edges.</p>
+<p>A <em>tree</em>!</p></li>
+</ol>
+<p>Example:</p>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p><u>Full network</u><br />
+</p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p><u>BFS tree</u>:<br />
+</p>
+</div>
+</div>
+</div>
+<p>Note how the current solution yields a cost of <span class="math inline">\(2\cdot 7+8\cdot 2=30\)</span>.</p>
+<p>Can we do better?</p>
+<figure class="slide"><img loading="lazy" src="slides/ch13/s032.webp" alt="Slide 32"><figcaption>Slide 32</figcaption></figure></div></section>
+<section class="frame has-fig" id="s33"><h3 class="frame-title">Towards a network Simplex method</h3><div class="frame-tools"><span class="slide-badge">Slide 33</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{19}
+        &amp;\min~~~    &amp; 8x_{12}&amp;+&amp;4x_{24}&amp;+&amp;3x_{25}&amp;+&amp;x_{31}&amp;+&amp;2x_{32}&amp;+&amp;6x_{45}&amp;+&amp;7x_{53}&amp;+&amp;5x_{54} \\
+        &amp;s.t.~~~    &amp; x_{12}&amp; &amp; &amp; &amp; &amp; -&amp; x_{31} &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp;=&amp; -1 \\
+                &amp;&amp; -x_{12}&amp;+&amp;x_{24}&amp;+&amp;x_{25}&amp;&amp;&amp;-&amp;x_{32}&amp;&amp;&amp;&amp;&amp;&amp; &amp;=&amp; 0 \\
+                &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; x_{31}&amp;+&amp;x_{32}&amp;&amp;&amp;-&amp;x_{53} &amp;&amp; &amp;=&amp; 5 \\
+                &amp;&amp; &amp;&amp; -x_{24} &amp;&amp; &amp;&amp; &amp;&amp; &amp;+&amp;x_{45} &amp;&amp; &amp;-&amp;x_{54} &amp;=&amp;-2 \\
+                &amp;&amp; &amp;&amp; &amp;&amp; -x_{25}&amp;&amp; &amp;&amp; &amp;-&amp;x_{45} &amp;+&amp;x_{53}&amp;+&amp;x_{54} &amp;=&amp; -2\\
+                &amp;&amp; x_{12}, &amp;&amp; x_{24}, &amp;&amp; x_{25}, &amp;&amp; x_{31}, &amp;&amp; x_{32}, &amp;&amp; x_{45}, &amp;&amp; x_{53}, &amp;&amp; x_{54} &amp;\geq &amp; 0.
+    
+\end{alignat*}\]</span></p>
+</div>
+</div>
+<ol>
+<li><p><span><strong>Initial BFS</strong>: let’s just find a tree that satisfies all demands. How about <span class="math inline">\(x_{31}, x_{12}, x_{24}, x_{45}\)</span>? Notice the order of the variables: it matters for the order of columns in the basis <span class="math inline">\(B\)</span>.</span></p></li>
+</ol>
+<ul>
+<li><p><span class="math inline">\(B=\)</span><span class="math inline">\(\left[\begin{tabular}{cccc} -1 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; -1 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; -1 &amp; 1   \end{tabular} \right] ~ B^{-1}=\left[\begin{tabular}{cccc} 0 &amp; 0 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 1 &amp; 0 \\ 1 &amp; 1 &amp; 1 &amp; 0 \\ 1 &amp; 1 &amp; 1 &amp; 1   \end{tabular} \right]\)</span></p></li>
+</ul>
+<div class="colgroup">
+<div class="colitem">
+<ul>
+<li><p><span class="math inline">\(x_B=\left[\begin{tabular}{c}\)</span>x_<span>31</span><span class="math inline">\(\\ \)</span>x_<span>12</span><span class="math inline">\(\\ \)</span>x_<span>24</span><span class="math inline">\(\\ \)</span>x_<span>45</span><span class="math inline">\(\end{tabular}\right]=\)</span><span class="math inline">\(B^{-1}b=\left[\begin{tabular}{c} 5 \\ 4 \\ 4 \\ 2 \end{tabular} \right]\)</span></p></li>
+</ul>
+</div>
+<div class="colitem">
+<ul>
+<li><p><span class="math inline">\(obj=c_B^T B^{-1}b=\)</span></p>
+<p>      <span class="math inline">\(=1\cdot 5+4\cdot 8+4\cdot 4+6\cdot 2=\)</span></p>
+<p>      <span class="math inline">\(=65\)</span></p></li>
+</ul>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch13/s033.webp" alt="Slide 33"><figcaption>Slide 33</figcaption></figure></div></section>
+<section class="frame cont has-fig" id="s34"><div class="frame-tools"><span class="slide-badge">Slide 34</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{19}
+        &amp;\min~~~    &amp; 8x_{12}&amp;+&amp;4x_{24}&amp;+&amp;3x_{25}&amp;+&amp;x_{31}&amp;+&amp;2x_{32}&amp;+&amp;6x_{45}&amp;+&amp;7x_{53}&amp;+&amp;5x_{54} \\
+        &amp;s.t.~~~    &amp; x_{12}&amp; &amp; &amp; &amp; &amp; -&amp; x_{31} &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp;=&amp; -1 \\
+                &amp;&amp; -x_{12}&amp;+&amp;x_{24}&amp;+&amp;x_{25}&amp;&amp;&amp;-&amp;x_{32}&amp;&amp;&amp;&amp;&amp;&amp; &amp;=&amp; 0 \\
+                &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; x_{31}&amp;+&amp;x_{32}&amp;&amp;&amp;-&amp;x_{53} &amp;&amp; &amp;=&amp; 5 \\
+                &amp;&amp; &amp;&amp; -x_{24} &amp;&amp; &amp;&amp; &amp;&amp; &amp;+&amp;x_{45} &amp;&amp; &amp;-&amp;x_{54} &amp;=&amp;-2 \\
+                &amp;&amp; &amp;&amp; &amp;&amp; -x_{25}&amp;&amp; &amp;&amp; &amp;-&amp;x_{45} &amp;+&amp;x_{53}&amp;+&amp;x_{54} &amp;=&amp; -2\\
+                &amp;&amp; x_{12}, &amp;&amp; x_{24}, &amp;&amp; x_{25}, &amp;&amp; x_{31}, &amp;&amp; x_{32}, &amp;&amp; x_{45}, &amp;&amp; x_{53}, &amp;&amp; x_{54} &amp;\geq &amp; 0.
+    
+\end{alignat*}\]</span></p>
+</div>
+</div>
+<ol>
+<li><p><strong>Calculate reduced costs and check for optimality.</strong></p></li>
+</ol>
+<ul>
+<li><p><span class="math inline">\(\text{r.c.}=\overline{c}=c^T-c_B^TB^{-1}A\)</span>= <span class="math inline">\(\left[ \begin{tabular}{cccccccc} 0 &amp; 0 &amp; -7  &amp; 0 &amp; -7 &amp; 0 &amp; 26 &amp; 11   \end{tabular}\right]\)</span></p></li>
+<li><p>Let’s keep in the back of our heads that <span class="math inline">\(w=c_B^TB^{-1}\)</span> (also called the dual variables) are: <span class="math inline">\(w=\left[18, 10, 19, 6, 0\right]\)</span>.</p></li>
+<li><p>Is the solution optimal?</p>
+<p><strong>No!</strong> Both <span class="math inline">\(x_{25}\)</span>, <span class="math inline">\(x_{32}\)</span> are associated with negative reduced costs. Any one of them could enter into the basis.</p></li>
+</ul>
+<figure class="slide"><img loading="lazy" src="slides/ch13/s034.webp" alt="Slide 34"><figcaption>Slide 34</figcaption></figure></div></section>
+<section class="frame cont has-fig" id="s35"><div class="frame-tools"><span class="slide-badge">Slide 35</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{19}
+        &amp;\min~~~    &amp; 8x_{12}&amp;+&amp;4x_{24}&amp;+&amp;3x_{25}&amp;+&amp;x_{31}&amp;+&amp;2x_{32}&amp;+&amp;6x_{45}&amp;+&amp;7x_{53}&amp;+&amp;5x_{54} \\
+        &amp;s.t.~~~    &amp; x_{12}&amp; &amp; &amp; &amp; &amp; -&amp; x_{31} &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp;=&amp; -1 \\
+                &amp;&amp; -x_{12}&amp;+&amp;x_{24}&amp;+&amp;x_{25}&amp;&amp;&amp;-&amp;x_{32}&amp;&amp;&amp;&amp;&amp;&amp; &amp;=&amp; 0 \\
+                &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp; x_{31}&amp;+&amp;x_{32}&amp;&amp;&amp;-&amp;x_{53} &amp;&amp; &amp;=&amp; 5 \\
+                &amp;&amp; &amp;&amp; -x_{24} &amp;&amp; &amp;&amp; &amp;&amp; &amp;+&amp;x_{45} &amp;&amp; &amp;-&amp;x_{54} &amp;=&amp;-2 \\
+                &amp;&amp; &amp;&amp; &amp;&amp; -x_{25}&amp;&amp; &amp;&amp; &amp;-&amp;x_{45} &amp;+&amp;x_{53}&amp;+&amp;x_{54} &amp;=&amp; -2\\
+                &amp;&amp; x_{12}, &amp;&amp; x_{24}, &amp;&amp; x_{25}, &amp;&amp; x_{31}, &amp;&amp; x_{32}, &amp;&amp; x_{45}, &amp;&amp; x_{53}, &amp;&amp; x_{54} &amp;\geq &amp; 0.
+    
+\end{alignat*}\]</span></p>
+</div>
+</div>
+<ol>
+<li><p><strong>Entering and exiting variable</strong>. Let’s enter <span class="math inline">\(x_{25}\)</span>.</p>
+<p>Who exits? Following the Simplex method, we need to take <span><em>ratios</em></span>, considering only basic variables with <span class="math inline">\(B^{-1}a_j&gt;0\)</span>:</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: right;"><span class="math inline">\(B^{-1}a_j\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(B^{-1}b\)</span></th>
+<th style="text-align: right;">Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(x_{31}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(x_{12}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(x_{24}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(x_{45}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div></li>
+</ol>
+<p>In our case, it will be <span class="math inline">\(\mathbf{x_{45}}\)</span> that exits.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch13/s035.webp" alt="Slide 35"><figcaption>Slide 35</figcaption></figure></div></section>
+<section class="frame cont has-fig" id="s36"><div class="frame-tools"><span class="slide-badge">Slide 36</span></div><div class="frame-body"><div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch13/s036.webp" alt="Slide 36"><figcaption>Slide 36</figcaption></figure>
+</div>
+<p>Recall that <span class="math inline">\(w=\left[18, 10, 19, 6, 0\right]\)</span>. What is <span class="math inline">\(w_i-w_j\)</span> for each arc <span class="math inline">\((i,j)\)</span>?</p>
+<div class="colgroup">
+<div class="colitem">
+<ol>
+<li><p><span class="math inline">\(w_1-w_2=18-10=8\)</span>.</p></li>
+<li><p><span class="math inline">\(w_2-w_4=10-6=4\)</span>.</p></li>
+<li><p><span class="math inline">\(w_2-w_5=10-0=10\)</span>.</p></li>
+<li><p><span class="math inline">\(w_3-w_1=19-18=1\)</span>.</p></li>
+</ol>
+</div>
+<div class="colitem">
+<ol>
+<li><p><span class="math inline">\(w_3-w_2=19-10=9\)</span>.</p></li>
+<li><p><span class="math inline">\(w_4-w_5=6-0=6\)</span>.</p></li>
+<li><p><span class="math inline">\(w_5-w_3=0-19=-19\)</span>.</p></li>
+<li><p><span class="math inline">\(w_5-w_4=0-6=-6\)</span>.</p></li>
+</ol>
+</div>
+</div>
+<p>Observation: for a BFS <span class="math inline">\(\overline{c}_{ij}=c_{ij}-w_i + w_j = 0\)</span>, for all basic <span class="math inline">\((i,j)\)</span>!</p></div></section>
+<section class="frame" id="s37"><h3 class="frame-title">Reduced cost calculation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s037.webp" data-n="37" aria-expanded="false" title="Show the original slide">Slide 37</button></div><div class="frame-body"><ul>
+<li><p>For the reduced cost of non-basic variable <span class="math inline">\(x_k\)</span>: <span class="math display">\[\overline{c}_{k}=c_{k}-c_B^TB^{-1}a_k\]</span></p></li>
+<li><p>Recall that for any basic variable <span class="math inline">\(x_\ell\)</span> we have that <span class="math inline">\(\overline{c}_{\ell}=0\)</span>.</p></li>
+<li><p>In our problem, we have basic arcs (in the tree) and non-basic arcs (non-tree):<span class="math display">\[\overline{c}_{ij}=c_{ij}-c_B^TB^{-1}a_{ij}\]</span></p></li>
+<li><p>Earlier, I asked you to keep in mind one item: <span class="math display">\[w=c_B^TB^{-1}=\left[18, 10, 19, 6, 0\right].\]</span></p></li>
+<li><p>What does <span class="math inline">\(a_{ij}\)</span> look like? There is <em>exactly</em> one <span class="math inline">\(+1\)</span> (tail) and one <span class="math inline">\(-1\)</span> (head) for each column (arc).</p></li>
+<li><p>Hence, we have <span class="math display">\[\overline{c}_{ij}=c_{ij}-w\cdot a_{ij}=c_{ij}-(w_i-w_j)=c_{ij}-w_i+w_j.\]</span> We can solve a system of equations to get <span class="math inline">\(w\)</span>!</p></li>
+<li><p>However, we have <span class="math inline">\(n-1\)</span> basic variables (one for each arc) and <span class="math inline">\(n\)</span> unknowns (one for each node).</p>
+<ul>
+<li><p>A system with <span class="math inline">\(n\)</span> equations on <span class="math inline">\(n-1\)</span> variables has an infinite number of solutions: we just want <em>one</em> of them.</p></li>
+</ul></li>
+</ul></div></section>
+<section class="frame has-fig" id="s38"><h3 class="frame-title">Calculating <span class="math inline">\(w_i\)</span></h3><div class="frame-tools"><span class="slide-badge">Slide 38</span></div><div class="frame-body"><p>Combining: to calculate <span class="math inline">\(w_i\)</span>, first set <em>any</em> one of them equal to 0 and then solve the remaining system of equations <span class="math inline">\(c_{ij}=w_i-w_j\)</span> for all arcs (variables) in the spanning tree (basic).</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch13/s038.webp" alt="Slide 38"><figcaption>Slide 38</figcaption></figure>
+</div>
+<p>Let <span class="math inline">\(w_5=0\)</span>: <span class="math display">\[\begin{align*}
+    &amp; c_{12}=w_1-w_2 \implies &amp; w_1=18. \\
+    &amp; c_{24}=w_2-w_4 \implies &amp; w_2=10. \\
+    &amp; c_{31}=w_3-w_1 \implies &amp; w_3=19. \\
+    &amp; c_{45}=w_4-w_5 \implies &amp; w_4=6. \\
+    &amp; &amp; w_5=0.
+ 
+\end{align*}\]</span></p></div></section>
+<section class="frame has-fig" id="s39"><h3 class="frame-title">Calculating the reduced costs</h3><div class="frame-tools"><span class="slide-badge">Slide 39</span></div><div class="frame-body"><div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch13/s039.webp" alt="Slide 39"><figcaption>Slide 39</figcaption></figure>
+</div>
+<p>After obtaining the (dual variables) <span class="math inline">\(w_i\)</span>, we can estimate the reduced costs as: <span class="math display">\[\overline{c}_{ij}=c_{ij}-w_i+w_j.\]</span></p>
+<p>Earlier, we saw that <span class="math inline">\(\left(2,5\right)\)</span> was set to enter with a reduced cost of <span class="math inline">\(-7\)</span>.</p>
+<p>Can we verify that here?</p>
+<p>Yes: we have <span class="math inline">\(\overline{c}_{25}=c_{25}-w_2+w_5=3-10+0=-7\)</span>.</p></div></section>
+<section class="frame has-fig" id="s40"><h3 class="frame-title">Building the network Simplex method: so far</h3><div class="frame-tools"><span class="slide-badge">Slide 40</span></div><div class="frame-body"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Simplex method</th>
+<th style="text-align: left;">Network Simplex method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">A basis <span class="math inline">\(B\)</span>.</td>
+<td style="text-align: left;">A spanning tree.</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Dual variables <span class="math inline">\(w=c_B^TB^{-1}\)</span>.</td>
+<td style="text-align: left;">Dual variables <span class="math inline">\(w\)</span> that satisfy <span class="math inline">\(w_i-w_j=c_{ij}\)</span> for all basic <span class="math inline">\((i,j)\in E\)</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Reduced costs for all non-basic variables <span class="math inline">\(\overline{c}_j=c_j-w_ja_j\)</span>.</td>
+<td style="text-align: left;">Reduced costs for all non-basic arcs <span class="math inline">\(\overline{c}_{ij}=c_{ij}-w_i+w_j.\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch13/s040.webp" alt="Slide 40"><figcaption>Slide 40</figcaption></figure>
+</div></div></section>
+<section class="frame has-fig" id="s41"><h3 class="frame-title">Finding the exiting variable</h3><div class="frame-tools"><span class="slide-badge">Slide 41</span></div><div class="frame-body"><p>Finally, earlier we performed the minimum ratio test to find that arc <span class="math inline">\(\left(x_{45}\right)\)</span> is set to exit, leading to a new BFS of:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch13/s041.webp" alt="Slide 41"><figcaption>Slide 41</figcaption></figure>
+</div></div></section>
+<section class="frame cont has-fig" id="s42"><div class="frame-tools"><span class="slide-badge">Slide 42</span></div><div class="frame-body"><p>Quick tree fact reminder:</p>
+<ul>
+<li><p>We have a tree with <span class="math inline">\(n-1\)</span> arcs.</p></li>
+<li><p>A non-tree arc is set to enter.</p></li>
+<li><p>It will cause exactly one cycle.</p></li>
+<li><p>As we need to maintain a tree, one of the cycle arcs has to exit.</p></li>
+<li><p>Let’s focus on the cycle arcs.</p></li>
+</ul>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch13/s042.webp" alt="Slide 42"><figcaption>Slide 42</figcaption></figure>
+</div>
+<p>As the flow on that arc increases, what happens to the flows on the other cycle arcs?</p></div></section>
+<section class="frame cont has-fig" id="s43"><div class="frame-tools"><span class="slide-badge">Slide 43</span></div><div class="frame-body"><p>Let’s replace the costs with the current flows (we had calculated them earlier):</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch13/s043.webp" alt="Slide 43"><figcaption>Slide 43</figcaption></figure>
+</div>
+<p>As flow on <span class="math inline">\(\left(2,5\right)\)</span> increases by <span class="math inline">\(\delta\)</span>, the flow on <span class="math inline">\(\left(4,5\right)\)</span> and on <span class="math inline">\(\left(2,4\right)\)</span> should decrease, no?</p>
+<div class="center">
+
+</div>
+<p>How big can <span class="math inline">\(\delta\)</span> get before any variable gets negative?</p></div></section>
+<section class="frame has-fig" id="s44"><h3 class="frame-title">Network Simplex: a full iteration</h3><div class="frame-tools"><span class="slide-badge">Slide 44</span></div><div class="frame-body"><p>Consider the <strong>spanning tree</strong> of the previous solution, consisting only of the basic variable-arcs:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch13/s044.webp" alt="Slide 44"><figcaption>Slide 44</figcaption></figure>
+</div>
+<p>If <span class="math inline">\(w_5=0\)</span>, this implies <span class="math inline">\(w_2=3\)</span>, <span class="math inline">\(w_4=-1\)</span>, <span class="math inline">\(w_1=11\)</span>, and <span class="math inline">\(w_3=12\)</span>! We can now calculate the non-basic (non-tree arc) variable reduced costs the same way:</p>
+<ul>
+<li><p><span class="math inline">\(\overline{c}_{32}=c_{32}-w_3+w_2=2-12+3=-7\)</span><span class="tc tc-green"><span class="math inline">\(\overline{c}_{32}=c_{32}-w_3+w_2=2-12+3=-7\)</span></span></p></li>
+<li><p><span><span class="math inline">\(\overline{c}_{45}=c_{45}-w_4+w_5 = 6 - (-1) +0=7\)</span></span></p></li>
+<li><p><span><span class="math inline">\(\overline{c}_{53}=c_{53}-w_5+w_3 = 7-0+12=19\)</span></span></p></li>
+<li><p><span><span class="math inline">\(\overline{c}_{54}=c_{54}-w_5+w_4 = 5-0+(-1)=4\)</span></span></p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s45"><h3 class="frame-title">Network Simplex: entering variable</h3><div class="frame-tools"><span class="slide-badge">Slide 45</span></div><div class="frame-body"><p>Let the entering variable-arc be dashed:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch13/s045.webp" alt="Slide 45"><figcaption>Slide 45</figcaption></figure>
+</div>
+<p>We saw a way to replace the minimum ratio test with a “cycle” test.</p>
+<ul>
+<li><p>Any arc with direction following the one entering: <span class="math inline">\(+\)</span></p></li>
+<li><p>Any arc with direction opposite the one entering: <span class="math inline">\(-\)</span></p></li>
+<li><p>The arc that first hits 0 first is the one to exit.</p></li>
+<li><p>To do the calculation, we replace the <strong>costs</strong> in the network with <strong>flows</strong>.</p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s46"><h3 class="frame-title">Network Simplex: updating the basic variables</h3><div class="frame-tools"><span class="slide-badge">Slide 46</span></div><div class="frame-body"><p>Let’s focus on the cycle and disregard all other variables:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch13/s046.webp" alt="Slide 46"><figcaption>Slide 46</figcaption></figure>
+</div>
+<p>We want to increase the flow on <span class="math inline">\(\left(3,2\right)\)</span>. Let’s assume it is some <span class="math inline">\(\delta\geq0\)</span>.</p>
+<p>As <span class="math inline">\(\delta\)</span> increases, both flows would decrease.</p>
+<p>Until the flow on <span class="math inline">\(\left(1,2\right)\)</span> becomes 0.</p></div></section>
+<section class="frame has-fig" id="s47"><h3 class="frame-title">Optimal solution</h3><div class="frame-tools"><span class="slide-badge">Slide 47</span></div><div class="frame-body"><p>The new BFS is (in red):</p>
+<div class="colgroup">
+<div class="colitem">
+<p>Network with costs:</p>
+<div class="center">
+
+</div>
+</div>
+<div class="colitem">
+<p>Network with flows:</p>
+<div class="center">
+
+</div>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch13/s047.webp" alt="Slide 47"><figcaption>Slide 47</figcaption></figure></div></section>
+<section class="frame" id="s48"><h3 class="frame-title">Quick review</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s048.webp" data-n="48" aria-expanded="false" title="Show the original slide">Slide 48</button></div><div class="frame-body"><p>We are almost finished with network Simplex. A full iteration looks as follows.</p>
+<ol>
+<li><p>Start from a <strong>basic feasible solution</strong>.</p>
+<ul>
+<li><p>Every BFS is represented by a <span class="tc tc-red"><strong>spanning tree</strong></span>.</p></li>
+<li><p>Some arcs with 0 flow may still appear in the BFS: such a BFS is called degenerate.</p></li>
+</ul></li>
+<li><p><strong>Reduced cost calculations</strong>.</p>
+<ul>
+<li><p>The <span class="tc tc-red"><strong>reduced costs</strong></span> can be calculated through the dual variables of every node <span class="math inline">\(i\)</span> – through the spanning tree using the basic variable costs.</p></li>
+<li><p>We identify non-basic arcs with negative reduced costs to allow them to enter the basis.</p></li>
+</ul></li>
+<li><p><strong>Deciding the exiting variable</strong>.</p>
+<ul>
+<li><p>An entering variable/arc will form a <span class="tc tc-red"><strong>cycle</strong></span> (called the pivot cycle) in the tree.</p></li>
+<li><p>We scan the cycle in the direction of the entering variable: we add flows to all arcs following the direction and we subtract flows from all arcs going against the direction. The first arc to hit 0 is the exiting variable.</p></li>
+<li><p>Even if two or more arcs hit 0 at the same time, <strong>only one</strong> of them is assumed to leave the basis, as our basis needs to always have <span class="math inline">\(n-1\)</span> arcs.</p></li>
+</ul></li>
+</ol></div></section>
+<section class="frame has-fig" id="s49"><h3 class="frame-title">Network Simplex example</h3><div class="frame-tools"><span class="slide-badge">Slide 49</span></div><div class="frame-body"><div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch13/s049.webp" alt="Slide 49"><figcaption>Slide 49</figcaption></figure>
+</div>
+<p>Start with basis: <span class="math inline">\(\{(1,3), (2,1), (3,5), (5,4), (6,5)\}\)</span>. Solve this minimum cost flow using network Simplex.</p></div></section>
+<section class="frame has-fig" id="s50"><h3 class="frame-title">Iteration 1: reduced costs</h3><div class="frame-tools"><span class="slide-badge">Slide 50</span></div><div class="frame-body"><p>We first calculate the <span class="math inline">\(w\)</span> variables using the basic arcs:</p>
+<div class="colgroup">
+<div class="colitem">
+<ul>
+<li><p>: <span class="math inline">\(c_{13}-w_1+w_3=0\)</span></p></li>
+<li><p>: <span class="math inline">\(c_{21}-w_2+w_1=0\)</span></p></li>
+<li><p>: <span class="math inline">\(c_{35}-w_3+w_5=0\)</span></p></li>
+<li><p>: <span class="math inline">\(c_{54}-w_5+w_4=0\)</span></p></li>
+<li><p>: <span class="math inline">\(c_{65}-w_6+w_5=0\)</span></p></li>
+</ul>
+</div>
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+</div>
+<p>To solve the system, we can set <span class="math inline">\(w_5=0\)</span> and then calculate the rest as (in that order): <span class="math inline">\(w_6=2\)</span>, <span class="math inline">\(w_4=-3\)</span>, <span class="math inline">\(w_3=4\)</span>, <span class="math inline">\(w_1=5\)</span>, <span class="math inline">\(w_2=6\)</span>.</p>
+<p>Note that we could have calculated these values for <span class="math inline">\(w\)</span> as follows..</p>
+<figure class="slide"><img loading="lazy" src="slides/ch13/s050.webp" alt="Slide 50"><figcaption>Slide 50</figcaption></figure></div></section>
+<section class="frame has-fig" id="s51"><h3 class="frame-title">Iteration 1: reduced costs (alternate take)</h3><div class="frame-tools"><span class="slide-badge">Slide 51</span></div><div class="frame-body"><p>First, draw the tree corresponding to the BFS selected. In our case:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch13/s051.webp" alt="Slide 51"><figcaption>Slide 51</figcaption></figure>
+</div>
+<p>Then, set one of the nodes <span class="math inline">\(w\)</span> equal to 0 (in our case, let’s stick with node <span class="math inline">\(5\)</span>).</p>
+<div class="center">
+
+</div>
+<p>Last, starting from that node, go along the arcs of the tree: when you follow an arc on its direction, subtract that cost; otherwise, when you follow an arc against its direction, add that cost.</p></div></section>
+<section class="frame cont has-fig" id="s52"><div class="frame-tools"><span class="slide-badge">Slide 52</span></div><div class="frame-body"><p>Overall, we would get:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch13/s052.webp" alt="Slide 52"><figcaption>Slide 52</figcaption></figure>
+</div>
+<p>Starting from a different node (that is, if we had selected a different node to have a dual value of 0), we would indeed get a different <span class="math inline">\(w\)</span>. That said, <span class="math inline">\(w_i-w_j\)</span> for every basic arc <span class="math inline">\(\left(i,j\right)\)</span> would stay the same. For example, setting <span class="math inline">\(w_1=0\)</span>, would lead to:</p>
+<div class="center">
+
+</div>
+<p>Note how, e.g., <span class="math inline">\(w_{3}-w_{5}\)</span> is still equal to 4: the difference stays the same.</p></div></section>
+<section class="frame" id="s53"><h3 class="frame-title">Iteration 1: entering variable</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s053.webp" data-n="53" aria-expanded="false" title="Show the original slide">Slide 53</button></div><div class="frame-body"><p>Now, we can proceed to calculate the reduced costs:</p>
+<ul>
+<li><p>: <span class="math inline">\(\overline{c_{24}}=c_{24}-w_2+w_4=2-6-3=-7\)</span></p></li>
+<li><p>: <span class="math inline">\(\overline{c_{32}}=c_{32}-w_3+w_2=5-4+6=7\)</span></p></li>
+<li><p>: <span class="math inline">\(\overline{c_{64}}=c_{64}-w_6+w_4=1-2-3=-4\)</span></p></li>
+</ul>
+<p>Selecting (heuristically) the most negative reduced cost implies that <span class="math inline">\((2,4)\)</span> would enter the solution.</p></div></section>
+<section class="frame has-fig" id="s54"><h3 class="frame-title">Iteration 1: exiting variable</h3><div class="frame-tools"><span class="slide-badge">Slide 54</span></div><div class="frame-body"><p>Now, draw the tree of the current BFS and add the newly entering arc: it will create exactly one cycle!</p>
+<p>Then, replace the arc costs with the arc flows – this will come in handy when finding who is supposed to exit the basis.</p>
+<p>In our case:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch13/s054.webp" alt="Slide 54"><figcaption>Slide 54</figcaption></figure>
+</div></div></section>
+<section class="frame cont has-fig" id="s55"><div class="frame-tools"><span class="slide-badge">Slide 55</span></div><div class="frame-body"><p>Scan the cycle in the direction of the new arc. Every time we add 1 unit of flow on that arc, we need to subtract 1 unit of flow from all arcs in the cycle with the opposite direction, and add 1 unit of flow on all arcs with the same direction.</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch13/s055.webp" alt="Slide 55"><figcaption>Slide 55</figcaption></figure>
+</div>
+<p>Note that the maximum value <span class="math inline">\(\delta\)</span> can get is 2; otherwise the flow from node 2 to node 1 would become negative.</p></div></section>
+<section class="frame has-fig" id="s56"><h3 class="frame-title">Iteration 2: update</h3><div class="frame-tools"><span class="slide-badge">Slide 56</span></div><div class="frame-body"><p>Hence, we finally have the new BFS shown below (the costs are shown on the arcs again):</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch13/s056.webp" alt="Slide 56"><figcaption>Slide 56</figcaption></figure>
+</div>
+<p>Using this tree, verify that <span class="math inline">\(w_5=0\)</span>, <span class="math inline">\(w_4=-3\)</span>, <span class="math inline">\(w_2=-1\)</span>, <span class="math inline">\(w_6=2\)</span>, <span class="math inline">\(w_3=4\)</span>, and <span class="math inline">\(w_1=5\)</span> is indeed feasible, and that this would lead to <span class="math display">\[\overline{c_{64}}=c_{64}-w_6+w_4=1-2-3=-4.\]</span></p></div></section>
+<section class="frame has-fig" id="s57"><h3 class="frame-title">Iteration 3: optimal solution</h3><div class="frame-tools"><span class="slide-badge">Slide 57</span></div><div class="frame-body"><div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch13/s057.webp" alt="Slide 57"><figcaption>Slide 57</figcaption></figure>
+</div>
+<p><span class="math inline">\(\delta=4\)</span>, which leads to:</p>
+<div class="center">
+
+</div>
+<p>Again, we can verify that (letting <span class="math inline">\(w_1=0\)</span>): <span class="math inline">\(w_1=0, w_3=-1, w_5=-5, w_4=-6, w_2=-4, w_6=-4\)</span>, which is now optimal, as all non-basic arcs have <span class="math inline">\(\overline{c}_{ij}\geq 0\)</span>.</p></div></section>
+<section class="frame" id="s58"><h3 class="frame-title">Review</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s058.webp" data-n="58" aria-expanded="false" title="Show the original slide">Slide 58</button></div><div class="frame-body"><p>In a minimum cost flow problem, we have:</p>
+<ol>
+<li><p>costs on the arcs;</p></li>
+<li><p>capacities on the arcs;</p></li>
+<li><p>demands/supplies on the nodes.</p></li>
+</ol>
+<p>We also saw that:</p>
+<ul>
+<li><p>We do not need all constraints – only need <span class="math inline">\(n-1\)</span> flow preservation constraints.</p></li>
+<li><p>A basic feasible solution uses <span class="math inline">\(n-1\)</span> arcs.</p></li>
+<li><p>The arcs of a BFS form a tree!</p></li>
+<li><p>The tree can be used to calculate the dual variables <span class="math inline">\(w\)</span> for the arcs.</p></li>
+<li><p>We can then calculate the reduced cost of the non-basic variables as <span class="math display">\[\overline{c_{ij}}=c_{ij}-w_i+w_j.\]</span></p></li>
+<li><p>If the current solution is not optimal, we can create a cycle to figure out the exiting variable.</p></li>
+<li><p>Update the BFS and continue.</p></li>
+</ul></div></section>
+<h2 class="part-heading" id="in-class-activity">In-class activity</h2>
+<section class="frame has-fig" id="s60"><h3 class="frame-title">In-class activity</h3><div class="frame-tools"><span class="slide-badge">Slide 60</span></div><div class="frame-body"><p>Consider the transportation network of some cities in the Midwest as shown on the left. At the moment, in preparation of a lot of snow in cities <span class="math inline">\(5\)</span> and <span class="math inline">\(6\)</span>, 1 snow plower from city <span class="math inline">\(1\)</span> and 3 snow plower from city <span class="math inline">\(2\)</span> are to be routed there (2 snow plowers in each of cities <span class="math inline">\(5\)</span> and <span class="math inline">\(6\)</span>). All arcs show the time (in hours) to go from city to city. For example, if 2 snow plowers are to be driven from city 1 to city 2, we would have to spend a total of <span class="math inline">\(2\cdot 2=4\)</span> hours. At the moment, the Midwest branch of FEMA routes the snow plowers using the BFS with the flows shown in the right network.</p>
+<figure>
+<div class="colitem">
+<figure class="slide"><img loading="lazy" src="slides/ch13/s060.webp" alt="Slide 60"><figcaption>Slide 60</figcaption></figure>
+</div>
+
+</figure></div></section>
+<section class="frame cont" id="s61"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch13/s061.webp" data-n="61" aria-expanded="false" title="Show the original slide">Slide 61</button></div><div class="frame-body"><p>Perform one iteration of Network Simplex for the following network.</p>
+<ol>
+<li><p>Calculate the dual variables <span class="math inline">\(w\)</span>.</p></li>
+<li><p>Find an entering arc.</p></li>
+<li><p>Find the exiting arc.</p></li>
+<li><p>Find the new basic feasible solution.</p>
+<ul>
+<li><p>Don’t forget to report the new flows, too.</p></li>
+</ul></li>
+</ol>
+<p><strong>Note how two basic variables are set to exit</strong>, which is impossible: we will keep one of them in the solution and treat it as basic, even at zero.</p>
+<p>Let’s look at the <strong>min_cost_flows.ipynb</strong> Jupyter notebook on Canvas. Adapt it to solve your problem using networkx!</p></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch12.html"><span>Previous · Chapter 12</span>Maximum flows in disaster management</a><a class="next" href="ch14.html"><span>Next · Chapter 14</span>Minimum cost network flows in disaster management (II)</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl3"><a href="#s2">Shortest path <span class="math inline">\(\boldsymbol{+}\)</span> maximum flow</a></li><li class="lvl3"><a href="#s3">Problem definition</a></li><li class="lvl3"><a href="#s4">Formulation</a></li><li class="lvl3"><a href="#s5">Assumptions and prerequisites</a></li><li class="lvl3"><a href="#s6">MCNF in disaster management</a></li><li class="lvl3"><a href="#s9">Minimum cost network flows: formulation observation</a></li><li class="lvl3"><a href="#s12">Minimum cost network flows: a second formulation observation</a></li><li class="lvl2"><a href="#the-simplex-method-a-quick-review">The Simplex method: a quick review</a></li><li class="lvl3"><a href="#s14">Solving linear programs: the Simplex algorithm</a></li><li class="lvl3"><a href="#s15">Solving systems of equations</a></li><li class="lvl3"><a href="#s19">From <span class="math inline">\(\boldsymbol{\mathbb{R}^{m\times m}}\)</span> to <span class="math inline">\(\boldsymbol{\mathbb{R}^{m\times n}}\)</span></a></li><li class="lvl3"><a href="#s20">The Simplex method: main ideas</a></li><li class="lvl3"><a href="#s21">The Simplex method: finding an improving direction</a></li><li class="lvl3"><a href="#s22">The Simplex method: reduced costs</a></li><li class="lvl3"><a href="#s23">Small example</a></li><li class="lvl3"><a href="#s25">The Simplex method: finding the exiting variable</a></li><li class="lvl3"><a href="#s27">The Simplex method: the ratio test</a></li><li class="lvl3"><a href="#s28">Back to our small example</a></li><li class="lvl3"><a href="#s29">Small example</a></li><li class="lvl3"><a href="#s30">Simplex fundamentals</a></li><li class="lvl2"><a href="#back-to-the-minimum-cost-network-flow-problem">Back to the minimum cost network flow problem</a></li><li class="lvl3"><a href="#s32">Questions for the minimum cost network flow problem</a></li><li class="lvl3"><a href="#s33">Towards a network Simplex method</a></li><li class="lvl3"><a href="#s37">Reduced cost calculation</a></li><li class="lvl3"><a href="#s38">Calculating <span class="math inline">\(w_i\)</span></a></li><li class="lvl3"><a href="#s39">Calculating the reduced costs</a></li><li class="lvl3"><a href="#s40">Building the network Simplex method: so far</a></li><li class="lvl3"><a href="#s41">Finding the exiting variable</a></li><li class="lvl3"><a href="#s44">Network Simplex: a full iteration</a></li><li class="lvl3"><a href="#s45">Network Simplex: entering variable</a></li><li class="lvl3"><a href="#s46">Network Simplex: updating the basic variables</a></li><li class="lvl3"><a href="#s47">Optimal solution</a></li><li class="lvl3"><a href="#s48">Quick review</a></li><li class="lvl3"><a href="#s49">Network Simplex example</a></li><li class="lvl3"><a href="#s50">Iteration 1: reduced costs</a></li><li class="lvl3"><a href="#s51">Iteration 1: reduced costs (alternate take)</a></li><li class="lvl3"><a href="#s53">Iteration 1: entering variable</a></li><li class="lvl3"><a href="#s54">Iteration 1: exiting variable</a></li><li class="lvl3"><a href="#s56">Iteration 2: update</a></li><li class="lvl3"><a href="#s57">Iteration 3: optimal solution</a></li><li class="lvl3"><a href="#s58">Review</a></li><li class="lvl2"><a href="#in-class-activity">In-class activity</a></li><li class="lvl3"><a href="#s60">In-class activity</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

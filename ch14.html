@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimum cost network flows in disaster management (II) · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html" aria-current="page"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 14 · Lecture 14 · March 10, 2026</div>
+  <h1>Minimum cost network flows in disaster management (II)</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch14.pdf" download>Download slides (PDF)</a></div>
+</header>
+<section class="frame" id="s2"><h3 class="frame-title">Review</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch14/s002.webp" data-n="2" aria-expanded="false" title="Show the original slide">Slide 2</button></div><div class="frame-body"><p>Last time, we introduced minimum cost network flow problems and motivated a “network-equivalent” version of Simplex:</p>
+<ol>
+<li><p>Start from a <strong>basic feasible solution</strong>.</p>
+<ul>
+<li><p>Every BFS is represented by a <span class="tc tc-red"><strong>spanning tree</strong></span>.</p></li>
+<li><p>Some arcs with 0 flow may still appear in the BFS: such a BFS is called degenerate.</p></li>
+</ul></li>
+<li><p><strong>Reduced cost calculations</strong>.</p>
+<ul>
+<li><p>The <span class="tc tc-red"><strong>reduced costs</strong></span> can be calculated through the dual variables of every node <span class="math inline">\(i\)</span> – through the spanning tree using the basic variable costs.</p></li>
+<li><p>We identify non-basic arcs with negative reduced costs to allow them to enter the basis.</p></li>
+</ul></li>
+<li><p><strong>Deciding the exiting variable</strong>.</p>
+<ul>
+<li><p>An entering variable/arc will form a <span class="tc tc-red"><strong>cycle</strong></span> (called the pivot cycle) in the tree.</p></li>
+<li><p>We scan the cycle in the direction of the entering variable: we add flows to all arcs following the direction and we subtract flows from all arcs going against the direction. The first arc to hit 0 is the exiting variable.</p></li>
+<li><p>Even if two or more arcs hit 0 at the same time, <strong>only one</strong> of them is assumed to leave the basis, as our basis needs to always have <span class="math inline">\(n-1\)</span> arcs.</p></li>
+</ul></li>
+</ol></div></section>
+<section class="frame has-fig" id="s3"><h3 class="frame-title">Network Simplex example</h3><div class="frame-tools"><span class="slide-badge">Slide 3</span></div><div class="frame-body"><div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s003.webp" alt="Slide 3"><figcaption>Slide 3</figcaption></figure>
+</div>
+<p>Start with basis: <span class="math inline">\(\{(1,3), (2,1), (3,5), (5,4), (6,5)\}\)</span>. Solve this minimum cost flow using network Simplex.</p></div></section>
+<section class="frame has-fig" id="s4"><h3 class="frame-title">Iteration 1: reduced costs</h3><div class="frame-tools"><span class="slide-badge">Slide 4</span></div><div class="frame-body"><p>We first calculate the <span class="math inline">\(w\)</span> variables using the basic arcs:</p>
+<div class="colgroup">
+<div class="colitem">
+<ul>
+<li><p>: <span class="math inline">\(c_{13}-w_1+w_3=0\)</span></p></li>
+<li><p>: <span class="math inline">\(c_{21}-w_2+w_1=0\)</span></p></li>
+<li><p>: <span class="math inline">\(c_{35}-w_3+w_5=0\)</span></p></li>
+<li><p>: <span class="math inline">\(c_{54}-w_5+w_4=0\)</span></p></li>
+<li><p>: <span class="math inline">\(c_{65}-w_6+w_5=0\)</span></p></li>
+</ul>
+</div>
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+</div>
+<p>To solve the system, we can set <span class="math inline">\(w_5=0\)</span> and then calculate the rest as (in that order): <span class="math inline">\(w_6=2\)</span>, <span class="math inline">\(w_4=-3\)</span>, <span class="math inline">\(w_3=4\)</span>, <span class="math inline">\(w_1=5\)</span>, <span class="math inline">\(w_2=6\)</span>.</p>
+<p>Note that we could have calculated these values for <span class="math inline">\(w\)</span> as follows..</p>
+<figure class="slide"><img loading="lazy" src="slides/ch14/s004.webp" alt="Slide 4"><figcaption>Slide 4</figcaption></figure></div></section>
+<section class="frame has-fig" id="s5"><h3 class="frame-title">Iteration 1: reduced costs (alternate take)</h3><div class="frame-tools"><span class="slide-badge">Slide 5</span></div><div class="frame-body"><p>First, draw the tree corresponding to the BFS selected. In our case:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s005.webp" alt="Slide 5"><figcaption>Slide 5</figcaption></figure>
+</div>
+<p>Then, set one of the nodes <span class="math inline">\(w\)</span> equal to 0 (in our case, let’s stick with node <span class="math inline">\(5\)</span>).</p>
+<div class="center">
+
+</div>
+<p>Last, starting from that node, go along the arcs of the tree: when you follow an arc on its direction, subtract that cost; otherwise, when you follow an arc against its direction, add that cost.</p></div></section>
+<section class="frame cont has-fig" id="s6"><div class="frame-tools"><span class="slide-badge">Slide 6</span></div><div class="frame-body"><p>Overall, we would get:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s006.webp" alt="Slide 6"><figcaption>Slide 6</figcaption></figure>
+</div>
+<p>Starting from a different node (that is, if we had selected a different node to have a dual value of 0), we would indeed get a different <span class="math inline">\(w\)</span>. That said, <span class="math inline">\(w_i-w_j\)</span> for every basic arc <span class="math inline">\(\left(i,j\right)\)</span> would stay the same. For example, setting <span class="math inline">\(w_1=0\)</span>, would lead to:</p>
+<div class="center">
+
+</div>
+<p>Note how, e.g., <span class="math inline">\(w_{3}-w_{5}\)</span> is still equal to 4: the difference stays the same.</p></div></section>
+<section class="frame" id="s7"><h3 class="frame-title">Iteration 1: entering variable</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch14/s007.webp" data-n="7" aria-expanded="false" title="Show the original slide">Slide 7</button></div><div class="frame-body"><p>Now, we can proceed to calculate the reduced costs:</p>
+<ul>
+<li><p>: <span class="math inline">\(\overline{c_{24}}=c_{24}-w_2+w_4=2-6-3=-7\)</span></p></li>
+<li><p>: <span class="math inline">\(\overline{c_{32}}=c_{32}-w_3+w_2=5-4+6=7\)</span></p></li>
+<li><p>: <span class="math inline">\(\overline{c_{64}}=c_{64}-w_6+w_4=1-2-3=-4\)</span></p></li>
+</ul>
+<p>Selecting (heuristically) the most negative reduced cost implies that <span class="math inline">\((2,4)\)</span> would enter the solution.</p></div></section>
+<section class="frame has-fig" id="s8"><h3 class="frame-title">Iteration 1: exiting variable</h3><div class="frame-tools"><span class="slide-badge">Slide 8</span></div><div class="frame-body"><p>Now, draw the tree of the current BFS and add the newly entering arc: it will create exactly one cycle!</p>
+<p>Then, replace the arc costs with the arc flows – this will come in handy when finding who is supposed to exit the basis.</p>
+<p>In our case:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s008.webp" alt="Slide 8"><figcaption>Slide 8</figcaption></figure>
+</div></div></section>
+<section class="frame cont has-fig" id="s9"><div class="frame-tools"><span class="slide-badge">Slide 9</span></div><div class="frame-body"><p>Scan the cycle in the direction of the new arc. Every time we add 1 unit of flow on that arc, we need to subtract 1 unit of flow from all arcs in the cycle with the opposite direction, and add 1 unit of flow on all arcs with the same direction.</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s009.webp" alt="Slide 9"><figcaption>Slide 9</figcaption></figure>
+</div>
+<p>Note that the maximum value <span class="math inline">\(\delta\)</span> can get is 2; otherwise the flow from node 2 to node 1 would become negative.</p></div></section>
+<section class="frame has-fig" id="s10"><h3 class="frame-title">Iteration 2: update</h3><div class="frame-tools"><span class="slide-badge">Slide 10</span></div><div class="frame-body"><p>Hence, we finally have the new BFS shown below (the costs are shown on the arcs again):</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s010.webp" alt="Slide 10"><figcaption>Slide 10</figcaption></figure>
+</div>
+<p>Using this tree, verify that <span class="math inline">\(w_5=0\)</span>, <span class="math inline">\(w_4=-3\)</span>, <span class="math inline">\(w_2=-1\)</span>, <span class="math inline">\(w_6=2\)</span>, <span class="math inline">\(w_3=4\)</span>, and <span class="math inline">\(w_1=5\)</span> is indeed feasible, and that this would lead to <span class="math display">\[\overline{c_{64}}=c_{64}-w_6+w_4=1-2-3=-4.\]</span></p></div></section>
+<section class="frame has-fig" id="s11"><h3 class="frame-title">Iteration 3: optimal solution</h3><div class="frame-tools"><span class="slide-badge">Slide 11</span></div><div class="frame-body"><div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s011.webp" alt="Slide 11"><figcaption>Slide 11</figcaption></figure>
+</div>
+<p><span class="math inline">\(\delta=4\)</span>, which leads to:</p>
+<div class="center">
+
+</div>
+<p>Again, we can verify that (letting <span class="math inline">\(w_1=0\)</span>): <span class="math inline">\(w_1=0, w_3=-1, w_5=-5, w_4=-6, w_2=-4, w_6=-4\)</span>, which is now optimal, as all non-basic arcs have <span class="math inline">\(\overline{c}_{ij}\geq 0\)</span>.</p></div></section>
+<section class="frame has-fig" id="s12"><h3 class="frame-title">The Network Simplex</h3><div class="frame-tools"><span class="slide-badge">Slide 12</span></div><div class="frame-body"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Simplex method</th>
+<th style="text-align: left;">Network Simplex method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">A basis <span class="math inline">\(B\)</span>.</td>
+<td style="text-align: left;">A spanning tree.</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Dual variables <span class="math inline">\(w\)</span> that satisfy <span class="math display">\[w=c_B^TB^{-1}.\]</span></td>
+<td style="text-align: left;">Dual variables <span class="math inline">\(w\)</span> that satisfy <span class="math display">\[w_i-w_j=c_{ij}, \text{~for all \textbf{basic}~} (i,j)\in E.\]</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Reduced costs for all non-basic variables <span class="math display">\[\overline{c}_j=c_j-w_ja_j.\]</span></td>
+<td style="text-align: left;">Reduced costs for all non-basic arcs <span class="math display">\[\overline{c}_{ij}=c_{ij}-w_i+w_j.\]</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Minimum ratio test to find which variable exits.</td>
+<td style="text-align: left;">Pivot cycle to find which arc exits.</td>
+</tr>
+</tbody>
+</table>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+<div class="colitem">
+<ul>
+<li><p>BFS consisting of <span class="math inline">\(x_{12}, x_{24}, x_{31}, x_{45}\)</span>.</p></li>
+<li><p>Equivalently, in red we show the <span class="tc tc-red">spanning tree.</span></p></li>
+<li><p>Calculate duals: <span class="math inline">\(w=c_B^TB^{-1}=\left[18~10~19~6~0\right]\)</span>.</p></li>
+<li><p>Equivalently, we solve <span class="math inline">\(w_{i}-w_{j}=c_{ij}\)</span> for all basic arcs.</p></li>
+<li><p>We find the entering variable using reduced costs <span class="math inline">\(c_j-w_ja_j\)</span>.</p></li>
+<li><p>Equivalently, we calculate reduced costs as <span class="math inline">\(c_{ij}-w_i+w_j\)</span>.</p></li>
+<li><p>We do the minimum ratio test to find who exits.</p></li>
+<li><p>Equivalently, we build a <span>pivot cycle</span> and find who exits.</p></li>
+</ul>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch14/s012.webp" alt="Slide 12"><figcaption>Slide 12</figcaption></figure></div></section>
+<h2 class="part-heading" id="in-class-activity">In-class activity</h2>
+<section class="frame has-fig" id="s14"><h3 class="frame-title">In-class activity</h3><div class="frame-tools"><span class="slide-badge">Slide 14</span></div><div class="frame-body"><p>Consider the transportation network of some cities in the Midwest as shown on the left. At the moment, in preparation of a lot of snow in cities <span class="math inline">\(5\)</span> and <span class="math inline">\(6\)</span>, 1 snow plower from city <span class="math inline">\(1\)</span> and 3 snow plower from city <span class="math inline">\(2\)</span> are to be routed there (2 snow plowers in each of cities <span class="math inline">\(5\)</span> and <span class="math inline">\(6\)</span>). All arcs show the time (in hours) to go from city to city. For example, if 2 snow plowers are to be driven from city 1 to city 2, we would have to spend a total of <span class="math inline">\(2\cdot 2=4\)</span> hours. At the moment, the Midwest branch of FEMA routes the snow plowers using the BFS with the flows shown in the right network.</p>
+<figure>
+<div class="colitem">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s014.webp" alt="Slide 14"><figcaption>Slide 14</figcaption></figure>
+</div>
+
+</figure></div></section>
+<section class="frame cont" id="s15"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch14/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><p>Perform one iteration of Network Simplex for the following network.</p>
+<ol>
+<li><p>Calculate the dual variables <span class="math inline">\(w\)</span>.</p></li>
+<li><p>Find an entering arc.</p></li>
+<li><p>Find the exiting arc.</p></li>
+<li><p>Find the new basic feasible solution.</p>
+<ul>
+<li><p>Don’t forget to report the new flows, too.</p></li>
+</ul></li>
+</ol>
+<p><strong>Note how two basic variables are set to exit</strong>, which is impossible: we will keep one of them in the solution and treat it as basic, even at zero.</p>
+<p>Let’s look at the <strong>min_cost_flows.ipynb</strong> Jupyter notebook on Canvas. Adapt it to solve your problem using networkx!</p></div></section>
+<h2 class="part-heading" id="bounded-network-simplex">Bounded network Simplex</h2>
+<section class="frame" id="s17"><h3 class="frame-title">Adding capacities</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch14/s017.webp" data-n="17" aria-expanded="false" title="Show the original slide">Slide 17</button></div><div class="frame-body"><p>Note that so far we have omitted capacities from our discussion.. Why does that matter? What effect would that have?</p>
+<ul>
+<li><p>Does it affect feasibility of our solution?</p>
+<p>Yes.</p></li>
+<li><p>Does it affect who enters and who exits?</p>
+<p>Yes!</p></li>
+</ul>
+<p>Throughout today’s lecture, I will assume that each arc <span class="math inline">\(\left(i,j\right)\)</span> we have <span class="math inline">\(\boldsymbol{0\leq x_{ij} \leq u_{ij}}\)</span>. We could have generalized that to <span class="math inline">\(\ell_{ij} \leq x_{ij} \leq u_{ij}\)</span>, where <span class="math inline">\(\ell_{ij}\geq 0\)</span>.</p></div></section>
+<section class="frame has-fig" id="s18"><h3 class="frame-title">Adding capacities: example</h3><div class="frame-tools"><span class="slide-badge">Slide 18</span></div><div class="frame-body"><p>Assume the following <strong>basic arcs</strong> (solid lines) and the “entering” arc (dashed). All the numbers on arcs are flows. Which one exits?</p>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+</div>
+<ul>
+<li><p>What if.. arc <span class="math inline">\(\left(2,4\right)\)</span> has a capacity of <span class="math inline">\(5\)</span>?</p>
+<ul>
+<li><p>Then, we can only increase the flow along <span class="math inline">\(\left(1,2\right)\)</span> by <span class="math inline">\(1\)</span> unit.</p></li>
+<li><p>Who exits?</p></li>
+</ul></li>
+<li><p>What if.. arc <span class="math inline">\(\left(1,2\right)\)</span> has a capacity of <span class="math inline">\(2\)</span>?</p>
+<ul>
+<li><p>Then, we cannot send <span class="math inline">\(3\)</span> units of flow on <span class="math inline">\(\left(1,2\right)\)</span> and all other arcs would still have positive flows, i.e., it seems like <em>no arc is exiting</em> again.</p></li>
+</ul></li>
+</ul>
+<p>In both cases, we may only send fewer than <span class="math inline">\(3\)</span> units on arc <span class="math inline">\(\left(1,2\right)\)</span> and hence arc <span class="math inline">\(\left(1,3\right)\)</span> <strong>is not the one to exit</strong> the basis..</p>
+<figure class="slide"><img loading="lazy" src="slides/ch14/s018.webp" alt="Slide 18"><figcaption>Slide 18</figcaption></figure></div></section>
+<section class="frame" id="s19"><h3 class="frame-title">Basic vs. non-basic variables</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch14/s019.webp" data-n="19" aria-expanded="false" title="Show the original slide">Slide 19</button></div><div class="frame-body"><p>So, who exits? I thought that we <u>always</u> have one non-basic variable enter and one basic variable exit?</p>
+<ul>
+<li><p>We need to redefine what basic and non-basic mean.</p></li>
+<li><p><strong>A non-basic variable is at its lower or upper bound.</strong></p>
+<ul>
+<li><p>In MCNF terms: a non-basic arc will be at 0 (no flow) or at capacity (max flow).</p></li>
+<li><p>In general<a href="#ch14-17-fn1" class="footnote-ref" id="ch14-17-fnref1" role="doc-noteref"><sup>1</sup></a>, for a lower bound <span class="math inline">\(\ell\)</span> and upper bound <span class="math inline">\(u\)</span>, we’d have <span class="math inline">\(x=\ell\)</span> or <span class="math inline">\(x=u\)</span>, when it is non-basic.</p></li>
+</ul></li>
+</ul>
+<p>Earlier, we used a <span class="math inline">\(\left(B,N\right)\)</span> tupe to represent the basic and non-basic variables.</p>
+<p>From now on, we will be representing a BFS with a triplet:</p>
+<div class="center">
+<p><span class="math inline">\((B, L, U)\)</span></p>
+<p>or</p>
+<p><span class="math inline">\((\text{Basic, Lower, Upper})\)</span></p>
+</div>
+<section id="ch14-17-footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="ch14-17-fn1"><p>There are exceptions to that rule, namely <em>superbasic variables</em>.<a href="#ch14-17-fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></section>
+<section class="frame has-fig" id="s20"><h3 class="frame-title">Example</h3><div class="frame-tools"><span class="slide-badge">Slide 20</span></div><div class="frame-body"><p>Let each arc now be represented by <span class="math inline">\((u_{ij}, c_{ij})\)</span>. The lower bound on each arc is assumed to be 0.</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s020.webp" alt="Slide 20"><figcaption>Slide 20</figcaption></figure>
+</div>
+<p>Start with BFS: <span class="math display">\[\begin{align*}
+&amp;B=\{(2, 1), (3, 2), (2, 4), (3, 5), (6, 5)\}, \\  &amp;U=\{(1,3),(5,4)\}, \\ &amp;L=\{(6,4)\}.
+\end{align*}\]</span> Solve this new, capacitated now, minimum cost flow using a suitable reinterpretation of network Simplex.</p></div></section>
+<section class="frame" id="s21"><h3 class="frame-title">Finding a starting BFS</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch14/s021.webp" data-n="21" aria-expanded="false" title="Show the original slide">Slide 21</button></div><div class="frame-body"><ol>
+<li><p>Set all flows of arcs in <span class="math inline">\(L\)</span> to 0.</p></li>
+<li><p>Set all flows of arcs in <span class="math inline">\(U\)</span> to <span class="math inline">\(u_{ij}\)</span>.</p></li>
+<li><p>For all <span class="math inline">\((i,j)\in B\)</span></p>
+<ul>
+<li><p>For all nodes set <span class="math inline">\(e_i=b_i-\sum\limits_{j\in A(i)} x_{ij}+\sum\limits_{j\in B(i)} x_{ji}\)</span>.</p></li>
+<li><p>Find a node <span class="math inline">\(i\)</span> with only one adjacent arc. If the arc is outgoing, set <span class="math inline">\(x_{ij}=e_i\)</span>, otherwise set <span class="math inline">\(x_{ji}=-e_i\)</span>.</p></li>
+<li><p>Remove node <span class="math inline">\(i\)</span> and add <span class="math inline">\(e_i\)</span> to the adjacent node demand/supply.</p></li>
+<li><p>Continue until no nodes are left.</p></li>
+</ul></li>
+</ol></div></section>
+<section class="frame has-fig" id="s22"><h3 class="frame-title">Example: Finding a starting BFS</h3><div class="frame-tools"><span class="slide-badge">Slide 22</span></div><div class="frame-body"><p>Let each arc have a capacity like below.</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s022.webp" alt="Slide 22"><figcaption>Slide 22</figcaption></figure>
+</div>
+<p>Find the flow of the BFS: <span class="math inline">\(B=\{(2, 1), (3, 2), (2, 4), (3, 5), (6, 5)\}, U=\{(1,3),(5,4)\}, L=\{(6,4)\}\)</span>.</p>
+<p>In the next slides, we represent all arcs with determined flow by <span class="math inline">\((\underbrace{x_{ij}}_{\text{ flow}}, \underbrace{u_{ij}}_{\text{ capacity}})\)</span>.</p></div></section>
+<section class="frame cont has-fig" id="s23"><div class="frame-tools"><span class="slide-badge">Slide 23</span></div><div class="frame-body"><p><strong>Step 1</strong>: Set the flow of all arcs in <span class="math inline">\(L\)</span> to be 0.</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s023.webp" alt="Slide 23"><figcaption>Slide 23</figcaption></figure>
+</div></div></section>
+<section class="frame cont has-fig" id="s24"><div class="frame-tools"><span class="slide-badge">Slide 24</span></div><div class="frame-body"><p><strong>Step 2</strong>: Set the flow of all arcs in <span class="math inline">\(U\)</span> to be <span class="math inline">\(u_{ij}\)</span>.</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s024.webp" alt="Slide 24"><figcaption>Slide 24</figcaption></figure>
+</div></div></section>
+<section class="frame cont has-fig" id="s25"><div class="frame-tools"><span class="slide-badge">Slide 25</span></div><div class="frame-body"><p><strong>Step 3</strong>: Determine the flows for the arcs in <span class="math inline">\(B\)</span>. Let’s draw the tree and replace <span class="math inline">\(b_i\)</span> (the supplies/demands) with <span class="math inline">\(e_i\)</span> (the current imbalance).</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s025.webp" alt="Slide 25"><figcaption>Slide 25</figcaption></figure>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<ul>
+<li><p><span class="math inline">\(e_1=-1 (b_i-x_{13}=1-2)\)</span></p></li>
+<li><p><span class="math inline">\(e_2=2\)</span></p></li>
+<li><p><span class="math inline">\(e_3=5\)</span></p></li>
+</ul>
+</div>
+<div class="colitem">
+<ul>
+<li><p><span class="math inline">\(e_4=-4\)</span></p></li>
+<li><p><span class="math inline">\(e_5=-6\)</span></p></li>
+<li><p><span class="math inline">\(e_6=4\)</span></p></li>
+</ul>
+</div>
+</div></div></section>
+<section class="frame cont has-fig" id="s26"><div class="frame-tools"><span class="slide-badge">Slide 26</span></div><div class="frame-body"><p>Now, select a node with only one connection (say, node 6). The arc is outgoing, so <span class="math inline">\(x_{65}=e_6=4\)</span>.</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s026.webp" alt="Slide 26"><figcaption>Slide 26</figcaption></figure>
+</div></div></section>
+<section class="frame cont has-fig" id="s27"><div class="frame-tools"><span class="slide-badge">Slide 27</span></div><div class="frame-body"><p>We can now lose node 6 (no need to consider it anymore) and add its supply to the node the arc led us to (node 5).</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s027.webp" alt="Slide 27"><figcaption>Slide 27</figcaption></figure>
+</div></div></section>
+<section class="frame cont has-fig" id="s28"><div class="frame-tools"><span class="slide-badge">Slide 28</span></div><div class="frame-body"><p>Then, select another node with only one connection (e.g., node 1). Note that it needs 1 unit to satisfy its imbalance, so it will get that from node 2!</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s028.webp" alt="Slide 28"><figcaption>Slide 28</figcaption></figure>
+</div></div></section>
+<section class="frame cont has-fig" id="s29"><div class="frame-tools"><span class="slide-badge">Slide 29</span></div><div class="frame-body"><p>Once more, we can lose the node we just considered, and add its demand to the node that just provided it, leading to:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s029.webp" alt="Slide 29"><figcaption>Slide 29</figcaption></figure>
+</div></div></section>
+<section class="frame cont has-fig" id="s30"><div class="frame-tools"><span class="slide-badge">Slide 30</span></div><div class="frame-body"><p>The next node we could select, is node 5. It requires 2 units (from node 3), leading to this new network:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s030.webp" alt="Slide 30"><figcaption>Slide 30</figcaption></figure>
+</div></div></section>
+<section class="frame cont has-fig" id="s31"><div class="frame-tools"><span class="slide-badge">Slide 31</span></div><div class="frame-body"><p>Proceeding: we can lose node 5 now and add its imbalance to node 3. The remaining network and the imbalances:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s031.webp" alt="Slide 31"><figcaption>Slide 31</figcaption></figure>
+</div></div></section>
+<section class="frame cont has-fig" id="s32"><div class="frame-tools"><span class="slide-badge">Slide 32</span></div><div class="frame-body"><p>Selecting node 3, it needs to ship 3 units to node 2. Doing so, we get the following network:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s032.webp" alt="Slide 32"><figcaption>Slide 32</figcaption></figure>
+</div></div></section>
+<section class="frame cont has-fig" id="s33"><div class="frame-tools"><span class="slide-badge">Slide 33</span></div><div class="frame-body"><p>Last step: at the very last network, there is only two nodes left. One of the two will need to ship its imbalance to the other:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s033.webp" alt="Slide 33"><figcaption>Slide 33</figcaption></figure>
+</div></div></section>
+<section class="frame has-fig" id="s34"><h3 class="frame-title">Starting BFS</h3><div class="frame-tools"><span class="slide-badge">Slide 34</span></div><div class="frame-body"><p>Overall, we have gotten the following BFS, presented as <span class="math inline">\(\left(x_{ij}, u_{ij}\right)=\left(\text{flow, capacity}\right)\)</span>:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s034.webp" alt="Slide 34"><figcaption>Slide 34</figcaption></figure>
+</div>
+<p>We may also represent them as <span class="tc tc-green">basic</span>, <span class="math inline">\(\underbrace{\text{\textcolor{blue}{lower}, and \textcolor{red}{upper}}}_{\text{non-basic}}\)</span>.</p></div></section>
+<section class="frame has-fig" id="s35"><h3 class="frame-title">Calculating reduced costs</h3><div class="frame-tools"><span class="slide-badge">Slide 35</span></div><div class="frame-body"><p>The next step has to do with reduced cost calculations. Exactly like in the uncapacitated case, we:</p>
+<ul>
+<li><p>consider the <span><em>basic</em></span> arcs (note that basic no longer means positive now!)</p></li>
+<li><p>set their reduced cost (<span class="math inline">\(\overline{c_{ij}}=c_{ij}-w_i+w_j\)</span>) equal to 0</p></li>
+<li><p>Alternatively, we could also use the “tree” approach from before!</p></li>
+</ul>
+<p>In our case, the tree would be as follows (arc costs are shown now):</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s035.webp" alt="Slide 35"><figcaption>Slide 35</figcaption></figure>
+</div></div></section>
+<section class="frame has-fig" id="s36"><h3 class="frame-title">Example: Calculating reduced costs</h3><div class="frame-tools"><span class="slide-badge">Slide 36</span></div><div class="frame-body"><p>Remember we can set any <span class="math inline">\(w\)</span> we want equal to 0, and then</p>
+<ul>
+<li><p>subtract cost when following the arc direction;</p></li>
+<li><p>add cost when not following the arc direction.</p></li>
+</ul>
+<p>Let <span class="math inline">\(w_2=0\)</span>:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s036.webp" alt="Slide 36"><figcaption>Slide 36</figcaption></figure>
+</div>
+<p>which gives us that <span class="math inline">\(w_1=-1, w_3=8, w_4=-2, w_5=4,\)</span> and <span class="math inline">\(w_6=6\)</span>.</p></div></section>
+<section class="frame" id="s37"><h3 class="frame-title">Non-basic arc reduced costs</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch14/s037.webp" data-n="37" aria-expanded="false" title="Show the original slide">Slide 37</button></div><div class="frame-body"><p>Overall, we get:</p>
+<ul>
+<li><p><span class="math inline">\(\overline{c_{13}}=c_{13}-w_1+w_3=1+1+8=10\)</span> upper bound</p></li>
+<li><p><span class="math inline">\(\overline{c_{54}}=c_{54}-w_5+w_4=3-4-2=-3\)</span> upper bound</p></li>
+<li><p><span class="math inline">\(\overline{c_{64}}=c_{64}-w_6+w_4=1-6-2=-7\)</span> lower bound</p></li>
+</ul>
+<p>We separate two different cases for arcs in <span class="math inline">\(L\)</span> and arcs in <span class="math inline">\(U\)</span>. Recall that the reduced cost marks the direction of improvement for our objective function when increasing a variable:</p>
+<ol>
+<li><p>an arc in <span class="math inline">\(L\)</span> can only increase in flow: like earlier, we would only try to do so if we decrease the objective function doing that.</p></li>
+<li><p>an arc in <span class="math inline">\(U\)</span> can only decrease in flow: here, we look for the “opposite!” A <strong>positive</strong> reduced cost will decrease the objective function when the associated variable <strong>decreases</strong>.</p></li>
+</ol>
+<p>Based on that, we deduce that:</p>
+<ol>
+<li><p>arcs in <span class="math inline">\(L\)</span>: negative reduced cost arcs can enter.</p></li>
+<li><p>arcs in <span class="math inline">\(U\)</span>: positive reduced cost arcs can enter.</p></li>
+</ol>
+<p>We can select <span class="math inline">\(\left(1,3\right)\)</span> to enter.</p></div></section>
+<section class="frame has-fig" id="s38"><h3 class="frame-title">Identifying the pivot cycle</h3><div class="frame-tools"><span class="slide-badge">Slide 38</span></div><div class="frame-body"><p>Adding the non-tree arc to the tree should lead to the creation of <span><em>exactly one</em></span> cycle (like before).</p>
+<p>In our example, the cycle will be:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s038.webp" alt="Slide 38"><figcaption>Slide 38</figcaption></figure>
+</div>
+<p>From this, we obtain that the cycle we are interested in is the one formed by arcs <span class="math inline">\((1,3), (3,2), (2,1).\)</span></p>
+<p>Like earlier, we refer to this as the <strong>pivot cycle</strong>.</p></div></section>
+<section class="frame has-fig" id="s39"><h3 class="frame-title">Residual networks</h3><div class="frame-tools"><span class="slide-badge">Slide 39</span></div><div class="frame-body"><p>To draw the residual network, we observe the following:</p>
+<ol>
+<li><p>arcs in <span class="math inline">\(L\)</span> (lower bound) appear in the residual network as they were in the original one.</p></li>
+<li><p>arcs in <span class="math inline">\(U\)</span> (upper bound) appear in the residual network in the opposite direction.</p></li>
+<li><p>arcs in <span class="math inline">\(B\)</span> (basis) generally appear in the residual network with both directions.</p></li>
+</ol>
+<p>In our case, letting <span class="tc tc-red">red dashed</span> be the upper bounded arcs, <span class="tc tc-blue">blue dashed</span> the lower bounded arcs, and solid lines for the basis, we have:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s039.webp" alt="Slide 39"><figcaption>Slide 39</figcaption></figure>
+</div>
+<p>Note that we are <strong>only</strong> interested in the pivot cycle identified before!</p></div></section>
+<section class="frame has-fig" id="s40"><h3 class="frame-title">Performing the pivot</h3><div class="frame-tools"><span class="slide-badge">Slide 40</span></div><div class="frame-body"><div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s040.webp" alt="Slide 40"><figcaption>Slide 40</figcaption></figure>
+</div>
+<p>Typically, we would look at how much we can increase the flow on the entering variable. Here though, the entering variable is at its <strong>upper bound</strong>. So, it can only decrease!</p>
+<p>This is also clear from the pivot cycle’s residual network. Look at the direction of <span class="math inline">\(\left(1,3\right)\)</span>: it is the opposite. Now, scan the cycle in this direction and see what is the maximum amount we can send along the cycle.</p></div></section>
+<section class="frame has-fig" id="s41"><h3 class="frame-title">Using the residual network</h3><div class="frame-tools"><span class="slide-badge">Slide 41</span></div><div class="frame-body"><div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s041.webp" alt="Slide 41"><figcaption>Slide 41</figcaption></figure>
+</div>
+<p>Based on:</p>
+<ul>
+<li><p>the residual network</p></li>
+<li><p>the pivot cycle</p></li>
+<li><p>and the capacities</p></li>
+</ul>
+<p>we deduce that we can send at most <strong>1 unit</strong> of flow on <span class="math inline">\(\left(3,1\right)\)</span>. Recall that <span class="math inline">\(\left(1,3\right)\)</span> is supposed to “enter”: by decreasing its value by 1 unit, we “enter” it into the basis! Overall, we get that:</p>
+<ol>
+<li><p>Arc <span class="math inline">\((1,3)\)</span> does not have 2 units of flow, but instead only 1.</p></li>
+<li><p>Arc <span class="math inline">\((2,1)\)</span> does not have 1 unit of flow, but instead 0.</p></li>
+<li><p>Arc <span class="math inline">\((3,2)\)</span> does not send 3 units of flow, but instead 2.</p></li>
+</ol>
+<p>So, who exits?</p></div></section>
+<section class="frame has-fig" id="s42"><h3 class="frame-title">New BFS</h3><div class="frame-tools"><span class="slide-badge">Slide 42</span></div><div class="frame-body"><p>Hence:</p>
+<ul>
+<li><p>arc <span class="math inline">\((1,3)\)</span> goes from a flow of 2 to a flow of 1:</p>
+<p>Translation: it moves from <span class="math inline">\(U\)</span> to <span class="math inline">\(B\)</span>.</p></li>
+<li><p>arc <span class="math inline">\((2,1)\)</span> goes from a flow of 1 to a flow of 0;</p>
+<p>Translation: it moves from <span class="math inline">\(B\)</span> to <span class="math inline">\(L\)</span>.</p></li>
+<li><p>arc <span class="math inline">\((3,2)\)</span> goes from a flow of 3 to a flow of 2;</p>
+<p>Translation: it stays in <span class="math inline">\(B\)</span>, just with a different value.</p></li>
+</ul>
+<p>The new BFS is (with costs on arcs):</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s042.webp" alt="Slide 42"><figcaption>Slide 42</figcaption></figure>
+</div>
+<p>Is this solution optimal?</p></div></section>
+<section class="frame has-fig" id="s43"><h3 class="frame-title">Checking for optimality</h3><div class="frame-tools"><span class="slide-badge">Slide 43</span></div><div class="frame-body"><p>Let’s find out! As a reminder, here is the full network with <span class="math inline">\(\left(u_{ij}, c_{ij}\right)\)</span> on the arcs:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s043.webp" alt="Slide 43"><figcaption>Slide 43</figcaption></figure>
+</div>
+<p>and here is the current basic feasible solution tree (with costs on the arcs):</p>
+<div class="center">
+
+</div>
+<p>Finally, we have that <span class="math display">\[\begin{align*}
+    &amp; B=\left\{\left(1,3\right),\left(2,4\right), \left(3,2\right), \left(3,5\right), \left(6,5\right)\right\}, \\ 
+    &amp; L=\left\{\left(2,1\right), \left(6,4\right)\right\}, ~~~~~~~~~~U=\left\{\left(5,4\right)\right\}.
+\end{align*}\]</span></p></div></section>
+<section class="frame cont has-fig" id="s44"><div class="frame-tools"><span class="slide-badge">Slide 44</span></div><div class="frame-body"><p>It is <strong>not optimal</strong>. Letting <span class="math inline">\(w_2=0\)</span>:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s044.webp" alt="Slide 44"><figcaption>Slide 44</figcaption></figure>
+</div>
+<ul>
+<li><p><span class="math inline">\(\overline{c_{21}}=c_{21}-w_2+w_1=1-0+9=10\)</span> lower bound</p></li>
+<li><p><span class="math inline">\(\overline{c_{54}}=c_{54}-w_5+w_4=3-4-2=-3\)</span> upper bound</p></li>
+<li><p><span class="math inline">\(\overline{c_{64}}=c_{64}-w_6+w_4=1-2-2=-3\)</span> lower bound</p></li>
+</ul>
+<p><span class="math inline">\(\left(6,4\right)\)</span> is set to enter.</p></div></section>
+<section class="frame has-fig" id="s45"><h3 class="frame-title">The pivot cycle</h3><div class="frame-tools"><span class="slide-badge">Slide 45</span></div><div class="frame-body"><p>Let us focus only on the pivot cycle and report their flows and capacities:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s045.webp" alt="Slide 45"><figcaption>Slide 45</figcaption></figure>
+</div>
+<p>And build the <strong>residual network</strong> of that:</p>
+<div class="center">
+
+</div>
+<p>The maximum flow we can push through the cycle is <span class="math inline">\(\delta=1\)</span>.</p></div></section>
+<section class="frame has-fig" id="s46"><h3 class="frame-title">Update the BFS</h3><div class="frame-tools"><span class="slide-badge">Slide 46</span></div><div class="frame-body"><p>Let’s move back to the original network and see what <span class="math inline">\(\delta=1\)</span> implies for the arcs of the cycle (shown in blue):</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s046.webp" alt="Slide 46"><figcaption>Slide 46</figcaption></figure>
+</div>
+<p>If we increase the flow on <span class="math inline">\(\left(6,4\right)\)</span> by <span class="math inline">\(\delta=1\)</span>..</p>
+<ul>
+<li><p><span class="math inline">\(\left(2,4\right)\)</span> from 4 to 3: from <span class="math inline">\(B\)</span> to <span class="math inline">\(B\)</span>.</p></li>
+<li><p><span class="math inline">\(\left(3,2\right)\)</span> from 2 to 1: from <span class="math inline">\(B\)</span> to <span class="math inline">\(B\)</span>.</p></li>
+<li><p><span class="math inline">\(\left(3,5\right)\)</span> from 2 to 3: from <span class="math inline">\(B\)</span> to <span class="math inline">\(B\)</span>.</p></li>
+<li><p><span class="math inline">\(\left(6,5\right)\)</span> from 4 to 3: from <span class="math inline">\(B\)</span> to <span class="math inline">\(B\)</span>.</p></li>
+<li><p><span class="math inline">\(\left(6,4\right)\)</span> from 0 to 1: from <span class="math inline">\(L\)</span> to... <span class="math inline">\(U\)</span>!</p></li>
+</ul>
+<p>So.. <span class="math inline">\(\left(6,4\right)\)</span> enters and <span class="math inline">\(\left(6,4\right)\)</span> immediately exits (becomes upper bounded).</p></div></section>
+<section class="frame" id="s47"><h3 class="frame-title">Optimal?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch14/s047.webp" data-n="47" aria-expanded="false" title="Show the original slide">Slide 47</button></div><div class="frame-body"><p>Sometimes, the basis stays the same: but some variables have changed from non-basic and at their upper bounds to non-basic and at their lower bounds (or vice versa).</p>
+<p>In our case, the basis is the same, so <span class="math inline">\(w\)</span> are the same and the reduced costs are the same: but <span class="math inline">\(\left(6,4\right)\)</span> was at its lower bound earlier and is now at its upper bound. As a reminder, here are the reduced costs from earlier.</p>
+<ul>
+<li><p><span class="math inline">\(\overline{c_{21}}=c_{21}-w_2+w_1=1-0+9=10\)</span> lower bound</p></li>
+<li><p><span class="math inline">\(\overline{c_{54}}=c_{54}-w_5+w_4=3-4-2=-3\)</span> upper bound</p></li>
+<li><p><span class="math inline">\(\overline{c_{64}}=c_{64}-w_6+w_4=1-2-2=-3\)</span> upper bound</p></li>
+</ul>
+<p>Hence, the current solution is indeed optimal.</p></div></section>
+<section class="frame has-fig" id="s48"><h3 class="frame-title">Optimal solution visualized</h3><div class="frame-tools"><span class="slide-badge">Slide 48</span></div><div class="frame-body"><p>Let us visualize the solution <strong>for the original problem</strong> and see whether it satisfies all supplies and demands.</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch14/s048.webp" alt="Slide 48"><figcaption>Slide 48</figcaption></figure>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<ul>
+<li><p>gets 0 from node 1 (+0), sends 1 to node 3 (-1), and had a supply of 1.</p></li>
+<li><p>gets 1 from node 3 (+1), sends 3 to node 4 (-3), and had a supply of 2.</p></li>
+<li><p>gets 1 from node 1 (+1), sends 1 to node 2 and 3 to node 5 (-4), and had a supply of 3.</p></li>
+</ul>
+</div>
+<div class="colitem">
+<ul>
+<li><p>gets 3 from node 2, 3 from node 5, and 1 from node 6 (+7), and had a demand of 7.</p></li>
+<li><p>gets 3 from node 3, 3 from node 6 (+6), sends 3 to node 4 (-3), and had a supply of 3.</p></li>
+<li><p>sends 1 to node 4, 3 to node 5 (-4), and had a supply of 4.</p></li>
+</ul>
+</div>
+</div></div></section>
+<section class="frame" id="s49"><h3 class="frame-title">Implementation details</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch14/s049.webp" data-n="49" aria-expanded="false" title="Show the original slide">Slide 49</button></div><div class="frame-body"><p>A few details that are important to keep in mind:</p>
+<ul>
+<li><p>Breaking ties.</p>
+<ul>
+<li><p>For entering variable: you may choose the <em>most positive/negative reduced cost</em> to enter (standard rule). Or, my favorite: lexicographically, you can pick the arc with the smallest index (e.g., <span class="math inline">\(x_{23}\)</span> would enter before <span class="math inline">\(x_{46}\)</span>).</p></li>
+<li><p>For exiting variable: you may choose the <em>first arc in the cycle to hit 0 or capacity</em> to exit.</p></li>
+</ul></li>
+<li><p>Staying consistent helps avoid cycling.</p></li>
+<li><p>An entering variable may be asked to exit later in the process; an exiting variable may re-enter the basis eventually.</p></li>
+<li><p>Degeneracy.</p>
+<ul>
+<li><p>A solution where one or more of the basic variables are 0 or at capacity is called <strong>degenerate</strong>.</p></li>
+<li><p>This is a common occurrence. Treat the variable as if it is basic.</p></li>
+</ul></li>
+</ul></div></section>
+<section class="frame" id="s50"><h3 class="frame-title">Dealing with imbalances</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch14/s050.webp" data-n="50" aria-expanded="false" title="Show the original slide">Slide 50</button></div><div class="frame-body"><p>A main assumption is that supply is enough to satisfy all demand. However, this is not always the case:</p>
+<ul>
+<li><p>In numerous supply chains, demand is bigger than supply.</p></li>
+<li><p>Under regular working conditions, power supply is bigger than demand.</p></li>
+<li><p>Under government regulation for certain goods and services, supply must be enough to cover all demand at any point.</p></li>
+</ul>
+<p>So, how do we tackle this? Let the sum of all supplies be <span class="math inline">\(\mathcal{S}\)</span> and the sum of all demands be <span class="math inline">\(\mathcal{D}\)</span>.</p>
+<ul>
+<li><p>Is <span class="math inline">\(\mathcal{S}&gt;\mathcal{D}\)</span>? Or is <span class="math inline">\(\mathcal{D}&gt;\mathcal{S}\)</span>?</p></li>
+<li><p>If <span class="math inline">\(\mathcal{S}&gt;\mathcal{D}\)</span>, add a fake demand node with as much demand as needed to satisfy the extra supply (<span class="math inline">\(\mathcal{S}-\mathcal{D}\)</span>). Then, connect all sources to that node with a <span class="math inline">\(0\)</span> cost.</p></li>
+<li><p>If <span class="math inline">\(\mathcal{D}&gt;\mathcal{S}\)</span>, add a fake supply node with as much supply as needed to satisfy the extra demand(<span class="math inline">\(\mathcal{D}-\mathcal{S}\)</span>). Then, connect that node to all demands with a <span class="math inline">\(0\)</span> cost.</p></li>
+<li><p>Then, proceed to solve the minimum cost network flow as usual.</p></li>
+</ul>
+<p>The cost can be different than 0, <strong>so long as they are all the same</strong>.</p></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch13.html"><span>Previous · Chapter 13</span>Minimum cost network flows in disaster management (I)</a><a class="next" href="ch15.html"><span>Next · Chapter 15</span>Benders decomposition</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl3"><a href="#s2">Review</a></li><li class="lvl3"><a href="#s3">Network Simplex example</a></li><li class="lvl3"><a href="#s4">Iteration 1: reduced costs</a></li><li class="lvl3"><a href="#s5">Iteration 1: reduced costs (alternate take)</a></li><li class="lvl3"><a href="#s7">Iteration 1: entering variable</a></li><li class="lvl3"><a href="#s8">Iteration 1: exiting variable</a></li><li class="lvl3"><a href="#s10">Iteration 2: update</a></li><li class="lvl3"><a href="#s11">Iteration 3: optimal solution</a></li><li class="lvl3"><a href="#s12">The Network Simplex</a></li><li class="lvl2"><a href="#in-class-activity">In-class activity</a></li><li class="lvl3"><a href="#s14">In-class activity</a></li><li class="lvl2"><a href="#bounded-network-simplex">Bounded network Simplex</a></li><li class="lvl3"><a href="#s17">Adding capacities</a></li><li class="lvl3"><a href="#s18">Adding capacities: example</a></li><li class="lvl3"><a href="#s19">Basic vs. non-basic variables</a></li><li class="lvl3"><a href="#s20">Example</a></li><li class="lvl3"><a href="#s21">Finding a starting BFS</a></li><li class="lvl3"><a href="#s22">Example: Finding a starting BFS</a></li><li class="lvl3"><a href="#s34">Starting BFS</a></li><li class="lvl3"><a href="#s35">Calculating reduced costs</a></li><li class="lvl3"><a href="#s36">Example: Calculating reduced costs</a></li><li class="lvl3"><a href="#s37">Non-basic arc reduced costs</a></li><li class="lvl3"><a href="#s38">Identifying the pivot cycle</a></li><li class="lvl3"><a href="#s39">Residual networks</a></li><li class="lvl3"><a href="#s40">Performing the pivot</a></li><li class="lvl3"><a href="#s41">Using the residual network</a></li><li class="lvl3"><a href="#s42">New BFS</a></li><li class="lvl3"><a href="#s43">Checking for optimality</a></li><li class="lvl3"><a href="#s45">The pivot cycle</a></li><li class="lvl3"><a href="#s46">Update the BFS</a></li><li class="lvl3"><a href="#s47">Optimal?</a></li><li class="lvl3"><a href="#s48">Optimal solution visualized</a></li><li class="lvl3"><a href="#s49">Implementation details</a></li><li class="lvl3"><a href="#s50">Dealing with imbalances</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

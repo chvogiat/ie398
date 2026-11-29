@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network subgraphs and structures · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html" aria-current="page"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 19 · Lecture 20 · April 14, 2026</div>
+  <h1>Network subgraphs and structures</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch19.pdf" download>Download slides (PDF)</a></div>
+</header>
+<section class="frame has-fig" id="s2"><h3 class="frame-title">Subgraphs</h3><div class="frame-tools"><span class="slide-badge">Slide 2</span></div><div class="frame-body"><p>Subgraphs are the building blocks of networks:</p>
+<ul>
+<li><p>larger than a single node;</p></li>
+<li><p>smaller than the whole network.</p></li>
+</ul>
+<figure class="slide"><img loading="lazy" src="slides/ch19/s002.webp" alt="Slide 2"><figcaption>Slide 2</figcaption></figure></div></section>
+<section class="frame has-fig" id="s3"><h3 class="frame-title">Induced subgraphs</h3><div class="frame-tools"><span class="slide-badge">Slide 3</span></div><div class="frame-body"><p>A subgraph <span class="math inline">\(G[S]\)</span> is called <span><em>induced</em></span> if it contains all of nodes <span class="math inline">\(S\)</span> <strong>and</strong> all of the edges between nodes in <span class="math inline">\(S\)</span>.</p>
+<div class="center">
+<p>vs. </p>
+</div>
+<p>A subgraph of <span class="math inline">\(G\)</span> containing nodes <span class="math inline">\(S\)</span> can have some (not necessarily all) of the edges between nodes in <span class="math inline">\(S\)</span>.</p>
+<div class="colgroup">
+<div class="colitem">
+
+<p><strong>Induced subgraph of <span class="math inline">\(\boldsymbol{S}\)</span> (nodes in red).</strong></p>
+</div>
+<div class="colitem">
+
+<p><strong>Non-induced subgraph of <span class="math inline">\(\boldsymbol{S}\)</span> (nodes in red).</strong></p>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch19/s003.webp" alt="Slide 3"><figcaption>Slide 3</figcaption></figure></div></section>
+<section class="frame has-fig" id="s4"><h3 class="frame-title">Social clique</h3><div class="frame-tools"><span class="slide-badge">Slide 4</span></div><div class="frame-body"><p>With the term social clique, we mean an <em>exclusive</em> group of people with a <em>common purpose</em>.</p>
+<ul>
+<li><p>We also mean a group of people that are all friends with each other.</p></li>
+<li><p>In mathematical terms, a set of nodes <span class="math inline">\(S\)</span> is a clique if the <strong>induced subgraph</strong> of <span class="math inline">\(S\)</span> (<span class="math inline">\(G[S]\)</span>) is a <strong>complete</strong> subgraph.</p></li>
+</ul>
+<figure id="ch19-2-clique_1">
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch19/s004.webp" alt="Slide 4"><figcaption>Slide 4</figcaption></figure>
+</div>
+<figcaption>A clique with 8 nodes. <span id="ch19-2-clique_1" data-label="clique_1"></span></figcaption>
+</figure>
+<p>The main property of a clique <span class="math inline">\(S\)</span> is that two nodes <span class="math inline">\(i,j\in S\)</span> are <em>definitely</em> connected by an edge.</p></div></section>
+<section class="frame has-fig" id="s5"><h3 class="frame-title">The clique problem</h3><div class="frame-tools"><span class="slide-badge">Slide 5</span></div><div class="frame-body"><ul>
+<li><p>One of the most well-studied combinatorial optimization problem is the <span class="smallcaps">Clique</span> problem.</p></li>
+<li><p>Formally defined as:</p>
+<div class="definition">
+<p><strong>Definition</strong> (<span class="smallcaps">Maximum Clique</span>).  <em>Given a graph <span class="math inline">\(G(V,E)\)</span>, find a clique <span class="math inline">\(S\)</span> of maximum size.</em></p>
+</div></li>
+<li><p><span class="math inline">\(\mathcal{NP}\)</span>-hard: it is also one of the most useful problems for performing complexity reductions.</p></li>
+</ul>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch19/s005.webp" alt="Slide 5"><figcaption>Slide 5</figcaption></figure>
+<p>A clique (but not the largest one).Every edge is also a clique!The largest clique (has size 4).</p>
+</div></div></section>
+<section class="frame" id="s6"><h3 class="frame-title">Maximum clique and applications</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch19/s006.webp" data-n="6" aria-expanded="false" title="Show the original slide">Slide 6</button></div><div class="frame-body"><ul>
+<li><p><strong>Coalition formation</strong>.</p>
+<ul>
+<li><p>Specifically in disaster relief.</p></li>
+<li><p>Established relationships help collaboration.</p></li>
+<li><p>Building a network of collaboration (“who has worked with whom”) helps find these relationships.</p></li>
+<li><p>Maximum cliques <span class="math inline">\(\Rightarrow\)</span> largest self-sufficient coalition.</p></li>
+</ul></li>
+<li><p><strong>“Shopping” cart analysis</strong>.</p>
+<ul>
+<li><p>Assume a large food bank.</p></li>
+<li><p>Identifying products/foods that are frequently selected together by every member of the food bank.</p></li>
+<li><p>Maximum cliques <span class="math inline">\(\Rightarrow\)</span> best bundle designs.</p></li>
+</ul></li>
+</ul></div></section>
+<section class="frame" id="s7"><h3 class="frame-title">Formulating the maximum clique problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch19/s007.webp" data-n="7" aria-expanded="false" title="Show the original slide">Slide 7</button></div><div class="frame-body"><p><strong>Data:</strong> A graph <span class="math inline">\(G(V,E)\)</span>.</p>
+<p><strong>Variables:</strong> Just one: <span class="math display">\[x_{i}=\begin{cases}1, &amp; \text{if node $i$ is in the clique}, \\ 0, &amp; \text{otherwise.} \end{cases}\]</span></p>
+<p><strong>Constraints:</strong> Just one family of constraints: <strong>if two nodes are not connected by an edge, they cannot both be in the clique</strong>.</p>
+<p>In mathematical terms: <span class="math display">\[x_{i}+x_{j}\leq 1, ~~~ \forall \left(i,j\right)\notin E.\]</span></p>
+<p><strong>Objective function:</strong> Maximizing the size of the clique, or maximizing the number of nodes in the clique: <span class="math display">\[\max~~\sum\limits_{i\in V} x_i.\]</span></p></div></section>
+<section class="frame" id="s8"><h3 class="frame-title">Mathematical formulation and relationship to independent set</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch19/s008.webp" data-n="8" aria-expanded="false" title="Show the original slide">Slide 8</button></div><div class="frame-body"><p><span class="math display">\[\begin{align*}
+         \max~~ &amp; \sum\limits_{i\in V} x_i \\
+         s.t. ~~ &amp; x_{i}+x_{j}\leq 1, &amp; \forall \left(i,j\right)\notin E, \\
+         ~~ &amp; x_i\in \left\{0,1\right\}, &amp; \forall i\in V.
+    
+\end{align*}\]</span></p>
+<p>And, yet, an <span class="math inline">\(\mathcal{NP}\)</span>-hard problem!</p>
+<p>It is related to the independent set problem:</p>
+<div class="definition">
+<p><strong>Definition</strong> (<span class="smallcaps">Independent Set</span>).  <em>Given a graph <span class="math inline">\(G(V,E)\)</span>, find a set <span class="math inline">\(S\)</span> of maximum size such that no two nodes <span class="math inline">\(i,j\in S\)</span> are adjacent.</em></p>
+</div>
+<p><span class="math display">\[\begin{align*}
+         \max~~ &amp; \sum\limits_{i\in V} x_i \\
+         s.t. ~~ &amp; x_{i}+x_{j}\leq 1, &amp; \forall \left(i,j\right)\in E, \\
+         ~~ &amp; x_i\in \left\{0,1\right\}, &amp; \forall i\in V.
+    
+\end{align*}\]</span></p>
+<p>Unsurprisingly, also <span class="math inline">\(\mathcal{NP}\)</span>-hard.</p></div></section>
+<section class="frame" id="s9"><h3 class="frame-title">Independent sets and applications</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch19/s009.webp" data-n="9" aria-expanded="false" title="Show the original slide">Slide 9</button></div><div class="frame-body"><ul>
+<li><p><strong>Food bank warehouse placement</strong>.</p>
+<ul>
+<li><p>Locating warehouses too close leads to redundant coverage.</p></li>
+<li><p>Especially when resources/funding are scarce, then we’d want to avoid two warehouses covering similar geographical areas.</p></li>
+<li><p>Maximum independent set <span class="math inline">\(\Rightarrow\)</span> proxy for best coverage.</p></li>
+</ul></li>
+<li><p><strong>Social distancing seating</strong>.</p>
+<ul>
+<li><p>Often, to minimize disease spread, venues need to select the maximum number of seats such that no two occupied seats are adjacent.</p></li>
+<li><p><em>Precisely</em> the maximum independent set problem on the seat-adjacency graph.</p></li>
+</ul></li>
+</ul></div></section>
+<section class="frame" id="s10"><h3 class="frame-title">Cliques and independent sets on the same graph</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch19/s010.webp" data-n="10" aria-expanded="false" title="Show the original slide">Slide 10</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[\begin{align*}
+         \max~~ &amp; \sum\limits_{i\in V} x_i \\
+         s.t. ~~ &amp; x_{i}+x_{j}\leq 1, &amp; \forall \left(i,j\right)\notin E, \\
+         ~~ &amp; x_i\in \left\{0,1\right\}, &amp; \forall i\in V.
+    
+\end{align*}\]</span></p>
+<p><img loading="lazy" src="img/ch19/Figures_clique.webp" style="width:90%" alt="" /></p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{align*}
+         \max~~ &amp; \sum\limits_{i\in V} x_i \\
+         s.t. ~~ &amp; x_{i}+x_{j}\leq 1, &amp; \forall \left(i,j\right)\in E, \\
+         ~~ &amp; x_i\in \left\{0,1\right\}, &amp; \forall i\in V.
+    
+\end{align*}\]</span></p>
+<p><img loading="lazy" src="img/ch19/Figures_independentset.webp" style="width:90%" alt="" /></p>
+</div>
+</div></div></section>
+<section class="frame" id="s11"><h3 class="frame-title">Hereditary property</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch19/s011.webp" data-n="11" aria-expanded="false" title="Show the original slide">Slide 11</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> (Hereditary properties).  <em>A property <span class="math inline">\(\Pi\)</span> is hereditary when if <span class="math inline">\(S\subseteq V\)</span> has property <span class="math inline">\(\Pi\)</span>, then <span class="math inline">\(S^\prime\subseteq S\)</span> also has property <span class="math inline">\(\Pi\)</span>.</em></p>
+</div>
+<p>Cliques (graph completeness) satisfy the hereditary property: any subset of nodes of a clique are also a clique.</p>
+<p>Taking it one step further: Lewis and Yannakakis <a href="#ch19-9-fn1" class="footnote-ref" id="ch19-9-fnref1" role="doc-noteref"><sup>1</sup></a> prove that if a graph property <span class="math inline">\(\Pi\)</span> is:</p>
+<ol>
+<li><p>hereditary and</p></li>
+<li><p>non-trivial (i.e., satisfied by infinitely many subgraphs and not satisfied by infinitely many subgraphs),</p></li>
+</ol>
+<p>then identifying a subset of nodes <span class="math inline">\(S\)</span> such that <span class="math inline">\(G\left[S\right]\)</span> satisfies <span class="math inline">\(\Pi\)</span> and <span class="math inline">\(S\)</span> has the largest cardinality is <span class="math inline">\(NP\)</span>-hard.</p>
+<p>Other properties that satisfy the Lewis-Yannakakis conditions: independent sets, planarity, acyclic networks, and many many others.</p>
+<section id="ch19-9-footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="ch19-9-fn1"><p>J.M. Lewis and M. Yannakakis, The node-deletion problem for hereditary properties is <span class="math inline">\(NP\)</span>-complete, Journal of Computer System Sciences 20 (1980).<a href="#ch19-9-fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></section>
+<section class="frame has-fig" id="s12"><h3 class="frame-title">Induced stars</h3><div class="frame-tools"><span class="slide-badge">Slide 12</span></div><div class="frame-body"><p>With the term induced star, we mean an induced subgraph with one node that is adjacent to every other node, while the remaining nodes do not share any edges.</p>
+<ul>
+<li><p>Good for social structures with a natural leader, and where the followers are not allowed or expected to communicate with each other.</p></li>
+</ul>
+<figure id="ch19-10-star_1">
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch19/s012.webp" alt="Slide 12"><figcaption>Slide 12</figcaption></figure>
+</div>
+<figcaption>A star on 6 nodes. <span id="ch19-10-star_1" data-label="star_1"></span></figcaption>
+</figure>
+<p>Also very similar to the <span class="smallcaps">Independent Set</span> problem:</p>
+<ul>
+<li><p>Nodes that are connected by an edge are <strong>not allowed</strong> to both be in the induced star (unless one of them is the center).</p></li>
+<li><p>However, we need to keep track if a node is a <strong>center</strong> or a <strong>leaf</strong> of the star.</p></li>
+</ul></div></section>
+<section class="frame" id="s13"><h3 class="frame-title">Formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch19/s013.webp" data-n="13" aria-expanded="false" title="Show the original slide">Slide 13</button></div><div class="frame-body"><p><strong>Data:</strong> A graph <span class="math inline">\(G(V,E)\)</span>.</p>
+<p><strong>Variables:</strong> We need two now. One for centers and one for leafs: <span class="math display">\[\begin{align*}
+ &amp; x_{i}=\begin{cases}1, &amp; \text{if node $i$ is the center of the star}, \\ 0, &amp; \text{otherwise.} \end{cases}
+\end{align*}\]</span> <span class="math display">\[\begin{align*}
+ &amp;y_{i}=\begin{cases}1, &amp; \text{if $i$ is a leaf of the star}, \\ 0, &amp; \text{otherwise.} \end{cases}
+\end{align*}\]</span></p></div></section>
+<section class="frame cont" id="s14"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch19/s014.webp" data-n="14" aria-expanded="false" title="Show the original slide">Slide 14</button></div><div class="frame-body"><p><strong>Constraints:</strong> Three constraints:</p>
+<ol>
+<li><p><strong>if two nodes are connected by an edge, they cannot both be leafs.</strong> In mathematical terms: <span class="math display">\[y_{i}+y_{j}\leq 1, ~~~ \forall \left(i,j\right)\in E.\]</span></p></li>
+<li><p><strong>A node cannot be a leaf unless it is adjacent to a center.</strong> In mathematical terms: <span class="math display">\[y_i\leq \sum\limits_{j\in N(i)} x_j, ~~~ \forall i\in V.\]</span></p></li>
+<li><p><strong>There is exactly one center.</strong> In mathematical terms: <span class="math display">\[\sum\limits_{i\in V}x_i=1.\]</span></p></li>
+</ol>
+<p><strong>Objective function:</strong> Maximizing the size of the star, or maximizing the number of leafs in the star (as there is always exactly one center): <span class="math display">\[\max~~\sum\limits_{i\in V} y_i.\]</span></p></div></section>
+<section class="frame" id="s15"><h3 class="frame-title">Perfect subgraphs</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch19/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><p>Both cliques and stars are “perfect” cases, and can prove unrealistic in practice. Hence, we introduce <strong>relaxations</strong> of the problems:</p>
+<ol>
+<li><p>For <strong>cliques</strong>:</p>
+<ul>
+<li><p>instead of everyone knowing everyone else, the connections present are a large fraction of all possible connections (<em>quasi-clique</em>);</p></li>
+<li><p>instead of everyone knowing everyone else, people are close enough to everyone else (<em><span class="math inline">\(k\)</span>-club</em>);</p></li>
+<li><p>instead of everyone knowing everyone else, people know enough people to be considered part of the group (<em><span class="math inline">\(k\)</span>-plex</em>).</p></li>
+</ul></li>
+<li><p>For <strong>stars</strong>:</p>
+<ul>
+<li><p>instead of every leaf not knowing anyone else, some leafs might now one another (<em>representative</em>).</p>
+<ul>
+<li><p>Easy problem: simply find the node of max degree!</p></li>
+</ul></li>
+</ul></li>
+</ol>
+<p>Of course, there are many, many more relaxations out there.</p></div></section>
+<section class="frame" id="s16"><h3 class="frame-title">Clique relaxations</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch19/s016.webp" data-n="16" aria-expanded="false" title="Show the original slide">Slide 16</button></div><div class="frame-body"><ul>
+<li><p><strong>Diameter/Reachability</strong>:</p>
+<ul>
+<li><p>cliques have diameter 1.</p></li>
+<li><p><span class="math inline">\(k\)</span>-clubs have diameter <span class="math inline">\(\leq k\)</span>.</p></li>
+</ul></li>
+<li><p><strong>Edge density/Familiarity</strong>:</p>
+<ul>
+<li><p>cliques have density equal to 1 (all possible edges are present).</p></li>
+<li><p><span class="math inline">\(\gamma\)</span>-quasi-cliques have density <span class="math inline">\(\geq \gamma\)</span>.</p></li>
+</ul></li>
+<li><p><strong>Degree/Composition</strong>:</p>
+<ul>
+<li><p>clique nodes are adjacent to all other nodes in the clique.</p></li>
+<li><p><span class="math inline">\(k\)</span>-plex nodes are adjacent to <span class="math inline">\(\geq |S|-k\)</span> nodes in the <span class="math inline">\(k\)</span>-plex.</p></li>
+</ul></li>
+<li><p><strong>Connectivity/Robustness</strong>:</p>
+<ul>
+<li><p>need to remove all clique nodes to disconnect.</p></li>
+<li><p>need to remove <span class="math inline">\(\geq k\)</span> nodes from a <span class="math inline">\(k\)</span>-block to disconnect.</p></li>
+</ul></li>
+</ul></div></section>
+<section class="frame" id="s17"><h3 class="frame-title">Quasi-cliques</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch19/s017.webp" data-n="17" aria-expanded="false" title="Show the original slide">Slide 17</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> <em>A set of nodes <span class="math inline">\(S\subseteq V\)</span> is said to form a quasi-clique if the subgraph induced by <span class="math inline">\(S\)</span>, <span class="math inline">\(G[S]\)</span>, has number of edges greater than or equal to <span class="math inline">\(\gamma\cdot \binom{|S|}{2}\)</span>, for <span class="math inline">\(\gamma\in\left[0,1\right]\)</span>.</em></p>
+</div>
+<ul>
+<li><p>In English, a group of people <span class="math inline">\(S\)</span> is a quasi-clique if among all possible connections between them there exists a proportion <span class="math inline">\(\gamma\)</span> of them.</p></li>
+<li><p><span class="math inline">\(\gamma=0\)</span> has a trivial solution at <span class="math inline">\(S=V\)</span>.</p></li>
+<li><p><span class="math inline">\(\gamma=1 \implies\)</span> the <span class="smallcaps">Clique</span> problem.</p></li>
+</ul>
+<p>How to count edges in an induced subgraph? <span class="math display">\[\begin{align*}
+|E(G[S])|=\#\text{edges in~}S=\sum\limits_{\left(i,j\right)\in E}x_i\cdot x_j
+\end{align*}\]</span></p></div></section>
+<section class="frame has-fig" id="s18"><h3 class="frame-title">Examples of quasi-cliques</h3><div class="frame-tools"><span class="slide-badge">Slide 18</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+
+<p>Out of 10 possible connections among these 5 nodes, the 8 exist:</p>
+<div class="center">
+<p><span class="math inline">\(0.8\)</span>-quasiclique</p>
+</div>
+</div>
+<div class="colitem">
+
+<p>Out of 6 possible connections among these 4 nodes, the 4 exist:</p>
+<div class="center">
+<p><span class="math inline">\(\frac{2}{3}\)</span>-quasiclique</p>
+</div>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch19/s018.webp" alt="Slide 18"><figcaption>Slide 18</figcaption></figure></div></section>
+<section class="frame" id="s19"><h3 class="frame-title">Quasi-clique formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch19/s019.webp" data-n="19" aria-expanded="false" title="Show the original slide">Slide 19</button></div><div class="frame-body"><p><span class="math display">\[\begin{align*}
+         \max~~ &amp; \sum\limits_{i\in V} x_i \\
+         s.t. ~~ &amp; \sum\limits_{\left(i,j\right)\in E}x_i\cdot x_j \geq \gamma \cdot \sum\limits_{i\in V}\sum\limits_{j\in V} x_i\cdot x_j, \\
+         ~~ &amp; x_i\in \left\{0,1\right\}, &amp; \forall i\in V.
+    
+\end{align*}\]</span> Quadratic terms in constraint, so... Fortet’s linearization to the rescue:</p>
+<ul>
+<li><p><span class="math inline">\(w_{ij}=x_ix_j\)</span></p></li>
+<li><p><span class="math inline">\(w_{ij}\leq x_i,~w_{ij}\leq x_j\)</span></p></li>
+<li><p><span class="math inline">\(w_{ij}\geq x_i+x_j-1\)</span>.</p></li>
+</ul>
+<p><span class="math display">\[\begin{align*}
+         \max~~ &amp; \sum\limits_{i\in V} x_i \\
+         s.t. ~~ &amp; \sum\limits_{\left(i,j\right)\in E}w_{ij} \geq \gamma \cdot \sum\limits_{i\in V}\sum\limits_{j\in V} w_{ij}, \\
+         ~~ &amp; w_{ij}\leq x_i, w_{ij}\leq x_j, w_{ij}\geq x_i+x_j-1, &amp; \forall i,j \in V\\
+         ~~ &amp; x_i\in \left\{0,1\right\}, &amp; \forall i\in V \\
+         ~~ &amp; w_{ij}\geq 0, &amp; \forall i,j \in V.
+    
+\end{align*}\]</span></p></div></section>
+<section class="frame has-fig" id="s20"><h3 class="frame-title"><span class="math inline">\(k\)</span>-clubs</h3><div class="frame-tools"><span class="slide-badge">Slide 20</span></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> <em>A set of nodes <span class="math inline">\(S\subseteq V\)</span> is said to form a <span class="math inline">\(k\)</span>-club if the subgraph induced by <span class="math inline">\(S\)</span>, <span class="math inline">\(G[S]\)</span>, has a diameter that is less than or equal to <span class="math inline">\(k\)</span>.</em></p>
+</div>
+<p>In English: a group of people <span class="math inline">\(S\)</span> is a <span class="math inline">\(k\)</span>-club, if any two people in <span class="math inline">\(S\)</span> can use other people in <span class="math inline">\(S\)</span> to get introduced within at most <span class="math inline">\(k\)</span> hops.</p>
+<p>For example, here is a <span class="math inline">\(2\)</span>-club:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch19/s020.webp" alt="Slide 20"><figcaption>Slide 20</figcaption></figure>
+</div></div></section>
+<section class="frame cont has-fig" id="s21"><div class="frame-tools"><span class="slide-badge">Slide 21</span></div><div class="frame-body"><p>On the other hand, this is <span class="tc tc-red"><strong>not a <span class="math inline">\(k\)</span>-club</strong></span>:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch19/s021.webp" alt="Slide 21"><figcaption>Slide 21</figcaption></figure>
+</div>
+<p>The reason is that although <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span> are connected within 2 hops, they do so through node <span class="math inline">\(1\)</span> which is not a member of the <span class="math inline">\(k\)</span>-club.</p></div></section>
+<section class="frame" id="s22"><h3 class="frame-title">Formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch19/s022.webp" data-n="22" aria-expanded="false" title="Show the original slide">Slide 22</button></div><div class="frame-body"><p><strong>Data:</strong> A graph <span class="math inline">\(G(V,E)\)</span> and a value for <span class="math inline">\(k\)</span>. We also assume that we have already all paths between any two nodes <span class="math inline">\(i\)</span>, <span class="math inline">\(j\)</span> of length up to <span class="math inline">\(k\)</span> (let it be <span class="math inline">\(\mathcal{P}_{ij}^k\)</span>).</p>
+<p><strong>Variables:</strong> Two variables: <span class="math display">\[\begin{align*}
+ &amp; x_{i}=\begin{cases}1, &amp; \text{if node $i$ is in the $k$-club}, \\ 0, &amp; \text{otherwise.} \end{cases} &amp; y_{p}=\begin{cases}1, &amp; \text{if path $p\in\mathcal{P}^k$ is \textbf{all} in the $k$-club}, \\ 0, &amp; \text{otherwise.} \end{cases} 
+\end{align*}\]</span></p>
+<p><strong>Constraints:</strong> Two families of constraints: <strong>if two nodes are not connected by a path in <span class="math inline">\(\mathcal{P}_{ij}^k\)</span> in the <span class="math inline">\(k\)</span>-club, they cannot both be in the set</strong>. In mathematical terms: <span class="math display">\[x_{i}+x_{j}\leq 1+\sum\limits_{p\in\mathcal{P}_{ij}^k} y_p, ~~~ \forall i,j\in V.\]</span></p>
+<p><strong>A path in <span class="math inline">\(p\in\mathcal{P}_{ij}^k\)</span> is all in the <span class="math inline">\(k\)</span>-club, if every node it passes through is in the <span class="math inline">\(k\)</span>-club</strong>. In mathematical terms: <span class="math display">\[y_p\leq x_{\ell}, ~~~ \forall \ell\in p, \forall p\in\mathcal{P}=\bigcup_{i,j\in V}\bigcup_{k} \mathcal{P}_{ij}^k.\]</span></p>
+<p><strong>Objective function:</strong> Maximizing the size of the <span class="math inline">\(k\)</span>-club: <span class="math display">\[\max~~\sum\limits_{i\in V} x_i.\]</span></p></div></section>
+<section class="frame" id="s23"><h3 class="frame-title">Cliques vs. <span class="math inline">\(k\)</span>-clubs</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch19/s023.webp" data-n="23" aria-expanded="false" title="Show the original slide">Slide 23</button></div><div class="frame-body"><p>As expected, <span class="math inline">\(k\)</span>-clubs can grow to be a lot bigger than cliques.</p>
+<p>Here are the largest clique and largest <span class="math inline">\(2\)</span>-club in the karate club graph.</p>
+<div class="colgroup">
+<div class="colitem">
+<p><img loading="lazy" src="img/ch19/Figures_clique.webp" style="width:100%" alt="" /></p>
+</div>
+<p> vs. </p>
+<div class="colitem">
+<p><img loading="lazy" src="img/ch19/Figures_2-club.webp" style="width:80%" alt="" /></p>
+</div>
+</div></div></section>
+<section class="frame has-fig" id="s24"><h3 class="frame-title"><span class="math inline">\(k\)</span>-plexes</h3><div class="frame-tools"><span class="slide-badge">Slide 24</span></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> <em>A set of nodes <span class="math inline">\(S\subseteq V\)</span> is said to form a <span class="math inline">\(k\)</span>-plex if all nodes in <span class="math inline">\(S\)</span> are connected to at least <span class="math inline">\(|S|-k\)</span> nodes in <span class="math inline">\(S\)</span>. Equivalently, every node in <span class="math inline">\(S\)</span> can have at most <span class="math inline">\(k-1\)</span> nodes in <span class="math inline">\(S\)</span> that are not adjacent.</em></p>
+</div>
+<p>In English: a group of people <span class="math inline">\(S\)</span> is a <span class="math inline">\(k\)</span>-plex, if any person in <span class="math inline">\(S\)</span> has at most <span class="math inline">\(k-1\)</span> people in <span class="math inline">\(S\)</span> they do not know.</p>
+<p>For example, here is a <span class="math inline">\(3\)</span>-plex:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch19/s024.webp" alt="Slide 24"><figcaption>Slide 24</figcaption></figure>
+</div></div></section>
+<section class="frame" id="s25"><h3 class="frame-title">Formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch19/s025.webp" data-n="25" aria-expanded="false" title="Show the original slide">Slide 25</button></div><div class="frame-body"><p><strong>Data:</strong> A graph <span class="math inline">\(G(V,E)\)</span> and a value for <span class="math inline">\(k\)</span>. We may easily calculate <span class="math inline">\(\bar{d}_i=|V\setminus N\left[i\right]|\)</span>, i.e., the degree of node <span class="math inline">\(i\)</span> in the complement graph <span class="math inline">\(\overline{G}\)</span>.</p>
+<p><strong>Variables:</strong> One variable: <span class="math display">\[\begin{align*}
+ &amp; x_{i}=\begin{cases}1, &amp; \text{if node $i$ is in the $k$-plex}, \\ 0, &amp; \text{otherwise.} \end{cases} 
+\end{align*}\]</span></p>
+<p><strong>Constraints:</strong> One set of constraints: <strong>every node must have at most <span class="math inline">\(\boldsymbol{k-1}\)</span> non-neighbors in <span class="math inline">\(S\)</span></strong>. In mathematical terms: <span class="math display">\[\sum\limits_{j\in V\setminus N\left[i\right]} x_j \leq \left(k-1\right)x_i+\overline{d}_i\left(1-x_i\right), ~~~\forall i \in V.\]</span></p>
+<p><strong>Objective function:</strong> Maximizing the size of the <span class="math inline">\(k\)</span>-plex: <span class="math display">\[\max~~\sum\limits_{i\in V} x_i.\]</span></p></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch18.html"><span>Previous · Chapter 18</span>Political districting</a><a class="next" href="ch20.html"><span>Next · Chapter 20</span>Network analysis: centrality metrics and social good</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl3"><a href="#s2">Subgraphs</a></li><li class="lvl3"><a href="#s3">Induced subgraphs</a></li><li class="lvl3"><a href="#s4">Social clique</a></li><li class="lvl3"><a href="#s5">The clique problem</a></li><li class="lvl3"><a href="#s6">Maximum clique and applications</a></li><li class="lvl3"><a href="#s7">Formulating the maximum clique problem</a></li><li class="lvl3"><a href="#s8">Mathematical formulation and relationship to independent set</a></li><li class="lvl3"><a href="#s9">Independent sets and applications</a></li><li class="lvl3"><a href="#s10">Cliques and independent sets on the same graph</a></li><li class="lvl3"><a href="#s11">Hereditary property</a></li><li class="lvl3"><a href="#s12">Induced stars</a></li><li class="lvl3"><a href="#s13">Formulation</a></li><li class="lvl3"><a href="#s15">Perfect subgraphs</a></li><li class="lvl3"><a href="#s16">Clique relaxations</a></li><li class="lvl3"><a href="#s17">Quasi-cliques</a></li><li class="lvl3"><a href="#s18">Examples of quasi-cliques</a></li><li class="lvl3"><a href="#s19">Quasi-clique formulation</a></li><li class="lvl3"><a href="#s20"><span class="math inline">\(k\)</span>-clubs</a></li><li class="lvl3"><a href="#s22">Formulation</a></li><li class="lvl3"><a href="#s23">Cliques vs. <span class="math inline">\(k\)</span>-clubs</a></li><li class="lvl3"><a href="#s24"><span class="math inline">\(k\)</span>-plexes</a></li><li class="lvl3"><a href="#s25">Formulation</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

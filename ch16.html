@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Column generation (I) · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html" aria-current="page"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 16 · Lecture 16 · March 31, 2026</div>
+  <h1>Column generation (I)</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch16.pdf" download>Download slides (PDF)</a></div>
+</header>
+<h2 class="part-heading" id="benders-decomposition-one-more-example">Benders decomposition: one more example</h2>
+<section class="frame" id="s3"><h3 class="frame-title">The transportation problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s003.webp" data-n="3" aria-expanded="false" title="Show the original slide">Slide 3</button></div><div class="frame-body"><p>Remember the transportation problem?</p>
+<ul>
+<li><p><span class="math inline">\(m\)</span> suppliers, each providing up to <span class="math inline">\(u_i\)</span> items;</p></li>
+<li><p><span class="math inline">\(n\)</span> customers, each needing <span class="math inline">\(d_j\)</span> items;</p></li>
+<li><p>every transportation of goods has a per unit cost of <span class="math inline">\(c_{ij}\)</span>.</p></li>
+</ul>
+<p><span class="math display">\[\begin{align*}
+            \min &amp; \sum\limits_{i=1}^m \sum\limits_{j=1}^n c_{ij}x_{ij} \\
+            s.t.    &amp; \sum\limits_{i=1}^m x_{ij} = d_j, &amp;\forall j=1,\ldots,n, \\
+                &amp; \sum\limits_{j=1}^n x_{ij} = u_i, &amp;\forall i=1,\ldots,m, \\
+                &amp; x_{ij}\in\mathbb{Z}^+, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n. 
+        
+\end{align*}\]</span></p>
+<p>Remember: this is an “easy” problem to solve.</p></div></section>
+<section class="frame" id="s4"><h3 class="frame-title">The transportation problem with fixed charges</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s004.webp" data-n="4" aria-expanded="false" title="Show the original slide">Slide 4</button></div><div class="frame-body"><p>A tougher version of the transportation problem is the one with <em>fixed charges</em>:</p>
+<ul>
+<li><p>Before you send items from <span class="math inline">\(i\)</span> to <span class="math inline">\(j\)</span>, you need to pay a charge (no matter how many items you may end up sending).</p></li>
+<li><p>More realistic in the sense of companies needing to rent or buy trucks/transportation to send items.</p></li>
+<li><p>However, it comes with added difficulty from the binary variables signaling the fixed charge.</p></li>
+</ul>
+<p><span class="math display">\[\begin{align*}
+            \min~~~ &amp; \color{blue}{\sum\limits_{i=1}^m \sum\limits_{j=1}^n} \color{black}{(}\color{blue}{c_{ij}x_{ij}} \color{black}{+f_{ij}y_{ij})}
+             \\
+            s.t.~~~     &amp; \color{blue}{\sum\limits_{i=1}^m x_{ij} = d_j}, &amp;\forall j=1,\ldots,n, \\ 
+                &amp; \color{blue}{\sum\limits_{j=1}^n x_{ij} = u_i}, &amp;\forall i=1,\ldots,m, \\
+                &amp; x_{ij} \leq u_i y_{ij}, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n, \\
+                &amp; \color{blue}{x_{ij}\in\mathbb{Z}^+}, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n, \\ 
+                &amp; y_{ij}\in\left\{0,1\right\}, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n.
+        
+\end{align*}\]</span></p></div></section>
+<section class="frame" id="s5"><h3 class="frame-title">Setting up Benders</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s005.webp" data-n="5" aria-expanded="false" title="Show the original slide">Slide 5</button></div><div class="frame-body"><p><strong>Identifying the complicating variables</strong>:<span class="math inline">\(y_{ij}\)</span> is the complicating variable. If it were fixed (say, <span class="math inline">\(\hat{y}_{ij}\)</span>), then the problem is a simple transportation problem.</p>
+<p><strong>Setting up the subproblem(s)</strong><span class="math display">\[\begin{align*}
+ \min~~~ &amp; \sum\limits_{i=1}^m \sum\limits_{j=1}^n c_{ij}x_{ij} \\
+    s.t. ~~~ &amp; \sum\limits_{i=1}^m x_{ij} = d_j, &amp;\forall j=1,\ldots,n, \\ &amp;\sum\limits_{j=1}^n x_{ij} = u_i, &amp;\forall i=1,\ldots,m, \\ &amp; x_{ij} \leq u_i \hat{y}_{ij}, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n, \\  &amp;x_{ij}\in\mathbb{Z}^+, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n. 
+\end{align*}\]</span> <strong>Setting up the Main problem</strong> <span class="math display">\[\begin{align*}
+ \min~~~ &amp; \sum\limits_{i=1}^m \sum\limits_{j=1}^n f_{ij}y_{ij} + z  \\ s.t.~~~&amp; y_{ij}\in\left\{0,1\right\}, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n.  
+\end{align*}\]</span></p></div></section>
+<section class="frame cont" id="s6"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s006.webp" data-n="6" aria-expanded="false" title="Show the original slide">Slide 6</button></div><div class="frame-body"><p><strong>Setting up the dual of the subproblem</strong></p>
+<p><span class="math display">\[\begin{align*}
+ \min~~~ &amp; \sum\limits_{i=1}^m \sum\limits_{j=1}^n c_{ij}x_{ij} \\
+    s.t. ~~~ &amp; \sum\limits_{i=1}^m x_{ij} = d_j, &amp;\forall j=1,\ldots,n, &amp;&amp; \textcolor{red}{\lambda_j} \\ &amp;\sum\limits_{j=1}^n x_{ij} = u_i, &amp;\forall i=1,\ldots,m, &amp;&amp; \textcolor{red}{\mu_i} \\ &amp; x_{ij} \leq u_i \hat{y}_{ij}, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n, &amp; &amp; \textcolor{red}{\pi_{ij}}  \\  &amp;x_{ij}\in\mathbb{Z}^+, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n. 
+\end{align*}\]</span> <span class="math display">\[\begin{align*}
+ \max~~~ &amp; \sum\limits_{i=1}^m u_i \mu_i + \sum\limits_{j=1}^n d_j\lambda_j+-\sum\limits_{i=1}^m\sum\limits_{j=1}^n\left(u_i\hat{y}_{ij}\right)\pi_{ij} \\
+    s.t. ~~~ &amp; \mu_i+\lambda_j+\pi_{ij}-\pi_{ij}\leq c_{ij}\\ &amp; \pi_{ij}\leq\geq 0. 
+\end{align*}\]</span></p></div></section>
+<section class="frame" id="s7"><h3 class="frame-title">General idea</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s007.webp" data-n="7" aria-expanded="false" title="Show the original slide">Slide 7</button></div><div class="frame-body"><p>To sum up:</p>
+<ol>
+<li><p>Solve the MP (first optimal solution will be <span class="math inline">\(\hat{y}=\left[0~0~\ldots~0\right]\)</span> and <span class="math inline">\(z=0\)</span>). Update the lower bound <span class="math inline">\(LB\)</span>.</p></li>
+<li><p>Use <span class="math inline">\(\hat{y}\)</span> in the dual of the subproblem:</p>
+<ol>
+<li><p>Optimal <span class="math inline">\(\mu^*, \lambda^*, \pi^*\)</span>? Add <span class="math inline">\(z\geq \sum\limits_{i=1}^m u_i \mu^*_i + \sum\limits_{j=1}^n d_j\lambda^*_j-\sum\limits_{i=1}^m\sum\limits_{j=1}^n\left(u_i y_{ij}\right)\pi^*_{ij}\)</span> to MP. Update the upper bound <span class="math inline">\(UB\)</span> (if better than the current <span class="math inline">\(UB\)</span>).</p></li>
+<li><p>Unbounded <span class="math inline">\(\overline{\mu}, \overline{\lambda}, \overline{\pi}\)</span>? Add <span class="math inline">\(\sum\limits_{i=1}^m u_i \overline{\mu}_i + \sum\limits_{j=1}^n d_j \overline{\lambda}_j-\sum\limits_{i=1}^m\sum\limits_{j=1}^n\left(u_i y_{ij}\right)\overline{\pi}_{ij} \leq 0\)</span> to MP.</p></li>
+</ol></li>
+<li><p>Are the <span class="math inline">\(LB\)</span> and the <span class="math inline">\(UB\)</span> the same? If yes, stop; otherwise, add the cuts to the MP and go back to 1.</p></li>
+</ol></div></section>
+<section class="frame" id="s8"><h3 class="frame-title">Benders example</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s008.webp" data-n="8" aria-expanded="false" title="Show the original slide">Slide 8</button></div><div class="frame-body"><p>Consider the optimization problem below:</p>
+<p><span class="math display">\[\begin{alignat*}
+{13}
+LP: &amp; \min~~ &amp;4x_1 &amp;&amp;+6x_2 &amp;&amp; +2x_3  &amp;&amp;+4x_4&amp;&amp;-x_5  \\
+&amp;s.t.~~&amp;x_1&amp;&amp;+2x_2 &amp;&amp; &amp;&amp; &amp;&amp;+x_5 &amp;\geq 3 \\
+&amp;~~&amp;2x_1&amp;&amp;-x_2 &amp;&amp;&amp;&amp;&amp;&amp;+3x_5&amp; \geq 4 \\
+&amp;~~&amp; &amp;&amp;&amp;&amp;x_3&amp;&amp;+x_4&amp;&amp;-x_5&amp;\geq 5 \\
+&amp;~~&amp; &amp;&amp; &amp;&amp; 2x_3&amp;&amp; &amp;&amp;-x_5 &amp; \leq 10 \\
+&amp;~~&amp; &amp;&amp; &amp;&amp; &amp;&amp; &amp;&amp;x_5 &amp; \leq 100 \\
+&amp;~~&amp; x_1, &amp;&amp; x_2, &amp;&amp; x_3, &amp;&amp;x_4,&amp;&amp; x_5 &amp;\geq0.
+\end{alignat*}\]</span></p>
+<ol>
+<li><p>What are the complicating variables?</p></li>
+<li><p>What are the subproblems?</p></li>
+<li><p>What is the main problem?</p></li>
+<li><p>Write the duals of the subproblems.</p></li>
+</ol></div></section>
+<section class="frame cont" id="s9"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s009.webp" data-n="9" aria-expanded="false" title="Show the original slide">Slide 9</button></div><div class="frame-body"><p>The subproblems are:</p>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{7}
+        SP_1: &amp; \min~~ &amp;4x_1 &amp;&amp;+6x_2   \\
+        &amp;s.t.~~&amp;x_1&amp;&amp;+2x_2 &amp;\geq 3-x_5 \\
+        &amp;~~&amp;2x_1&amp;&amp;-x_2 &amp; \geq 4 -3x_5 \\
+        &amp;~~&amp; x_1, &amp;&amp; x_2  &amp;\geq0.
+        
+\end{alignat*}\]</span></p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{7}
+        SP_2: &amp; \min~~ &amp;2x_3  &amp;&amp;+4x_4  \\
+        &amp;s.t.~~&amp;x_3&amp;&amp;+x_4 &amp;\geq 5+x_5 \\
+        &amp;~~&amp; 2x_3&amp;&amp;  &amp; \leq 10+x_5 \\
+        &amp;~~&amp; x_3, &amp;&amp;x_4 &amp;\geq0.
+        
+\end{alignat*}\]</span></p>
+</div>
+</div>
+<p>The main problem is:<span class="math display">\[\begin{alignat*}
+{9}
+        MP: &amp; \min~~ &amp;z_1 &amp;&amp;+z_2&amp;&amp;-x_5   \\
+        &amp;s.t.~~&amp;&amp;&amp;&amp;&amp;x_5&amp;\leq 100 \\
+        &amp;~~&amp; z_1, &amp;&amp; z_2, &amp;&amp; x_5  &amp;\geq0.
+        
+\end{alignat*}\]</span></p>
+<p>The dual of the subproblems are:</p>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{7}
+        D_1: &amp; \max~~ &amp;\left(3-x_5\right)\pi_1 &amp;&amp;+\left(4-3x_3\right)\pi_2   \\
+        &amp;s.t.~~&amp;\pi_1&amp;&amp;+2\pi_2 &amp;\leq 4 \\
+        &amp;~~&amp;2\pi_1&amp;&amp;-\pi_2 &amp; \leq 6 \\
+        &amp;~~&amp; \pi_1, &amp;&amp; \pi_2  &amp;\geq0.
+        
+\end{alignat*}\]</span></p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{7}
+        D_2: &amp; \max~~ &amp;\left(5+x_5\right)\pi_3  &amp;&amp;+-\left(10+x_5\right)\pi_4  \\
+        &amp;s.t.~~&amp;\pi_3&amp;&amp;+-2\pi_4 &amp;\leq 2 \\
+        &amp;~~&amp; \pi_3&amp;&amp;  &amp; \leq 4 \\
+        &amp;~~&amp; \pi_3 &amp;&amp; &amp;\geq 0 \\
+        &amp;~~&amp;  &amp;&amp;\pi_4 &amp;\leq\geq 0.
+        
+\end{alignat*}\]</span></p>
+</div>
+</div></div></section>
+<section class="frame cont" id="s10"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s010.webp" data-n="10" aria-expanded="false" title="Show the original slide">Slide 10</button></div><div class="frame-body"><p><span class="math display">\[\begin{alignat*}
+{9}
+        MP: &amp; \min~~ &amp;z_1 &amp;&amp;+z_2&amp;&amp;-x_5   \\
+        &amp;s.t.~~&amp;&amp;&amp;&amp;&amp;x_5&amp;\leq 100 \\
+        &amp;~~&amp; z_1, &amp;&amp; z_2, &amp;&amp; x_5  &amp;\geq0.
+    
+\end{alignat*}\]</span></p>
+<p>Solving the first main problem, you get an optimal solution of <span class="math display">\[\left(z_1, z_2, x_5\right)=\left(0,0,100\right).\]</span></p>
+<ol>
+<li><p>What is the lower bound obtained?</p></li>
+<li><p>What is the objective function of the first dual?</p></li>
+<li><p>What is the objective function of the second dual?</p></li>
+<li><p>What are the optimal solutions?<br />
+We must have gotten <span class="math inline">\(\pi_1^*=\pi_2^*=0\)</span> and <span class="math inline">\(\pi_3^*=4, \pi_4^*=1\)</span>.</p></li>
+<li><p><span>What is the upper bound obtained?</span></p></li>
+</ol>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{7}
+        D_1: &amp; \max~~ &amp;\left(3-x_5\right)\pi_1 &amp;&amp;+\left(4-3x_3\right)\pi_2   \\
+        &amp;s.t.~~&amp;\pi_1&amp;&amp;+2\pi_2 &amp;\leq 4 \\
+        &amp;~~&amp;2\pi_1&amp;&amp;-\pi_2 &amp; \leq 6 \\
+        &amp;~~&amp; \pi_1, &amp;&amp; \pi_2  &amp;\geq0.
+        
+\end{alignat*}\]</span></p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{7}
+        D_2: &amp; \max~~ &amp;\left(5+x_5\right)\pi_3  &amp;&amp;+-\left(10+x_5\right)\pi_4  \\
+        &amp;s.t.~~&amp;\pi_3&amp;&amp;+-2\pi_4 &amp;\leq 2 \\
+        &amp;~~&amp; \pi_3&amp;&amp;  &amp; \leq 4 \\
+        &amp;~~&amp; \pi_3 &amp;&amp; &amp;\geq 0 \\
+        &amp;~~&amp;  &amp;&amp;\pi_4 &amp;\leq\geq 0.
+        
+\end{alignat*}\]</span></p>
+</div>
+</div></div></section>
+<section class="frame cont" id="s11"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s011.webp" data-n="11" aria-expanded="false" title="Show the original slide">Slide 11</button></div><div class="frame-body"><p>Remember that: <span class="math inline">\(\pi_1^*=\pi_2^*=0\)</span> and <span class="math inline">\(\pi_3^*=4, \pi_4^*=1\)</span>.</p>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{7}
+        D_1: &amp; \max~~ &amp;\left(3-x_5\right)\pi_1 &amp;&amp;+\left(4-3x_3\right)\pi_2   \\
+        &amp;s.t.~~&amp;\pi_1&amp;&amp;+2\pi_2 &amp;\leq 4 \\
+        &amp;~~&amp;2\pi_1&amp;&amp;-\pi_2 &amp; \leq 6 \\
+        &amp;~~&amp; \pi_1, &amp;&amp; \pi_2  &amp;\geq0.
+        
+\end{alignat*}\]</span></p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{7}
+        D_2: &amp; \max~~ &amp;\left(5+x_5\right)\pi_3  &amp;&amp;-\left(10+x_5\right)\pi_4  \\
+        &amp;s.t.~~&amp;\pi_3&amp;&amp;-2\pi_4 &amp;\leq 2 \\
+        &amp;~~&amp; \pi_3&amp;&amp;  &amp; \leq 4 \\
+        &amp;~~&amp; \pi_3 &amp;&amp; &amp;\geq 0 \\
+        &amp;~~&amp;  &amp;&amp;\pi_4 &amp;\geq 0.
+        
+\end{alignat*}\]</span></p>
+</div>
+</div>
+<ol>
+<li><p>Do we add a cut from <span class="math inline">\(D_1\)</span>? From <span class="math inline">\(D_2\)</span>?</p></li>
+<li><p>What cut do we add? Optimality/Feasibility?</p></li>
+<li><p>Write the cut.</p>
+<p><span class="math inline">\(z_2 \geq 10+3x_5\)</span>.</p></li>
+</ol></div></section>
+<section class="frame" id="s12"><h3 class="frame-title">Back to the min cost flow problem with fixed costs</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s012.webp" data-n="12" aria-expanded="false" title="Show the original slide">Slide 12</button></div><div class="frame-body"><p><span class="math display">\[\begin{align*}
+ \min~~~&amp; \sum\limits_{\left(i,j\right)\in A}(c_{ij}x_{ij}+f_{ij}y_{ij}) \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ij} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot y_{ij}, &amp; \forall \left(i,j\right)\in A, \\ &amp; y_{ij} \in\left\{0,1\right\}, &amp; \forall \left(i,j\right)\in A. 
+\end{align*}\]</span></p>
+<p>Assume <span class="math inline">\(y\)</span> is known and given to be <span class="math inline">\(\hat{y}\)</span>. Then, the subproblem is formulated as: <span class="math display">\[\begin{align*}
+ \min~~~&amp; \sum\limits_{\left(i,j\right)\in A} c_{ij}x_{ij} \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ij} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot \hat{y}_{ij}, &amp; \forall \left(i,j\right)\in A.  
+\end{align*}\]</span></p></div></section>
+<section class="frame" id="s13"><h3 class="frame-title">Subproblem dual</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s013.webp" data-n="13" aria-expanded="false" title="Show the original slide">Slide 13</button></div><div class="frame-body"><p>The subproblem (primal) is given by: <span class="math display">\[\begin{align*}
+ \min~~~&amp; \sum\limits_{\left(i,j\right)\in A} c_{ij}x_{ij} \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ij} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot \hat{y}_{ij}, &amp; \forall \left(i,j\right)\in A.  
+\end{align*}\]</span></p>
+<p>Its dual is: <span class="math display">\[\begin{align*}
+ \max~~~&amp; \sum\limits_{i\in V} b_i\lambda_i+\sum\limits_{\left(i,j\right)\in A}u_{ij}\hat{y}_{ij}\mu_{ij} \\ s.t.~~~&amp; \lambda_j-\lambda_i-\mu_{ij} \leq c_{ij}, &amp; \forall \left(i,j\right) \in A, \\ &amp; \mu_{ij}\geq0.  
+\end{align*}\]</span></p></div></section>
+<section class="frame" id="s14"><h3 class="frame-title">Cuts</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s014.webp" data-n="14" aria-expanded="false" title="Show the original slide">Slide 14</button></div><div class="frame-body"><ul>
+<li><p><span>For an optimal dual solution <span class="math inline">\(\left(\lambda^*, \mu^*\right)\)</span>, we have an optimality cut of: <span class="math display">\[z\geq  \sum\limits_{i\in V} b_i\lambda^*_i+\sum\limits_{\left(i,j\right)\in A}u_{ij}{y}_{ij}\mu^*_{ij}\]</span></span></p></li>
+<li><p><span>For an unbounded ray (extreme direction) <span class="math inline">\(\left(\overline{\lambda}, \overline{\mu}\right)\)</span>, we have a feasibility cut in the form of: <span class="math display">\[\left(\sum\limits_{i\in V} b_i \overline{\lambda}_i+\sum\limits_{\left(i,j\right)\in A}u_{ij}\hat{y}_{ij}\overline{\mu}_{ij}\right)y\leq 0\]</span></span></p></li>
+</ul></div></section>
+<section class="frame" id="s15"><h3 class="frame-title">Main problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><p>Finally, the main problem is of the form: <span class="math display">\[\begin{align*}
+ \min~~~&amp; \sum\limits_{\left(i,j\right)\in A} f_{ij}y_{ij}+z \\ s.t.~~~&amp; y_{ij}\in\left\{0,1\right\}, &amp; \forall \left(i,j\right)\in A, \\ &amp;z\geq 0.  
+\end{align*}\]</span></p>
+<p>The first optimal solution would be <span class="math inline">\(\left(y, z\right)=\left(\mathbf{0},0\right)\)</span>.</p>
+<p>How to continue? Left as an exercise!</p>
+<p>Or, we may as well revisit our Benders decomposition Jupyter notebook from last time!</p></div></section>
+<h2 class="part-heading" id="multicommodity-network-flow-problems">Multicommodity network flow problems</h2>
+<section class="frame" id="s17"><h3 class="frame-title">Extending to MCNF</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s017.webp" data-n="17" aria-expanded="false" title="Show the original slide">Slide 17</button></div><div class="frame-body"><ul>
+<li><p>Instead of a single type of commodity <em>flowing</em> in our network <span class="math inline">\(\rightarrow\)</span> multiple, <span class="math inline">\(K\)</span> different types of commodities.</p></li>
+<li><p>Examples include different items in a supply chain network, different types of vehicles in a transportation network, etc.</p>
+<ul>
+<li><p>In essence, the “difficulty” arises from having to share capacity across different types of flow.</p></li>
+</ul></li>
+</ul>
+<p>Motivating example: consider the different types of food items that are being transported in a food supply network!</p></div></section>
+<section class="frame" id="s18"><h3 class="frame-title">Definition</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s018.webp" data-n="18" aria-expanded="false" title="Show the original slide">Slide 18</button></div><div class="frame-body"><p>Given:</p>
+<ul>
+<li><p>a network <span class="math inline">\(G(V,E)\)</span>;</p></li>
+<li><p>capacities <span class="math inline">\(u_{ij}\)</span> on the edges <span class="math inline">\(\left(i,j\right)\in E\)</span>;</p></li>
+<li><p><span class="math inline">\(K\)</span> origin-destination pairs <span class="math inline">\(\left(s_k, t_k\right)\)</span>, for <span class="math inline">\(k=1,\ldots, K\)</span>.</p></li>
+</ul>
+<p>Then, we say that <span class="math inline">\(x_{ij}^k\)</span> is a feasible <strong>multicommodity</strong> flow, if it satisfies:</p>
+<p><span class="math display">\[\begin{align*}
+        &amp; \sum\limits_{j: \left(i,j\right)\in E} x_{ij}^k -\sum\limits_{j: \left(j,i\right)\in E} x_{ji}^k = 0, &amp; \forall i\in V\setminus\left\{s_k,t_k\right\}, \forall k=1, \ldots, K, \\
+        &amp; \sum\limits_{k=1}^K x_{ij}^k \leq u_{ij}, &amp; \forall \left(i,j\right)\in E.
+    
+\end{align*}\]</span></p>
+<p>The objective function can be:</p>
+<ul>
+<li><p>to either maximize the total flow,</p>
+<p>the <em>maximum</em> <strong>multicommodity</strong> <em>flow</em> problem</p></li>
+<li><p>or to minimize the total cost of satisfying the (given) supply and demands.</p>
+<p>the <em>minimum cost</em> <strong>multicommodity</strong> <em>flow</em> problem</p></li>
+</ul></div></section>
+<section class="frame" id="s19"><h3 class="frame-title">Maximum multicommodity flows</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s019.webp" data-n="19" aria-expanded="false" title="Show the original slide">Slide 19</button></div><div class="frame-body"><p>We can take a similar approach as in the formulation of the traditional (single commodity) maximum flow problem:</p>
+<ul>
+<li><p>Let <span class="math inline">\(z_k\)</span> be a decision variable which is the amount of flow of commodity <span class="math inline">\(k\)</span> sent across the network.</p></li>
+<li><p>Add two flow constraints in the form of: <span class="math display">\[\begin{align*}
+            &amp; \sum\limits_{j: \left(s_k,j\right)\in E} x_{ij}^k -\sum\limits_{j: \left(j,s_k\right)\in E} x_{ji}^k = z_k, &amp; \forall k=1, \ldots, K, \\
+            &amp; \sum\limits_{j: \left(t_k,j\right)\in E} x_{ij}^k -\sum\limits_{j: \left(j,t_k\right)\in E} x_{ji}^k = -z_k, &amp;  \forall k=1, \ldots, K.
+        
+\end{align*}\]</span></p></li>
+<li><p>Finally, instead of maximizing a single flow, we maximize the summation of all commodity flows: <span class="math display">\[\begin{align*}
+            &amp; \max ~ \sum\limits_{k=1}^K z_k.
+        
+\end{align*}\]</span></p></li>
+</ul></div></section>
+<section class="frame" id="s20"><h3 class="frame-title">Formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s020.webp" data-n="20" aria-expanded="false" title="Show the original slide">Slide 20</button></div><div class="frame-body"><p><span class="math display">\[\begin{align*}
+        \max ~ &amp;  \sum\limits_{k=1}^K z_k \\ 
+        s.t. ~ &amp;  \sum\limits_{j: \left(i,j\right)\in E} x_{ij}^k -\sum\limits_{j: \left(j,i\right)\in E} x_{ji}^k = \begin{cases} 0, &amp; \forall i\in V\setminus\left\{s_k,t_k\right\}, \\ z_k, &amp; \text{~if~} i=s_k, \\ -z_k, &amp; \text{~if~} i=t_k. \end{cases}, &amp; \forall k=1, \ldots, K, \\
+        &amp; \sum\limits_{k=1}^K x_{ij}^k \leq u_{ij}, &amp; \forall \left(i,j\right)\in E, \\
+        &amp; x_{ij}^k\in \mathbb{Z}, &amp; \forall \left(i,j\right)\in E, \forall k=1,\ldots, K,\\
+        &amp; z_k\in \mathbb{Z}, &amp; \forall k=1,\ldots, K.
+    
+\end{align*}\]</span></p></div></section>
+<section class="frame has-fig" id="s21"><h3 class="frame-title">Complexity and extensions</h3><div class="frame-tools"><span class="slide-badge">Slide 21</span></div><div class="frame-body"><p>First of all, let us discuss how much <em>more</em> difficult this problem is:</p>
+<ul>
+<li><p>Allowing flows to take fractional values is a <strong>poly-time solvable</strong> problem.</p></li>
+<li><p>Requiring the integrality of all flows renders the problem <span class="math inline">\(\mathcal{NP}\)</span>-hard.</p></li>
+</ul>
+<p>Why is that the case? Let’s check an example of where requiring integrality affects the optimal solution.</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch16/s021.webp" alt="Slide 21"><figcaption>Slide 21</figcaption></figure>
+</div></div></section>
+<section class="frame has-fig" id="s22"><h3 class="frame-title">Counterexample to integrality</h3><div class="frame-tools"><span class="slide-badge">Slide 22</span></div><div class="frame-body"><p>Assume all capacities are equal to <span class="math inline">\(1\)</span>: that is every arc can accommodate only 1 unit of flow, no matter the commodity. Then:</p>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<p>If only allowing integer flows:<br />
+</p>
+<p>We can only send 1 unit.</p>
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+<p>If allowing fractional flows:<br />
+</p>
+<p>We can send 2 units.</p>
+</div>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch16/s022.webp" alt="Slide 22"><figcaption>Slide 22</figcaption></figure></div></section>
+<section class="frame" id="s23"><h3 class="frame-title">Extensions to the maximum multicommodity flow</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s023.webp" data-n="23" aria-expanded="false" title="Show the original slide">Slide 23</button></div><div class="frame-body"><p>Finally, we could consider a couple of easy extensions:</p>
+<ol>
+<li><p>What if not all flows need the same “space” in the edge? That is, what if each commodity is associated with a weight <span class="math inline">\(w_k\)</span>?</p></li>
+<li><p>What is not all flows are equally important in our objective function? That is, what if each commodity is associated with a benefit <span class="math inline">\(b_k\)</span>?</p></li>
+</ol>
+<div class="colgroup">
+<div class="colitem">
+<ol>
+<li><p>Update the capacity constraints: <span class="math display">\[\sum\limits_{k=1}^K w_k x_{ij}^k \leq u_{ij},~ \forall \left(i,j\right)\in E.\]</span></p></li>
+</ol>
+</div>
+<div class="colitem">
+<ol>
+<li><p>Update the objective function: <span class="math display">\[\sum\limits_{k=1}^K b_kz_k.\]</span></p></li>
+</ol>
+</div>
+</div></div></section>
+<section class="frame" id="s24"><h3 class="frame-title">Arc-based vs. path-based formulations</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s024.webp" data-n="24" aria-expanded="false" title="Show the original slide">Slide 24</button></div><div class="frame-body"><p>The formulation we just saw is typically referred to as the <strong>arc-based</strong> (edge-based) formulation for a flow problem.</p>
+<p>We can also write an equivalent <strong>path-based</strong> formulation.</p>
+<ul>
+<li><p>Let <span class="math inline">\(\mathcal{P}\)</span> be the set of all paths in the network.</p></li>
+<li><p>Specifically, we may write <span class="math inline">\(\mathcal{P}_{st}\)</span> as the set of all paths that can take us from node <span class="math inline">\(s\)</span> to node <span class="math inline">\(t\)</span>.</p></li>
+<li><p>Assuming again that we have <span class="math inline">\(K\)</span> commodities with origin-destination pairs <span class="math inline">\(\left(s_1, t_1\right), \left(s_2, t_2\right), \ldots, \left(s_K, t_K\right)\)</span>, then we may write <span class="math display">\[\mathcal{P}=\bigcup\limits_{k=1}^K \mathcal{P}_{s_kt_k}.\]</span></p></li>
+<li><p>Similarly, let <span class="math inline">\(\mathcal{P}_{ij}=\left\{p\in\mathcal{P}: \left(i,j\right)\in p\right\}\)</span>.</p></li>
+</ul>
+<p>Using this notation, we define <span class="math inline">\(x_p\)</span> as the flow on path <span class="math inline">\(p\in \mathcal{P}_{s_kt_k}\)</span>, for all <span class="math inline">\(k=1,\ldots, K\)</span>.</p></div></section>
+<section class="frame" id="s25"><h3 class="frame-title">Path-based reformulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s025.webp" data-n="25" aria-expanded="false" title="Show the original slide">Slide 25</button></div><div class="frame-body"><p>So, overall:</p>
+<p><span class="math display">\[\begin{align*}
+        \max &amp; \sum\limits_{p\in \mathcal{P}} x_p \\
+        \text{s.t.} &amp; \sum\limits_{p\in\mathcal{P}_{ij}} x_p \leq u_{ij}, &amp; \forall \left(i,j\right)\in E, \\
+        &amp; x_p \geq 0, &amp; \forall p\in\mathcal{P}.
+    
+\end{align*}\]</span></p>
+<p>An interesting extension to the maximum version is the <strong>minimum cost multicommodity flow</strong> problem:</p>
+<p><span class="math display">\[\begin{align*}
+        \max &amp; \sum\limits_{p\in \mathcal{P}}\left(\sum\limits_{\left(i,j\right)\in p} c_{ij}\right) x_p \\
+        \text{s.t.} &amp; \sum\limits_{p\in \mathcal{P}_{s_kt_k}} x_p=d_{s_k, t_k}, &amp; \forall k=1,\ldots, K, \\
+        &amp; \sum\limits_{p\in\mathcal{P}_{ij}} x_p \leq u_{ij}, &amp; \forall \left(i,j\right)\in E, \\
+        &amp; x_p \geq 0, &amp; \forall p\in\mathcal{P}.
+    
+\end{align*}\]</span></p></div></section>
+<h2 class="part-heading" id="column-generation">Column generation</h2>
+<section class="frame" id="s27"><h3 class="frame-title">Introduction</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s027.webp" data-n="27" aria-expanded="false" title="Show the original slide">Slide 27</button></div><div class="frame-body"><p>Column generation is another (very popular) decomposition method:<br />
+</p>
+<ul>
+<li><p>Benders decomposition was akin to having a main problem and a series of subproblems, where the subproblems kept adding constraints to the main problem.</p></li>
+<li><p>Column generation is the “opposite”: in essence, we keep adding variables to a main problem.</p></li>
+</ul>
+<p>In essence, we say that <strong>Benders decomposition</strong> is a “row generation” scheme, contrasted to <strong>column generation</strong>.</p>
+<p>The fundamental idea of column generation:</p>
+<ul>
+<li><p>When confronted with a problem with a large number of variables (columns), do not enumerate all of them at once.</p></li>
+<li><p>Instead, select a few that form a feasible solution...</p></li>
+<li><p>...and add variables (as needed) by solving a smaller subproblem.</p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s28"><h3 class="frame-title">Simplex fundamentals</h3><div class="frame-tools"><span class="slide-badge">Slide 28</span></div><div class="frame-body"><p>Assume an LP <span class="math inline">\(\min c^Tx~s.t.~Ax=b, x\geq 0\)</span>, with <span class="math inline">\(m\)</span> constraints on <span class="math inline">\(n\)</span> variables.</p>
+<ul>
+<li><p>At any given iteration of Simplex, you are provided with a solution <span class="math inline">\(x=\left[x_B~x_N\right]\)</span> with a basic part <span class="math inline">\(x_B\geq 0\)</span> and a non-basic part of the solution <span class="math inline">\(x_N=0\)</span>.</p></li>
+<li><p>For every non-basic variable, we can calculate its reduced cost as <span class="math inline">\(c_j-c_B^TB^{-1}a_j\)</span>. If all non-basic variables have a positive reduced cost, we are done.</p>
+<p>This part depends on the number of variables.</p></li>
+<li><p>After a non-basic variable is set to enter, <span><em>one</em></span> basic variable is set to exit the basis.</p>
+<p>This part depends on the number of constraints.</p></li>
+<li><p>Finally, remember that there are usually many more non-basic variables than there are basic variables.</p>
+<div class="center">
+
+</div></li>
+</ul>
+<figure class="slide"><img loading="lazy" src="slides/ch16/s028.webp" alt="Slide 28"><figcaption>Slide 28</figcaption></figure></div></section>
+<section class="frame" id="s29"><h3 class="frame-title">Complementary slackness</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s029.webp" data-n="29" aria-expanded="false" title="Show the original slide">Slide 29</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p>Remember that every LP:</p>
+<p><span class="math display">\[\begin{align*}
+            \min &amp;~ c^Tx \\
+             s.t. &amp;~ Ax\geq b, \\
+            &amp;~x\geq 0.
+        
+\end{align*}\]</span></p>
+</div>
+<div class="colitem">
+<p>is associated with its dual:</p>
+<p><span class="math display">\[\begin{align*}
+            \max &amp;~ b^Ty \\
+             s.t. &amp;~ A^Ty\leq c, \\
+            &amp;~y\geq 0.
+        
+\end{align*}\]</span></p>
+</div>
+</div>
+<p>What we have yet to discuss is <strong>complementary slackness</strong>, which states:</p>
+<div class="colgroup">
+<div class="colitem">
+<p>A basic variable in the primal</p>
+<p>A “tight” constraint in the primal</p>
+</div>
+<div class="colitem">
+<p><span class="math inline">\(\iff\)</span></p>
+<p><span class="math inline">\(\iff\)</span></p>
+</div>
+<div class="colitem">
+<p>A “tight” constraint in the dual.</p>
+<p>A basic variable in the dual.</p>
+</div>
+</div>
+<p>“Tight”: a constraint that is satisfied at equality. For example <span class="math inline">\(x_1+x_2\leq 3\)</span> is “tight” for <span class="math inline">\(x_1=1, x_2=2\)</span>, but is not tight for <span class="math inline">\(x_1=x_2=1\)</span>.</p></div></section>
+<section class="frame" id="s30"><h3 class="frame-title">Complementary slackness example</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s030.webp" data-n="30" aria-expanded="false" title="Show the original slide">Slide 30</button></div><div class="frame-body"><p>Consider the following minimization problem, and its optimal solution <span class="math inline">\(\left(x_1^*, x_2^*\right)=\left(2,3\right)\)</span>. What is the optimal solution to the dual?</p>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{7}
+            &amp;\min &amp;~~ 3x_1&amp;+&amp;2x_2&amp; \\
+            &amp; s.t. &amp;~~ x_1&amp;+&amp;2 x_2&amp; \geq~&amp; 5, \\
+            &amp; &amp;~~&amp;&amp;x_2&amp; \geq~&amp; 3, \\
+            &amp; &amp;~~ -x_1&amp;+&amp;x_2&amp; \leq~&amp; 1, \\
+            &amp; &amp;~~x_1,&amp;&amp; x_2&amp; \geq~&amp; 0.
+        
+\end{alignat*}\]</span></p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{9}
+            &amp;\max &amp;~~ 5y_1&amp;+&amp;3y_2&amp;+&amp;y_3 \\
+            &amp; s.t. &amp;~~ y_1&amp;&amp; &amp;-&amp; y_3&amp; \leq~=&amp; 3, \\
+            &amp; &amp;~~2y_1&amp;+&amp;y_2&amp;+&amp;y_3&amp; \leq~=&amp; 2, \\
+            &amp; &amp;~~y_1,&amp;&amp; y_2&amp;&amp; &amp;\geq~&amp; 0, \\
+            &amp; &amp; &amp;&amp; &amp;&amp;y_3 &amp;\leq~&amp; 0.
+        
+\end{alignat*}\]</span></p>
+</div>
+</div>
+<p>First, take the “tight” constraints from the primal:</p>
+<ol>
+<li><p><span class="math inline">\(x_1+2x_2 \geq 5 \implies 8 \geq 5\)</span>: not tight.</p></li>
+<li><p><span class="math inline">\(x_2 \geq 3 \implies 3 \geq 3\)</span>: tight.</p></li>
+<li><p><span class="math inline">\(-x_1+x_2 \leq 1 \implies 1 \leq 1\)</span>: tight.</p></li>
+</ol>
+<p>Constraint 1 corresponds to <span class="math inline">\(y_1\)</span>, constraint 2 to <span class="math inline">\(y_2\)</span>, constraint 3 to <span class="math inline">\(y_3\)</span>: this means <span class="math inline">\(y_2, y_3\)</span> are basic and <span class="math inline">\(y_1=0\)</span>.</p>
+<p>Then, take the basic variables from the primal:</p>
+<ol>
+<li><p><span class="math inline">\(x_1=2&gt;0\)</span>: basic.</p></li>
+<li><p><span class="math inline">\(x_2=3&gt;0\)</span>: basic.</p></li>
+</ol>
+<p><span class="math inline">\(x_1\)</span> corresponds to the first dual constraint, <span class="math inline">\(x_2\)</span> to the second one. Since the primal variables are basic, the constraints are tight.</p>
+<p>Finally, <span class="math inline">\(y_1=0\)</span>, <span class="math inline">\(y_2=5\)</span>, and <span class="math inline">\(y_3=-3\)</span>.</p>
+<p><br />
+We note that if we have a <em>feasible</em> solution <span class="math inline">\(x\)</span> to the primal</p>
+<p>and a <em>feasible</em> solution <span class="math inline">\(y\)</span> to the dual,</p>
+<p>and they also satisfy complementary slackness,</p>
+<p>then <strong>both</strong> solutions are <span class="tc tc-green"><strong>optimal</strong></span>.</p></div></section>
+<section class="frame cont" id="s31"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s031.webp" data-n="31" aria-expanded="false" title="Show the original slide">Slide 31</button></div><div class="frame-body"><p>Assume we (incorrectly) consider the optimal solution to be <span class="math inline">\(\left(x_1^*, x_2^*\right)=\left(4,5\right)\)</span>. What are the dual variables? Are they feasible?</p>
+<div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{7}
+            &amp;\min &amp;~~ 3x_1&amp;+&amp;2x_2&amp; \\
+            &amp; s.t. &amp;~~ x_1&amp;+&amp;2 x_2&amp; \geq~&amp; 5, \\
+            &amp; &amp;~~&amp;&amp;x_2&amp; \geq~&amp; 3, \\
+            &amp; &amp;~~ -x_1&amp;+&amp;x_2&amp; \leq~&amp; 1, \\
+            &amp; &amp;~~x_1,&amp;&amp; x_2&amp; \geq~&amp; 0.
+        
+\end{alignat*}\]</span></p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{9}
+            &amp;\max &amp;~~ 5y_1&amp;+&amp;3y_2&amp;+&amp;y_3 \\
+            &amp; s.t. &amp;~~ y_1&amp;&amp; &amp;-&amp; y_3&amp; \leq~&amp; 3, \\
+            &amp; &amp;~~2y_1&amp;+&amp;y_2&amp;+&amp;y_3&amp; \leq~&amp; 2, \\
+            &amp; &amp;~~y_1,&amp;&amp; y_2&amp;&amp; &amp;\geq~&amp; 0, \\
+            &amp; &amp; &amp;&amp; &amp;&amp;y_3 &amp;\leq~&amp; 0.
+        
+\end{alignat*}\]</span></p>
+</div>
+</div>
+<p>Again, take the “tight” constraints from the primal:</p>
+<ol>
+<li><p><span class="math inline">\(x_1+2x_2 \geq 5 \implies 14 \geq 5\)</span>: not tight.</p></li>
+<li><p><span class="math inline">\(x_2 \geq 3 \implies 5 \geq 3\)</span>: not tight.</p></li>
+<li><p><span class="math inline">\(-x_1+x_2 \leq 1 \implies 1 \leq 1\)</span>: tight.</p></li>
+</ol>
+<p>Hence, <span class="math inline">\(y_1=y_2=0, y_3 \geq 0\)</span>.</p>
+<p>Then, take the basic variables from the primal:</p>
+<ol>
+<li><p><span class="math inline">\(x_1=2&gt;0\)</span>: basic.</p></li>
+<li><p><span class="math inline">\(x_2=3&gt;0\)</span>: basic.</p></li>
+</ol>
+<p>Hence, both dual constraints are tight. This leads to: <span class="math inline">\(y_3=-3, y_3=2\)</span>, which implies the dual variables are <span class="tc tc-red"><strong>infeasible</strong></span>.</p></div></section>
+<section class="frame" id="s32"><h3 class="frame-title">Column generation: algorithm</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s032.webp" data-n="32" aria-expanded="false" title="Show the original slide">Slide 32</button></div><div class="frame-body"><ol>
+<li><p>Begin with a select few variables that form a basic, feasible solution. Remove the rest from the problem.</p></li>
+<li><p>Solve the linear relaxation to the problem, and get a basic feasible solution.</p></li>
+<li><p>Obtain the corresponding dual variables.</p></li>
+<li><p>Are they feasible to the dual?</p>
+<ol>
+<li><p>If yes, we are done – optimality.</p></li>
+<li><p>If not, find a <em>constraint</em> (row) in the dual that is not satisfied. Add the corresponding <em>variable</em> (column) to the primal and go back to step 2.</p></li>
+</ol></li>
+</ol></div></section>
+<h2 class="part-heading" id="the-cutting-stock-problem">The cutting stock problem</h2>
+<section class="frame has-fig" id="s34"><h3 class="frame-title">Cutting stock</h3><div class="frame-tools"><span class="slide-badge">Slide 34</span></div><div class="frame-body"><p>The cutting stock problem comes from the paper mill industry.</p>
+<ul>
+<li><p>A mill has rolls of paper of set width <span class="math inline">\(W\)</span>.</p></li>
+<li><p>Different customers <span class="math inline">\(i=1,2,\ldots\)</span> want different numbers of rolls of various-sized widths <span class="math inline">\(w_i\)</span>.</p></li>
+<li><p>How can we “cut” the rolls (the stock) in such a way so as to minimize the total “waste”?</p></li>
+</ul>
+<p>What does it mean to “cut stock”?</p>
+<p><br />
+</p>
+
+<p>We observe that there exist multiple patterns we can “cut” a roll into: we will use that observation later.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch16/s034.webp" alt="Slide 34"><figcaption>Slide 34</figcaption></figure></div></section>
+<section class="frame" id="s35"><h3 class="frame-title">Cutting stock: direct adaptations to social good problems</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s035.webp" data-n="35" aria-expanded="false" title="Show the original slide">Slide 35</button></div><div class="frame-body"><p><strong>Food bank donation portioning</strong></p>
+<ul>
+<li><p>Food banks receive bulk donations (bread, produce, cans) that must be portioned into different-sized boxes.</p></li>
+<li><p>Cutting stock interpretation:</p>
+<ul>
+<li><p>Bulk donation <span class="math inline">\(=\)</span> raw stock;</p></li>
+<li><p>portion sizes <span class="math inline">\(=\)</span> demand widths.</p></li>
+<li><p>Minimize food waste while meeting diverse nutritional needs.</p></li>
+</ul></li>
+</ul>
+<p><strong>Medical supply allocation</strong></p>
+<ul>
+<li><p>Hospitals and NGO clinics receive IV tubing, bandages, or sutures on standard rolls or coils.</p></li>
+<li><p>Cutting stock interpretation:</p>
+<ul>
+<li><p>Standard roll/coil <span class="math inline">\(=\)</span> raw stock;</p></li>
+<li><p>procedure-specific lengths <span class="math inline">\(=\)</span> demand widths.</p></li>
+<li><p>Reduce waste (scrap) to cut costs for under-resourced clinics and global health organizations.</p></li>
+</ul></li>
+</ul></div></section>
+<section class="frame" id="s36"><h3 class="frame-title">A first formulation for cutting stock: Notation and decision variables</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s036.webp" data-n="36" aria-expanded="false" title="Show the original slide">Slide 36</button></div><div class="frame-body"><ul>
+<li><p>Assume we have <span class="math inline">\(\mathcal{K}\)</span> rolls in total, each of them having a number <span class="math inline">\(j=1,\ldots,\mathcal{K}\)</span> and each with a fixed width <span class="math inline">\(W\)</span>.</p></li>
+<li><p>Also assume we have <span class="math inline">\(m\)</span> customers each having a demand of <span class="math inline">\(n_i, i=1,\ldots,m\)</span> rolls of width <span class="math inline">\(w_i\)</span>.</p>
+<p><span> clearly, <span class="math inline">\(w_i\leq W\)</span></span></p></li>
+</ul>
+<p>Let <span class="math inline">\(x_{i}^j=\)</span># times we cut width <span class="math inline">\(w_i, i=1,\ldots,m\)</span> in roll <span class="math inline">\(j=1,\ldots, \mathcal{K}\)</span>.</p>
+<p>Finally, <span class="math inline">\(y_j=\begin{cases}1, &amp; \text{if we use roll } j=1,\ldots,\mathcal{K}, \\0, &amp; \text{otherwise.} \end{cases}\)</span></p></div></section>
+<section class="frame" id="s37"><h3 class="frame-title">A first formulation for cutting stock</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s037.webp" data-n="37" aria-expanded="false" title="Show the original slide">Slide 37</button></div><div class="frame-body"><p>This formulation is due to Leonid Kantorovich from 1939:</p>
+<p><span class="math display">\[\begin{align*}
+        \min~~  &amp; \sum\limits_{j=1}^{\mathcal{K}} y_j \\
+        s.t.~~  &amp; \sum\limits_{j=1}^{\mathcal{K}}x_i^j \geq n_i, &amp; \forall i=1,\ldots, m, \\
+                &amp; \sum\limits_{i=1}^m w_i x_i^j \leq Wy_j, &amp; \forall j=1,\ldots,\mathcal{K}, \\
+                &amp; y_{j}\in\left\{0,1\right\}, &amp; \forall j=1,\ldots,\mathcal{K},\\
+                &amp; x_{i}^j\in \mathbb{Z}^+, &amp; \forall i=1,\ldots,m.
+    
+\end{align*}\]</span></p>
+<p>The formulation is inefficient, both in theory and practice.</p>
+<ul>
+<li><p>There is a lot of symmetry (for example, we could “cut” a customer’s demand in roll <span class="math inline">\(1\)</span> or roll <span class="math inline">\(2\)</span>, or any roll until <span class="math inline">\(\mathcal{K}\)</span>.</p></li>
+<li><p>Solving this formulation in <code>Gurobi</code> could take hours even for small-sized instances.</p></li>
+</ul></div></section>
+<section class="frame" id="s38"><h3 class="frame-title">Modeling with an exponential number of variables</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s038.webp" data-n="38" aria-expanded="false" title="Show the original slide">Slide 38</button></div><div class="frame-body"><p>Instead, let us rethink the formulation.</p>
+<ul>
+<li><p>Define <span class="math inline">\(x_j\)</span> to be the number of times a “pattern” <span class="math inline">\(j\)</span> is selected for production.</p></li>
+</ul>
+<p><strong>How to represent a pattern?</strong> Consider three customers needing lengths of 14, 18, and 21, when each roll is of length 50. We can then cut the following patterns:</p>
+<ol>
+<li><p><span class="math inline">\(\left(3,0,0\right)\)</span>: 3 of length 14, 0 of 18, 0 of 21 with a waste of 8.</p></li>
+<li><p><span class="math inline">\(\left(2,1,0\right)\)</span>: 2 of length 14, 1 of 18, 0 of 21 with a waste of 4.</p></li>
+<li><p><span class="math inline">\(\left(2,0,1\right)\)</span>: 2 of length 14, 0 of 18, 1 of 21 with a waste of 1.</p></li>
+<li><p><span class="math inline">\(\left(0,1,1\right)\)</span>: 0 of length 14, 1 of 18, 1 of 21 with a waste of 11.</p></li>
+</ol>
+<p>and others. How many patterns are there?</p>
+<p><span class="tc tc-red"><strong>exponentially</strong> many.</span></p>
+<p>Finally, define <span class="math inline">\(a_j^i\)</span> (parameter) as the number of items of length <span class="math inline">\(i\)</span> that we produce with pattern <span class="math inline">\(j\)</span>.</p></div></section>
+<section class="frame" id="s39"><h3 class="frame-title">A second formulation for cutting stock</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s039.webp" data-n="39" aria-expanded="false" title="Show the original slide">Slide 39</button></div><div class="frame-body"><p>Assuming <span class="math inline">\(J\)</span> are all the (exponentially many) patterns we can cut:</p>
+<p><span class="math display">\[\begin{align*}
+        \min~~  &amp; \sum\limits_{j=1}^{J} x_j \\
+        s.t.~~  &amp; \sum\limits_{j=1}^{J} a_j^i x_j \geq n_i, &amp; \forall i=1,\ldots, m, \\
+                &amp; x_{j}\in \mathbb{Z}^+, &amp; \forall j=1,\ldots,J.
+    
+\end{align*}\]</span></p></div></section>
+<h3 class="part-heading" id="using-column-generation">Using column generation</h3>
+<section class="frame" id="s40"><h3 class="frame-title">Example</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s040.webp" data-n="40" aria-expanded="false" title="Show the original slide">Slide 40</button></div><div class="frame-body"><div class="ex">
+<p><strong>Example</strong> <em>Assume we have rolls of <span class="math inline">\(W=50\)</span> and we have received orders from three customers. The first customer wants <span class="math inline">\(n_1=10\)</span> rolls of length <span class="math inline">\(w_1=14\)</span>, the second <span class="math inline">\(n_2=15\)</span> of <span class="math inline">\(w_2=18\)</span>, and the third <span class="math inline">\(n_3=8\)</span> of <span class="math inline">\(w_3=21\)</span>. How should we cut the rolls to minimize waste?</em></p>
+</div>
+<p>Assume we begin with the following three patterns: <span class="math inline">\(\left(3,0,0\right)\)</span>, <span class="math inline">\(\left(1,2,0\right)\)</span>, <span class="math inline">\(\left(0,0,2\right)\)</span>.</p>
+<p>Hence, our first linear relaxation is:</p>
+<p><span class="math display">\[\begin{alignat*}
+{9}
+        &amp;\min~~     &amp; x_1&amp;+&amp;x_2&amp;+&amp;x_3&amp;&amp; \\
+        &amp;s.t.~~     &amp;3x_1&amp;+&amp;x_2&amp;&amp;&amp; \geq~&amp; 10, \\
+        &amp;       &amp;&amp;&amp;2x_2&amp;&amp;&amp; \geq~&amp; 15, \\
+        &amp;       &amp;&amp;&amp;&amp;&amp;2x_3&amp; \geq~&amp; 8, \\
+        &amp;       &amp;x_1, &amp;&amp; x_2, &amp;&amp; x_3 &amp;\geq~&amp;0.
+    
+\end{alignat*}\]</span></p>
+<p>with an optimal solution of <span class="math inline">\(x_1^*=\frac{5}{6}, x_2^*=7.5, x_3^*=4\)</span>.</p></div></section>
+<section class="frame" id="s41"><h3 class="frame-title">On to the dual</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s041.webp" data-n="41" aria-expanded="false" title="Show the original slide">Slide 41</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{9}
+        &amp;\min~~     &amp; x_1&amp;+&amp;x_2&amp;+&amp;x_3&amp;&amp; \\
+        &amp;s.t.~~     &amp;3x_1&amp;+&amp;x_2&amp;&amp;&amp; \geq~&amp; 10, \\
+        &amp;       &amp;&amp;&amp;2x_2&amp;&amp;&amp; \geq~&amp; 15, \\
+        &amp;       &amp;&amp;&amp;&amp;&amp;2x_3&amp; \geq~&amp; 8, \\
+        &amp;       &amp;x_1, &amp;&amp; x_2, &amp;&amp; x_3 &amp;\geq~&amp;0.
+            
+\end{alignat*}\]</span></p>
+<p>with <span class="math inline">\(x_1^*=\frac{5}{6}, x_2^*=7.5, x_3^*=4\)</span>.</p>
+</div>
+<div class="colitem">
+<p><span class="math display">\[\begin{alignat*}
+{9}
+        &amp;\max~~     &amp; 10y_1&amp;+&amp;15y_2&amp;+&amp;8y_3&amp;&amp; \\
+        &amp;s.t.~~     &amp;3y_1&amp;&amp;&amp;&amp;&amp; \leq~&amp; 1, \\
+        &amp;       &amp;y_1&amp;+&amp;2y_2&amp;&amp;&amp; \leq~&amp; 1, \\
+        &amp;       &amp;&amp;&amp;&amp;&amp;2y_3&amp; \leq~&amp; 1, \\
+        &amp;       &amp;y_1, &amp;&amp; y_2, &amp;&amp; y_3 &amp;\geq~&amp;0.
+            
+\end{alignat*}\]</span></p>
+</div>
+</div>
+<p>The next thing we need to check is whether the dual solution is feasible.</p>
+<p>All three constraints are tight, and all three variables are basic in the primal.</p>
+<p>So.. <span class="math inline">\(y_1=\frac{1}{3}, y_2=\frac{1}{3}, y_3=\frac{1}{2}\)</span>.</p></div></section>
+<section class="frame" id="s42"><h3 class="frame-title">On to the <em>full</em> dual</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s042.webp" data-n="42" aria-expanded="false" title="Show the original slide">Slide 42</button></div><div class="frame-body"><p>Remember that we only considered a few of the potential patterns. Hence, this is a restricted primal (and corresponding dual). The full relaxed primal is:<span class="math display">\[\begin{align*}
+        \min~~  &amp; \sum\limits_{j=1}^{J} x_j \\
+        s.t.~~  &amp; \sum\limits_{j=1}^{J} a_j^i x_j \geq n_i, &amp; \forall i=1,\ldots, m, \\
+                &amp; x_{j}\geq 0, &amp; \forall j=1,\ldots,J.
+    
+\end{align*}\]</span></p>
+<p>with a full dual of: <span class="math display">\[\begin{align*}
+        \max~~  &amp; \sum\limits_{i=1}^{m} n_i y_i \\
+        s.t.~~  &amp; \sum\limits_{i=1}^{m} a_j^i y_j \leq 1, &amp; \forall j=1,\ldots, J, \\
+                &amp; y_{i}\geq 0, &amp; \forall i=1,\ldots,m.
+    
+\end{align*}\]</span></p>
+<p>Is our dual solution (<span class="math inline">\(y_1=\frac{1}{3}, y_2=\frac{1}{3}, y_3=\frac{1}{2}\)</span>) feasible to the full dual?</p></div></section>
+<section class="frame" id="s43"><h3 class="frame-title">Pricing subproblem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s043.webp" data-n="43" aria-expanded="false" title="Show the original slide">Slide 43</button></div><div class="frame-body"><p>To find whether the dual solution is feasible, we solve a so-called <strong>pricing subproblem</strong>. The question we need to answer is:</p>
+<div class="center">
+<p>Is there a pattern <span class="math inline">\(k\)</span> such that <span class="math inline">\(\sum\limits_{i=1}^{m} a_{k}^i y_{k} &gt; 1\)</span> for the dual variables <span class="math inline">\(y_k\)</span> we have?</p>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<p>The subproblem we can solve is: <span class="math display">\[\begin{align*}
+        \max~~  &amp; \sum\limits_{i=1}^{m} a_{k}^i y_{k} \\
+        s.t.~~  &amp; \sum\limits_{i=1}^{m} a_{k}^iw_i \leq W, &amp;  \\
+                &amp; a_{k}^i \in \mathbb{Z}^+, &amp; \forall i=1,\ldots,m.
+    
+\end{align*}\]</span></p>
+</div>
+<div class="colitem">
+<p>and since <span class="math inline">\(y_1=\frac{1}{3}, y_2=\frac{1}{3}, y_3=\frac{1}{2}\)</span>: <span class="math display">\[\begin{align*}
+        \max~~  &amp; \frac{1}{3}a_1+\frac{1}{3}a_2+\frac{1}{2}a_3 \\
+        s.t.~~  &amp; 14a_1+18a_2+21a_3 \leq 50,  \\
+                &amp; a_1, a_2, a_3 \in \mathbb{Z}^+.
+    
+\end{align*}\]</span></p>
+</div>
+</div></div></section>
+<section class="frame" id="s44"><h3 class="frame-title">Subproblem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s044.webp" data-n="44" aria-expanded="false" title="Show the original slide">Slide 44</button></div><div class="frame-body"><p><span class="math display">\[\begin{align*}
+        \max~~  &amp; \frac{1}{3}a_1+\frac{1}{3}a_2+\frac{1}{2}a_3 \\
+        s.t.~~  &amp; 14a_1+18a_2+21a_3 \leq 50,  \\
+                &amp; a_1, a_2, a_3 \in \mathbb{Z}^+.
+    
+\end{align*}\]</span></p>
+<ul>
+<li><p>The variable <strong>is</strong> the pattern.</p></li>
+<li><p>Does the problem remind you of anything?</p>
+<p>It is a knapsack problem!</p></li>
+<li><p>If the optimal objective function value is <span class="math inline">\(&gt;1\)</span>, then add the pattern.</p></li>
+<li><p>Otherwise, we are optimal.</p></li>
+<li><p><strong>What is the optimal solution here?</strong></p></li>
+</ul>
+<p><span class="math inline">\(a_1=2, a_2=0, a_3=1\)</span>.</p></div></section>
+<section class="frame" id="s45"><h3 class="frame-title">Iteration: back to the relaxation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s045.webp" data-n="45" aria-expanded="false" title="Show the original slide">Slide 45</button></div><div class="frame-body"><p>Earlier we had three patterns (<span class="math inline">\(\left(3,0,0\right)\)</span>, <span class="math inline">\(\left(1,2,0\right)\)</span>, <span class="math inline">\(\left(0,0,2\right)\)</span>). Now, we want to add a fourth pattern (<span class="math inline">\(\left(2,0,1\right)\)</span>):</p>
+<p><span class="math display">\[\begin{alignat*}
+{11}
+        &amp;\min~~     &amp; x_1&amp;+&amp;x_2&amp;+&amp;x_3&amp;+&amp;x_4 \\
+        &amp;s.t.~~     &amp;3x_1&amp;+&amp;x_2&amp;&amp;&amp;+&amp;2x_4&amp; \geq~&amp; 10, \\
+        &amp;       &amp;&amp;&amp;2x_2&amp;&amp;&amp;&amp;&amp; \geq~&amp; 15, \\
+        &amp;       &amp;&amp;&amp;&amp;&amp;2x_3&amp;+&amp;x_4&amp; \geq~&amp; 8, \\
+        &amp;       &amp;x_1, &amp;&amp; x_2, &amp;&amp; x_3, &amp;&amp;x_4 &amp;\geq~&amp;0.
+    
+\end{alignat*}\]</span></p>
+<p>Solving we get: <span class="math inline">\(x_1=0, x_2=7.5, x_3=\frac{27}{8}, x_4=\frac{5}{4}\)</span>.</p>
+<p>Using the same logic as before (with complementary slackness), we get the dual variables are: <span class="math inline">\(y_1=\frac{1}{4}, y_2=\frac{3}{8}, y_3=\frac{1}{2}\)</span>.</p></div></section>
+<section class="frame" id="s46"><h3 class="frame-title">Iteration: back to the pricing subproblem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s046.webp" data-n="46" aria-expanded="false" title="Show the original slide">Slide 46</button></div><div class="frame-body"><p><span class="math display">\[\begin{align*}
+        \max~~  &amp;  \frac{1}{4}a_1+\frac{3}{8}a_2+\frac{1}{2}a_3 \\
+        s.t.~~  &amp;  14a_1+18a_2+21a_3 \leq 50,  \\
+                &amp; a_1, a_2, a_3 \in \mathbb{Z}^+.
+    
+\end{align*}\]</span></p>
+<p>Solving, we get that the optimal solution leads to an objective function of 1, when we wanted a pattern that gives us <span class="math inline">\(&gt;1\)</span>. Hence, our current solution (<span class="math inline">\(x_2=7.5, x_3=\frac{27}{8}, x_4=\frac{5}{4}\)</span>) is optimal!</p>
+<p>To turn this integer, we can round up (and this is immediately feasible) or down (and then heuristically find how much more we need).</p>
+<ul>
+<li><p>round up: <span class="math inline">\(x_2=8, x_3=4, x_4=2\)</span>, which produces 12 rolls for customer 1, 16 rolls for customer 2, and 10 rolls for customer 3.</p></li>
+<li><p>round down: <span class="math inline">\(x_2=7, x_3=3, x_4=1\)</span>, which produces 9 rolls for customer 1, 14 rolls for customer 2, and 7 rolls for customer 3. To fix the discrepancies, we can make 1 more for pattern <span class="math inline">\(x_2\)</span> (making it 8), and 1 more from pattern <span class="math inline">\(x_4\)</span> (making it 2).</p></li>
+</ul></div></section>
+<h2 class="part-heading" id="maximum-multicommodity-flow-and-column-generation">Maximum multicommodity flow and column generation</h2>
+<section class="frame" id="s48"><h3 class="frame-title">Step 1: building the restricted main problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s048.webp" data-n="48" aria-expanded="false" title="Show the original slide">Slide 48</button></div><div class="frame-body"><p>In column generation, we do not use all columns! Instead, we start with a restricted set of the original variables.</p>
+<p>In this case, let <span class="math inline">\(\mathcal{P}^\prime \subset \mathcal{P}\)</span> be a subset of all available paths in the network. Then, the restricted main problem (RMP) can be written as:</p>
+<p><span class="math display">\[\begin{align*}
+        \max &amp; \sum\limits_{p\in \mathcal{P}^\prime} x_p \\
+        \text{s.t.} &amp; \sum\limits_{p\in\mathcal{P}^\prime_{ij}} x_p \leq u_{ij}, &amp; \forall \left(i,j\right)\in E, \\
+        &amp; x_p \geq 0, &amp; \forall p\in\mathcal{P}^\prime.
+    
+\end{align*}\]</span></p>
+<p>A feasible solution to this problem is also feasible to the full problem (simply set <span class="math inline">\(x_p=0\)</span> for all <span class="math inline">\(p\in \mathcal{P}\setminus \mathcal{P}^\prime\)</span>).</p></div></section>
+<section class="frame" id="s49"><h3 class="frame-title">Step 2: taking the dual</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s049.webp" data-n="49" aria-expanded="false" title="Show the original slide">Slide 49</button></div><div class="frame-body"><p>We obtain the dual restricted main problem as follows:</p>
+<p><span class="math display">\[\begin{align*}
+        \min &amp; \sum\limits_{\left(i,j\right)\in E} u_{ij}\cdot \lambda_{ij} \\
+        \text{s.t.} &amp; \sum\limits_{\left(i,j\right)\in p} \lambda_{ij} \geq 1, &amp; \forall p\in\mathcal{P}^\prime, \\
+        &amp; \lambda_{ij} \geq 0, &amp; \forall \left(i,j\right)\in E.
+    
+\end{align*}\]</span></p>
+<p>Check that <span class="math inline">\(0\)</span> is a feasible solution to both the primal and the dual – thankfully!</p>
+<p>Hence, due to the LP duality theorem the optimal solution to the dual and the primal will match at optimality! Specifically, letting <span class="math inline">\(z^*\left(\cdot\right)\)</span> be the optimal solution of each problem:</p>
+<p><span class="math display">\[\overbrace{z^*\left(DRMP\right)=z^*\left(PRMP\right)}^{\text{restricted dual and primal}} \leq \overbrace{z^*\left(DMP\right)=z^*\left(PMP\right)}^{\text{full dual and primal}}\]</span></p></div></section>
+<section class="frame" id="s50"><h3 class="frame-title">Step 3: identifying the pricing subproblem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s050.webp" data-n="50" aria-expanded="false" title="Show the original slide">Slide 50</button></div><div class="frame-body"><p>Assume that we have a feasible <span class="math inline">\(\lambda\)</span> for the dual restricted main problem. Then, we certainly have: <span class="math display">\[\sum\limits_{\left(i,j\right)\in p} \lambda_{ij} \geq 1, \forall p\in\mathcal{P}^\prime.\]</span></p>
+<p>Two observations:</p>
+<ol>
+<li><p>If the constraint holds for all paths in <span class="math inline">\(P\)</span> (not just for those in <span class="math inline">\(P^\prime\)</span>), then the current solution <span class="math inline">\(\lambda\)</span> is <strong>optimal</strong> to the dual and the primal!</p></li>
+<li><p>If the constraint does not hold for at least one path <span class="math inline">\(\hat{p}\)</span> in <span class="math inline">\(P\)</span>, then the current solution <em>may be</em> improvable.</p></li>
+</ol>
+<p>Specifically, we need to add this path <span class="math inline">\(\hat{p}\)</span> to <span class="math inline">\(P^\prime\)</span> and reformulate the PMP.</p>
+<p>The important question here: <strong>how to find such a path?</strong></p></div></section>
+<section class="frame cont" id="s51"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s051.webp" data-n="51" aria-expanded="false" title="Show the original slide">Slide 51</button></div><div class="frame-body"><p>For the given <span class="math inline">\(\lambda\)</span> solution, the pricing subproblem is then the following:</p>
+<p><span class="math display">\[\begin{align*}
+        \min &amp; \sum\limits_{\left(i,j\right)\in E} \lambda_{ij}\cdot y_{ij} \\
+        \text{s.t.} &amp; \sum\limits_{j:\left(i,j\right)\in E}-\sum\limits_{j:\left(j,i\right)\in E}= \begin{cases} 1, &amp; \text{if~$i=s_k$} \\ -1, &amp; \text{if~$i=t_k$} \\ 0, &amp; \text{otherwise.} \end{cases}, &amp; \forall i\in V,\\
+        &amp; y_{ij} \geq 0, &amp; \forall \left(i,j\right)\in E.
+    
+\end{align*}\]</span></p>
+<ol>
+<li><p>If the optimal objective function is <span class="math inline">\(\geq 1\)</span>, then we have identified an optimal solution.</p></li>
+<li><p>Otherwise, if there optimal objective function is <span class="math inline">\(&lt;1\)</span>, then we have identified a path <span class="math inline">\(\hat{p}=\left\{\left(i,j\right): y_{ij}=1\right\}\)</span>!</p></li>
+</ol>
+<p>Note that the pricing subproblem is nothing more than a shortest path problem with the costs of the edges being equal to <span class="math inline">\(\lambda_{ij}\)</span>.</p></div></section>
+<section class="frame has-fig" id="s52"><h3 class="frame-title">Column generation for the maximum multicommodity flow</h3><div class="frame-tools"><span class="slide-badge">Slide 52</span></div><div class="frame-body"><div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch16/s052.webp" alt="Slide 52"><figcaption>Slide 52</figcaption></figure>
+</div></div></section>
+<section class="frame" id="s53"><h3 class="frame-title">Column generation: efficiency</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s053.webp" data-n="53" aria-expanded="false" title="Show the original slide">Slide 53</button></div><div class="frame-body"><p>So, since there is an exponential number of paths, and we add (at least one) path every time until we find the optimal solution, <strong>do we need to add an exponential number of columns in the worst case?</strong></p>
+<div class="theorem">
+<p><strong>Theorem</strong> <em>If the pricing subproblem for a linear program can be solved in polynomial time, then column generation will also terminate in polynomial time.</em></p>
+</div>
+<p>In our case, the pricing subproblem is a shortest path problem (<span class="math inline">\(K\)</span> shortest path problems to be exact), so we definitely will obtain an optimal solution in polynomial time.</p>
+<p>Moreover, we can show that we only need a restricted set of paths of cardinality <span class="math inline">\(|E|\)</span> to solve the problem.</p>
+<ul>
+<li><p>Consider a BFS to the PRMP (primal restricted main problem).</p></li>
+<li><p>There are <span class="math inline">\(|E|\)</span> constraints/rows, so a BFS has <span class="math inline">\(|E|\)</span> variables/columns.</p></li>
+<li><p>So, even if we begin with a larger <span class="math inline">\(\mathcal{P}^\prime\)</span> or with a restricted set that includes none of the optimal paths, we will be able to identify the solution in at most <span class="math inline">\(|E|\)</span> steps.</p></li>
+</ul></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch15.html"><span>Previous · Chapter 15</span>Benders decomposition</a><a class="next" href="ch17.html"><span>Next · Chapter 17</span>Column generation (II)</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl2"><a href="#benders-decomposition-one-more-example">Benders decomposition: one more example</a></li><li class="lvl3"><a href="#s3">The transportation problem</a></li><li class="lvl3"><a href="#s4">The transportation problem with fixed charges</a></li><li class="lvl3"><a href="#s5">Setting up Benders</a></li><li class="lvl3"><a href="#s7">General idea</a></li><li class="lvl3"><a href="#s8">Benders example</a></li><li class="lvl3"><a href="#s12">Back to the min cost flow problem with fixed costs</a></li><li class="lvl3"><a href="#s13">Subproblem dual</a></li><li class="lvl3"><a href="#s14">Cuts</a></li><li class="lvl3"><a href="#s15">Main problem</a></li><li class="lvl2"><a href="#multicommodity-network-flow-problems">Multicommodity network flow problems</a></li><li class="lvl3"><a href="#s17">Extending to MCNF</a></li><li class="lvl3"><a href="#s18">Definition</a></li><li class="lvl3"><a href="#s19">Maximum multicommodity flows</a></li><li class="lvl3"><a href="#s20">Formulation</a></li><li class="lvl3"><a href="#s21">Complexity and extensions</a></li><li class="lvl3"><a href="#s22">Counterexample to integrality</a></li><li class="lvl3"><a href="#s23">Extensions to the maximum multicommodity flow</a></li><li class="lvl3"><a href="#s24">Arc-based vs. path-based formulations</a></li><li class="lvl3"><a href="#s25">Path-based reformulation</a></li><li class="lvl2"><a href="#column-generation">Column generation</a></li><li class="lvl3"><a href="#s27">Introduction</a></li><li class="lvl3"><a href="#s28">Simplex fundamentals</a></li><li class="lvl3"><a href="#s29">Complementary slackness</a></li><li class="lvl3"><a href="#s30">Complementary slackness example</a></li><li class="lvl3"><a href="#s32">Column generation: algorithm</a></li><li class="lvl2"><a href="#the-cutting-stock-problem">The cutting stock problem</a></li><li class="lvl3"><a href="#s34">Cutting stock</a></li><li class="lvl3"><a href="#s35">Cutting stock: direct adaptations to social good problems</a></li><li class="lvl3"><a href="#s36">A first formulation for cutting stock: Notation and decision variables</a></li><li class="lvl3"><a href="#s37">A first formulation for cutting stock</a></li><li class="lvl3"><a href="#s38">Modeling with an exponential number of variables</a></li><li class="lvl3"><a href="#s39">A second formulation for cutting stock</a></li><li class="lvl3"><a href="#using-column-generation">Using column generation</a></li><li class="lvl3"><a href="#s40">Example</a></li><li class="lvl3"><a href="#s41">On to the dual</a></li><li class="lvl3"><a href="#s42">On to the <em>full</em> dual</a></li><li class="lvl3"><a href="#s43">Pricing subproblem</a></li><li class="lvl3"><a href="#s44">Subproblem</a></li><li class="lvl3"><a href="#s45">Iteration: back to the relaxation</a></li><li class="lvl3"><a href="#s46">Iteration: back to the pricing subproblem</a></li><li class="lvl2"><a href="#maximum-multicommodity-flow-and-column-generation">Maximum multicommodity flow and column generation</a></li><li class="lvl3"><a href="#s48">Step 1: building the restricted main problem</a></li><li class="lvl3"><a href="#s49">Step 2: taking the dual</a></li><li class="lvl3"><a href="#s50">Step 3: identifying the pricing subproblem</a></li><li class="lvl3"><a href="#s52">Column generation for the maximum multicommodity flow</a></li><li class="lvl3"><a href="#s53">Column generation: efficiency</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

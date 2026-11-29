@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robust optimization · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html" aria-current="page"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 7 · Lecture 7 · February 10, 2026</div>
+  <h1>Robust optimization</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch07.pdf" download>Download slides (PDF)</a></div>
+</header>
+<section class="frame" id="s2"><h3 class="frame-title">Review and plan</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s002.webp" data-n="2" aria-expanded="false" title="Show the original slide">Slide 2</button></div><div class="frame-body"><p>Last time:</p>
+<ul>
+<li><p>we introduced networks and (some of) their relationship to societal problems.</p></li>
+<li><p>we talked about the fundamental notions in networks, mostly:</p>
+<ul>
+<li><p>basic definitions (network, nodes, edges);</p></li>
+<li><p>neighborhoods and paths;</p></li>
+<li><p>connectedness and components.</p></li>
+</ul></li>
+<li><p>We finished right before talking about the Eulerian and Hamiltonian path problems – we will talk about them later today.</p></li>
+</ul>
+<p><strong>Plan for the day</strong>:</p>
+<ol>
+<li><p>I skipped a topic last time: I want to talk about robustness today!</p></li>
+<li><p>What is robust optimization? What is CVaR? What other risk measures can we have?</p></li>
+<li><p>Can we solve the newsvendor and the simple facility location problems from a robust perspective?</p></li>
+<li><p>Given time, at the end of lecture, I will go back to solve the Eulerian and Hamiltonian path problems using networkx!</p></li>
+</ol></div></section>
+<section class="frame" id="s3"><h3 class="frame-title">Motivation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s003.webp" data-n="3" aria-expanded="false" title="Show the original slide">Slide 3</button></div><div class="frame-body"><p>Consider a food bank that is trying to produce nutritious foods with decision variables <span class="math inline">\(x_1, x_2\)</span> (order quantities for two fresh raw materials), and <span class="math inline">\(x_3, x_4\)</span> (“production”/cooked quantities for two foods):</p>
+<p><span class="math display">\[\begin{align*}
+        \max~~ &amp; 30x_3+10x_4 \\ 
+        \text{s.t.}~~ &amp; 0.01x_1+0.02x_2\geq x_3+x_4, \\
+        &amp; x_1+x_2 \leq 100 \\
+        &amp; 9x_3+8x_4 \leq 800 \\
+        &amp; 10x_1+20x_2+400x_3+300x_4 \leq 1000 \\
+        &amp; x_1, x_2, x_3, x_4 \geq 0.
+    
+\end{align*}\]</span></p>
+<p>Solving this, we get the optimal quantities of: <span class="math inline">\(\left(x_1^*, x_2^*, x_3^*, x_4^*\right)=\left(57.14, 42.86, 1.43, 0.00\right)\)</span>.</p>
+<p>What if the parameters of our model are not known? What if constraint <span class="math inline">\(\textcolor{red}{0.01}x_1+\textcolor{red}{0.02}x_2\geq x_3+x_4\)</span> has parameters that may change by <span class="math inline">\(\pm 10\%\)</span>?</p></div></section>
+<section class="frame" id="s4"><h3 class="frame-title">Robust optimization: motivation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s004.webp" data-n="4" aria-expanded="false" title="Show the original slide">Slide 4</button></div><div class="frame-body"><p>If <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> have parameters that are not known until after our decisions, then the constraint may be infeasible!</p>
+<ul>
+<li><p>Assume that in that case we make less of <span class="math inline">\(x_3\)</span> in order to maintain feasibility.</p></li>
+<li><p>What do we observe for the new objective function value?</p></li>
+</ul>
+<div class="center">
+<p><img loading="lazy" src="img/ch07/Figures_relative.webp" style="width:70%" alt="" /></p>
+</div></div></section>
+<section class="frame" id="s5"><h3 class="frame-title">Chance-constrained or robust?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s005.webp" data-n="5" aria-expanded="false" title="Show the original slide">Slide 5</button></div><div class="frame-body"><p>What if we add a probability consideration (with risk <span class="math inline">\(\epsilon\)</span>) for breaking the violating constraint?</p>
+<p><span class="math display">\[\begin{align*}
+        \max~~ &amp; 30x_3+10x_4 \\ 
+        \text{s.t.}~~ &amp; P(0.01x_1+0.02x_2\geq x_3+x_4)\geq 1-\epsilon, \\
+        &amp; x_1+x_2 \leq 100 \\
+        &amp; 9x_3+8x_4 \leq 800 \\
+        &amp; 10x_1+20x_2+400x_3+300x_4 \leq 1000 \\
+        &amp; x_1, x_2, x_3, x_4 \geq 0.
+    
+\end{align*}\]</span></p>
+<p><strong>Issues</strong>:</p>
+<ul>
+<li><p>Cannot typically accommodate equality constraints (continuous random variables have a 0% chance of satisfying equality).</p></li>
+<li><p>Requires knowledge of the distribution of the constraint itself.</p></li>
+</ul></div></section>
+<section class="frame cont" id="s6"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s006.webp" data-n="6" aria-expanded="false" title="Show the original slide">Slide 6</button></div><div class="frame-body"><p>Another approach is to replace the chance constraint with constraints over an uncertainty set or an ambiguity set.</p>
+<div class="definition">
+<p><strong>Definition</strong> <em>An uncertainty set (e.g., box set, ellipsoid set) define a range of possible values for uncertain parameters in an optimization problem.</em></p>
+</div>
+<div class="definition">
+<p><strong>Definition</strong> <em>An ambiguity set (equivalently: uncertainty set of distributions) define a family of possible probability distributions.</em></p>
+</div>
+<p>Robust optimization employing ambiguity sets is sometimes termed <strong>distributionally robust optimization</strong>.</p>
+<p>For example, consider uncertainty set <span class="math display">\[\mathcal{U}=\left\{\left(u_1,u_2\right): u_1\in\left[0.009,0.011\right], u_2\in\left[0.018,0.022\right]\right\}.\]</span> <span class="math display">\[\begin{align*}
+        \max~~ &amp; 30x_3+10x_4 \\ 
+        \text{s.t.}~~ &amp; u_1x_1+u_2x_2\geq x_3+x_4, &amp; \forall u\in \mathcal{U} \\
+        &amp; x_1+x_2 \leq 100 \\
+        &amp; 9x_3+8x_4 \leq 800 \\
+        &amp; 10x_1+20x_2+400x_3+300x_4 \leq 1000 \\
+        &amp; x_1, x_2, x_3, x_4 \geq 0.
+    
+\end{align*}\]</span></p></div></section>
+<section class="frame has-fig" id="s7"><h3 class="frame-title">Uncertainty sets</h3><div class="frame-tools"><span class="slide-badge">Slide 7</span></div><div class="frame-body"><div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch07/s007.webp" alt="Slide 7"><figcaption>Slide 7</figcaption></figure>
+</div></div></section>
+<section class="frame has-fig" id="s8"><h3 class="frame-title">Budget of uncertainty</h3><div class="frame-tools"><span class="slide-badge">Slide 8</span></div><div class="frame-body"><p>The budget of uncertainty approach (Bertsimas &amp; Sim, 2004) provides a middle ground between nominal and worst-case optimization.</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch07/s008.webp" alt="Slide 8"><figcaption>Slide 8</figcaption></figure>
+</div>
+<p><span class="math inline">\(\Gamma\)</span> controls the number of parameters that can deviate to their extreme values at the same time.</p>
+<ul>
+<li><p><span class="math inline">\(\Gamma = 0\)</span>: nominal value.</p></li>
+<li><p><span class="math inline">\(\Gamma = 1\)</span>: one parameter can deviate to its worst-case.</p></li>
+<li><p><span class="math inline">\(\Gamma = n\)</span>: full worst-case</p></li>
+</ul>
+<p><span class="math display">\[\mathcal{U}_\Gamma = \left\{\xi : \xi = \hat{\xi} + \sum_{i=1}^n \zeta_i \hat{\xi}_i e_i, \, |\zeta_i| \leq 1, \, \sum_{i=1}^n |\zeta_i| \leq \Gamma\right\}\]</span></p></div></section>
+<section class="frame" id="s9"><h3 class="frame-title">Impact of robustness</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s009.webp" data-n="9" aria-expanded="false" title="Show the original slide">Slide 9</button></div><div class="frame-body"><p>Say we solved the previous food bank problem using <span class="math inline">\(\Gamma=1\)</span> and <span class="math inline">\(\Gamma=2\)</span>:</p>
+<div class="colgroup">
+<div class="colitem">
+<p><img loading="lazy" src="img/ch07/Figures_relative_Gamma1.webp" style="width:100%" alt="" /></p>
+</div>
+<div class="colitem">
+<p><img loading="lazy" src="img/ch07/Figures_relative_Gamma2.webp" style="width:100%" alt="" /></p>
+</div>
+</div>
+<p>That said, our objective function has worsened (due to the conservativism in robust optimization) by 4.5% (for <span class="math inline">\(\Gamma=1\)</span>) and 7.3% (<span class="math inline">\(\Gamma=2\)</span>).</p></div></section>
+<section class="frame" id="s10"><h3 class="frame-title">Robustness in other contexts</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s010.webp" data-n="10" aria-expanded="false" title="Show the original slide">Slide 10</button></div><div class="frame-body"><p><strong>Humanitarian relief operations</strong></p>
+<ul>
+<li><p>Disaster demand data are scarce, biased, and unreliable</p></li>
+<li><p>Climate change increases tail risk and uncertainty</p></li>
+<li><p>Average performance is not enough when lives are at stake</p></li>
+<li><p>We want decisions that perform well under <em>worst-case plausible demand</em></p></li>
+</ul>
+<p><strong>Evacuation management</strong></p>
+<ul>
+<li><p>Infrastructure can fail under extreme pressure</p></li>
+<li><p>Do we prefer the best (expectedly) routes or the best “safe” routes?</p></li>
+<li><p>We want decisions that perform well under <em>worst-case plausible demand</em></p></li>
+</ul>
+<p><strong>Facility location</strong></p>
+<ul>
+<li><p>Prime candidate for robustness: first set up facilities, <em>then</em> observe demand.</p></li>
+<li><p>Key theme: how to serve all populations even in the worst-case?</p></li>
+</ul></div></section>
+<section class="frame" id="s11"><h3 class="frame-title">Back to the newsvendor problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s011.webp" data-n="11" aria-expanded="false" title="Show the original slide">Slide 11</button></div><div class="frame-body"><p>Assume we have already calculated the cost of overstocking and the cost of understocking, and are deciding on the order quantity <span class="math inline">\(Q\)</span>.</p>
+<ul>
+<li><p>As a reminder, <span class="math inline">\(D\)</span> (the demand) is uncertain.</p></li>
+<li><p>Formulating this from a loss perspective, we have: <span class="math display">\[L\left(Q, D\right)=c_o\left(Q-D\right)^+ + c_u \left(D-Q\right)^+,\]</span> where <span class="math inline">\((f)^+=\begin{cases} f, &amp; \text{if~} f&gt;0 \\ 0, &amp; \text{otherwise.}\end{cases}\)</span></p></li>
+<li><p>We minimize <span class="math inline">\(E\left[L(Q,D\right]\)</span> over <span class="math inline">\(Q\)</span>.</p></li>
+<li><p>Recall that we can find the optimal quantity using the critical ratio: <span class="math display">\[\text{CR}=\frac{c_u}{c_u+c_o}.\]</span></p></li>
+</ul>
+<ul>
+<li><p>This formulation requires knowing the distribution of <span class="math inline">\(D\)</span>.</p>
+<ul>
+<li><p>Either with discrete scenarios or with a continuous distribution.</p></li>
+</ul></li>
+<li><p>Often unrealistic to assume that this information is exactly known a priori.</p></li>
+</ul></div></section>
+<section class="frame" id="s12"><h3 class="frame-title">Distributionally robust newsvendor</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s012.webp" data-n="12" aria-expanded="false" title="Show the original slide">Slide 12</button></div><div class="frame-body"><p>So, instead of a single distribution (or set of scenarios), consider an <em>ambiguity set</em> that includes all distributions with known expectation (<span class="math inline">\(\mu\)</span>) but unknown variance (with a known upper bound <span class="math inline">\(\sigma^2\)</span>): <span class="math display">\[\mathcal{P} =
+\left\{
+\mathbb{P} :
+\mathbb{E}[D] = \mu,\;
+\mathrm{Var}(D) \le \sigma^2,\;
+D \ge 0
+\right\}\]</span></p>
+<p>Or, equivalently, using the moments: <span class="math display">\[\mathcal{P} =
+\left\{
+\mathbb{P} :
+\mathbb{E}[D] = \mu,\;
+\mathbb{E}[D^2] \le \mu^2 + \sigma^2,\;
+D \ge 0
+\right\}\]</span></p>
+<p>Hence, the distributionally robust newsvendor problem can be formulated as: <span class="math display">\[\min_{Q \ge 0}
+\;\;
+\sup_{\mathbb{P} \in \mathcal{P}}
+\mathbb{E}_{\mathbb{P}}[L(Q,D)]\]</span></p>
+<ul>
+<li><p>Decision-maker chooses <span class="math inline">\(Q\)</span></p></li>
+<li><p>Then, we see what happens in the worst-case distribution over that <span class="math inline">\(Q\)</span>.</p></li>
+</ul></div></section>
+<section class="frame" id="s13"><h3 class="frame-title">Distributionally robust newsvendor (primal)</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s013.webp" data-n="13" aria-expanded="false" title="Show the original slide">Slide 13</button></div><div class="frame-body"><p>The DRO problem can then be written as: <span class="math display">\[\min_{Q \ge 0}
+\;\;
+\sup_{\mathbb{P} \in \mathcal{P}}
+\mathbb{E}_{\mathbb{P}}[L(Q,D)]\]</span></p>
+<p>Fix <span class="math inline">\(Q\)</span> and consider the inner maximization: <span class="math display">\[\sup_{\mathbb{P}}
+\int L(Q,d)\, d\mathbb{P}(d)\]</span></p>
+<p>subject to moment constraints.</p></div></section>
+<section class="frame" id="s14"><h3 class="frame-title">Worst-case expectation as an LP</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s014.webp" data-n="14" aria-expanded="false" title="Show the original slide">Slide 14</button></div><div class="frame-body"><p>For fixed <span class="math inline">\(Q\)</span>, the worst-case expectation solves: <span class="math display">\[\begin{aligned}
+\sup_{\mathbb{P}}  
+&amp; \int L(Q,d)\, d\mathbb{P}(d) \\
+\text{s.t.} 
+&amp; \int d\, d\mathbb{P}(d) = \mu \\
+&amp; \int d^2\, d\mathbb{P}(d) \le \mu^2 + \sigma^2 \\
+&amp; \int d\mathbb{P}(d) = 1,  \mathbb{P} \ge 0
+\end{aligned}\]</span></p>
+<p>This is a linear program over probability measures.</p></div></section>
+<section class="frame" id="s15"><h3 class="frame-title">Dual of the moment problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><p>Introduce dual variables:</p>
+<ul>
+<li><p><span class="math inline">\(\lambda_0\)</span> for normalization</p></li>
+<li><p><span class="math inline">\(\lambda_1\)</span> for the mean constraint</p></li>
+<li><p><span class="math inline">\(\lambda_2 \ge 0\)</span> for the second-moment constraint</p></li>
+</ul>
+<p>The dual problem becomes: <span class="math display">\[\begin{aligned}
+\inf_{\lambda_0,\lambda_1,\lambda_2 \ge 0}
+  &amp;
+\lambda_0 + \lambda_1 \mu + \lambda_2 (\mu^2 + \sigma^2) \\
+\text{s.t.} 
+&amp; \lambda_0 + \lambda_1 d + \lambda_2 d^2 \ge L(Q,d)
+  \forall d \ge 0
+\end{aligned}\]</span></p>
+<p>Strong duality holds (proof omitted).</p>
+<p>Solving the dual yields the worst-case expected loss: <span class="math display">\[\sup_{\mathbb{P} \in \mathcal{P}}
+\mathbb{E}[L(Q,D)]
+=
+c_o(Q-\mu)
++
+(c_o + c_u)\sqrt{\sigma^2 + (Q-\mu)^2},~\text{for $Q \ge \mu$.}\]</span></p>
+<p>The DRO problem reduces to minimizing this expression over <span class="math inline">\(Q\)</span>.</p></div></section>
+<section class="frame" id="s16"><h3 class="frame-title">Closed form formula for optimal quantity</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s016.webp" data-n="16" aria-expanded="false" title="Show the original slide">Slide 16</button></div><div class="frame-body"><p>Minimize worst-case cost: <span class="math display">\[\min_{Q \ge \mu}
+\;
+c_o(Q-\mu) + (c_o + c_u)\sqrt{\sigma^2 + (Q-\mu)^2}\]</span></p>
+<p>Take derivative and set to zero: <span class="math display">\[\frac{Q-\mu}{\sqrt{\sigma^2 + (Q-\mu)^2}}
+=
+\frac{c_o}{c_u}\]</span></p>
+<p>Solve for <span class="math inline">\(Q\)</span>: <span class="math display">\[\boxed{
+Q^* = \mu + \sigma \sqrt{\frac{c_u}{c_o}}
+}\]</span></p>
+<ul>
+<li><p>Independent of the exact distribution</p></li>
+<li><p>Depends only on moments and cost asymmetry</p></li>
+<li><p>Strongly conservative when <span class="math inline">\(c_u \gg c_o\)</span></p></li>
+</ul></div></section>
+<section class="frame" id="s17"><h3 class="frame-title">Example</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s017.webp" data-n="17" aria-expanded="false" title="Show the original slide">Slide 17</button></div><div class="frame-body"><p>Again, recall the emergency shelter kits before a hurricane and assume that we know:</p>
+<ul>
+<li><p>Mean displaced households: <span class="math inline">\(\mu = 1500\)</span></p></li>
+<li><p>Worst-case std. deviation: <span class="math inline">\(\sigma = 600\)</span></p></li>
+<li><p>Underage cost: <span class="math inline">\(c_u = 900\)</span></p></li>
+<li><p>Overage cost: <span class="math inline">\(c_o = 100\)</span></p></li>
+</ul>
+<p>Plugging in:</p>
+<p><span class="math display">\[Q^* = 1500 + 600 \sqrt{\frac{900}{100}}=3300~\text{kits}\]</span></p>
+<p>See how much more conservative the DRO approach is!</p>
+<ul>
+<li><p>Classical newsvendor: <span class="math inline">\(\approx 2500\)</span></p></li>
+<li><p>DR newsvendor: <strong>3300</strong></p></li>
+</ul></div></section>
+<section class="frame" id="s18"><h3 class="frame-title">5-minute paper</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s018.webp" data-n="18" aria-expanded="false" title="Show the original slide">Slide 18</button></div><div class="frame-body"><p>Let’s work in teams and identify the pros and cons of robust optimization in the setup of humanitarian relief:</p>
+<ul>
+<li><p>Is over-preparation ethically justified?</p></li>
+<li><p>Is under-preparation ethically justified?</p></li>
+<li><p>What is missing from the definition of ambiguity here?</p></li>
+<li><p>Who bears the extra cost that comes with robustness?</p></li>
+<li><p>Can you propose a better way to incorporate robustness while maintaining <em>some</em> efficiency?</p></li>
+</ul>
+<p>If you have your laptops with you, feel free to write in a text file; otherwise a piece of paper will do!</p></div></section>
+<h2 class="part-heading" id="facility-location">Facility location</h2>
+<section class="frame" id="s20"><h3 class="frame-title">Deterministic facility location</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s020.webp" data-n="20" aria-expanded="false" title="Show the original slide">Slide 20</button></div><div class="frame-body"><p><strong>Sets:</strong> facilities <span class="math inline">\(i\in\mathcal{I}\)</span>, service locations <span class="math inline">\(j\in\mathcal{J}\)</span>.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><p>Fixed cost <span class="math inline">\(f_i\)</span> to open facility <span class="math inline">\(i\)</span>.</p></li>
+<li><p>Variable cost <span class="math inline">\(c_{ij}\)</span> per unit served from <span class="math inline">\(i\)</span> to <span class="math inline">\(j\)</span>.</p></li>
+<li><p>Demand <span class="math inline">\(d_j\)</span>.</p></li>
+</ul>
+<p><strong>Variables:</strong></p>
+<ul>
+<li><p><span class="math inline">\(y_i\in\{0,1\}\)</span> open/close facility <span class="math inline">\(i\)</span>.</p></li>
+<li><p><span class="math inline">\(x_{ij}\ge 0\)</span> fraction of location <span class="math inline">\(j\)</span> served by <span class="math inline">\(i\)</span>.</p></li>
+</ul>
+<p><strong>Compact formulation:</strong> <span class="math display">\[\min_{x,y}\ \sum_{i\in\mathcal{I}} f_i y_i + \sum_{i\in\mathcal{I}}\sum_{j\in\mathcal{J}} c_{ij} d_j x_{ij}\]</span> <span class="math display">\[\sum_{i\in\mathcal{I}} x_{ij}=1\ \forall j,  x_{ij}\le y_i\ \forall i,j.\]</span></p>
+<p>What can be uncertain here?</p></div></section>
+<section class="frame" id="s21"><h3 class="frame-title">Uncertainty in facility location</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s021.webp" data-n="21" aria-expanded="false" title="Show the original slide">Slide 21</button></div><div class="frame-body"><p>Uncertain inputs (e.g., demand, costs, capacities) can make a solution that is optimal in the ideal case either become much worse, or infeasible.</p>
+<p>We typically either use scenarios (discrete case – like in the newsvendor) or distributions (continuous case – robust optimization). Let’s work with scenarios:</p>
+<p><strong>Scenario representation.</strong></p>
+<ul>
+<li><p>Scenarios <span class="math inline">\(\omega\in\Omega\)</span> with probabilities <span class="math inline">\(p_\omega\)</span>.</p></li>
+<li><p>Demands <span class="math inline">\(d_j(\omega)\)</span> and/or costs <span class="math inline">\(c_{ij}(\omega)\)</span>.</p></li>
+</ul>
+<p><strong>Two-stage structure.</strong></p>
+<ul>
+<li><p>First stage: open facilities <span class="math inline">\(y\)</span> before uncertainty realizes itself.</p></li>
+<li><p>Second stage: assign flows <span class="math inline">\(x(\omega)\)</span> after <span class="math inline">\(\omega\)</span> is observed and the uncertainty is resolved.</p></li>
+</ul>
+<p>Define the (random) total cost <span class="math inline">\(Z(\omega)\)</span>; we now choose an objective beyond <span class="math inline">\(E[Z]\)</span>.</p></div></section>
+<section class="frame" id="s22"><h3 class="frame-title">Risk measures: VaR and CVaR</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s022.webp" data-n="22" aria-expanded="false" title="Show the original slide">Slide 22</button></div><div class="frame-body"><p>Let <span class="math inline">\(Z\)</span> be the random cost and fix a confidence level <span class="math inline">\(\alpha\in(0,1)\)</span>: instead of solving for <span class="math inline">\(E\left[Z\right]\)</span>, we will now optimize over the <u><span class="math inline">\(\alpha\)</span>-quantile of <span class="math inline">\(Z\)</span></u>!</p>
+<p>First, we define Value-at-Risk (VaR):</p>
+<div class="definition">
+<p><strong>Definition</strong> <em><strong>Value-at-Risk (VaR)</strong> is defined as the <span class="math inline">\(\alpha\)</span>-quantile of random variable <span class="math inline">\(Z\)</span>: <span class="math display">\[\mathrm{VaR}_\alpha(Z)=\inf\{\eta:\ \mathbb{P}(Z\le \eta)\ge \alpha\}.\]</span></em></p>
+</div>
+<p>Now that we have that, we optimize over the so-called <strong>Conditional Value-at-Risk</strong> (CVaR):</p>
+<div class="definition">
+<p><strong>Definition</strong> <em><strong>Conditional Value-at-Risk (CVaR)</strong> is defined as the <strong>expected shortfall</strong>: that is, the expected value of the cost beyond the <span class="math inline">\(\alpha\)</span>-quantile at VaR. <span class="math display">\[\mathrm{CVaR}_\alpha(Z)=\mathbb{E}\big[Z\mid Z\ge \mathrm{VaR}_\alpha(Z)\big]\]</span></em></p>
+</div>
+<p>You may sometimes see CVaR mentioned as the “tail expectation.”</p>
+<p><strong>Why CVaR?</strong> Convex, tail-sensitive, and leads to tractable formulations.</p></div></section>
+<section class="frame has-fig" id="s23"><h3 class="frame-title">Expectation vs. VaR vs. CVaR</h3><div class="frame-tools"><span class="slide-badge">Slide 23</span></div><div class="frame-body"><figure class="slide"><img loading="lazy" src="slides/ch07/s023.webp" alt="Slide 23"><figcaption>Slide 23</figcaption></figure></div></section>
+<section class="frame" id="s24"><h3 class="frame-title">CVaR optimization form (discrete scenarios)</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s024.webp" data-n="24" aria-expanded="false" title="Show the original slide">Slide 24</button></div><div class="frame-body"><p>For scenarios <span class="math inline">\(\Omega\)</span> with probabilities <span class="math inline">\(p_\omega\)</span> and costs <span class="math inline">\(Z(\omega)\)</span>, CVaR tries to find a threshold <span class="math inline">\(\eta\)</span> above which we want to penalize: <span class="math display">\[\mathrm{CVaR}_\alpha(Z)=\min_{\eta\in\mathbb{R}}\ \eta+\frac{1}{1-\alpha}\sum_{\omega\in\Omega} p_\omega\,[Z(\omega)-\eta]_+,
+  [u]_+=\max\{u,0\}.\]</span></p>
+<p>The expression can be linearized using auxiliary variables <span class="math inline">\(s_\omega\ge 0\)</span>: <span class="math display">\[s_\omega \ge Z(\omega)-\eta, \ \forall\omega,  s_\omega\ge 0.\]</span> Then CVaR is the optimal value of <span class="math display">\[\min_{\eta,\,s}\ \eta+\frac{1}{1-\alpha}\sum_{\omega}p_\omega s_\omega.\]</span></p></div></section>
+<section class="frame" id="s25"><h3 class="frame-title">Two-stage robust facility location</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s025.webp" data-n="25" aria-expanded="false" title="Show the original slide">Slide 25</button></div><div class="frame-body"><p>Assume an uncertainty set <span class="math inline">\(\mathcal{U}\)</span>. Then:</p>
+<p><strong>First-stage decision:</strong> open facilities <span class="math inline">\(y\)</span>.</p>
+<p><strong>Second-stage decision:</strong> after uncertainty <span class="math inline">\(u\)</span> is realized, we make assignments <span class="math inline">\(x(u)\)</span></p>
+<p><strong>Robust objective:</strong> <span class="math display">\[\min_{y}\ \max_{u\in\mathcal{U}}\ \min_{x(u)}\ \sum_i f_i y_i + \sum_{i,j} c_{ij}(u)\, d_j(u)\, x_{ij}(u)\]</span> subject to robustness constraints (for all <span class="math inline">\(u\in\mathcal{U}\)</span>): <span class="math display">\[\sum_i x_{ij}(u)=1,  x_{ij}(u)\le y_i.\]</span></p>
+<p><strong>Solution approaches</strong></p>
+<ul>
+<li><p>Robust counterpart for simple <span class="math inline">\(\mathcal{U}\)</span>.</p></li>
+<li><p>Column-and-constraint generation for (two-stage) robust models.</p></li>
+</ul></div></section>
+<section class="frame" id="s26"><h3 class="frame-title">Two-stage CVaR facility location</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s026.webp" data-n="26" aria-expanded="false" title="Show the original slide">Slide 26</button></div><div class="frame-body"><p>Assume a selected tail-risk <span class="math inline">\(\alpha\)</span>. Then:</p>
+<p><strong>First-stage decision:</strong> open facilities <span class="math inline">\(y\)</span>.</p>
+<p><strong>Second-stage (per scenario):</strong> assignments <span class="math inline">\(x(\omega)\)</span>.</p>
+<p>For each scenario, we have cost: <span class="math display">\[Z(\omega)=\sum_{i\in\mathcal{I}} f_i y_i + \sum_{i\in\mathcal{I}}\sum_{j\in\mathcal{J}} c_{ij}(\omega)\, d_j(\omega)\, x_{ij}(\omega).\]</span></p>
+<p><strong>CVaR objective (using <span class="math inline">\(\eta, s_\omega\)</span>).</strong> <span class="math display">\[\min\ \eta+\frac{1}{1-\alpha}\sum_{\omega}p_\omega s_\omega\]</span> subject to, for all <span class="math inline">\(\omega\)</span>: <span class="math display">\[\sum_i x_{ij}(\omega)=1\ \forall j,  x_{ij}(\omega)\le y_i\ \forall i,j,\]</span> <span class="math display">\[s_\omega \ge Z(\omega)-\eta,  s_\omega\ge 0.\]</span></p></div></section>
+<section class="frame" id="s27"><h3 class="frame-title">Column-and-constraint generation: big picture</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s027.webp" data-n="27" aria-expanded="false" title="Show the original slide">Slide 27</button></div><div class="frame-body"><p>Column-and-constraint generation is the state-of-the-art algorithm for <strong>two-stage robust optimization</strong>:</p>
+<ul>
+<li><p><strong>Main problem:</strong> choose first-stage decisions (in our case, variables <span class="math inline">\(y\)</span>) and a variable <span class="math inline">\(\theta\)</span> that upper-bounds the worst-case recourse cost.</p></li>
+<li><p><strong>Subproblem:</strong> for a given <span class="math inline">\(y\)</span>, find a worst-case uncertainty realization <span class="math inline">\(u\in\mathcal{U}\)</span> (or show that none improves the bound).</p></li>
+<li><p><strong>Update:</strong> add a new <em>column</em> (variable/recourse plan) and/or <em>row</em> (constraint/cut) induced by the worst case.</p></li>
+</ul>
+<p><strong>Loop</strong></p>
+<ol>
+<li><p>Start with a small set of previously found worst cases <span class="math inline">\(\mathcal{U}_0\)</span>.</p></li>
+<li><p>Solve main problem <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\((y^k,\theta^k)\)</span>.</p></li>
+<li><p>Solve worst-case subproblem at <span class="math inline">\(y^k\)</span> to get <span class="math inline">\(u^{k+1}\)</span>.</p></li>
+<li><p>Stop if the worst-case value <span class="math inline">\(\le \theta^k\)</span> (within tolerance); else add <span class="math inline">\(u^{k+1}\)</span> and repeat.</p></li>
+</ol></div></section>
+<section class="frame" id="s28"><h3 class="frame-title">CCG for robust facility location: main problem and separation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s028.webp" data-n="28" aria-expanded="false" title="Show the original slide">Slide 28</button></div><div class="frame-body"><p><strong>Restricted main problem (restricted to generated scenarios <span class="math inline">\(\Omega_k\)</span>):</strong> <span class="math display">\[\min_{y,\,x(\cdot),\,\theta}\ \sum_{i\in\mathcal{I}} f_i y_i + \theta\]</span> subject to, for all <span class="math inline">\(\omega\in\Omega_k\)</span>: <span class="math display">\[\theta \ge \sum_{i\in\mathcal{I}}\sum_{j\in\mathcal{J}} c_{ij}(\omega)\, d_j(\omega)\, x_{ij}(\omega),\]</span> <span class="math display">\[\sum_{i\in\mathcal{I}} x_{ij}(\omega)=1\ \forall j,  x_{ij}(\omega)\le y_i\ \forall i,j,  x_{ij}(\omega)\ge 0.\]</span></p>
+<p><strong>Separation subproblem (worst-case search):</strong></p>
+<ul>
+<li><p>Fix <span class="math inline">\(y=y^k\)</span>.</p></li>
+<li><p>Compute worst-case recourse cost: <span class="math display">\[Q(y^k)=\max_{u\in\mathcal{U}}\ \min_{x(u)}\ \sum_{i,j} c_{ij}(u)\, d_j(u)\, x_{ij}(u)\]</span> with assignment constraints.</p></li>
+<li><p>If <span class="math inline">\(Q(y^k) &gt; \theta^k\)</span> (tolerance), add the corresponding worst-case <span class="math inline">\(u^\star\)</span> as a new scenario into <span class="math inline">\(\Omega_k\)</span>.</p></li>
+</ul></div></section>
+<section class="frame" id="s29"><h3 class="frame-title">Robust optimization: summary</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s029.webp" data-n="29" aria-expanded="false" title="Show the original slide">Slide 29</button></div><div class="frame-body"><div class="remark">
+<p><strong>Remark</strong> (OR for good).  <em>In OR for social good, <strong>protecting vulnerable populations in worst-case scenarios</strong> may be more important than optimizing average-case performance.</em></p>
+</div>
+<ul>
+<li><p>Atamt<span>ü</span>rk, Alper, and Muhong Zhang. “Two-stage robust network flow and design under demand uncertainty.” Operations Research 55.4 (2007): 662–673.</p></li>
+<li><p>Bertsimas, Dimitris, and Melvyn Sim. “The price of robustness.” Operations Research 52.1 (2004): 35–53.</p></li>
+<li><p>Baron, Opher, et al. “The equitable location problem on the plane.” European Journal of Operational Research 183.2 (2007): 578–590.</p></li>
+<li><p>Balcik, Burcu, and Benita M. Beamon. “Facility location in humanitarian relief.” International Journal of logistics 11.2 (2008): 101–121.</p></li>
+<li><p>Grass, Emilia, and Kathrin Fischer. “Two-stage stochastic programming in disaster management: A literature survey.” Surveys in Operations Research and Management Science 21.2 (2016): 85–100.</p></li>
+</ul></div></section>
+<h2 class="part-heading" id="eulerian-and-hamiltonian-paths">Eulerian and Hamiltonian paths</h2>
+<section class="frame has-fig" id="s31"><h3 class="frame-title">Back to Euler</h3><div class="frame-tools"><span class="slide-badge">Slide 31</span></div><div class="frame-body"><ul>
+<li><p><strong>Eulerian path</strong>: a path that uses every edge <em>exactly</em> once.</p></li>
+<li><p><strong>Eulerian cycle</strong>: an Eulerian closed path (that starts and ends at the same node).</p></li>
+</ul>
+<div class="colgroup">
+<div class="colitem">
+<p><img loading="lazy" src="img/ch07/Figures_koningsberg.webp" style="width:100%" alt="" /></p>
+</div>
+<p><span> <span class="math inline">\(\Rightarrow\)</span></span></p>
+
+</div>
+<p><strong>Question</strong>: Given a graph <span class="math inline">\(G(V,E)\)</span>, does there exist an Eulerian cycle?</p>
+<p><strong>Question</strong>: If there is one, can we find it?</p>
+<p>We similarly define a <strong>Hamiltonian path/cycle</strong>, where we want to use every node exactly once.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch07/s031.webp" alt="Slide 31"><figcaption>Slide 31</figcaption></figure></div></section>
+<section class="frame has-fig" id="s32"><h3 class="frame-title">Eulerian vs. Hamiltonian paths</h3><div class="frame-tools"><span class="slide-badge">Slide 32</span></div><div class="frame-body"><p>Consider the following network:</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch07/s032.webp" alt="Slide 32"><figcaption>Slide 32</figcaption></figure>
+</div>
+<div class="colgroup">
+<div class="colitem">
+<p><u><strong>Eulerian</strong> path <span class="math inline">\(7\rightarrow 13\)</span>.</u></p>
+
+</div>
+<div class="colitem">
+<p><u><strong>Hamiltonian</strong> path <span class="math inline">\(7\rightarrow 13\)</span>.</u></p>
+
+</div>
+</div></div></section>
+<section class="frame" id="s33"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s033.webp" data-n="33" aria-expanded="false" title="Show the original slide">Slide 33</button></div><div class="frame-body"><div class="theorem">
+<p><strong>Theorem</strong> (Eulerian cycle existence).  <em>A graph <span class="math inline">\(G(V,E)\)</span> has an Eulerian cycle if and only if the graph is connected and every node has an even degree.</em></p>
+</div>
+<p><strong>Proof</strong>:</p>
+<ul>
+<li><p><span class="math inline">\(\Rightarrow\)</span>: easier to show.</p>
+<ul>
+<li><p>Assume <span class="math inline">\(G\)</span> is not connected. Then no cycle that uses all edges exists (even allowing for repetitions).</p></li>
+<li><p>Assume <span class="math inline">\(G\)</span> has a node with an odd degree. That node cannot be part of a cycle.</p></li>
+</ul></li>
+<li><p><span class="math inline">\(\Leftarrow\)</span>: constructive proof (due to Fleury, 1883).</p>
+<ol>
+<li><p>Start at any node.</p></li>
+<li><p>Choose any edge so long as removing it does not disconnect the graph. If no such edge exists, then pick the remaining edge.</p></li>
+<li><p>Traverse that edge and remove it from the graph.</p></li>
+<li><p>When done, if there are no edges left, this is an Euler cycle; otherwise, there is no Euler cycle.</p></li>
+</ol></li>
+</ul></div></section>
+<section class="frame" id="s34"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s034.webp" data-n="34" aria-expanded="false" title="Show the original slide">Slide 34</button></div><div class="frame-body"><div class="theorem">
+<p><strong>Theorem</strong> (Eulerian cycle existence).  <em>A graph <span class="math inline">\(G(V,E)\)</span> has an Eulerian cycle if and only if the graph is connected and every node has an even degree.</em></p>
+</div>
+<p>From the previous theorem, we also get immediately that</p>
+<ul>
+<li><p>an Eulerian path exists if and only if the graph is connected and only two nodes have an odd degree.</p></li>
+<li><p>in a directed graph an Eulerian cycle exists if and only if the graph is connected and for every node its in-degree is equal to the out-degree.</p></li>
+</ul>
+<p>Unfortunately, no such “easy” characterization exists for Hamiltonian paths/cycles. More on that in a bit.</p>
+<ul>
+<li><p>The only thing can say easily for a graph is that <em>if</em> it has a Hamiltonian cycle, then it definitely has a Hamiltonian path.</p></li>
+</ul></div></section>
+<section class="frame" id="s35"><h3 class="frame-title">Applications</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s035.webp" data-n="35" aria-expanded="false" title="Show the original slide">Slide 35</button></div><div class="frame-body"><p>Assume the municipal problem of plowing snow after a winter storm.</p>
+<ul>
+<li><p>Every street must be covered.</p></li>
+<li><p>It is best to do so in the fastest time, with as little labor as possible.</p></li>
+<li><p><em>Ideally</em>, we want to visit and plow every street exactly once!</p></li>
+</ul>
+<p>Or, for another application, consider community health or census worker care routing, where again these workers need to traverse every street – hopefully only once!</p>
+<p>If the graph is <strong>Eulerian</strong>, then such a perfect route exists!</p>
+<ul>
+<li><p>What if it is not Eulerian?</p></li>
+<li><p>Is this type of route also equitable/fair?</p></li>
+</ul></div></section>
+<section class="frame" id="s36"><h3 class="frame-title">Hamiltonian path/cycle</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s036.webp" data-n="36" aria-expanded="false" title="Show the original slide">Slide 36</button></div><div class="frame-body"><ul>
+<li><p><em>Hamiltonian path</em>: a path that includes all nodes <em>exactly</em> once.</p></li>
+<li><p><em>Hamiltonian cycle</em>: a Hamiltonian closed path.</p></li>
+</ul>
+<p>Contrary to Eulerian cycles (which are “easier”), the question whether a graph has a Hamiltonian cycle is <span class="math inline">\(\mathcal{NP}\)</span>-complete (technical term meaning that it <em>cannot</em> (?) be answered efficiently).</p>
+<p>Does a graph have a Hamiltonian cycle?</p>
+<ul>
+<li><p><strong>Dirac’s theorem</strong>: Let <span class="math inline">\(G(V, E)\)</span> be a graph with <span class="math inline">\(|V|=n\geq 3\)</span> and each node <span class="math inline">\(i\)</span> has degree <span class="math inline">\(d_i\geq n/2\)</span>. Then, <span class="math inline">\(G\)</span> has a Hamiltonian cycle.</p></li>
+<li><p><strong>Ore’s theorem</strong>: Let <span class="math inline">\(G(V, E)\)</span> be a graph with <span class="math inline">\(|V|=n\geq 3\)</span> and any two non-adjacent nodes <span class="math inline">\(i,j\)</span> have degrees such that <span class="math inline">\(d_i+d_j\geq n\)</span>. Then, <span class="math inline">\(G\)</span> has a Hamiltonian cycle.</p></li>
+<li><p><strong>Bondy-Chvátal theorem</strong>: A graph <span class="math inline">\(G(V,E)\)</span> is Hamiltonian if and only if its closure, <span class="math inline">\(cl(G)\)</span>, is Hamiltonian. The closure operator is as follows: keep adding edges <span class="math inline">\((i,j)\)</span> for any two non-adjacent nodes <span class="math inline">\(i,j\)</span> such that <span class="math inline">\(d_i+d_j\geq n\)</span>.</p></li>
+</ul></div></section>
+<section class="frame" id="s37"><h3 class="frame-title">Application: mobile health clinics and outreach</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s037.webp" data-n="37" aria-expanded="false" title="Show the original slide">Slide 37</button></div><div class="frame-body"><p>Assume the healthcare problem of access.</p>
+<ul>
+<li><p>Rural communities are sometimes difficult to reach.</p>
+<ul>
+<li><p>This implies secondary health issues, less access to diagnostics and medical treatments, etc.</p></li>
+</ul></li>
+<li><p>If we are interested in visiting every rural location, then that would be formulated as a Hamiltonian path/cycle problem.</p></li>
+<li><p><em>Ideally</em>, we visit every village exactly once!</p></li>
+</ul>
+<p>Like we did earlier, let us motivate a brief discussion here:</p>
+<ul>
+<li><p>When should we plan for a Hamiltonian path vs. a Hamiltonian cycle?</p></li>
+<li><p>Is the fastest Hamiltonian path/cycle also equitable?</p></li>
+</ul></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch06.html"><span>Previous · Chapter 6</span>Networks &amp; social good</a><a class="next" href="ch08.html"><span>Next · Chapter 8</span>Eulerian/Hamiltonian paths and matching in social good</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl3"><a href="#s2">Review and plan</a></li><li class="lvl3"><a href="#s3">Motivation</a></li><li class="lvl3"><a href="#s4">Robust optimization: motivation</a></li><li class="lvl3"><a href="#s5">Chance-constrained or robust?</a></li><li class="lvl3"><a href="#s7">Uncertainty sets</a></li><li class="lvl3"><a href="#s8">Budget of uncertainty</a></li><li class="lvl3"><a href="#s9">Impact of robustness</a></li><li class="lvl3"><a href="#s10">Robustness in other contexts</a></li><li class="lvl3"><a href="#s11">Back to the newsvendor problem</a></li><li class="lvl3"><a href="#s12">Distributionally robust newsvendor</a></li><li class="lvl3"><a href="#s13">Distributionally robust newsvendor (primal)</a></li><li class="lvl3"><a href="#s14">Worst-case expectation as an LP</a></li><li class="lvl3"><a href="#s15">Dual of the moment problem</a></li><li class="lvl3"><a href="#s16">Closed form formula for optimal quantity</a></li><li class="lvl3"><a href="#s17">Example</a></li><li class="lvl3"><a href="#s18">5-minute paper</a></li><li class="lvl2"><a href="#facility-location">Facility location</a></li><li class="lvl3"><a href="#s20">Deterministic facility location</a></li><li class="lvl3"><a href="#s21">Uncertainty in facility location</a></li><li class="lvl3"><a href="#s22">Risk measures: VaR and CVaR</a></li><li class="lvl3"><a href="#s23">Expectation vs. VaR vs. CVaR</a></li><li class="lvl3"><a href="#s24">CVaR optimization form (discrete scenarios)</a></li><li class="lvl3"><a href="#s25">Two-stage robust facility location</a></li><li class="lvl3"><a href="#s26">Two-stage CVaR facility location</a></li><li class="lvl3"><a href="#s27">Column-and-constraint generation: big picture</a></li><li class="lvl3"><a href="#s28">CCG for robust facility location: main problem and separation</a></li><li class="lvl3"><a href="#s29">Robust optimization: summary</a></li><li class="lvl2"><a href="#eulerian-and-hamiltonian-paths">Eulerian and Hamiltonian paths</a></li><li class="lvl3"><a href="#s31">Back to Euler</a></li><li class="lvl3"><a href="#s32">Eulerian vs. Hamiltonian paths</a></li><li class="lvl3"><a href="#s35">Applications</a></li><li class="lvl3"><a href="#s36">Hamiltonian path/cycle</a></li><li class="lvl3"><a href="#s37">Application: mobile health clinics and outreach</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>

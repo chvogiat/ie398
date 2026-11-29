@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maximum flows in disaster management · IE 398</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>
+(function(){var t=localStorage.getItem('ie398-theme');if(t)document.documentElement.dataset.theme=t;
+var s=localStorage.getItem('ie398-slides');if(s)document.documentElement.dataset.slides=s;})();
+window.MathJax={tex:{macros:{"R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "lb": "\\left\\{", "rb": "\\right\\}", "Borel": "\\mathscr{B}", "grad": "\\nabla", "calG": "\\mathcal{G}", "Top": "\\mathscr{T}", "TimeSet": "\\mathcal{T}", "Err": "\\mathscr{E}", "eps": "\\varepsilon", "vtheta": "\\vartheta", "vkap": "\\varkappa", "BP": "\\mathbb{P}", "BE": "\\mathbb{E}", "KK": "K", "Gaussian": "\\mathfrak{g}", "Normal": "\\mathcal{N}", "Def": "\\overset{\\text{def}}{=}", "Sone": "\\mathfrak{S}^1", "Cyl": "\\mathfrak{C}", "filt": "\\mathscr{F}", "gilt": "\\mathscr{G}", "wilt": "\\mathscr{W}", "yilt": "\\mathscr{Y}", "gen": "\\mathscr{L}", "bV": "\\mathbf{V}", "frakJ": "\\mathfrak{J}", "EGY": "\\Delta", "NN": "\\mathcal{N}", "bOne": "\\mathbf{1}", "bZero": "\\mathbf{0}", "der": "d", "sa": "\\mathscr{S}", "la": "\\left\\langle", "ra": "\\right\\rangle", "rv": ["\\mathsf{#1}", 1], "rvX": "\\rv{X}", "rvU": "\\rv{U}", "rvY": "\\rv{Y}", "rvZ": "\\rv{Z}", "rvS": "\\rv{S}", "rvW": "\\rv{W}", "rvV": "\\rv{V}", "rvM": "\\rv{M}", "rvN": "\\rv{N}", "rvA": "\\rv{A}", "EXP": "\\mathfrak{e}", "cmark": "\\ding{51}", "xmark": "\\ding{55}", "hlmint": ["\\textcolor{mint}{\\textbf{#1}}", 1], "hlamber": ["\\textcolor{amber}{\\textbf{#1}}", 1], "hlorange": ["\\textcolor{orange}{\\textbf{#1}}", 1], "Erf": "\\operatorname{erf}", "Range": "\\operatorname{Range}"},tags:'ams',packages:{'[+]':['cancel','color','boldsymbol','mathtools']}},
+loader:{load:['[tex]/cancel','[tex]/color','[tex]/boldsymbol','[tex]/mathtools']},
+options:{enableMenu:false},chtml:{scale:1.0}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="assets/book.js"></script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Show chapters" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><span class="brand-code">IE 398</span><span class="brand-name">Operations Research for Social Good</span></a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the notes" autocomplete="off" aria-label="Search the notes">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+  <button class="pill-btn" id="slides-btn" title="Show every original slide next to the text">All slides</button>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+<a class="side-home" href="index.html">Contents</a>
+<div class="side-part"><div class="side-part-label">Part I</div><div class="side-part-name">Modeling and facility location</div><ol>
+<li><a href="ch01.html"><span class="n">1</span><span>Welcome to IE 398: OR for social good</span></a></li>
+<li><a href="ch02.html"><span class="n">2</span><span>Introduction to mathematical modeling</span></a></li>
+<li><a href="ch03.html"><span class="n">3</span><span>Integer programming and facility location problems</span></a></li>
+<li><a href="ch04.html"><span class="n">4</span><span>Facility location problems (I)</span></a></li>
+<li><a href="ch05.html"><span class="n">5</span><span>Facility location problems (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part II</div><div class="side-part-name">Networks, uncertainty, and combinatorial structures</div><ol>
+<li><a href="ch06.html"><span class="n">6</span><span>Networks &amp; social good</span></a></li>
+<li><a href="ch07.html"><span class="n">7</span><span>Robust optimization</span></a></li>
+<li><a href="ch08.html"><span class="n">8</span><span>Eulerian/Hamiltonian paths and matching in social good</span></a></li>
+<li><a href="ch09.html"><span class="n">9</span><span>Matching problems in social good</span></a></li>
+<li><a href="ch10.html"><span class="n">10</span><span>Spanning and Steiner trees</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part III</div><div class="side-part-name">Network flows in disaster management</div><ol>
+<li><a href="ch11.html"><span class="n">11</span><span>Network flows in disaster management</span></a></li>
+<li><a href="ch12.html" aria-current="page"><span class="n">12</span><span>Maximum flows in disaster management</span></a></li>
+<li><a href="ch13.html"><span class="n">13</span><span>Minimum cost network flows in disaster management (I)</span></a></li>
+<li><a href="ch14.html"><span class="n">14</span><span>Minimum cost network flows in disaster management (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part IV</div><div class="side-part-name">Decomposition methods</div><ol>
+<li><a href="ch15.html"><span class="n">15</span><span>Benders decomposition</span></a></li>
+<li><a href="ch16.html"><span class="n">16</span><span>Column generation (I)</span></a></li>
+<li><a href="ch17.html"><span class="n">17</span><span>Column generation (II)</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Part V</div><div class="side-part-name">Applications and network analysis</div><ol>
+<li><a href="ch18.html"><span class="n">18</span><span>Political districting</span></a></li>
+<li><a href="ch19.html"><span class="n">19</span><span>Network subgraphs and structures</span></a></li>
+<li><a href="ch20.html"><span class="n">20</span><span>Network analysis: centrality metrics and social good</span></a></li>
+<li><a href="ch21.html"><span class="n">21</span><span>Spectral properties</span></a></li>
+<li><a href="ch22.html"><span class="n">22</span><span>Routing problems</span></a></li>
+</ol></div>
+<div class="side-part"><div class="side-part-label">Appendix</div><div class="side-part-name">Supplemental material</div><ol>
+<li><a href="ch23.html"><span class="n">23</span><span>Spectral properties: linear algebra review</span></a></li>
+<li><a href="ch24.html"><span class="n">24</span><span>Designing ecological corridors</span></a></li>
+</ol></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="content" id="content">
+<article class="chapter">
+<header class="chapter-head">
+  <div class="kicker">Chapter 12 · Lecture 12 · March 3, 2026</div>
+  <h1>Maximum flows in disaster management</h1>
+  <div class="chapter-meta">Chrysafis Vogiatzis · <a href="pdf/IE398-ch12.pdf" download>Download slides (PDF)</a></div>
+</header>
+<section class="frame" id="s2"><h3 class="frame-title">Review</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch12/s002.webp" data-n="2" aria-expanded="false" title="Show the original slide">Slide 2</button></div><div class="frame-body"><p>Last week, we talked about the <strong>maximum flow problem</strong> (and its minimum cut sibling).</p>
+<ul>
+<li><p>We discussed its formulation, and noted how its constraint matrix is <strong>totally unimodular</strong>: this means we can solve it as a linear program!</p></li>
+<li><p>Taking its dual (and due to strong duality), we saw the minimum cut problem.</p></li>
+<li><p>That said, we have yet to discuss an algorithm for solving the problem.</p></li>
+<li><p>We stopped right with the definition of <strong>residual networks</strong>, which is where we will start of today to establish an “augmenting path” algorithm to solve the problem.</p></li>
+<li><p>Specifically:</p>
+<ol>
+<li><p>Build the residual network.</p></li>
+<li><p>Find a path connecting <span class="math inline">\(s\)</span> to <span class="math inline">\(t\)</span> in the residual network.</p></li>
+<li><p>Send as much flow as possible along that path and go back to 1.</p></li>
+<li><p>Stop when we can no longer find a path in the new residual network.</p></li>
+</ol></li>
+</ul>
+<p>We will finish today’s class with:</p>
+<ul>
+<li><p>proving correctness of the method.</p></li>
+<li><p>seeing applications of max flows, <strong>including in evacuation planning</strong>.</p></li>
+<li><p>motivate our next topic in flows: minimum cost network flows!</p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s3"><h3 class="frame-title">Residual networks: motivation</h3><div class="frame-tools"><span class="slide-badge">Slide 3</span></div><div class="frame-body"><p>Consider the following network, where all capacities are equal to 20 units of flow. We have found a feasible flow of 20 units from <span class="math inline">\(s\)</span> to <span class="math inline">\(t\)</span> using <span class="math inline">\(\left(1,2\right), \left(2,3\right), \left(3,4\right)\)</span>. Can we do better?</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch12/s003.webp" alt="Slide 3"><figcaption>Slide 3</figcaption></figure>
+</div>
+<p>We can’t simply “push” new flow in the current state of the network. We need some technique to “take back” our previous decision.</p>
+<p>What if... we define a new network that shows us the moves we can do now, including reneging on our previous decisions?</p></div></section>
+<section class="frame" id="s4"><h3 class="frame-title">Residual networks</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch12/s004.webp" data-n="4" aria-expanded="false" title="Show the original slide">Slide 4</button></div><div class="frame-body"><ul>
+<li><p>Main idea: given a feasible flow, we want to see whether we can <span><em>augment</em></span> the flow by sending an additional unit through a path connecting <span class="math inline">\(s\)</span> to <span class="math inline">\(t\)</span></p></li>
+<li><p>Questions:</p>
+<ol>
+<li><p>How to find such a path?</p></li>
+<li><p>How to find how much to send along that path?</p></li>
+</ol></li>
+</ul>
+<div class="definition">
+<p><strong>Definition</strong> (Residual Network).  <em>We define the <span><strong>residual network</strong></span> as the network that reveals the flows we can send from a source to a terminal, which involves either increasing or decreasing the current flows.</em></p>
+</div>
+<p>The residual network is a function of both the current flows and the capacities.</p></div></section>
+<section class="frame has-fig" id="s5"><h3 class="frame-title">Residual networks: construction</h3><div class="frame-tools"><span class="slide-badge">Slide 5</span></div><div class="frame-body"><p>Assume that for every edge you are provided with a flow <span class="math inline">\(f_{ij}\)</span> and a capacity <span class="math inline">\(u_{ij}\)</span>. Then, the residual network can be built as follows:</p>
+<ol>
+<li><p>For every edge <span class="math inline">\(\left(i,j\right)\)</span> in the network, create an edge in the <strong>same direction</strong> with a capacity <span class="math inline">\(u^\prime_{ij}\)</span> of <span class="math inline">\(u_{ij}-f_{ij}\)</span>. If this value is 0, you can remove the edge.</p></li>
+<li><p>For every edge <span class="math inline">\(\left(i,j\right)\)</span> in the network, create an edge in the <strong>opposite direction</strong> with a capacity <span class="math inline">\(u^\prime_{ij}\)</span> of <span class="math inline">\(f_{ij}\)</span>. If this value is 0, you can remove the edge.</p></li>
+</ol>
+<p><strong>Example</strong>:</p>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+<div class="center">
+
+</div>
+</div>
+</div>
+
+<div class="colitem">
+<div class="center">
+<div class="center">
+
+</div>
+</div>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch12/s005.webp" alt="Slide 5"><figcaption>Slide 5</figcaption></figure></div></section>
+<section class="frame has-fig" id="s6"><h3 class="frame-title">Residual networks: finding augmenting paths</h3><div class="frame-tools"><span class="slide-badge">Slide 6</span></div><div class="frame-body"><p>An <span><strong>augmenting path</strong></span> is one that goes from <span class="math inline">\(s\)</span> to <span class="math inline">\(t\)</span> in the residual network. Once it has been identified, we may set the flow along it to be equal to the minimum arc capacity of the path: using this path will improve our flow!</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch12/s006.webp" alt="Slide 6"><figcaption>Slide 6</figcaption></figure>
+</div>
+<p>The minimum capacity is <span class="math inline">\(5\)</span>.</p></div></section>
+<section class="frame has-fig" id="s7"><h3 class="frame-title">Updating</h3><div class="frame-tools"><span class="slide-badge">Slide 7</span></div><div class="frame-body"><p>We are now ready to update our flow by using the augmented path identified.</p>
+<div class="colgroup">
+<div class="colitem">
+<p><strong>Current solution</strong> – <span class="math inline">\(\left(f_{ij}, u_{ij}\right)\)</span>:</p>
+<div class="center">
+
+</div>
+</div>
+<div class="colitem">
+<p><strong>Augmenting path</strong> identified (in red):</p>
+<div class="center">
+
+</div>
+</div>
+</div>
+<p>Increasing by <span class="math inline">\(5\)</span> units of flow at the augmenting path:</p>
+<div class="center">
+
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch12/s007.webp" alt="Slide 7"><figcaption>Slide 7</figcaption></figure></div></section>
+<section class="frame" id="s8"><h3 class="frame-title">The Ford-Fulkerson method</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch12/s008.webp" data-n="8" aria-expanded="false" title="Show the original slide">Slide 8</button></div><div class="frame-body"><p>Let us use this augmenting path idea!</p>
+<ol>
+<li><p>How to find such a path?</p>
+<ul>
+<li><p>Construct the residual network.</p></li>
+<li><p>Put a cost of <span class="math inline">\(1\)</span> in every arc, disregarding capacities.</p></li>
+<li><p>Solve a shortest path problem from <span class="math inline">\(s\)</span> to <span class="math inline">\(t\)</span>.</p>
+<ul>
+<li><p>If the label of <span class="math inline">\(t\)</span> remains <span class="math inline">\(\infty\)</span>, then stop!</p></li>
+</ul></li>
+</ul></li>
+<li><p>How to find how much to send?</p>
+<ul>
+<li><p>Get the augmenting path from the first step.</p></li>
+<li><p>Find the minimum arc capacity along that path.</p></li>
+<li><p>Push this flow and go back to the first step.</p></li>
+</ul></li>
+</ol>
+<p>This is, in its big picture, the <strong>Ford-Fulkerson method</strong>!</p></div></section>
+<section class="frame has-fig" id="s9"><h3 class="frame-title">Example</h3><div class="frame-tools"><span class="slide-badge">Slide 9</span></div><div class="frame-body"><p>Consider the below network (all numbers are capacities).</p>
+<p>Find the maximum flow that can be sent from 1 to 5.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch12/s009.webp" alt="Slide 9"><figcaption>Slide 9</figcaption></figure></div></section>
+<section class="frame has-fig" id="s10"><h3 class="frame-title">Iteration 1</h3><div class="frame-tools"><span class="slide-badge">Slide 10</span></div><div class="frame-body"><p>Zero flow at first: hence the residual is the same as the original network.</p>
+<div class="colgroup">
+<div class="colitem">
+<p>Residual network:<br />
+</p>
+</div>
+<div class="colitem">
+<p>Augmenting path:<br />
+</p>
+</div>
+</div>
+<p>We can send <strong>10 units</strong>.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch12/s010.webp" alt="Slide 10"><figcaption>Slide 10</figcaption></figure></div></section>
+<section class="frame has-fig" id="s11"><h3 class="frame-title">Iteration 2</h3><div class="frame-tools"><span class="slide-badge">Slide 11</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p>Residual network:<br />
+</p>
+</div>
+<div class="colitem">
+<p>Augmenting path:<br />
+</p>
+</div>
+</div>
+<p>We can send another <strong>10 units</strong>.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch12/s011.webp" alt="Slide 11"><figcaption>Slide 11</figcaption></figure></div></section>
+<section class="frame has-fig" id="s12"><h3 class="frame-title">Iteration 3</h3><div class="frame-tools"><span class="slide-badge">Slide 12</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p>Residual network:<br />
+</p>
+</div>
+<div class="colitem">
+<p>Augmenting path:<br />
+</p>
+</div>
+</div>
+<p>Another <strong>10 units</strong>. Note how we “take back” the first flow that we send through <span class="math inline">\(\left(3,4\right)\)</span>.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch12/s012.webp" alt="Slide 12"><figcaption>Slide 12</figcaption></figure></div></section>
+<section class="frame has-fig" id="s13"><h3 class="frame-title">Iteration 4</h3><div class="frame-tools"><span class="slide-badge">Slide 13</span></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p>Residual network:<br />
+</p>
+</div>
+<div class="colitem">
+<p>Augmenting path:<br />
+</p>
+</div>
+</div>
+<p>We can send <strong>10 units</strong>.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch12/s013.webp" alt="Slide 13"><figcaption>Slide 13</figcaption></figure></div></section>
+<section class="frame has-fig" id="s14"><h3 class="frame-title">Iteration 5</h3><div class="frame-tools"><span class="slide-badge">Slide 14</span></div><div class="frame-body"><p>Here is the latest residual network:<br />
+</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch12/s014.webp" alt="Slide 14"><figcaption>Slide 14</figcaption></figure>
+</div>
+<p>There are no remaining augmenting paths. Hence, the optimal solution is:</p>
+<div class="center">
+
+</div></div></section>
+<section class="frame has-fig" id="s15"><h3 class="frame-title">Minimum cut</h3><div class="frame-tools"><span class="slide-badge">Slide 15</span></div><div class="frame-body"><p>Recall that the min cut and the max flow problems are equivalent. So, after obtaining a maximum flow, where is the minimum cut?</p>
+<div class="colgroup">
+<div class="colitem">
+<p>Maximum flow: 40<br />
+</p>
+<div class="center">
+
+</div>
+</div>
+<div class="colitem">
+<p>Residual network:<br />
+</p>
+<div class="center">
+
+</div>
+</div>
+</div>
+<p>Observe which nodes are reachable by <span class="math inline">\(s\)</span> in the residual network..</p>
+<figure class="slide"><img loading="lazy" src="slides/ch12/s015.webp" alt="Slide 15"><figcaption>Slide 15</figcaption></figure></div></section>
+<section class="frame has-fig" id="s16"><h3 class="frame-title">Minimum cut algorithm</h3><div class="frame-tools"><span class="slide-badge">Slide 16</span></div><div class="frame-body"><ul>
+<li><p>Find a maximum flow.</p></li>
+<li><p>Construct the (final) residual network.</p></li>
+<li><p>Find all nodes that are reachable by <span class="math inline">\(s\)</span> in the residual network: let them form set <span class="math inline">\(S\)</span> (in the example: <span class="math inline">\(S=\{1,2\}\)</span>).</p></li>
+<li><p>Let all other nodes be <span class="math inline">\(\overline{S}\)</span> (here: <span class="math inline">\(\overline{S}=\{3,4,5\}\)</span>).</p></li>
+<li><p>Then, in the <u>original network</u>, we have</p>
+<ol>
+<li><p><span class="tc tc-red"><strong>forward arcs</strong></span>: arcs connecting <span class="math inline">\(S\)</span> to <span class="math inline">\(\overline{S}\)</span> (here: <span class="math inline">\((1,3), (1,4), (2,3)\)</span>).</p></li>
+<li><p><span class="tc tc-green"><strong>backward arcs</strong></span>: arcs connecting <span class="math inline">\(\overline{S}\)</span> to <span class="math inline">\(S\)</span> (here: <span class="math inline">\((3,2)\)</span>)</p></li>
+</ol></li>
+</ul>
+<p><strong>Example:</strong></p>
+
+<figure class="slide"><img loading="lazy" src="slides/ch12/s016.webp" alt="Slide 16"><figcaption>Slide 16</figcaption></figure></div></section>
+<section class="frame has-fig" id="s17"><h3 class="frame-title">Small example</h3><div class="frame-tools"><span class="slide-badge">Slide 17</span></div><div class="frame-body"><p>Find the maximum flow and the associated minimum cut.</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch12/s017.webp" alt="Slide 17"><figcaption>Slide 17</figcaption></figure>
+</div>
+<p><strong>Solution</strong>:</p>
+<ul>
+<li><p>max flow=7 (1 unit along <span class="math inline">\(1\rightarrow 2\rightarrow 5\rightarrow 7\)</span>, 2 units along <span class="math inline">\(1\rightarrow 2\rightarrow 4 \rightarrow 5\rightarrow 7\)</span>, 1 unit along <span class="math inline">\(1\rightarrow 4\rightarrow 7\)</span>, 3 units along <span class="math inline">\(1\rightarrow 3\rightarrow 6\rightarrow 7\)</span>)</p></li>
+<li><p>min cut=7 (<span class="math inline">\(\left\{\left(2,5\right), \left(4,5\right), \left(4,7\right), \left(1,3\right)\right\}\)</span>)</p></li>
+</ul></div></section>
+<section class="frame" id="s18"><h3 class="frame-title">In-class activity</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch12/s018.webp" data-n="18" aria-expanded="false" title="Show the original slide">Slide 18</button></div><div class="frame-body"><p>Let us now turn to our Jupyter notebooks for the day.</p>
+<ul>
+<li><p>We show a way to use networkx to obtain the minimum cut.</p></li>
+<li><p>Let us observe what happens when I try to find a minimum cut between a (random) pair of nodes.</p>
+<ul>
+<li><p>How “big” is the cut? How many nodes are there in the two partitions obtained?</p></li>
+</ul></li>
+<li><p>We need to introduce something a little more relevant.</p></li>
+</ul>
+<p><strong>Vertex separator</strong>: the nodes that, when removed from the network, cause the network to disconnect into two or more components.</p>
+<p>We can use the <code>all_node_cuts</code> functionality of networkx to identify all possible vertex separators and visualize the components obtained! Does that seem to provide a better partitioning of the graph?</p></div></section>
+<section class="frame" id="s19"><h3 class="frame-title">Correctness</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch12/s019.webp" data-n="19" aria-expanded="false" title="Show the original slide">Slide 19</button></div><div class="frame-body"><p>To prove correctness, we need to show the following four statements:</p>
+<ol>
+<li><p>The augmenting algorithm has to terminate after a finite number of iterations (i.e., no “cycling”).</p></li>
+<li><p>Let <span class="math inline">\(S, \overline{S}\)</span> be a cut. If there are no augmenting paths, then the terminal node <span class="math inline">\(t\)</span> must belong to <span class="math inline">\(\overline{S}\)</span>.</p></li>
+<li><p>Let <span class="math inline">\(S, \overline{S}\)</span> be a cut. If there are no augmenting paths, all forward arcs in the cut need to satisfy <span class="math inline">\(x_{ij}=u_{ij}\)</span>.</p></li>
+<li><p>Let <span class="math inline">\(S, \overline{S}\)</span> be a cut. If there are no augmenting paths, all backward arcs in the cut need to satisfy <span class="math inline">\(x_{ij}=0\)</span>.</p></li>
+</ol>
+<p>Let us prove them one-by-one.</p></div></section>
+<section class="frame" id="s20"><h3 class="frame-title">Correctness-1</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch12/s020.webp" data-n="20" aria-expanded="false" title="Show the original slide">Slide 20</button></div><div class="frame-body"><div class="center">
+<p>The augmenting algorithm has to terminate after a finite number of iterations (i.e., no “cycling”).</p>
+</div>
+<p><strong>Proof.</strong> Assuming all capacities are finite, then we can always increase at each path by just <span class="math inline">\(1\)</span> unit until we can send no more from <span class="math inline">\(s\)</span> to <span class="math inline">\(t\)</span>. Hence, there is no cycling going on, as we will, at worst, try to send 1 unit a finite number of times.</p></div></section>
+<section class="frame" id="s21"><h3 class="frame-title">Correctness-2</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch12/s021.webp" data-n="21" aria-expanded="false" title="Show the original slide">Slide 21</button></div><div class="frame-body"><div class="center">
+<p>Let <span class="math inline">\(S, \overline{S}\)</span> be a cut. If there are no augmenting paths, then the terminal node <span class="math inline">\(t\)</span> must belong to <span class="math inline">\(\overline{S}\)</span>.</p>
+</div>
+<p><strong>Proof.</strong> Assume not. Then, this implies that <span class="math inline">\(t\)</span> is in <span class="math inline">\(S\)</span> and hence it is reachable from <span class="math inline">\(s\)</span>, so there exists an augmenting path.</p></div></section>
+<section class="frame" id="s22"><h3 class="frame-title">Correctness-3</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch12/s022.webp" data-n="22" aria-expanded="false" title="Show the original slide">Slide 22</button></div><div class="frame-body"><div class="center">
+<p>Let <span class="math inline">\(S, \overline{S}\)</span> be a cut. If there are no augmenting paths, all forward arcs in the cut need to satisfy <span class="math inline">\(x_{ij}=u_{ij}\)</span>.</p>
+</div>
+<p><strong>Proof.</strong> Assume not. Then, we have at least one arc in the residual graph with an augmenting path of <span class="math inline">\(u_{ij}-x_{ij}\)</span> towards <span class="math inline">\(t\)</span>.</p></div></section>
+<section class="frame" id="s23"><h3 class="frame-title">Correctness-4</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch12/s023.webp" data-n="23" aria-expanded="false" title="Show the original slide">Slide 23</button></div><div class="frame-body"><div class="center">
+<p>Let <span class="math inline">\(S, \overline{S}\)</span> be a cut. If there are no augmenting paths, all backward arcs in the cut need to satisfy <span class="math inline">\(x_{ij}=0\)</span>.</p>
+</div>
+<p><strong>Proof.</strong> Assume not. Then, we now have at least one arc in the residual graph with an augmenting path of <span class="math inline">\(x_{ij}\)</span> towards <span class="math inline">\(t\)</span>.</p></div></section>
+<section class="frame" id="s24"><h3 class="frame-title">Correctness</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch12/s024.webp" data-n="24" aria-expanded="false" title="Show the original slide">Slide 24</button></div><div class="frame-body"><p>We are now ready to prove the algorithm’s correctness.</p>
+<div class="theorem">
+<p><strong>Theorem</strong> <em>When the augmenting path algorithm terminates, the obtained flow is maximum.</em></p>
+</div>
+<p><span><strong>Proof.</strong></span></p>
+<ol>
+<li><p>When the algorithm stops, we have no augmenting path. Hence, we can obtain a cut <span class="math inline">\(S, \overline{S}\)</span>.</p></li>
+<li><p>Now, consider the LP formulation of the maximum flow and its dual, which is the minimum cut problem (as seen earlier today).</p></li>
+<li><p>From (c) and (d) – see previous slide– we have that all forward arcs in the cut utilize all capacity, and all backward arcs are not utilized at all.</p></li>
+<li><p>Thus, there exists a cut with a value of the summation of all forward arc capacities, which is equal to the flow obtained.</p></li>
+<li><p>Primal and dual objective functions are equal <span class="math inline">\(\implies\)</span> optimality.</p></li>
+</ol></div></section>
+<section class="frame" id="s25"><h3 class="frame-title">Complexity</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch12/s025.webp" data-n="25" aria-expanded="false" title="Show the original slide">Slide 25</button></div><div class="frame-body"><ul>
+<li><p><strong>Observation 1</strong>: the algorithm finds one augmenting path at each iteration, until the last iteration, when we have reached a maximum flow.</p></li>
+<li><p><strong>Observation 2</strong>: this can happen at most <span class="math inline">\(\boldsymbol{mU}\)</span> times, assuming that <span class="math inline">\(U=\max_{\left(i,j\right)\in E} u_{ij}\)</span> (maximum capacity in the network). Why is that?</p>
+<ul>
+<li><p>We would increase the flow by at least 1 unit each time.</p></li>
+<li><p>We have <span class="math inline">\(m\)</span> arcs.</p></li>
+<li><p>Even if we always pick the same edge to increase by one unit of flow at a time, we could do so at most <span class="math inline">\(mU\)</span> times.</p></li>
+</ul></li>
+<li><p><strong>Observation 3</strong>: we need to find an augmenting path at each iteration. Say, we use simple Dijkstra’s to find the augmenting path every time: this comes with a complexity of <span class="math inline">\(\boldsymbol{\mathcal{O}(n^2)}\)</span>.</p></li>
+<li><p>Overall, we have that our algorithm is of complexity <span class="math inline">\(\boldsymbol{\mathcal{O}(mUn^2)}\)</span>.</p>
+<ul>
+<li><p>Dense network: <span class="math inline">\(m\sim n^2\implies \mathcal{O}(n^4U)\)</span></p></li>
+<li><p>Sparse network: <span class="math inline">\(m\sim n\implies \mathcal{O}(n^3U)\)</span></p></li>
+</ul></li>
+</ul></div></section>
+<section class="frame" id="s26"><h3 class="frame-title">Pros and cons</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch12/s026.webp" data-n="26" aria-expanded="false" title="Show the original slide">Slide 26</button></div><div class="frame-body"><p>Remember when we called the augmenting path algorithm “naive”?</p>
+<p><strong>Advantages</strong>:</p>
+<ul>
+<li><p>Simple to implement.</p></li>
+<li><p>Efficient in practice.</p></li>
+</ul>
+<p><strong>Disadvantages</strong>:</p>
+<ul>
+<li><p>For large values of <span class="math inline">\(U\)</span> it could perform many iterations.</p></li>
+<li><p>It is a “forgetful” algorithm, meaning that from iteration to iteration, we just go with <span><em>some</em></span> augmenting path, and not necessarily the best augmenting path.</p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s27"><h3 class="frame-title">Example of worst case behavior</h3><div class="frame-tools"><span class="slide-badge">Slide 27</span></div><div class="frame-body"><p>Consider the network below.</p>
+<div class="center">
+<figure class="slide"><img loading="lazy" src="slides/ch12/s027.webp" alt="Slide 27"><figcaption>Slide 27</figcaption></figure>
+</div>
+<p>Assume we begin by sending 1 unit of flow from <span class="math inline">\(s\)</span> to <span class="math inline">\(t\)</span> using <span class="math inline">\(1 \rightarrow 2\rightarrow 3\rightarrow 4\)</span>.</p></div></section>
+<section class="frame cont has-fig" id="s28"><div class="frame-tools"><span class="slide-badge">Slide 28</span></div><div class="frame-body"><p>Residual networks (always using the augmenting path through the “middle” arc.</p>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+</div>
+<p>and so on <span class="math inline">\(\dots\)</span></p>
+<p>After another 19997 iterations, we get the final residual network:</p>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+</div>
+<figure class="slide"><img loading="lazy" src="slides/ch12/s028.webp" alt="Slide 28"><figcaption>Slide 28</figcaption></figure></div></section>
+<section class="frame has-fig" id="s29"><h3 class="frame-title">Toy example</h3><div class="frame-tools"><span class="slide-badge">Slide 29</span></div><div class="frame-body"><div class="ex">
+<p><strong>Example</strong> <em>We have an emergency in node <span class="math inline">\(11\)</span> (the southeastern-most corner of the transportation network) and we need to send as many tons of supplies from our warehouse location at node <span class="math inline">\(1\)</span> (the northwestern-most corner of the network). The transportation network (with the capacities shown on the arcs) is given in the figure below.</em></p>
+<p><em>Solve this maximum flow problem using the augmenting path algorithm. Before each iteration draw the residual network. After you solve the problem, what is the minimum cut you obtain?</em></p>
+</div>
+<figure>
+<figure class="slide"><img loading="lazy" src="slides/ch12/s029.webp" alt="Slide 29"><figcaption>Slide 29</figcaption></figure>
+</figure></div></section>
+<section class="frame has-fig" id="s30"><h3 class="frame-title">Solution: iteration 1</h3><div class="frame-tools"><span class="slide-badge">Slide 30</span></div><div class="frame-body"><figure>
+<figure class="slide"><img loading="lazy" src="slides/ch12/s030.webp" alt="Slide 30"><figcaption>Slide 30</figcaption></figure>
+</figure>
+<p>How about we push 3 units from <span class="math inline">\(1\rightarrow 3\rightarrow 5\rightarrow 7 \rightarrow 8 \rightarrow 11\)</span>?</p></div></section>
+<section class="frame has-fig" id="s31"><h3 class="frame-title">Solution: the first residual network</h3><div class="frame-tools"><span class="slide-badge">Slide 31</span></div><div class="frame-body"><figure>
+<figure class="slide"><img loading="lazy" src="slides/ch12/s031.webp" alt="Slide 31"><figcaption>Slide 31</figcaption></figure>
+</figure>
+<p>How about we push 1 unit from <span class="math inline">\(1\rightarrow 4\rightarrow 5\rightarrow 6 \rightarrow 9\rightarrow 8 \rightarrow 11\)</span>?</p></div></section>
+<section class="frame has-fig" id="s32"><h3 class="frame-title">Solution: the second residual network</h3><div class="frame-tools"><span class="slide-badge">Slide 32</span></div><div class="frame-body"><figure>
+<figure class="slide"><img loading="lazy" src="slides/ch12/s032.webp" alt="Slide 32"><figcaption>Slide 32</figcaption></figure>
+</figure>
+<p>There is no augmenting path in this network.</p>
+<ul>
+<li><p>Nodes reachable by the source: <span class="math inline">\(S=\left\{1,2,3,4,5,7\right\}\)</span></p></li>
+<li><p><span class="math inline">\(\overline{S}=\left\{6,8,9,10,11\right\}\)</span></p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s33"><h3 class="frame-title">Solution: the minimum cut</h3><div class="frame-tools"><span class="slide-badge">Slide 33</span></div><div class="frame-body"><figure>
+<figure class="slide"><img loading="lazy" src="slides/ch12/s033.webp" alt="Slide 33"><figcaption>Slide 33</figcaption></figure>
+</figure></div></section>
+<section class="frame has-fig" id="s34"><h3 class="frame-title">Maximum matchings</h3><div class="frame-tools"><span class="slide-badge">Slide 34</span></div><div class="frame-body"><div class="center">
+<p>“Is the augmenting path we are talking about here the same as the augmenting paths in maximum matchings?”</p>
+</div>
+<p><strong>Maximum matchings can be found through maximum flow!</strong></p>
+
+<ul>
+<li><p>Create a source node <span class="math inline">\(s\)</span> and connect it to all nodes on one partition.</p></li>
+<li><p>Create a terminal node <span class="math inline">\(t\)</span> and connect it to the other partition.</p></li>
+<li><p>Set every edge (new and existing) with a capacity of 1.</p></li>
+</ul>
+<p>Find a max flow <span class="math inline">\(\implies\)</span> find a max matching.</p>
+<figure class="slide"><img loading="lazy" src="slides/ch12/s034.webp" alt="Slide 34"><figcaption>Slide 34</figcaption></figure></div></section>
+<section class="frame has-fig" id="s35"><h3 class="frame-title">Escape game</h3><div class="frame-tools"><span class="slide-badge">Slide 35</span></div><div class="frame-body"><p>Can you lead all blue nodes to an “exit” without intersecting any lines?</p>
+<div class="center">
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">       </td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">       </td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span>Can we formulate this as a <strong>maximum flow</strong> problem?</span></p>
+<figure class="slide"><img loading="lazy" src="slides/ch12/s035.webp" alt="Slide 35"><figcaption>Slide 35</figcaption></figure></div></section>
+<section class="frame has-fig" id="s36"><h3 class="frame-title">Escape game: reformulation</h3><div class="frame-tools"><span class="slide-badge">Slide 36</span></div><div class="frame-body"><ol>
+<li><p>Separate every node <span class="math inline">\(i\)</span> into two nodes <span class="math inline">\(i_{in}\)</span> and <span class="math inline">\(i_{out}\)</span>.</p></li>
+<li><p>Connect all <span class="math inline">\(i_{in}\)</span> to <span class="math inline">\(i_{out}\)</span> with an edge of capacity 1.</p></li>
+<li><p>For every (undirected in our example) edge <span class="math inline">\(\left(i,j\right)\)</span> create two new directed edges <span class="math inline">\(\left(i_{out}, j_{in}\right)\)</span> and <span class="math inline">\(\left(j_{out}, i_{in}\right)\)</span>: both are of capacity 1.</p>
+<div class="colgroup">
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+<div class="colitem">
+<div class="center">
+
+</div>
+</div>
+</div></li>
+<li><p><strong>Super-terminal</strong>: create a terminal <span class="math inline">\(t\)</span> and add edges <span class="math inline">\(\left(i_{out},t\right)\)</span> for all <span class="math inline">\(i\)</span> in the boundary.</p></li>
+<li><p><strong>Super-source</strong>: create a node <span class="math inline">\(s\)</span> and add edges <span class="math inline">\(\left(s, i_{in}\right)\)</span> for all <span class="math inline">\(i\)</span> that are “blue” (i.e., need to escape).</p></li>
+</ol>
+<p>Maximum flow problem: send as much flow as possible from the source to the terminal.</p>
+<ul>
+<li><p>If <u>the maximum flow is equal to the number of “blue” nodes</u>: the escape game is <strong>solvable</strong>.</p></li>
+<li><p>If <u>the maximum flow is smaller than the number of “blue” nodes</u>: the escape game is <strong>not solvable</strong>.</p></li>
+</ul>
+<figure class="slide"><img loading="lazy" src="slides/ch12/s036.webp" alt="Slide 36"><figcaption>Slide 36</figcaption></figure></div></section>
+<section class="frame" id="s37"><h3 class="frame-title">Edge-disjoint paths</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch12/s037.webp" data-n="37" aria-expanded="false" title="Show the original slide">Slide 37</button></div><div class="frame-body"><div class="defn">
+<p><strong>Definition</strong> (Edge-disjoint paths).  <em>A set of paths <span class="math inline">\(\mathcal{P}\)</span> starting at a source node <span class="math inline">\(s\)</span> and ending at a terminal node <span class="math inline">\(t\)</span> is edge-disjoint if every edge in <span class="math inline">\(G\)</span> appears in at most one path in <span class="math inline">\(\mathcal{P}\)</span>.</em></p>
+</div>
+<ul>
+<li><p>Edge-disjoint paths are important: multiple ones between two nodes imply robustness.</p></li>
+<li><p>Many paths may use the same node, though.</p></li>
+</ul>
+<p>Maximum flow reformulation: pretty straightforward.</p>
+<ol>
+<li><p>Change the capacity of every edge to 1.</p></li>
+<li><p>Solve a maximum flow problem from <span class="math inline">\(s\)</span> to <span class="math inline">\(t\)</span>.</p></li>
+<li><p>The value of the max flow is the number of edge-disjoint paths.</p></li>
+</ol></div></section>
+<section class="frame" id="s38"><h3 class="frame-title">Node capacities</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch12/s038.webp" data-n="38" aria-expanded="false" title="Show the original slide">Slide 38</button></div><div class="frame-body"><p>What if.. we want to calculate a maximum flow from <span class="math inline">\(s\)</span> to <span class="math inline">\(t\)</span> but with node capacities <span class="math inline">\(v_i\)</span> (on top of the edge capacities <span class="math inline">\(u_{ij}\)</span>)?</p>
+<p>Escape game again:</p>
+<ul>
+<li><p>separate every node <span class="math inline">\(i\)</span> to <span class="math inline">\(i_{in}\)</span> and <span class="math inline">\(i_{out}\)</span>.</p></li>
+<li><p>connect <span class="math inline">\(i_{in}\)</span> to <span class="math inline">\(i_{out}\)</span> with an edge of capacity <span class="math inline">\(v_i\)</span>.</p></li>
+<li><p>replace incoming edges <span class="math inline">\(\left(j,i\right)\)</span> with <span class="math inline">\(\left(j,i_{in}\right)\)</span> and outgoing edge <span class="math inline">\(\left(i,j\right)\)</span> with <span class="math inline">\(\left(i_{out},j\right)\)</span> (and the original capacities <span class="math inline">\(u_{ji}\)</span> and <span class="math inline">\(u_{ij}\)</span>).</p></li>
+<li><p>finally solve a max flow problem from <span class="math inline">\(s\)</span> to <span class="math inline">\(t\)</span>.</p></li>
+</ul>
+<p>By the way, we can use that to calculate sets of paths that are both edge- and node-disjoint!</p></div></section>
+<section class="frame" id="s39"><h3 class="frame-title">Tying it all together: the evacuation planning problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch12/s039.webp" data-n="39" aria-expanded="false" title="Show the original slide">Slide 39</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> <em>Given a set of sources/neighborhoods and a set of terminals/shelters, can you find the maximum flow that we can send from the sources to the terminals?</em></p>
+</div>
+<ul>
+<li><p>Difference 1: multiple sources/multiple terminals.</p></li>
+<li><p>Difference 2: neighborhoods may have different populations.</p></li>
+<li><p>Difference 3: shelters have different capacities.</p></li>
+<li><p>More extensions? More ideas?</p></li>
+</ul></div></section>
+<section class="frame has-fig" id="s40"><h3 class="frame-title">Visually</h3><div class="frame-tools"><span class="slide-badge">Slide 40</span></div><div class="frame-body"><figure id="ch12-38-evac">
+<figure class="slide"><img loading="lazy" src="slides/ch12/s040.webp" alt="Slide 40"><figcaption>Slide 40</figcaption></figure>
+<figcaption>A toy transportation network for evacuation planning. assume the numbers on the arcs are capacities; all demands are known and equal to some integer <span class="math inline">\(d_i, i=1,\ldots, 7\)</span>; the two shelters have capacities <span class="math inline">\(u_1, u_2\)</span>. <span id="ch12-38-evac" data-label="evac"></span></figcaption>
+</figure></div></section>
+<section class="frame" id="s41"><h3 class="frame-title">Edmonds-Karp algorithm</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch12/s041.webp" data-n="41" aria-expanded="false" title="Show the original slide">Slide 41</button></div><div class="frame-body"><p>The algorithm we just saw is also called the <strong>Ford-Fulkerson algorithm</strong>.</p>
+<p>Recall that one of the steps of the algorithm is “to find some path connecting <span class="math inline">\(s\)</span> to <span class="math inline">\(t\)</span> in the residual network.”</p>
+<p>If we do the following:</p>
+<ul>
+<li><p>Set a cost of 1 to every edge in the residual network.</p></li>
+<li><p>Find a shortest path from the source to the terminal.</p></li>
+<li><p>Always choose that as our augmenting path.</p></li>
+</ul>
+<p>Then, the algorithm (called the <strong>Edmonds-Karp</strong> algorithm) has <span class="math inline">\(\mathcal{O}(m^2n)\)</span> complexity, compared to the <span class="math inline">\(\mathcal{O}(mn^2U)\)</span> of the augmenting path algorithm.</p></div></section>
+<section class="frame" id="s42"><h3 class="frame-title">Shortest path <span class="math inline">\(\boldsymbol{+}\)</span> maximum flow</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch12/s042.webp" data-n="42" aria-expanded="false" title="Show the original slide">Slide 42</button></div><div class="frame-body"><div class="colgroup">
+<div class="colitem">
+<p><strong>Shortest path problems</strong>:</p>
+<ul>
+<li><p><strong>Goal</strong>: to find the shortest path between one or more pairs of nodes (origin-destination pairs).</p></li>
+<li><p><strong>Parameters</strong>: arc costs.</p></li>
+<li><p><strong>Setup</strong>: directed network.</p></li>
+</ul>
+</div>
+<div class="colitem">
+<p><strong>Maximum flow problems</strong>:</p>
+<ul>
+<li><p><strong>Goal</strong>: to find the maximum amount of flow we can send from a source to a terminal.</p></li>
+<li><p><strong>Parameters</strong>: arc capacities.</p></li>
+<li><p><strong>Setup</strong>: directed network.</p></li>
+</ul>
+</div>
+</div>
+<p><strong>Minimum cost network flows</strong> are the combination of these two problems.</p>
+<ul>
+<li><p><strong>Goal</strong>: to find the minimum cost (<strong>shortest paths</strong>) amount of flows to satisfy all supply and demands (<strong>maximum flows</strong>).</p></li>
+<li><p><strong>Parameters</strong>: both arc costs and capacities.</p></li>
+<li><p>How much more difficult are minimum cost network flows to solve?</p></li>
+<li><p>Can we use strategies from earlier to solve them?</p></li>
+</ul></div></section>
+<section class="frame" id="s43"><h3 class="frame-title">Problem definition</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch12/s043.webp" data-n="43" aria-expanded="false" title="Show the original slide">Slide 43</button></div><div class="frame-body"><div class="definition">
+<p><strong>Definition</strong> (Minimum cost network flows).  <em>Given a network <span class="math inline">\(G(V,E)\)</span> with a cost function on the arcs <span class="math inline">\(c: E\rightarrow \mathbb{R}\)</span> and capacities on the arcs <span class="math inline">\(u: E\rightarrow \mathbb{Z}\)</span>, and supplies/demands on the nodes <span class="math inline">\(b_i\)</span> (positive if supply, and negative if demand), how should we route units from supplies to demands with the minimum cost?</em></p>
+</div>
+<p>Minimum cost network flow problems require:</p>
+<ol>
+<li><p>Arc costs (<span class="math inline">\(c_{ij}\)</span>); shortest path problems.</p></li>
+<li><p>Arc capacities (<span class="math inline">\(u_{ij}\)</span>). maximum flow problems.</p></li>
+<li><p>Node demands and supplies (<span class="math inline">\(b_i\)</span>). We assume negative for demands and positive for supplies.</p></li>
+</ol></div></section>
+</article>
+<nav class="pager"><a class="prev" href="ch11.html"><span>Previous · Chapter 11</span>Network flows in disaster management</a><a class="next" href="ch13.html"><span>Next · Chapter 13</span>Minimum cost network flows in disaster management (I)</a></nav>
+<footer class="foot">© Chrysafis Vogiatzis. Do not distribute without permission of the author.</footer>
+</main>
+<aside class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ol><li class="lvl3"><a href="#s2">Review</a></li><li class="lvl3"><a href="#s3">Residual networks: motivation</a></li><li class="lvl3"><a href="#s4">Residual networks</a></li><li class="lvl3"><a href="#s5">Residual networks: construction</a></li><li class="lvl3"><a href="#s6">Residual networks: finding augmenting paths</a></li><li class="lvl3"><a href="#s7">Updating</a></li><li class="lvl3"><a href="#s8">The Ford-Fulkerson method</a></li><li class="lvl3"><a href="#s9">Example</a></li><li class="lvl3"><a href="#s10">Iteration 1</a></li><li class="lvl3"><a href="#s11">Iteration 2</a></li><li class="lvl3"><a href="#s12">Iteration 3</a></li><li class="lvl3"><a href="#s13">Iteration 4</a></li><li class="lvl3"><a href="#s14">Iteration 5</a></li><li class="lvl3"><a href="#s15">Minimum cut</a></li><li class="lvl3"><a href="#s16">Minimum cut algorithm</a></li><li class="lvl3"><a href="#s17">Small example</a></li><li class="lvl3"><a href="#s18">In-class activity</a></li><li class="lvl3"><a href="#s19">Correctness</a></li><li class="lvl3"><a href="#s20">Correctness-1</a></li><li class="lvl3"><a href="#s21">Correctness-2</a></li><li class="lvl3"><a href="#s22">Correctness-3</a></li><li class="lvl3"><a href="#s23">Correctness-4</a></li><li class="lvl3"><a href="#s24">Correctness</a></li><li class="lvl3"><a href="#s25">Complexity</a></li><li class="lvl3"><a href="#s26">Pros and cons</a></li><li class="lvl3"><a href="#s27">Example of worst case behavior</a></li><li class="lvl3"><a href="#s29">Toy example</a></li><li class="lvl3"><a href="#s30">Solution: iteration 1</a></li><li class="lvl3"><a href="#s31">Solution: the first residual network</a></li><li class="lvl3"><a href="#s32">Solution: the second residual network</a></li><li class="lvl3"><a href="#s33">Solution: the minimum cut</a></li><li class="lvl3"><a href="#s34">Maximum matchings</a></li><li class="lvl3"><a href="#s35">Escape game</a></li><li class="lvl3"><a href="#s36">Escape game: reformulation</a></li><li class="lvl3"><a href="#s37">Edge-disjoint paths</a></li><li class="lvl3"><a href="#s38">Node capacities</a></li><li class="lvl3"><a href="#s39">Tying it all together: the evacuation planning problem</a></li><li class="lvl3"><a href="#s40">Visually</a></li><li class="lvl3"><a href="#s41">Edmonds-Karp algorithm</a></li><li class="lvl3"><a href="#s42">Shortest path <span class="math inline">\(\boldsymbol{+}\)</span> maximum flow</a></li><li class="lvl3"><a href="#s43">Problem definition</a></li></ol></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn lb-close" aria-label="Close">✕</button></div>
+</body>
+</html>
