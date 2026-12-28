@@ -118,7 +118,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </ul></li>
 <li><p><strong>Connectivity/Robustness</strong>:</p>
 <ul>
-<li><p>need to remove all clique nodes to disconnect.</p></li>
+<li><p>cliques can never be disconnected: we can only shrink them to a single node.</p></li>
 <li><p>need to remove <span class="math inline">\(\geq k\)</span> nodes from a <span class="math inline">\(k\)</span>-block to disconnect.</p></li>
 </ul></li>
 </ul></div></section>
@@ -629,19 +629,19 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <div class="colitem">
 <div class="center">
 <p><span class="math inline">\(k=1\)</span></p>
-<p><img loading="lazy" src="img/ch20/Figures_degree1.webp" style="width:100%" alt="" /></p>
+<p><img loading="lazy" src="img/ch20/Figures_betweenness1.webp" style="width:100%" alt="" /></p>
 </div>
 </div>
 <div class="colitem">
 <div class="center">
 <p><span class="math inline">\(k=2\)</span></p>
-<p><img loading="lazy" src="img/ch20/Figures_degree2.webp" style="width:100%" alt="" /></p>
+<p><img loading="lazy" src="img/ch20/Figures_betweenness2.webp" style="width:100%" alt="" /></p>
 </div>
 </div>
 <div class="colitem">
 <div class="center">
 <p><span class="math inline">\(k=5\)</span></p>
-<p><img loading="lazy" src="img/ch20/Figures_degree5.webp" style="width:100%" alt="" /></p>
+<p><img loading="lazy" src="img/ch20/Figures_betweenness5.webp" style="width:100%" alt="" /></p>
 </div>
 </div>
 </div></div></section>
@@ -671,9 +671,9 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <section class="frame" id="s42"><h3 class="frame-title">Betweenness variants: constraints</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s042.webp" data-n="42" aria-expanded="false" title="Show the original slide">Slide 42</button></div><div class="frame-body"><p>Calculate in advance all <span class="math inline">\(P_{k\ell}\)</span> shortest paths: let the set be <span class="math inline">\(\mathcal{P}_{k\ell}\)</span>.</p>
 <p>Then, we have:</p>
 <ul>
-<li><p>Optimistic: we want a constraint that states that if at least one shortest path passes through some node <span class="math inline">\(i\in S\)</span>, then we count the path: <span class="math display">\[y_{k\ell}\geq \frac{\sum\limits_{i\in P_{k\ell}} x_i}{k}, ~\forall P_{k\ell}\in \mathcal{P}_{k\ell}.\]</span></p></li>
-<li><p>Pessimistic: we want to ensure that if at least one shortest path does not pass through some node <span class="math inline">\(i\in S\)</span>, then we do not count the path: <span class="math display">\[y_{k\ell}\leq \sum\limits_{i\in P_{k\ell}} x_i, ~\forall P_{k\ell}\in \mathcal{P}_{k\ell}.\]</span></p></li>
-<li><p>Probabilistic: we first need to update <span class="math inline">\(y_{k\ell}\)</span> to <span class="math inline">\(y_{k\ell}^p\)</span>: that is a binary variable telling us whether to count path <span class="math inline">\(p\)</span> connecting <span class="math inline">\(k\)</span> and <span class="math inline">\(\ell\)</span>. Finally, we update the objective function to <span class="math display">\[\sum\limits_{i\in V}\sum\limits_{j\in V}\sum\limits_{p\in \mathcal{P}_{ij}} \frac{y^p_{ij}}{\left|\mathcal{P}_{ij}\right|}.\]</span></p></li>
+<li><p>Optimistic: we want a constraint that states that if at least one shortest path passes through some node <span class="math inline">\(i\in S\)</span>, then we count the pair. We maximize, so we need an upper bound, with the nodes of <em>all</em> shortest paths: <span class="math display">\[y_{k\ell}\leq \sum\limits_{i\in \bigcup P_{k\ell}} x_i.\]</span></p></li>
+<li><p>Pessimistic: we want to ensure that if at least one shortest path does not pass through some node <span class="math inline">\(i\in S\)</span>, then we do not count the pair: <span class="math display">\[y_{k\ell}\leq \sum\limits_{i\in P_{k\ell}} x_i, ~\forall P_{k\ell}\in \mathcal{P}_{k\ell}.\]</span></p></li>
+<li><p>Probabilistic: we first need to update <span class="math inline">\(y_{k\ell}\)</span> to <span class="math inline">\(y_{k\ell}^p\)</span>: that is a binary variable telling us whether to count path <span class="math inline">\(p\)</span> connecting <span class="math inline">\(k\)</span> and <span class="math inline">\(\ell\)</span> (<span class="math inline">\(y^p_{k\ell}\leq \sum_{i\in p} x_i\)</span>). Finally, we update the objective function to <span class="math display">\[\sum\limits_{i\in V}\sum\limits_{j\in V}\sum\limits_{p\in \mathcal{P}_{ij}} \frac{y^p_{ij}}{\left|\mathcal{P}_{ij}\right|}.\]</span></p></li>
 </ul></div></section>
 <section class="frame has-fig" id="s43"><h3 class="frame-title">Clique centrality (and others..)</h3><div class="frame-tools"><span class="slide-badge">Slide 43</span></div><div class="frame-body"><div class="colgroup">
 <div class="colitem">

@@ -137,7 +137,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
         
 \end{align}\]</span></p></div></section>
 <section class="frame" id="s7"><h3 class="frame-title">Single-sourcing</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch04/s007.webp" data-n="7" aria-expanded="false" title="Show the original slide">Slide 7</button></div><div class="frame-body"><ul>
-<li><p>Single-sourcing requires a slight redefinition of variables: <span class="math display">\[x_{ij}=\begin{cases}0, &amp; \text{if location $j$ is served by facility $i$} \\ 1, &amp; \text{otherwise.}\end{cases}.\]</span></p></li>
+<li><p>Single-sourcing requires a slight redefinition of variables: <span class="math display">\[x_{ij}=\begin{cases}1, &amp; \text{if location $j$ is served by facility $i$,} \\ 0, &amp; \text{otherwise.}\end{cases}\]</span></p></li>
 <li><p>Recall that earlier <span class="math inline">\(x_{ij}\)</span> was the quantity that facility <span class="math inline">\(i\)</span> was committing to location <span class="math inline">\(j\)</span>.</p></li>
 <li><p>This means that the old version of <span class="math inline">\(x_{ij}\)</span> can now be made equal to <span class="math inline">\(h_j\cdot x_{ij}\)</span>...</p></li>
 </ul>
@@ -145,7 +145,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
              \min ~~ &amp; \sum\limits_{i\in I}\sum\limits_{j\in J} c_{ij} h_j x_{ij} +\sum\limits_{i\in I} f_iy_i \\
              s.t. ~~ &amp; \sum\limits_{i\in I} y_i \leq p, \\
             &amp; \sum\limits_{i\in I} x_{ij} = 1, &amp;\forall j\in J, \\
-            &amp; \sum\limits_{j\in J}h_jx_{ij}\leq u_i\cdot y_i, &amp;\forall i\in I, \forall j\in J, \\
+            &amp; \sum\limits_{j\in J}h_jx_{ij}\leq u_i\cdot y_i, &amp;\forall i\in I, \\
             &amp; x_{ij} \in \{0,1\}, &amp; \forall i\in I, \forall j\in J,\\
             &amp; y_{i}\in\{0,1\}, &amp; \forall i\in I. 
         
@@ -160,15 +160,37 @@ options:{enableMenu:false},chtml:{scale:1.0}};
              \min ~~ &amp; Q \\
              s.t. ~~ &amp; \sum\limits_{i\in I} y_i \leq p, \\
             &amp; \sum\limits_{i\in I} x_{ij} = 1, &amp;\forall j\in J, \\
-            &amp; \sum\limits_{j\in J}h_jx_{ij}\leq u_i\cdot y_i, &amp;\forall i\in I, \forall j\in J, \\
-            &amp; Q \geq \sum\limits_{j\in J}d_{ij}x_{ij}, &amp; \forall i\in I,
+            &amp; \sum\limits_{j\in J}h_jx_{ij}\leq u_i\cdot y_i, &amp;\forall i\in I, \\
+            &amp; Q \geq \sum\limits_{i\in I}d_{ij}x_{ij}, &amp; \forall j\in J, \\
             &amp; x_{ij} \in \{0,1\}, &amp; \forall i\in I, \forall j\in J,\\
             &amp; y_{i}\in\{0,1\}, &amp; \forall i\in I.    
         
 \end{align}\]</span></p></div></section>
 <section class="frame" id="s10"><h3 class="frame-title"><span class="math inline">\(\boldsymbol{p}\)</span>-median vs. <span class="math inline">\(\boldsymbol{p}\)</span>-center</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch04/s010.webp" data-n="10" aria-expanded="false" title="Show the original slide">Slide 10</button></div><div class="frame-body"><p>Even in a simple example, where all the service locations are located on a line, we can show that the two problems will provide significantly different optimal solutions!</p>
 <ul>
-<li><p>Demand locations all on a line: <span class="math display">\[J = \{0, 2, 5, 8, 10\}.\]</span></p></li>
+<li><p>Five towns, all on a line, with different demands (populations):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Position</th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Demand <span class="math inline">\(h_j\)</span></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">50</td>
+</tr>
+</tbody>
+</table></li>
 <li><p>Candidate facilities: same as demand points (<span class="math inline">\(I=J\)</span>).</p></li>
 <li><p>Number of facilities to open: <span class="math inline">\(p = 2\)</span>.</p></li>
 <li><p>Distance metric: Euclidean distance on the line.</p></li>
@@ -179,12 +201,12 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </div>
 <div class="box box-block">
 <div class="box-title">p-Median Problem</div>
-<p>Minimize the <strong>sum</strong> of distances all clients travel to the nearest facility: <span class="math display">\[\min_{S \subseteq I, |S|=p} \sum_{j \in J} \min_{i \in S} d_{ij}\]</span></p>
+<p>Minimize the <strong>demand-weighted sum</strong> of distances to the nearest facility: <span class="math display">\[\min_{S \subseteq I, |S|=p} \sum_{j \in J} h_j \min_{i \in S} d_{ij}\]</span></p>
 </div></div></section>
 <section class="frame has-fig" id="s12"><h3 class="frame-title">Solving the problems</h3><div class="frame-tools"><span class="slide-badge">Slide 12</span></div><div class="frame-body"><ul>
-<li><p>For <span class="math inline">\(p=1\)</span>, both problems select facility at 5 (minimizes max and sum distances).</p>
+<li><p>For <span class="math inline">\(p=1\)</span>, both problems select facility at 5 (minimizes both the max and the weighted sum).</p>
 <table>
-<caption>Max and sum distances for single facility locations</caption>
+<caption>Max distance and weighted sum of distances for single facility locations</caption>
 <thead>
 <tr>
 <th style="text-align: center;">Facility</th>
@@ -205,24 +227,24 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <td style="text-align: center;">10</td>
 </tr>
 <tr>
-<td style="text-align: center;">Sum distance to clients</td>
-<td style="text-align: center;">25</td>
-<td style="text-align: center;">19</td>
-<td style="text-align: center;">16</td>
-<td style="text-align: center;">19</td>
-<td style="text-align: center;">25</td>
+<td style="text-align: center;">Weighted sum of distances</td>
+<td style="text-align: center;">850</td>
+<td style="text-align: center;">630</td>
+<td style="text-align: center;">360</td>
+<td style="text-align: center;">390</td>
+<td style="text-align: center;">450</td>
 </tr>
 </tbody>
 </table></li>
-<li><p>For <span class="math inline">\(p=2\)</span>, the two problems are solved vastly differently!</p>
+<li><p>For <span class="math inline">\(p=2\)</span>, the two problems have different solutions!</p>
 <ul>
-<li><p><strong><span class="math inline">\(\boldsymbol{p}\)</span>-Center solution:</strong> Facilities at 2 and 8</p>
+<li><p><strong><span class="math inline">\(\boldsymbol{p}\)</span>-Center solution:</strong> Facilities at 2 and 8 (tied with 0 and 8, and 2 and 10)</p>
 <ul>
-<li><p>Maximum distance to nearest facility: 3.</p></li>
+<li><p>Maximum distance: <strong>3</strong>. Weighted sum: 270.</p></li>
 </ul></li>
 <li><p><strong><span class="math inline">\(\boldsymbol{p}\)</span>-Median solution:</strong> Facilities at 5 and 10</p>
 <ul>
-<li><p>These locations minimize the sum of distances.</p></li>
+<li><p>Maximum distance: 5. Weighted sum: <strong>100</strong>. The 10 people at position 0 travel the farthest.</p></li>
 </ul></li>
 </ul></li>
 </ul>

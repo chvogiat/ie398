@@ -115,7 +115,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 \begin{cases}
 1 &amp; \text{if edge } (i,j) \text{ is selected} \\
 0 &amp; \text{otherwise}
-\end{cases}\]</span> and <span class="math display">\[f_{ij}^k=\text{flow on edge $\left(i,j\right)$ originating from terminal $k$}\]</span></p>
+\end{cases}\]</span> and <span class="math display">\[f_{ij}^k=\text{flow from $r$ to $k$ on edge $\left(i,j\right)$, from $i$ to $j$}\]</span> where <span class="math inline">\(r\in T\)</span> is a terminal that we pick as the root (any of them).</p>
 <p>Then, we can formulate the Steiner tree problem as:</p>
 <p><span class="math display">\[\begin{align*}
     \min~ &amp; \sum\limits_{\left(i,j\right)\in E} w_{ij}x_{ij} \\
@@ -125,10 +125,10 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 1 &amp; \text{if } i = r \\
 -1 &amp; \text{if } i = k \\
 0 &amp; \text{otherwise}
-\end{cases}, &amp; \forall k\in T\setminus \left\{r\right\} \\
-&amp; f_{ij}^k \le x_{ij}, &amp; \forall (i,j)\in E,\ \forall k \in T \setminus \{r\} \\
+\end{cases}, &amp; \forall i\in V,\ \forall k\in T\setminus \left\{r\right\} \\
+&amp; f_{ij}^k \le x_{ij}, \ f_{ji}^k \le x_{ij}, &amp; \forall (i,j)\in E,\ \forall k \in T \setminus \{r\} \\
 &amp; x_{ij} \in \{0,1\}, &amp; \forall (i,j)\in E, \\
-&amp; f_{ij}^k \geq 0, &amp; \forall (i,j)\in E, \forall k \in T \setminus \{r\}.
+&amp; f_{ij}^k, f_{ji}^k \geq 0, &amp; \forall (i,j)\in E, \forall k \in T \setminus \{r\}.
 \end{align*}\]</span></p></div></section>
 <section class="frame" id="s6"><h3 class="frame-title">What we can do</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch24/s006.webp" data-n="6" aria-expanded="false" title="Show the original slide">Slide 6</button></div><div class="frame-body"><p>Initially, we should:</p>
 <ol>

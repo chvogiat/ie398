@@ -120,8 +120,8 @@ options:{enableMenu:false},chtml:{scale:1.0}};
  \min~~~ &amp; \sum\limits_{i=1}^m \sum\limits_{j=1}^n c_{ij}x_{ij} \\
     s.t. ~~~ &amp; \sum\limits_{i=1}^m x_{ij} = d_j, &amp;\forall j=1,\ldots,n, &amp;&amp; \textcolor{red}{\lambda_j} \\ &amp;\sum\limits_{j=1}^n x_{ij} = u_i, &amp;\forall i=1,\ldots,m, &amp;&amp; \textcolor{red}{\mu_i} \\ &amp; x_{ij} \leq u_i \hat{y}_{ij}, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n, &amp; &amp; \textcolor{red}{\pi_{ij}}  \\  &amp;x_{ij}\in\mathbb{Z}^+, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n. 
 \end{align*}\]</span> <span class="math display">\[\begin{align*}
- \max~~~ &amp; \sum\limits_{i=1}^m u_i \mu_i + \sum\limits_{j=1}^n d_j\lambda_j+-\sum\limits_{i=1}^m\sum\limits_{j=1}^n\left(u_i\hat{y}_{ij}\right)\pi_{ij} \\
-    s.t. ~~~ &amp; \mu_i+\lambda_j+\pi_{ij}-\pi_{ij}\leq c_{ij}\\ &amp; \pi_{ij}\leq\geq 0. 
+ \max~~~ &amp; \sum\limits_{i=1}^m u_i \mu_i + \sum\limits_{j=1}^n d_j\lambda_j-\sum\limits_{i=1}^m\sum\limits_{j=1}^n\left(u_i\hat{y}_{ij}\right)\pi_{ij} \\
+    s.t. ~~~ &amp; \mu_i+\lambda_j-\pi_{ij}\leq c_{ij}\\ &amp; \pi_{ij}\geq 0. 
 \end{align*}\]</span></p></div></section>
 <section class="frame" id="s7"><h3 class="frame-title">General idea</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s007.webp" data-n="7" aria-expanded="false" title="Show the original slide">Slide 7</button></div><div class="frame-body"><p>To sum up:</p>
 <ol>
@@ -185,7 +185,7 @@ LP: &amp; \min~~ &amp;4x_1 &amp;&amp;+6x_2 &amp;&amp; +2x_3  &amp;&amp;+4x_4&amp
 <div class="colitem">
 <p><span class="math display">\[\begin{alignat*}
 {7}
-        D_1: &amp; \max~~ &amp;\left(3-x_5\right)\pi_1 &amp;&amp;+\left(4-3x_3\right)\pi_2   \\
+        D_1: &amp; \max~~ &amp;\left(3-x_5\right)\pi_1 &amp;&amp;+\left(4-3x_5\right)\pi_2   \\
         &amp;s.t.~~&amp;\pi_1&amp;&amp;+2\pi_2 &amp;\leq 4 \\
         &amp;~~&amp;2\pi_1&amp;&amp;-\pi_2 &amp; \leq 6 \\
         &amp;~~&amp; \pi_1, &amp;&amp; \pi_2  &amp;\geq0.
@@ -199,7 +199,7 @@ LP: &amp; \min~~ &amp;4x_1 &amp;&amp;+6x_2 &amp;&amp; +2x_3  &amp;&amp;+4x_4&amp
         &amp;s.t.~~&amp;\pi_3&amp;&amp;+-2\pi_4 &amp;\leq 2 \\
         &amp;~~&amp; \pi_3&amp;&amp;  &amp; \leq 4 \\
         &amp;~~&amp; \pi_3 &amp;&amp; &amp;\geq 0 \\
-        &amp;~~&amp;  &amp;&amp;\pi_4 &amp;\leq\geq 0.
+        &amp;~~&amp;  &amp;&amp;\pi_4 &amp;\geq 0.
         
 \end{alignat*}\]</span></p>
 </div>
@@ -224,7 +224,7 @@ We must have gotten <span class="math inline">\(\pi_1^*=\pi_2^*=0\)</span> and <
 <div class="colitem">
 <p><span class="math display">\[\begin{alignat*}
 {7}
-        D_1: &amp; \max~~ &amp;\left(3-x_5\right)\pi_1 &amp;&amp;+\left(4-3x_3\right)\pi_2   \\
+        D_1: &amp; \max~~ &amp;\left(3-x_5\right)\pi_1 &amp;&amp;+\left(4-3x_5\right)\pi_2   \\
         &amp;s.t.~~&amp;\pi_1&amp;&amp;+2\pi_2 &amp;\leq 4 \\
         &amp;~~&amp;2\pi_1&amp;&amp;-\pi_2 &amp; \leq 6 \\
         &amp;~~&amp; \pi_1, &amp;&amp; \pi_2  &amp;\geq0.
@@ -238,7 +238,7 @@ We must have gotten <span class="math inline">\(\pi_1^*=\pi_2^*=0\)</span> and <
         &amp;s.t.~~&amp;\pi_3&amp;&amp;+-2\pi_4 &amp;\leq 2 \\
         &amp;~~&amp; \pi_3&amp;&amp;  &amp; \leq 4 \\
         &amp;~~&amp; \pi_3 &amp;&amp; &amp;\geq 0 \\
-        &amp;~~&amp;  &amp;&amp;\pi_4 &amp;\leq\geq 0.
+        &amp;~~&amp;  &amp;&amp;\pi_4 &amp;\geq 0.
         
 \end{alignat*}\]</span></p>
 </div>
@@ -248,7 +248,7 @@ We must have gotten <span class="math inline">\(\pi_1^*=\pi_2^*=0\)</span> and <
 <div class="colitem">
 <p><span class="math display">\[\begin{alignat*}
 {7}
-        D_1: &amp; \max~~ &amp;\left(3-x_5\right)\pi_1 &amp;&amp;+\left(4-3x_3\right)\pi_2   \\
+        D_1: &amp; \max~~ &amp;\left(3-x_5\right)\pi_1 &amp;&amp;+\left(4-3x_5\right)\pi_2   \\
         &amp;s.t.~~&amp;\pi_1&amp;&amp;+2\pi_2 &amp;\leq 4 \\
         &amp;~~&amp;2\pi_1&amp;&amp;-\pi_2 &amp; \leq 6 \\
         &amp;~~&amp; \pi_1, &amp;&amp; \pi_2  &amp;\geq0.
@@ -274,20 +274,20 @@ We must have gotten <span class="math inline">\(\pi_1^*=\pi_2^*=0\)</span> and <
 <p><span class="math inline">\(z_2 \geq 10+3x_5\)</span>.</p></li>
 </ol></div></section>
 <section class="frame" id="s12"><h3 class="frame-title">Back to the min cost flow problem with fixed costs</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s012.webp" data-n="12" aria-expanded="false" title="Show the original slide">Slide 12</button></div><div class="frame-body"><p><span class="math display">\[\begin{align*}
- \min~~~&amp; \sum\limits_{\left(i,j\right)\in A}(c_{ij}x_{ij}+f_{ij}y_{ij}) \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ij} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot y_{ij}, &amp; \forall \left(i,j\right)\in A, \\ &amp; y_{ij} \in\left\{0,1\right\}, &amp; \forall \left(i,j\right)\in A. 
+ \min~~~&amp; \sum\limits_{\left(i,j\right)\in A}(c_{ij}x_{ij}+f_{ij}y_{ij}) \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ji} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot y_{ij}, &amp; \forall \left(i,j\right)\in A, \\ &amp; y_{ij} \in\left\{0,1\right\}, &amp; \forall \left(i,j\right)\in A. 
 \end{align*}\]</span></p>
 <p>Assume <span class="math inline">\(y\)</span> is known and given to be <span class="math inline">\(\hat{y}\)</span>. Then, the subproblem is formulated as: <span class="math display">\[\begin{align*}
- \min~~~&amp; \sum\limits_{\left(i,j\right)\in A} c_{ij}x_{ij} \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ij} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot \hat{y}_{ij}, &amp; \forall \left(i,j\right)\in A.  
+ \min~~~&amp; \sum\limits_{\left(i,j\right)\in A} c_{ij}x_{ij} \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ji} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot \hat{y}_{ij}, &amp; \forall \left(i,j\right)\in A.  
 \end{align*}\]</span></p></div></section>
 <section class="frame" id="s13"><h3 class="frame-title">Subproblem dual</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s013.webp" data-n="13" aria-expanded="false" title="Show the original slide">Slide 13</button></div><div class="frame-body"><p>The subproblem (primal) is given by: <span class="math display">\[\begin{align*}
- \min~~~&amp; \sum\limits_{\left(i,j\right)\in A} c_{ij}x_{ij} \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ij} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot \hat{y}_{ij}, &amp; \forall \left(i,j\right)\in A.  
+ \min~~~&amp; \sum\limits_{\left(i,j\right)\in A} c_{ij}x_{ij} \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ji} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot \hat{y}_{ij}, &amp; \forall \left(i,j\right)\in A.  
 \end{align*}\]</span></p>
 <p>Its dual is: <span class="math display">\[\begin{align*}
- \max~~~&amp; \sum\limits_{i\in V} b_i\lambda_i+\sum\limits_{\left(i,j\right)\in A}u_{ij}\hat{y}_{ij}\mu_{ij} \\ s.t.~~~&amp; \lambda_j-\lambda_i-\mu_{ij} \leq c_{ij}, &amp; \forall \left(i,j\right) \in A, \\ &amp; \mu_{ij}\geq0.  
+ \max~~~&amp; \sum\limits_{i\in V} b_i\lambda_i-\sum\limits_{\left(i,j\right)\in A}u_{ij}\hat{y}_{ij}\mu_{ij} \\ s.t.~~~&amp; \lambda_i-\lambda_j-\mu_{ij} \leq c_{ij}, &amp; \forall \left(i,j\right) \in A, \\ &amp; \mu_{ij}\geq0.  
 \end{align*}\]</span></p></div></section>
 <section class="frame" id="s14"><h3 class="frame-title">Cuts</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s014.webp" data-n="14" aria-expanded="false" title="Show the original slide">Slide 14</button></div><div class="frame-body"><ul>
-<li><p><span>For an optimal dual solution <span class="math inline">\(\left(\lambda^*, \mu^*\right)\)</span>, we have an optimality cut of: <span class="math display">\[z\geq  \sum\limits_{i\in V} b_i\lambda^*_i+\sum\limits_{\left(i,j\right)\in A}u_{ij}{y}_{ij}\mu^*_{ij}\]</span></span></p></li>
-<li><p><span>For an unbounded ray (extreme direction) <span class="math inline">\(\left(\overline{\lambda}, \overline{\mu}\right)\)</span>, we have a feasibility cut in the form of: <span class="math display">\[\left(\sum\limits_{i\in V} b_i \overline{\lambda}_i+\sum\limits_{\left(i,j\right)\in A}u_{ij}\hat{y}_{ij}\overline{\mu}_{ij}\right)y\leq 0\]</span></span></p></li>
+<li><p><span>For an optimal dual solution <span class="math inline">\(\left(\lambda^*, \mu^*\right)\)</span>, we have an optimality cut of: <span class="math display">\[z\geq  \sum\limits_{i\in V} b_i\lambda^*_i-\sum\limits_{\left(i,j\right)\in A}u_{ij}{y}_{ij}\mu^*_{ij}\]</span></span></p></li>
+<li><p><span>For an unbounded ray (extreme direction) <span class="math inline">\(\left(\overline{\lambda}, \overline{\mu}\right)\)</span>, we have a feasibility cut in the form of: <span class="math display">\[\sum\limits_{i\in V} b_i \overline{\lambda}_i-\sum\limits_{\left(i,j\right)\in A}u_{ij}y_{ij}\overline{\mu}_{ij}\leq 0\]</span></span></p></li>
 </ul></div></section>
 <section class="frame" id="s15"><h3 class="frame-title">Main problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><p>Finally, the main problem is of the form: <span class="math display">\[\begin{align*}
  \min~~~&amp; \sum\limits_{\left(i,j\right)\in A} f_{ij}y_{ij}+z \\ s.t.~~~&amp; y_{ij}\in\left\{0,1\right\}, &amp; \forall \left(i,j\right)\in A, \\ &amp;z\geq 0.  
@@ -406,7 +406,7 @@ We must have gotten <span class="math inline">\(\pi_1^*=\pi_2^*=0\)</span> and <
 \end{align*}\]</span></p>
 <p>An interesting extension to the maximum version is the <strong>minimum cost multicommodity flow</strong> problem:</p>
 <p><span class="math display">\[\begin{align*}
-        \max &amp; \sum\limits_{p\in \mathcal{P}}\left(\sum\limits_{\left(i,j\right)\in p} c_{ij}\right) x_p \\
+        \min &amp; \sum\limits_{p\in \mathcal{P}}\left(\sum\limits_{\left(i,j\right)\in p} c_{ij}\right) x_p \\
         \text{s.t.} &amp; \sum\limits_{p\in \mathcal{P}_{s_kt_k}} x_p=d_{s_k, t_k}, &amp; \forall k=1,\ldots, K, \\
         &amp; \sum\limits_{p\in\mathcal{P}_{ij}} x_p \leq u_{ij}, &amp; \forall \left(i,j\right)\in E, \\
         &amp; x_p \geq 0, &amp; \forall p\in\mathcal{P}.
@@ -492,8 +492,8 @@ We must have gotten <span class="math inline">\(\pi_1^*=\pi_2^*=0\)</span> and <
 <p><span class="math display">\[\begin{alignat*}
 {9}
             &amp;\max &amp;~~ 5y_1&amp;+&amp;3y_2&amp;+&amp;y_3 \\
-            &amp; s.t. &amp;~~ y_1&amp;&amp; &amp;-&amp; y_3&amp; \leq~=&amp; 3, \\
-            &amp; &amp;~~2y_1&amp;+&amp;y_2&amp;+&amp;y_3&amp; \leq~=&amp; 2, \\
+            &amp; s.t. &amp;~~ y_1&amp;&amp; &amp;-&amp; y_3&amp; \leq~&amp; 3, \\
+            &amp; &amp;~~2y_1&amp;+&amp;y_2&amp;+&amp;y_3&amp; \leq~&amp; 2, \\
             &amp; &amp;~~y_1,&amp;&amp; y_2&amp;&amp; &amp;\geq~&amp; 0, \\
             &amp; &amp; &amp;&amp; &amp;&amp;y_3 &amp;\leq~&amp; 0.
         
@@ -777,7 +777,7 @@ We note that if we have a <em>feasible</em> solution <span class="math inline">\
         &amp; \lambda_{ij} \geq 0, &amp; \forall \left(i,j\right)\in E.
     
 \end{align*}\]</span></p>
-<p>Check that <span class="math inline">\(0\)</span> is a feasible solution to both the primal and the dual – thankfully!</p>
+<p>Check that <span class="math inline">\(x=0\)</span> is feasible for the primal and <span class="math inline">\(\lambda=1\)</span> is feasible for the dual – thankfully!</p>
 <p>Hence, due to the LP duality theorem the optimal solution to the dual and the primal will match at optimality! Specifically, letting <span class="math inline">\(z^*\left(\cdot\right)\)</span> be the optimal solution of each problem:</p>
 <p><span class="math display">\[\overbrace{z^*\left(DRMP\right)=z^*\left(PRMP\right)}^{\text{restricted dual and primal}} \leq \overbrace{z^*\left(DMP\right)=z^*\left(PMP\right)}^{\text{full dual and primal}}\]</span></p></div></section>
 <section class="frame" id="s50"><h3 class="frame-title">Step 3: identifying the pricing subproblem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s050.webp" data-n="50" aria-expanded="false" title="Show the original slide">Slide 50</button></div><div class="frame-body"><p>Assume that we have a feasible <span class="math inline">\(\lambda\)</span> for the dual restricted main problem. Then, we certainly have: <span class="math display">\[\sum\limits_{\left(i,j\right)\in p} \lambda_{ij} \geq 1, \forall p\in\mathcal{P}^\prime.\]</span></p>
@@ -788,16 +788,16 @@ We note that if we have a <em>feasible</em> solution <span class="math inline">\
 </ol>
 <p>Specifically, we need to add this path <span class="math inline">\(\hat{p}\)</span> to <span class="math inline">\(P^\prime\)</span> and reformulate the PMP.</p>
 <p>The important question here: <strong>how to find such a path?</strong></p></div></section>
-<section class="frame cont" id="s51"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s051.webp" data-n="51" aria-expanded="false" title="Show the original slide">Slide 51</button></div><div class="frame-body"><p>For the given <span class="math inline">\(\lambda\)</span> solution, the pricing subproblem is then the following:</p>
+<section class="frame cont" id="s51"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s051.webp" data-n="51" aria-expanded="false" title="Show the original slide">Slide 51</button></div><div class="frame-body"><p>For the given <span class="math inline">\(\lambda\)</span> solution, the pricing subproblem (one per commodity <span class="math inline">\(k\)</span>) is then the following:</p>
 <p><span class="math display">\[\begin{align*}
         \min &amp; \sum\limits_{\left(i,j\right)\in E} \lambda_{ij}\cdot y_{ij} \\
-        \text{s.t.} &amp; \sum\limits_{j:\left(i,j\right)\in E}-\sum\limits_{j:\left(j,i\right)\in E}= \begin{cases} 1, &amp; \text{if~$i=s_k$} \\ -1, &amp; \text{if~$i=t_k$} \\ 0, &amp; \text{otherwise.} \end{cases}, &amp; \forall i\in V,\\
+        \text{s.t.} &amp; \sum\limits_{j:\left(i,j\right)\in E}y_{ij}-\sum\limits_{j:\left(j,i\right)\in E}y_{ji}= \begin{cases} 1, &amp; \text{if~$i=s_k$} \\ -1, &amp; \text{if~$i=t_k$} \\ 0, &amp; \text{otherwise.} \end{cases}, &amp; \forall i\in V,\\
         &amp; y_{ij} \geq 0, &amp; \forall \left(i,j\right)\in E.
     
 \end{align*}\]</span></p>
 <ol>
-<li><p>If the optimal objective function is <span class="math inline">\(\geq 1\)</span>, then we have identified an optimal solution.</p></li>
-<li><p>Otherwise, if there optimal objective function is <span class="math inline">\(&lt;1\)</span>, then we have identified a path <span class="math inline">\(\hat{p}=\left\{\left(i,j\right): y_{ij}=1\right\}\)</span>!</p></li>
+<li><p>If the optimal objective function is <span class="math inline">\(\geq 1\)</span> for every commodity <span class="math inline">\(k\)</span>, then we have identified an optimal solution.</p></li>
+<li><p>Otherwise, if the optimal objective function is <span class="math inline">\(&lt;1\)</span> for some <span class="math inline">\(k\)</span>, then we have identified a path <span class="math inline">\(\hat{p}=\left\{\left(i,j\right): y_{ij}=1\right\}\)</span>!</p></li>
 </ol>
 <p>Note that the pricing subproblem is nothing more than a shortest path problem with the costs of the edges being equal to <span class="math inline">\(\lambda_{ij}\)</span>.</p></div></section>
 <section class="frame has-fig" id="s52"><h3 class="frame-title">Column generation for the maximum multicommodity flow</h3><div class="frame-tools"><span class="slide-badge">Slide 52</span></div><div class="frame-body"><div class="center">
@@ -805,14 +805,14 @@ We note that if we have a <em>feasible</em> solution <span class="math inline">\
 </div></div></section>
 <section class="frame" id="s53"><h3 class="frame-title">Column generation: efficiency</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s053.webp" data-n="53" aria-expanded="false" title="Show the original slide">Slide 53</button></div><div class="frame-body"><p>So, since there is an exponential number of paths, and we add (at least one) path every time until we find the optimal solution, <strong>do we need to add an exponential number of columns in the worst case?</strong></p>
 <div class="theorem">
-<p><strong>Theorem</strong> <em>If the pricing subproblem for a linear program can be solved in polynomial time, then column generation will also terminate in polynomial time.</em></p>
+<p><strong>Theorem</strong> <em>If the pricing subproblem for a linear program can be solved in polynomial time, then the linear program can also be solved in polynomial time.</em></p>
 </div>
-<p>In our case, the pricing subproblem is a shortest path problem (<span class="math inline">\(K\)</span> shortest path problems to be exact), so we definitely will obtain an optimal solution in polynomial time.</p>
+<p>In our case, the pricing subproblem is a shortest path problem (<span class="math inline">\(K\)</span> shortest path problems to be exact), so an optimal solution can be found in polynomial time (using the ellipsoid method). Column generation itself has no such guarantee, but it is usually fast in practice.</p>
 <p>Moreover, we can show that we only need a restricted set of paths of cardinality <span class="math inline">\(|E|\)</span> to solve the problem.</p>
 <ul>
 <li><p>Consider a BFS to the PRMP (primal restricted main problem).</p></li>
 <li><p>There are <span class="math inline">\(|E|\)</span> constraints/rows, so a BFS has <span class="math inline">\(|E|\)</span> variables/columns.</p></li>
-<li><p>So, even if we begin with a larger <span class="math inline">\(\mathcal{P}^\prime\)</span> or with a restricted set that includes none of the optimal paths, we will be able to identify the solution in at most <span class="math inline">\(|E|\)</span> steps.</p></li>
+<li><p>So, there is an optimal solution that uses at most <span class="math inline">\(|E|\)</span> paths. However, we may need more than <span class="math inline">\(|E|\)</span> steps to find them!</p></li>
 </ul></div></section>
 </article>
 <nav class="pager"><a class="prev" href="ch15.html"><span>Previous · Chapter 15</span>Benders decomposition</a><a class="next" href="ch17.html"><span>Next · Chapter 17</span>Column generation (II)</a></nav>

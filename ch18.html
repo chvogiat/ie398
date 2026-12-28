@@ -92,7 +92,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </ul></div></section>
 <h2 class="part-heading" id="political-districting-example-and-codes-adapted-from-austin-">Political districting Example and codes adapted from Austin Buchanan .</h2>
 <section class="frame" id="s4"><h3 class="frame-title">Example 4: political districting</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch18/s004.webp" data-n="4" aria-expanded="false" title="Show the original slide">Slide 4</button></div><div class="frame-body"><p>Political districting is the problem of partitioning a region (a state, a country, etc.) into electoral districts, such as each district is assigned a political representative.</p>
-<p>In the US, congressional districts are (by the Constitution):</p>
+<p>In the US, congressional districts are expected to be (equal populations come from the Constitution; the other two, mostly from state laws):</p>
 <ol>
 <li><p>compact (i.e., electors should live close to each other),</p></li>
 <li><p>contiguous (i.e., electors should be able to travel within the district without having to visit a different district),</p></li>
@@ -193,7 +193,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <li id="ch18-10-fn1"><p>SW Hess, JB Weaver, HJ Siegfeldt, JN Whelan, and PA Zitlau. Nonpartisan political redistricting by computer. Operations Research, 13(6):998–1006, 1965.<a href="#ch18-10-fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></section>
-<section class="frame" id="s13"><h3 class="frame-title">Solving the problem (for NE)</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch18/s013.webp" data-n="13" aria-expanded="false" title="Show the original slide">Slide 13</button></div><div class="frame-body"><p>Solving the problem using <strong>census tracts</strong> (counties results in infeasibility due to the large population of some counties) for the state of Nebraska<a href="#ch18-11-fn1" class="footnote-ref" id="ch18-11-fnref1" role="doc-noteref"><sup>1</sup></a>, we get the following setup:</p>
+<section class="frame" id="s13"><h3 class="frame-title">Solving the problem (for NE)</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch18/s013.webp" data-n="13" aria-expanded="false" title="Show the original slide">Slide 13</button></div><div class="frame-body"><p>Solving the problem using <strong>census tracts</strong> (counties are bigger, which makes it harder to balance the populations) for the state of Nebraska<a href="#ch18-11-fn1" class="footnote-ref" id="ch18-11-fnref1" role="doc-noteref"><sup>1</sup></a>, we get the following setup:</p>
 <div class="center">
 <p><img loading="lazy" src="img/ch18/Figures_solution1.webp" style="width:100%" alt="" /></p>
 </div>
@@ -213,7 +213,7 @@ Let’s go back and add them.</p>
 </ul>
 <p>Mathematically:</p>
 <p>Let <span class="math inline">\(f_{ij}^v\geq 0\)</span> be the flow on edge <span class="math inline">\(\left(i,j\right)\)</span> originating from parcel <span class="math inline">\(v\)</span>. Then: <span class="math display">\[\begin{align*}
- &amp; \sum\limits_{j: (j,i)\in E} f_{ji}^v- \sum\limits_{j: (i,j)\in E} f_{ij}^v=x_{iv}, ~~\forall i\in V\setminus\left\{v\right\}, \forall v\in V. \\ &amp;\sum\limits_{j: (j,i)\in E} f_{ji}^v=\left(n-1\right)x_{iv}, ~~\forall i\in V\setminus\left\{v\right\}, \forall v\in V. \\ &amp;\sum\limits_{j: (j,v)\in E} f_{jv}^v=0, ~~\forall v\in V.  
+ &amp; \sum\limits_{j: (j,i)\in E} f_{ji}^v- \sum\limits_{j: (i,j)\in E} f_{ij}^v=x_{iv}, ~~\forall i\in V\setminus\left\{v\right\}, \forall v\in V. \\ &amp;\sum\limits_{j: (j,i)\in E} f_{ji}^v\leq\left(n-1\right)x_{iv}, ~~\forall i\in V\setminus\left\{v\right\}, \forall v\in V. \\ &amp;\sum\limits_{j: (j,v)\in E} f_{jv}^v=0, ~~\forall v\in V.  
 \end{align*}\]</span></p>
 <p>Note that this is a <strong>multicommodity network flow problem</strong>!</p>
 <section id="ch18-12-footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">

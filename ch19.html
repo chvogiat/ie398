@@ -274,7 +274,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </ul></li>
 <li><p><strong>Connectivity/Robustness</strong>:</p>
 <ul>
-<li><p>need to remove all clique nodes to disconnect.</p></li>
+<li><p>cliques can never be disconnected: we can only shrink them to a single node.</p></li>
 <li><p>need to remove <span class="math inline">\(\geq k\)</span> nodes from a <span class="math inline">\(k\)</span>-block to disconnect.</p></li>
 </ul></li>
 </ul></div></section>
@@ -308,7 +308,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <figure class="slide"><img loading="lazy" src="slides/ch19/s018.webp" alt="Slide 18"><figcaption>Slide 18</figcaption></figure></div></section>
 <section class="frame" id="s19"><h3 class="frame-title">Quasi-clique formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch19/s019.webp" data-n="19" aria-expanded="false" title="Show the original slide">Slide 19</button></div><div class="frame-body"><p><span class="math display">\[\begin{align*}
          \max~~ &amp; \sum\limits_{i\in V} x_i \\
-         s.t. ~~ &amp; \sum\limits_{\left(i,j\right)\in E}x_i\cdot x_j \geq \gamma \cdot \sum\limits_{i\in V}\sum\limits_{j\in V} x_i\cdot x_j, \\
+         s.t. ~~ &amp; \sum\limits_{\left(i,j\right)\in E}x_i\cdot x_j \geq \gamma \cdot \sum\limits_{i\in V}\sum\limits_{j\in V: j&gt;i} x_i\cdot x_j, \\
          ~~ &amp; x_i\in \left\{0,1\right\}, &amp; \forall i\in V.
     
 \end{align*}\]</span> Quadratic terms in constraint, so... Fortet’s linearization to the rescue:</p>
@@ -319,7 +319,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </ul>
 <p><span class="math display">\[\begin{align*}
          \max~~ &amp; \sum\limits_{i\in V} x_i \\
-         s.t. ~~ &amp; \sum\limits_{\left(i,j\right)\in E}w_{ij} \geq \gamma \cdot \sum\limits_{i\in V}\sum\limits_{j\in V} w_{ij}, \\
+         s.t. ~~ &amp; \sum\limits_{\left(i,j\right)\in E}w_{ij} \geq \gamma \cdot \sum\limits_{i\in V}\sum\limits_{j\in V: j&gt;i} w_{ij}, \\
          ~~ &amp; w_{ij}\leq x_i, w_{ij}\leq x_j, w_{ij}\geq x_i+x_j-1, &amp; \forall i,j \in V\\
          ~~ &amp; x_i\in \left\{0,1\right\}, &amp; \forall i\in V \\
          ~~ &amp; w_{ij}\geq 0, &amp; \forall i,j \in V.

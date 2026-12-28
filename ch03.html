@@ -86,14 +86,12 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <div class="colitem">
 <p>Scenario 1: average time<span class="math inline">\(=3.5\)</span>.</p>
 <div class="center">
-<p>= [draw, fill=blue!20, circle, node distance=1cm, thick] = [coordinate]</p>
 
 </div>
 </div>
 <div class="colitem">
 <p>Scenario 2: average time<span class="math inline">\(=3.75\)</span>.</p>
 <div class="center">
-<p>= [draw, fill=blue!20, circle, node distance=1cm, thick] = [coordinate]</p>
 
 </div>
 </div>
@@ -283,7 +281,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <p><span><strong>Variables:</strong></span></p>
 <ul>
 <li><p><span class="math inline">\(\textcolor{purple}{x_{ij}}\)</span>: # quantity to send to location <span class="math inline">\(\textcolor{red}{j\in J}\)</span> from facility <span class="math inline">\(\textcolor{blue}{i\in I}\)</span>.</p></li>
-<li><p><span class="math inline">\(\textcolor{blue}{y_i} =\left\{\begin{tabular}{ll} 1, &amp; if facility\)</span><span class="tc tc-blue">iI</span><span class="math inline">\(is opened, \\ 0, &amp; otherwise. \end{tabular}\right.\)</span></p></li>
+<li><p><span class="math inline">\(\textcolor{blue}{y_i} =\begin{cases} 1, &amp; \text{if facility $\textcolor{blue}{i\in I}$ is opened,} \\ 0, &amp; \text{otherwise.} \end{cases}\)</span></p></li>
 </ul></div></section>
 <section class="frame" id="s19"><h3 class="frame-title">Facility location: constraints</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch03/s019.webp" data-n="19" aria-expanded="false" title="Show the original slide">Slide 19</button></div><div class="frame-body"><p><span><strong>Constraints:</strong></span></p>
 <ol>

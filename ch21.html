@@ -177,7 +177,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </ul></li>
 <li><p>Important entities have many links <em>from other important entities</em> leading to them.</p>
 <ul>
-<li><p>Approach 2: <span class="math inline">\(r_i=\sum\limits_j \frac{1}{d_j} a_{ij} r_j\)</span> <span class="math inline">\(a_{ij}\)</span>: adjacency matrix entry.</p></li>
+<li><p>Approach 2: <span class="math inline">\(r_i=\sum\limits_j \frac{1}{d_j} a_{ji} r_j\)</span> <span class="math inline">\(a_{ji}=1\)</span> if <span class="math inline">\(j\)</span> links to <span class="math inline">\(i\)</span>.</p></li>
 <li><p>Interpretation: random walk on a graph.</p></li>
 </ul></li>
 </ol></div></section>
@@ -187,11 +187,11 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <ul>
 <li><p>Why out-degree only? In a random walk, when reaching a node, we can only exit through one of the outgoing arcs..</p></li>
 </ul></li>
-<li><p>Recall that <span class="math inline">\(r_i=\sum\limits_j \frac{1}{d_j} a_{ij} r_j\)</span>: in matrix form, we get <span class="math display">\[r = r AD^{-1}\]</span></p></li>
+<li><p>Recall that <span class="math inline">\(r_i=\sum\limits_j \frac{1}{d_j} a_{ji} r_j\)</span>: in matrix form, we get <span class="math display">\[r = r D^{-1}A\]</span></p></li>
 </ul>
 <p>How can we put this in different terms?</p>
 <ul>
-<li><p>Find stationary distribution of Markov chain defined by <span class="math inline">\(AD^{-1}\)</span>!</p></li>
+<li><p>Find stationary distribution of Markov chain defined by <span class="math inline">\(D^{-1}A\)</span>!</p></li>
 </ul></div></section>
 <section class="frame has-fig" id="s13"><h3 class="frame-title">Problem 1: getting stuck at a node</h3><div class="frame-tools"><span class="slide-badge">Slide 13</span></div><div class="frame-body"><div class="center">
 <p>Some webpages do not have any outgoing links.</p>
@@ -218,10 +218,10 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <p>Think of a random walker who can either follow any of the outgoing links (with probability <span class="math inline">\(\alpha\)</span>) <em>or</em> can teleport to any part of the network (with probability <span class="math inline">\(1-\alpha\)</span>).</p></div></section>
 <section class="frame" id="s15"><h3 class="frame-title">Irreducible PageRank</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><p>This is the ingenuous part of PageRank:</p>
 <ul>
-<li><p>render the transition matrix irreducible by making the random walk “jump” at random times in a totally new place (preventing it from being stuck).<span class="math display">\[r=r\left(\alpha AD^{-1} +\left(1-\alpha\right)\frac{1}{n} \mathbf{1}\mathbf{1}^T\right)\]</span></p></li>
+<li><p>render the transition matrix irreducible by making the random walk “jump” at random times in a totally new place (preventing it from being stuck).<span class="math display">\[r=r\left(\alpha D^{-1}A +\left(1-\alpha\right)\frac{1}{n} \mathbf{1}\mathbf{1}^T\right)\]</span></p></li>
 <li><p><span class="math inline">\(\alpha\)</span> is the damping factor (<span class="math inline">\(1-\alpha\)</span> is the teleportation probability).</p></li>
 </ul>
-<p>This can be solved (under the assumption that <span class="math inline">\(0&lt;\alpha&lt;1\)</span>) and we get the unique score as the <strong>eigenvector</strong> of <span class="math inline">\(\left(\alpha AD^{-1} +\left(1-\alpha\right)\frac{1}{n} \mathbf{1}\mathbf{1}^T\right)^T\)</span> corresponding to the eigenvalue equal to <span class="math inline">\(1\)</span>.</p></div></section>
+<p>This can be solved (under the assumption that <span class="math inline">\(0&lt;\alpha&lt;1\)</span>) and we get the unique score as the <strong>eigenvector</strong> of <span class="math inline">\(\left(\alpha D^{-1}A +\left(1-\alpha\right)\frac{1}{n} \mathbf{1}\mathbf{1}^T\right)^T\)</span> corresponding to the eigenvalue equal to <span class="math inline">\(1\)</span>.</p></div></section>
 <section class="frame has-fig" id="s16"><h3 class="frame-title">PageRank example</h3><div class="frame-tools"><span class="slide-badge">Slide 16</span></div><div class="frame-body"><div class="center">
 <figure class="slide"><img loading="lazy" src="slides/ch21/s016.webp" alt="Slide 16"><figcaption>Slide 16</figcaption></figure>
 </div>
@@ -235,21 +235,21 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </div>
 </div>
 <div class="center">
-<p><span class="math display">\[AD^{-1}=\begin{bmatrix} 0 &amp; 1/2 &amp; 1/2 &amp; 0 &amp; 0 \\ 1/3 &amp; 0 &amp; 1/3 &amp; 1/3 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \end{bmatrix}\]</span></p>
+<p><span class="math display">\[D^{-1}A=\begin{bmatrix} 0 &amp; 1/2 &amp; 1/2 &amp; 0 &amp; 0 \\ 1/3 &amp; 0 &amp; 1/3 &amp; 1/3 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \end{bmatrix}\]</span></p>
 </div></div></section>
 <section class="frame has-fig" id="s17"><h3 class="frame-title">PageRank solution</h3><div class="frame-tools"><span class="slide-badge">Slide 17</span></div><div class="frame-body"><div class="center">
 <figure class="slide"><img loading="lazy" src="slides/ch21/s017.webp" alt="Slide 17"><figcaption>Slide 17</figcaption></figure>
 </div>
 <p>Build the irreducible transition matrix (assume <span class="math inline">\(\alpha=0.85\)</span>):</p>
 <ul>
-<li><p><span class="math inline">\(P=\alpha AD^{-1} +\left(1-\alpha\right)\frac{1}{n} \mathbf{1}\mathbf{1}^T=\begin{bmatrix} 0.03 &amp; 0.455 &amp; 0.455 &amp; 0.03 &amp; 0.03 \\ 0.3133 &amp; 0.03 &amp; 0.3133 &amp; 0.3133 &amp; 0.03 \\ 0.03 &amp; 0.03 &amp; 0.03 &amp; 0.88 &amp; 0.03 \\ 0.03 &amp; 0.03 &amp; 0.03 &amp; 0.03 &amp; 0.88 \\ 0.03 &amp; 0.03 &amp; 0.88 &amp; 0.03 &amp; 0.03\end{bmatrix}\)</span></p></li>
+<li><p><span class="math inline">\(P=\alpha D^{-1}A +\left(1-\alpha\right)\frac{1}{n} \mathbf{1}\mathbf{1}^T=\begin{bmatrix} 0.03 &amp; 0.455 &amp; 0.455 &amp; 0.03 &amp; 0.03 \\ 0.3133 &amp; 0.03 &amp; 0.3133 &amp; 0.3133 &amp; 0.03 \\ 0.03 &amp; 0.03 &amp; 0.03 &amp; 0.88 &amp; 0.03 \\ 0.03 &amp; 0.03 &amp; 0.03 &amp; 0.03 &amp; 0.88 \\ 0.03 &amp; 0.03 &amp; 0.88 &amp; 0.03 &amp; 0.03\end{bmatrix}\)</span></p></li>
 <li><p>Need <span class="math inline">\(r=r\cdot P \implies r^T=P^Tr^T\)</span>, or equivalently, we are looking for the eigenvector of <span class="math inline">\(P^T\)</span> which corresponds to the <span class="math inline">\(\lambda=1\)</span> eigenvalue.</p></li>
 <li><p>Eigenvector corresponding to <span class="math inline">\(\lambda=1\)</span> (normalized): <span class="math display">\[\left[0.044,0.049,0.31,0.307,0.291\right].\]</span></p></li>
 </ul></div></section>
 <section class="frame" id="s18"><h3 class="frame-title">Eigenvector centrality</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s018.webp" data-n="18" aria-expanded="false" title="Show the original slide">Slide 18</button></div><div class="frame-body"><p>PageRank is a special case of eigenvector centrality.</p>
 <ul>
 <li><p>In degree, we only care about the <em>number</em> of neighbors.</p></li>
-<li><p>In PageRank, we assumed (naturally) that the influence of a node is divided at random among its neighbors and this influence is a function of the incoming arcs and reached that <span class="math display">\[r=r\left(\alpha AD^{-1} +\left(1-\alpha\right)\frac{1}{n} \mathbf{1}\mathbf{1}^T\right)\]</span></p></li>
+<li><p>In PageRank, we assumed (naturally) that the influence of a node is divided at random among its neighbors and this influence is a function of the incoming arcs and reached that <span class="math display">\[r=r\left(\alpha D^{-1}A +\left(1-\alpha\right)\frac{1}{n} \mathbf{1}\mathbf{1}^T\right)\]</span></p></li>
 <li><p>In eigenvector centrality, we assume that every node provides the same amount of influence to all the nodes and reach <span class="math display">\[\lambda c=Ac.\]</span></p>
 <ul>
 <li><p>From the <strong>Perron-Frobenius</strong> theorem, the only eigenvector where all components are non-negative and real is the one corresponding to the largest eigenvalue.</p></li>
@@ -459,7 +459,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <li><p>If the network is connected, then there is one eigenvalue equal to 0.</p></li>
 <li><p>If the network is disconnected, then there are as many eigenvalues equal to 0 as the connected components in the network.</p></li>
 </ul></li>
-<li><p>The second smallest eigenvalue is found by solving <span class="math display">\[\lambda_2=\min_{x\neq 0} \frac{x^TLx}{x^Tx}.\]</span></p></li>
+<li><p>The second smallest eigenvalue is found by solving <span class="math display">\[\lambda_2=\min_{x\neq 0: \sum x_i=0} \frac{x^TLx}{x^Tx}.\]</span></p></li>
 <li><p>The corresponding eigenvector is called the Fiedler vector and reveals information about possible partitions and the overall “connectedness” of the network at hand.</p></li>
 </ul></div></section>
 <section class="frame" id="s38"><h3 class="frame-title">How to partition in two?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s038.webp" data-n="38" aria-expanded="false" title="Show the original slide">Slide 38</button></div><div class="frame-body"><p>We can do either a naive or a more involved <em>heuristic</em> approach:</p>
@@ -640,7 +640,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 \left[ \frac{|E_c|}{|E|} - \left( \frac{d_c}{2|E|} \right) ^2 \right]\]</span> where <span class="math inline">\(|E_c|\)</span> is the number of edges in the community, <span class="math inline">\(d_c=\sum\limits_{i\in c} d_i\)</span>.</p></li>
 </ul></div></section>
 <section class="frame" id="s59"><h3 class="frame-title">Modularity algorithm</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s059.webp" data-n="59" aria-expanded="false" title="Show the original slide">Slide 59</button></div><div class="frame-body"><ol>
-<li><p>Start with <span class="math inline">\(n\)</span> communities: each vertex by itself. Note that <span class="math inline">\(Q=0\)</span>.</p></li>
+<li><p>Start with <span class="math inline">\(n\)</span> communities: each vertex by itself. Note that <span class="math inline">\(Q=-\sum_i \left(\frac{d_i}{2|E|}\right)^2&lt;0\)</span>.</p></li>
 <li><p>For every two communities, try to merge them and calculate the new value of <span class="math inline">\(Q\)</span>. Pick the two communities that lead to the biggest increase <span class="math inline">\(\Delta Q&gt;0\)</span> in modularity and merge them.</p></li>
 <li><p>Repeat until all possible merges have <span class="math inline">\(\Delta Q&lt;0\)</span>.</p></li>
 </ol>
@@ -725,12 +725,13 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </div></div></section>
 <section class="frame" id="s63"><h3 class="frame-title">Random graphs</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s063.webp" data-n="63" aria-expanded="false" title="Show the original slide">Slide 63</button></div><div class="frame-body"><ul>
 <li><p>We say a graph has good modularity for a given set of communities when <span class="math inline">\(Q\)</span> is above 0.3.</p></li>
-<li><p>What does modularity look like in random graphs?</p>
+<li><p>What does modularity look like in random graphs? With <span class="math inline">\(n=100\)</span> nodes, and the greedy algorithm:</p>
 <ul>
-<li><p>Erdös-Rényi: modularity is very small (close to 0).</p></li>
-<li><p>Watts-Strogatz: modularity is moderately high (above 0.1, 0.2)</p></li>
-<li><p>Barabási-Albert: modularity is high (above 0.3)</p></li>
+<li><p>Erdös-Rényi: 0.06 for <span class="math inline">\(p=0.5\)</span>, but 0.47 for <span class="math inline">\(p=0.04\)</span>!</p></li>
+<li><p>Watts-Strogatz: high (0.70 for 4 neighbors and a rewiring probability of 0.1).</p></li>
+<li><p>Barabási-Albert: 0.77 when we add 1 edge per new node, but 0.24 with 5.</p></li>
 </ul></li>
+<li><p>Sparse random graphs have high modularity by chance: compare <span class="math inline">\(Q\)</span> to that of random graphs with the same <span class="math inline">\(n\)</span> and <span class="math inline">\(|E|\)</span>.</p></li>
 </ul>
 <div class="colgroup">
 <div class="colitem">

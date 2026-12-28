@@ -326,7 +326,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
         &amp; \lambda_{ij} \geq 0, &amp; \forall \left(i,j\right)\in E.
     
 \end{align*}\]</span></p>
-<p>Check that <span class="math inline">\(0\)</span> is a feasible solution to both the primal and the dual – thankfully!</p>
+<p>Check that <span class="math inline">\(x=0\)</span> is feasible for the primal and <span class="math inline">\(\lambda=1\)</span> is feasible for the dual – thankfully!</p>
 <p>Hence, due to the LP duality theorem the optimal solution to the dual and the primal will match at optimality! Specifically, letting <span class="math inline">\(z^*\left(\cdot\right)\)</span> be the optimal solution of each problem:</p>
 <p><span class="math display">\[\overbrace{z^*\left(DRMP\right)=z^*\left(PRMP\right)}^{\text{restricted dual and primal}} \leq \overbrace{z^*\left(DMP\right)=z^*\left(PMP\right)}^{\text{full dual and primal}}\]</span></p></div></section>
 <section class="frame" id="s21"><h3 class="frame-title">Step 3: identifying the pricing subproblem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch17/s021.webp" data-n="21" aria-expanded="false" title="Show the original slide">Slide 21</button></div><div class="frame-body"><p>Assume that we have a feasible <span class="math inline">\(\lambda\)</span> for the dual restricted main problem. Then, we certainly have: <span class="math display">\[\sum\limits_{\left(i,j\right)\in p} \lambda_{ij} \geq 1, \forall p\in\mathcal{P}^\prime.\]</span></p>
@@ -337,16 +337,16 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </ol>
 <p>Specifically, we need to add this path <span class="math inline">\(\hat{p}\)</span> to <span class="math inline">\(P^\prime\)</span> and reformulate the PMP.</p>
 <p>The important question here: <strong>how to find such a path?</strong></p></div></section>
-<section class="frame cont" id="s22"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch17/s022.webp" data-n="22" aria-expanded="false" title="Show the original slide">Slide 22</button></div><div class="frame-body"><p>For the given <span class="math inline">\(\lambda\)</span> solution, the pricing subproblem is then the following:</p>
+<section class="frame cont" id="s22"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch17/s022.webp" data-n="22" aria-expanded="false" title="Show the original slide">Slide 22</button></div><div class="frame-body"><p>For the given <span class="math inline">\(\lambda\)</span> solution, the pricing subproblem (one per commodity <span class="math inline">\(k\)</span>) is then the following:</p>
 <p><span class="math display">\[\begin{align*}
         \min &amp; \sum\limits_{\left(i,j\right)\in E} \lambda_{ij}\cdot y_{ij} \\
-        \text{s.t.} &amp; \sum\limits_{j:\left(i,j\right)\in E}-\sum\limits_{j:\left(j,i\right)\in E}= \begin{cases} 1, &amp; \text{if~$i=s_k$} \\ -1, &amp; \text{if~$i=t_k$} \\ 0, &amp; \text{otherwise.} \end{cases}, &amp; \forall i\in V,\\
+        \text{s.t.} &amp; \sum\limits_{j:\left(i,j\right)\in E}y_{ij}-\sum\limits_{j:\left(j,i\right)\in E}y_{ji}= \begin{cases} 1, &amp; \text{if~$i=s_k$} \\ -1, &amp; \text{if~$i=t_k$} \\ 0, &amp; \text{otherwise.} \end{cases}, &amp; \forall i\in V,\\
         &amp; y_{ij} \geq 0, &amp; \forall \left(i,j\right)\in E.
     
 \end{align*}\]</span></p>
 <ol>
-<li><p>If the optimal objective function is <span class="math inline">\(\geq 1\)</span>, then we have identified an optimal solution.</p></li>
-<li><p>Otherwise, if there optimal objective function is <span class="math inline">\(&lt;1\)</span>, then we have identified a path <span class="math inline">\(\hat{p}=\left\{\left(i,j\right): y_{ij}=1\right\}\)</span>!</p></li>
+<li><p>If the optimal objective function is <span class="math inline">\(\geq 1\)</span> for every commodity <span class="math inline">\(k\)</span>, then we have identified an optimal solution.</p></li>
+<li><p>Otherwise, if the optimal objective function is <span class="math inline">\(&lt;1\)</span> for some <span class="math inline">\(k\)</span>, then we have identified a path <span class="math inline">\(\hat{p}=\left\{\left(i,j\right): y_{ij}=1\right\}\)</span>!</p></li>
 </ol>
 <p>Note that the pricing subproblem is nothing more than a shortest path problem with the costs of the edges being equal to <span class="math inline">\(\lambda_{ij}\)</span>.</p></div></section>
 <section class="frame has-fig" id="s23"><h3 class="frame-title">Column generation for the maximum multicommodity flow</h3><div class="frame-tools"><span class="slide-badge">Slide 23</span></div><div class="frame-body"><div class="center">
@@ -354,14 +354,14 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </div></div></section>
 <section class="frame" id="s24"><h3 class="frame-title">Column generation: efficiency</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch17/s024.webp" data-n="24" aria-expanded="false" title="Show the original slide">Slide 24</button></div><div class="frame-body"><p>So, since there is an exponential number of paths, and we add (at least one) path every time until we find the optimal solution, <strong>do we need to add an exponential number of columns in the worst case?</strong></p>
 <div class="theorem">
-<p><strong>Theorem</strong> <em>If the pricing subproblem for a linear program can be solved in polynomial time, then column generation will also terminate in polynomial time.</em></p>
+<p><strong>Theorem</strong> <em>If the pricing subproblem for a linear program can be solved in polynomial time, then the linear program can also be solved in polynomial time.</em></p>
 </div>
-<p>In our case, the pricing subproblem is a shortest path problem (<span class="math inline">\(K\)</span> shortest path problems to be exact), so we definitely will obtain an optimal solution in polynomial time.</p>
+<p>In our case, the pricing subproblem is a shortest path problem (<span class="math inline">\(K\)</span> shortest path problems to be exact), so an optimal solution can be found in polynomial time (using the ellipsoid method). Column generation itself has no such guarantee, but it is usually fast in practice.</p>
 <p>Moreover, we can show that we only need a restricted set of paths of cardinality <span class="math inline">\(|E|\)</span> to solve the problem.</p>
 <ul>
 <li><p>Consider a BFS to the PRMP (primal restricted main problem).</p></li>
 <li><p>There are <span class="math inline">\(|E|\)</span> constraints/rows, so a BFS has <span class="math inline">\(|E|\)</span> variables/columns.</p></li>
-<li><p>So, even if we begin with a larger <span class="math inline">\(\mathcal{P}^\prime\)</span> or with a restricted set that includes none of the optimal paths, we will be able to identify the solution in at most <span class="math inline">\(|E|\)</span> steps.</p></li>
+<li><p>So, there is an optimal solution that uses at most <span class="math inline">\(|E|\)</span> paths. However, we may need more than <span class="math inline">\(|E|\)</span> steps to find them!</p></li>
 </ul></div></section>
 </article>
 <nav class="pager"><a class="prev" href="ch16.html"><span>Previous · Chapter 16</span>Column generation (I)</a><a class="next" href="ch18.html"><span>Next · Chapter 18</span>Political districting</a></nav>

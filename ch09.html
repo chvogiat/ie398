@@ -210,7 +210,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </div></div></section>
 <section class="frame" id="s10"><h3 class="frame-title">Blocking exchanges in kidney matching</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch09/s010.webp" data-n="10" aria-expanded="false" title="Show the original slide">Slide 10</button></div><div class="frame-body"><p>Suppose we have selected a matching <span class="math inline">\(M\)</span>.</p>
 <div class="definition">
-<p><strong>Definition</strong> (Blocking pair).  <em>A pair <span class="math inline">\((i,j)\in M\)</span> forms a <strong>blocking pair</strong> if both of the following hold:</em></p>
+<p><strong>Definition</strong> (Blocking pair).  <em>A pair <span class="math inline">\((i,j)\notin M\)</span> forms a <strong>blocking pair</strong> if both of the following hold:</em></p>
 <ul>
 <li><p><em>Node <span class="math inline">\(i\)</span> prefers node <span class="math inline">\(j\)</span> over their assigned node.</em></p></li>
 <li><p><em>Node <span class="math inline">\(j\)</span> prefers node <span class="math inline">\(i\)</span> over their assigned node.</em></p></li>
@@ -422,7 +422,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </div>
 </div>
 </div>
-<p>We note here that if <span class="math inline">\(M\)</span> is a perfect matching and <span class="math inline">\(y\)</span> a feasible labeling, then <span class="math inline">\(M\)</span> is also a maximum weight matching.</p>
+<p>We note here that if <span class="math inline">\(M\)</span> is a perfect matching in the equality graph of a feasible labeling <span class="math inline">\(y\)</span>, then <span class="math inline">\(M\)</span> is also a maximum weight perfect matching.</p>
 <figure class="slide"><img loading="lazy" src="slides/ch09/s019.webp" alt="Slide 19"><figcaption>Slide 19</figcaption></figure></div></section>
 <section class="frame" id="s20"><h3 class="frame-title">The Hungarian algorithm: main idea</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch09/s020.webp" data-n="20" aria-expanded="false" title="Show the original slide">Slide 20</button></div><div class="frame-body"><p><strong>Fundamentals</strong>: bipartite <span class="math inline">\(G(V,E)\)</span> with two sets/partitions <span class="math inline">\(I,J\)</span>, <span class="math inline">\(w:E\mapsto \mathbb{R}\)</span>.</p>
 <p><strong>Initialization</strong>: Let <span class="math inline">\(y=\begin{cases} y_i=0, &amp; \forall i\in I, \\
@@ -673,7 +673,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </div>
 <p>It appears that one node is more important than others... Let us try to quantify it!</p></div></section>
 <section class="frame cont has-fig" id="s32"><div class="frame-tools"><span class="slide-badge">Slide 32</span></div><div class="frame-body"><p>We define the notion of <strong>node redundancy</strong> as a means to quantify how “replaceable” a node is. Specifically, for a node <span class="math inline">\(i\)</span>, we define:</p>
-<p><span class="math display">\[r_i=\frac{\left|\left\{\left\{u,v\right\}: u, v\in N(i), \exists i^\prime \left(i^\prime,u\right)\in E, \left(i^\prime,v\right)\in E\right\}\right|}{\binom{\left|N(i)\right|}{2}}.\]</span></p>
+<p><span class="math display">\[r_i=\frac{\left|\left\{\left\{u,v\right\}: u, v\in N(i), \exists i^\prime\neq i: \left(i^\prime,u\right)\in E, \left(i^\prime,v\right)\in E\right\}\right|}{\binom{\left|N(i)\right|}{2}}.\]</span></p>
 <ul>
 <li><p>numerator: # pairs of nodes that are neighboring <span class="math inline">\(i\)</span> and are also neighboring another node <span class="math inline">\(i^\prime\)</span>.</p></li>
 <li><p>denominator: normalizing factor, # of pairs of neighbors.</p></li>
@@ -687,7 +687,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <div class="colitem">
 <ul>
 <li><p>#neighbor pairs<span class="math inline">\(=1\)</span>, #neighbor pairs who share another common neighbor<span class="math inline">\(=1\)</span>, so <span class="math inline">\(r_{i_1}=1\)</span>.</p></li>
-<li><p>#neighbor pairs<span class="math inline">\(=\binom{5}{2}=10\)</span>, #neighbor pairs who share another common neighbor<span class="math inline">\(=4\)</span>, so <span class="math inline">\(r_{j_2}=0.4\)</span>.</p></li>
+<li><p>#neighbor pairs<span class="math inline">\(=\binom{5}{2}=10\)</span>, #neighbor pairs who share another common neighbor<span class="math inline">\(=2\)</span>, so <span class="math inline">\(r_{j_2}=0.2\)</span>. (The pairs are <span class="math inline">\(\{i_2,i_3\}\)</span> and <span class="math inline">\(\{i_1,i_5\}\)</span>.)</p></li>
 </ul>
 </div>
 </div>

@@ -101,7 +101,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
         \text{s.t.}~~ &amp; 0.01x_1+0.02x_2\geq x_3+x_4, \\
         &amp; x_1+x_2 \leq 100 \\
         &amp; 9x_3+8x_4 \leq 800 \\
-        &amp; 10x_1+20x_2+400x_3+300x_4 \leq 1000 \\
+        &amp; 10x_1+20x_2+400x_3+300x_4 \leq 2000 \\
         &amp; x_1, x_2, x_3, x_4 \geq 0.
     
 \end{align*}\]</span></p>
@@ -121,7 +121,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
         \text{s.t.}~~ &amp; P(0.01x_1+0.02x_2\geq x_3+x_4)\geq 1-\epsilon, \\
         &amp; x_1+x_2 \leq 100 \\
         &amp; 9x_3+8x_4 \leq 800 \\
-        &amp; 10x_1+20x_2+400x_3+300x_4 \leq 1000 \\
+        &amp; 10x_1+20x_2+400x_3+300x_4 \leq 2000 \\
         &amp; x_1, x_2, x_3, x_4 \geq 0.
     
 \end{align*}\]</span></p>
@@ -256,26 +256,27 @@ D \ge 0
   \forall d \ge 0
 \end{aligned}\]</span></p>
 <p>Strong duality holds (proof omitted).</p>
-<p>Solving the dual yields the worst-case expected loss: <span class="math display">\[\sup_{\mathbb{P} \in \mathcal{P}}
+<p>Solving the dual yields the worst-case expected loss (for <span class="math inline">\(Q \ge \mu\geq \sigma\)</span>): <span class="math display">\[\sup_{\mathbb{P} \in \mathcal{P}}
 \mathbb{E}[L(Q,D)]
 =
 c_o(Q-\mu)
 +
-(c_o + c_u)\sqrt{\sigma^2 + (Q-\mu)^2},~\text{for $Q \ge \mu$.}\]</span></p>
+\frac{c_o + c_u}{2}\left(\sqrt{\sigma^2 + (Q-\mu)^2}-(Q-\mu)\right).\]</span></p>
 <p>The DRO problem reduces to minimizing this expression over <span class="math inline">\(Q\)</span>.</p></div></section>
 <section class="frame" id="s16"><h3 class="frame-title">Closed form formula for optimal quantity</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s016.webp" data-n="16" aria-expanded="false" title="Show the original slide">Slide 16</button></div><div class="frame-body"><p>Minimize worst-case cost: <span class="math display">\[\min_{Q \ge \mu}
 \;
-c_o(Q-\mu) + (c_o + c_u)\sqrt{\sigma^2 + (Q-\mu)^2}\]</span></p>
+c_o(Q-\mu) + \frac{c_o + c_u}{2}\left(\sqrt{\sigma^2 + (Q-\mu)^2}-(Q-\mu)\right)\]</span></p>
 <p>Take derivative and set to zero: <span class="math display">\[\frac{Q-\mu}{\sqrt{\sigma^2 + (Q-\mu)^2}}
 =
-\frac{c_o}{c_u}\]</span></p>
+\frac{c_u-c_o}{c_u+c_o}\]</span></p>
 <p>Solve for <span class="math inline">\(Q\)</span>: <span class="math display">\[\boxed{
-Q^* = \mu + \sigma \sqrt{\frac{c_u}{c_o}}
+Q^* = \mu + \frac{\sigma}{2} \left(\sqrt{\frac{c_u}{c_o}}-\sqrt{\frac{c_o}{c_u}}\right)
 }\]</span></p>
 <ul>
 <li><p>Independent of the exact distribution</p></li>
 <li><p>Depends only on moments and cost asymmetry</p></li>
-<li><p>Strongly conservative when <span class="math inline">\(c_u \gg c_o\)</span></p></li>
+<li><p>The buffer over <span class="math inline">\(\mu\)</span> grows with <span class="math inline">\(\sigma\)</span> and with <span class="math inline">\(c_u/c_o\)</span></p></li>
+<li><p>Known as Scarf’s rule (Scarf, 1958)</p></li>
 </ul></div></section>
 <section class="frame" id="s17"><h3 class="frame-title">Example</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s017.webp" data-n="17" aria-expanded="false" title="Show the original slide">Slide 17</button></div><div class="frame-body"><p>Again, recall the emergency shelter kits before a hurricane and assume that we know:</p>
 <ul>
@@ -285,11 +286,13 @@ Q^* = \mu + \sigma \sqrt{\frac{c_u}{c_o}}
 <li><p>Overage cost: <span class="math inline">\(c_o = 100\)</span></p></li>
 </ul>
 <p>Plugging in:</p>
-<p><span class="math display">\[Q^* = 1500 + 600 \sqrt{\frac{900}{100}}=3300~\text{kits}\]</span></p>
-<p>See how much more conservative the DRO approach is!</p>
+<p><span class="math display">\[Q^* = 1500 + \frac{600}{2} \left(\sqrt{\frac{900}{100}}-\sqrt{\frac{100}{900}}\right)=2300~\text{kits}\]</span></p>
+<p>Is the DRO approach more conservative? It depends on what we compare it to:</p>
 <ul>
-<li><p>Classical newsvendor: <span class="math inline">\(\approx 2500\)</span></p></li>
-<li><p>DR newsvendor: <strong>3300</strong></p></li>
+<li><p>Classical newsvendor, normal demand with the same <span class="math inline">\(\mu, \sigma\)</span>: <span class="math inline">\(\approx 2269\)</span></p></li>
+<li><p>DR newsvendor: <strong>2300</strong></p></li>
+<li><p>Classical newsvendor, with the four scenarios of Lecture 5: <span class="math inline">\(2500\)</span></p></li>
+<li><p>DRO protects us against <em>every</em> distribution with this <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span>!</p></li>
 </ul></div></section>
 <section class="frame" id="s18"><h3 class="frame-title">5-minute paper</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s018.webp" data-n="18" aria-expanded="false" title="Show the original slide">Slide 18</button></div><div class="frame-body"><p>Let’s work in teams and identify the pros and cons of robust optimization in the setup of humanitarian relief:</p>
 <ul>

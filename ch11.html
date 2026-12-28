@@ -85,7 +85,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <p><strong>Definition</strong> (Network flow).  <em>A flow <span class="math inline">\(x\)</span> is an integer-valued vector on the edges of the network satisfying</em></p>
 <ol>
 <li><p><em><span class="math inline">\(0\leq x_{ij} \leq u_{ij}, \forall \left(i,j\right)\in E\)</span>,</em></p></li>
-<li><p><em><span class="math inline">\(\sum\limits_{j:(i,j)\in E} x_{ij} - \sum\limits_{j:(j,i)\in E} x_{ji} = \left\{\begin{tabular}{ll}\)</span>v<span class="math inline">\(, &amp; for\)</span>i=s<span class="math inline">\(, \\ \)</span>-v<span class="math inline">\(, &amp; for\)</span>i=t<span class="math inline">\(\\ 0, &amp; for all\)</span>iV{s,t}<span class="math inline">\(. \end{tabular}\right.\)</span></em></p></li>
+<li><p><em><span class="math inline">\(\sum\limits_{j:(i,j)\in E} x_{ij} - \sum\limits_{j:(j,i)\in E} x_{ji} = \begin{cases} v, &amp; \text{for $i=s$}, \\ -v, &amp; \text{for $i=t$}, \\ 0, &amp; \text{for all $i\in V\setminus\{s,t\}$}. \end{cases}\)</span></em></p></li>
 </ol>
 <p><em>In the definition <span class="math inline">\(v\)</span> is called the <strong>value of the flow</strong>.</em></p>
 </div></div></section>
@@ -246,7 +246,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </ul></div></section>
 <section class="frame" id="s14"><h3 class="frame-title">Mathematical formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s014.webp" data-n="14" aria-expanded="false" title="Show the original slide">Slide 14</button></div><div class="frame-body"><p>Overall: <span class="math display">\[\begin{eqnarray*}
         &amp; \max &amp; z \\
-        &amp; s.t. &amp; \sum\limits_{j:(i,j)\in E} x_{ij} - \sum\limits_{j:(j,i)\in E} x_{ji} = \left\{\begin{tabular}{ll} z, &amp; \text{if $i=s$} \\ -z, &amp; \text{if $i=t$} \\ 0, &amp; $\forall i\in V\setminus\{s,t\}$, \end{tabular} \right. \\
+        &amp; s.t. &amp; \sum\limits_{j:(i,j)\in E} x_{ij} - \sum\limits_{j:(j,i)\in E} x_{ji} = \begin{cases} z, &amp; \text{if $i=s$} \\ -z, &amp; \text{if $i=t$} \\ 0, &amp; \forall i\in V\setminus\{s,t\}, \end{cases} \\
         &amp;&amp; 0\leq x_{ij} \leq u_{ij}, \forall (i,j)\in E, \\
         &amp;&amp; x_{ij}\in\mathbb{Z}, \forall (i,j)\in E.
     
@@ -264,10 +264,10 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <p><span class="math display">\[\begin{alignat*}
 {15}
             &amp; \max~~~ &amp;z&amp; &amp;  \\
-            &amp; s.t.~~~ &amp;-z&amp;+&amp; x_{12}&amp;+&amp;x_{13}&amp; &amp; &amp; &amp; &amp; &amp; &amp;~=~&amp; z,0, \\
+            &amp; s.t.~~~ &amp;-z&amp;+&amp; x_{12}&amp;+&amp;x_{13}&amp; &amp; &amp; &amp; &amp; &amp; &amp;~=~&amp; 0, \\
             &amp; &amp; &amp;&amp;-x_{12}&amp; &amp; &amp;+&amp;x_{23} &amp;+&amp; x_{24} &amp; &amp; &amp;~=~&amp;0, \\
             &amp; &amp; &amp;&amp; &amp; &amp;-x_{13}&amp;-&amp;x_{23}&amp; &amp; &amp;+&amp;x_{34} &amp;~=~&amp;0, \\
-            &amp; &amp; z &amp;&amp; &amp; &amp; &amp; &amp; &amp;-&amp;x_{24} &amp;-&amp; x_{34} &amp;~=~&amp;-z,0, \\
+            &amp; &amp; z &amp;&amp; &amp; &amp; &amp; &amp; &amp;-&amp;x_{24} &amp;-&amp; x_{34} &amp;~=~&amp;0, \\
             &amp; &amp; &amp; &amp; x_{12} &amp;&amp;  &amp;&amp;  &amp;&amp;  &amp;&amp;  &amp;~\leq~&amp;1, \\
             &amp; &amp; &amp;&amp; &amp;&amp; x_{13} &amp;&amp;  &amp;&amp;  &amp;&amp;  &amp;~\leq~&amp;6, \\
             &amp; &amp; &amp;&amp;  &amp;&amp;  &amp;&amp; x_{23} &amp;&amp;  &amp;&amp;  &amp;~\leq~&amp;4, \\

@@ -284,7 +284,7 @@ MP: &amp; \min &amp;4x_1 &amp;+5x_2 &amp; +z_1&amp;+z_2 &amp; \\
 MP: &amp; \min &amp;4x_1 &amp;+5x_2 &amp; +z_1&amp;+z_2 &amp; \\
 &amp;s.t.&amp;x_1&amp;+2x_2 &amp;&amp;&amp;&amp;\geq 20 \\
 &amp;&amp;-x_1&amp;+3x_2 &amp;&amp;&amp;&amp; \geq 22 \\
-&amp;&amp;-5.5x_1&amp;+0.5x_2 &amp;+z_1&amp;&amp;&amp;\geq 30 \\
+&amp;&amp;5.5x_1&amp;-0.5x_2 &amp;+z_1&amp;&amp;&amp;\geq 30 \\
 &amp;&amp;x_1&amp;-2x_2&amp;+z_1 &amp;&amp;&amp;\geq 6 \\
 &amp;&amp;-5x_1&amp;+4x_2 &amp;&amp;&amp;&amp;\geq 34 \\
 &amp;&amp;&amp; x_1, x_2, &amp;z_1, z_2 &amp;&amp;&amp;\geq0.
@@ -324,7 +324,7 @@ MP: &amp; \min &amp;4x_1 &amp;+5x_2 &amp; +z_1&amp;+z_2 &amp; \\
 MP: &amp; \min &amp;4x_1 &amp;+5x_2 &amp; +z_1&amp;+z_2 &amp; \\
 &amp;s.t.&amp;x_1&amp;+2x_2 &amp;&amp;&amp;&amp;\geq 20 \\
 &amp;&amp;-x_1&amp;+3x_2 &amp;&amp;&amp;&amp; \geq 22 \\
-&amp;&amp;-5.5x_1&amp;+0.5x_2 &amp;+z_1&amp;&amp;&amp;\geq 30 \\
+&amp;&amp;5.5x_1&amp;-0.5x_2 &amp;+z_1&amp;&amp;&amp;\geq 30 \\
 &amp;&amp;x_1&amp;-2x_2&amp;+z_1 &amp;&amp;&amp;\geq 6 \\
 &amp;&amp;-5x_1&amp;+4x_2 &amp;&amp;&amp;&amp;\geq 34 \\
 &amp;&amp;-6x_1&amp;+3x_2&amp;&amp;+z_2&amp;&amp;\geq 24 \\
@@ -462,8 +462,7 @@ MP: &amp; \min &amp;4x_1 &amp;+5x_2 &amp; +z_1&amp;+z_2 &amp; \\
 <section class="frame has-fig" id="s29"><h3 class="frame-title">The full algorithm</h3><div class="frame-tools"><span class="slide-badge">Slide 29</span></div><div class="frame-body"><div class="center">
 <figure class="slide"><img loading="lazy" src="slides/ch15/s029.webp" alt="Slide 29"><figcaption>Slide 29</figcaption></figure>
 </div></div></section>
-<section class="frame has-fig" id="s30"><h3 class="frame-title">Flow diagram</h3><div class="frame-tools"><span class="slide-badge">Slide 30</span></div><div class="frame-body"><p>= [diamond, draw, fill=blue!20, text width=6.5em, text badly centered, node distance=3cm, inner sep=0pt] = [rectangle, draw, fill=blue!20, text width=5em, text centered, rounded corners, minimum height=4em] = [draw, -latex’] = [draw, ellipse,fill=blue!20, node distance=3cm, minimum height=2em]</p>
-<div class="center">
+<section class="frame has-fig" id="s30"><h3 class="frame-title">Flow diagram</h3><div class="frame-tools"><span class="slide-badge">Slide 30</span></div><div class="frame-body"><div class="center">
 <figure class="slide"><img loading="lazy" src="slides/ch15/s030.webp" alt="Slide 30"><figcaption>Slide 30</figcaption></figure>
 </div></div></section>
 <section class="frame" id="s31"><h3 class="frame-title">The transportation problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s031.webp" data-n="31" aria-expanded="false" title="Show the original slide">Slide 31</button></div><div class="frame-body"><p>Remember the transportation problem?</p>
@@ -508,8 +507,8 @@ MP: &amp; \min &amp;4x_1 &amp;+5x_2 &amp; +z_1&amp;+z_2 &amp; \\
  \min~~~ &amp; \sum\limits_{i=1}^m \sum\limits_{j=1}^n c_{ij}x_{ij} \\
     s.t. ~~~ &amp; \sum\limits_{i=1}^m x_{ij} = d_j, &amp;\forall j=1,\ldots,n, &amp;&amp; \textcolor{red}{\lambda_j} \\ &amp;\sum\limits_{j=1}^n x_{ij} = u_i, &amp;\forall i=1,\ldots,m, &amp;&amp; \textcolor{red}{\mu_i} \\ &amp; x_{ij} \leq u_i \hat{y}_{ij}, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n, &amp; &amp; \textcolor{red}{\pi_{ij}}  \\  &amp;x_{ij}\in\mathbb{Z}^+, &amp;\forall i=1,\ldots,m,\forall j=1,\ldots,n. 
 \end{align*}\]</span> <span class="math display">\[\begin{align*}
- \max~~~ &amp; \sum\limits_{i=1}^m u_i \mu_i + \sum\limits_{j=1}^n d_j\lambda_j+-\sum\limits_{i=1}^m\sum\limits_{j=1}^n\left(u_i\hat{y}_{ij}\right)\pi_{ij} \\
-    s.t. ~~~ &amp; \mu_i+\lambda_j+\pi_{ij}-\pi_{ij}\leq c_{ij}\\ &amp; \pi_{ij}\leq\geq 0. 
+ \max~~~ &amp; \sum\limits_{i=1}^m u_i \mu_i + \sum\limits_{j=1}^n d_j\lambda_j-\sum\limits_{i=1}^m\sum\limits_{j=1}^n\left(u_i\hat{y}_{ij}\right)\pi_{ij} \\
+    s.t. ~~~ &amp; \mu_i+\lambda_j-\pi_{ij}\leq c_{ij}\\ &amp; \pi_{ij}\geq 0. 
 \end{align*}\]</span></p></div></section>
 <section class="frame" id="s35"><h3 class="frame-title">General idea</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s035.webp" data-n="35" aria-expanded="false" title="Show the original slide">Slide 35</button></div><div class="frame-body"><p>To sum up:</p>
 <ol>
@@ -573,7 +572,7 @@ LP: &amp; \min~~ &amp;4x_1 &amp;&amp;+6x_2 &amp;&amp; +2x_3  &amp;&amp;+4x_4&amp
 <div class="colitem">
 <p><span class="math display">\[\begin{alignat*}
 {7}
-        D_1: &amp; \max~~ &amp;\left(3-x_5\right)\pi_1 &amp;&amp;+\left(4-3x_3\right)\pi_2   \\
+        D_1: &amp; \max~~ &amp;\left(3-x_5\right)\pi_1 &amp;&amp;+\left(4-3x_5\right)\pi_2   \\
         &amp;s.t.~~&amp;\pi_1&amp;&amp;+2\pi_2 &amp;\leq 4 \\
         &amp;~~&amp;2\pi_1&amp;&amp;-\pi_2 &amp; \leq 6 \\
         &amp;~~&amp; \pi_1, &amp;&amp; \pi_2  &amp;\geq0.
@@ -587,7 +586,7 @@ LP: &amp; \min~~ &amp;4x_1 &amp;&amp;+6x_2 &amp;&amp; +2x_3  &amp;&amp;+4x_4&amp
         &amp;s.t.~~&amp;\pi_3&amp;&amp;+-2\pi_4 &amp;\leq 2 \\
         &amp;~~&amp; \pi_3&amp;&amp;  &amp; \leq 4 \\
         &amp;~~&amp; \pi_3 &amp;&amp; &amp;\geq 0 \\
-        &amp;~~&amp;  &amp;&amp;\pi_4 &amp;\leq\geq 0.
+        &amp;~~&amp;  &amp;&amp;\pi_4 &amp;\geq 0.
         
 \end{alignat*}\]</span></p>
 </div>
@@ -612,7 +611,7 @@ We must have gotten <span class="math inline">\(\pi_1^*=\pi_2^*=0\)</span> and <
 <div class="colitem">
 <p><span class="math display">\[\begin{alignat*}
 {7}
-        D_1: &amp; \max~~ &amp;\left(3-x_5\right)\pi_1 &amp;&amp;+\left(4-3x_3\right)\pi_2   \\
+        D_1: &amp; \max~~ &amp;\left(3-x_5\right)\pi_1 &amp;&amp;+\left(4-3x_5\right)\pi_2   \\
         &amp;s.t.~~&amp;\pi_1&amp;&amp;+2\pi_2 &amp;\leq 4 \\
         &amp;~~&amp;2\pi_1&amp;&amp;-\pi_2 &amp; \leq 6 \\
         &amp;~~&amp; \pi_1, &amp;&amp; \pi_2  &amp;\geq0.
@@ -626,7 +625,7 @@ We must have gotten <span class="math inline">\(\pi_1^*=\pi_2^*=0\)</span> and <
         &amp;s.t.~~&amp;\pi_3&amp;&amp;+-2\pi_4 &amp;\leq 2 \\
         &amp;~~&amp; \pi_3&amp;&amp;  &amp; \leq 4 \\
         &amp;~~&amp; \pi_3 &amp;&amp; &amp;\geq 0 \\
-        &amp;~~&amp;  &amp;&amp;\pi_4 &amp;\leq\geq 0.
+        &amp;~~&amp;  &amp;&amp;\pi_4 &amp;\geq 0.
         
 \end{alignat*}\]</span></p>
 </div>
@@ -636,7 +635,7 @@ We must have gotten <span class="math inline">\(\pi_1^*=\pi_2^*=0\)</span> and <
 <div class="colitem">
 <p><span class="math display">\[\begin{alignat*}
 {7}
-        D_1: &amp; \max~~ &amp;\left(3-x_5\right)\pi_1 &amp;&amp;+\left(4-3x_3\right)\pi_2   \\
+        D_1: &amp; \max~~ &amp;\left(3-x_5\right)\pi_1 &amp;&amp;+\left(4-3x_5\right)\pi_2   \\
         &amp;s.t.~~&amp;\pi_1&amp;&amp;+2\pi_2 &amp;\leq 4 \\
         &amp;~~&amp;2\pi_1&amp;&amp;-\pi_2 &amp; \leq 6 \\
         &amp;~~&amp; \pi_1, &amp;&amp; \pi_2  &amp;\geq0.
@@ -662,20 +661,20 @@ We must have gotten <span class="math inline">\(\pi_1^*=\pi_2^*=0\)</span> and <
 <p><span class="math inline">\(z_2 \geq 10+3x_5\)</span>.</p></li>
 </ol></div></section>
 <section class="frame" id="s40"><h3 class="frame-title">Back to the min cost flow problem with fixed costs</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s040.webp" data-n="40" aria-expanded="false" title="Show the original slide">Slide 40</button></div><div class="frame-body"><p><span class="math display">\[\begin{align*}
- \min~~~&amp; \sum\limits_{\left(i,j\right)\in A}(c_{ij}x_{ij}+f_{ij}y_{ij}) \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ij} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot y_{ij}, &amp; \forall \left(i,j\right)\in A, \\ &amp; y_{ij} \in\left\{0,1\right\}, &amp; \forall \left(i,j\right)\in A. 
+ \min~~~&amp; \sum\limits_{\left(i,j\right)\in A}(c_{ij}x_{ij}+f_{ij}y_{ij}) \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ji} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot y_{ij}, &amp; \forall \left(i,j\right)\in A, \\ &amp; y_{ij} \in\left\{0,1\right\}, &amp; \forall \left(i,j\right)\in A. 
 \end{align*}\]</span></p>
 <p>Assume <span class="math inline">\(y\)</span> is known and given to be <span class="math inline">\(\hat{y}\)</span>. Then, the subproblem is formulated as: <span class="math display">\[\begin{align*}
- \min~~~&amp; \sum\limits_{\left(i,j\right)\in A} c_{ij}x_{ij} \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ij} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot \hat{y}_{ij}, &amp; \forall \left(i,j\right)\in A.  
+ \min~~~&amp; \sum\limits_{\left(i,j\right)\in A} c_{ij}x_{ij} \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ji} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot \hat{y}_{ij}, &amp; \forall \left(i,j\right)\in A.  
 \end{align*}\]</span></p></div></section>
 <section class="frame" id="s41"><h3 class="frame-title">Subproblem dual</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s041.webp" data-n="41" aria-expanded="false" title="Show the original slide">Slide 41</button></div><div class="frame-body"><p>The subproblem (primal) is given by: <span class="math display">\[\begin{align*}
- \min~~~&amp; \sum\limits_{\left(i,j\right)\in A} c_{ij}x_{ij} \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ij} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot \hat{y}_{ij}, &amp; \forall \left(i,j\right)\in A.  
+ \min~~~&amp; \sum\limits_{\left(i,j\right)\in A} c_{ij}x_{ij} \\ s.t.~~~&amp; \sum\limits_{j:\left(i,j\right)\in A}x_{ij}- \sum\limits_{j:\left(j,i\right)\in A}x_{ji} =b_i, &amp; \forall i \in V, \\ &amp; 0\leq x_{ij} \leq u_{ij}\cdot \hat{y}_{ij}, &amp; \forall \left(i,j\right)\in A.  
 \end{align*}\]</span></p>
 <p>Its dual is: <span class="math display">\[\begin{align*}
- \max~~~&amp; \sum\limits_{i\in V} b_i\lambda_i+\sum\limits_{\left(i,j\right)\in A}u_{ij}\hat{y}_{ij}\mu_{ij} \\ s.t.~~~&amp; \lambda_j-\lambda_i-\mu_{ij} \leq c_{ij}, &amp; \forall \left(i,j\right) \in A, \\ &amp; \mu_{ij}\geq0.  
+ \max~~~&amp; \sum\limits_{i\in V} b_i\lambda_i-\sum\limits_{\left(i,j\right)\in A}u_{ij}\hat{y}_{ij}\mu_{ij} \\ s.t.~~~&amp; \lambda_i-\lambda_j-\mu_{ij} \leq c_{ij}, &amp; \forall \left(i,j\right) \in A, \\ &amp; \mu_{ij}\geq0.  
 \end{align*}\]</span></p></div></section>
 <section class="frame" id="s42"><h3 class="frame-title">Cuts</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s042.webp" data-n="42" aria-expanded="false" title="Show the original slide">Slide 42</button></div><div class="frame-body"><ul>
-<li><p><span>For an optimal dual solution <span class="math inline">\(\left(\lambda^*, \mu^*\right)\)</span>, we have an optimality cut of: <span class="math display">\[z\geq  \sum\limits_{i\in V} b_i\lambda^*_i+\sum\limits_{\left(i,j\right)\in A}u_{ij}{y}_{ij}\mu^*_{ij}\]</span></span></p></li>
-<li><p><span>For an unbounded ray (extreme direction) <span class="math inline">\(\left(\overline{\lambda}, \overline{\mu}\right)\)</span>, we have a feasibility cut in the form of: <span class="math display">\[\left(\sum\limits_{i\in V} b_i \overline{\lambda}_i+\sum\limits_{\left(i,j\right)\in A}u_{ij}\hat{y}_{ij}\overline{\mu}_{ij}\right)y\leq 0\]</span></span></p></li>
+<li><p><span>For an optimal dual solution <span class="math inline">\(\left(\lambda^*, \mu^*\right)\)</span>, we have an optimality cut of: <span class="math display">\[z\geq  \sum\limits_{i\in V} b_i\lambda^*_i-\sum\limits_{\left(i,j\right)\in A}u_{ij}{y}_{ij}\mu^*_{ij}\]</span></span></p></li>
+<li><p><span>For an unbounded ray (extreme direction) <span class="math inline">\(\left(\overline{\lambda}, \overline{\mu}\right)\)</span>, we have a feasibility cut in the form of: <span class="math display">\[\sum\limits_{i\in V} b_i \overline{\lambda}_i-\sum\limits_{\left(i,j\right)\in A}u_{ij}y_{ij}\overline{\mu}_{ij}\leq 0\]</span></span></p></li>
 </ul></div></section>
 <section class="frame" id="s43"><h3 class="frame-title">Main problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch15/s043.webp" data-n="43" aria-expanded="false" title="Show the original slide">Slide 43</button></div><div class="frame-body"><p>Finally, the main problem is of the form: <span class="math display">\[\begin{align*}
  \min~~~&amp; \sum\limits_{\left(i,j\right)\in A} f_{ij}y_{ij}+z \\ s.t.~~~&amp; y_{ij}\in\left\{0,1\right\}, &amp; \forall \left(i,j\right)\in A, \\ &amp;z\geq 0.  

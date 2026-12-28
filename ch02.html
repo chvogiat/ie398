@@ -129,7 +129,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <li><p>Every year or so (every time you need a new license), you have to log back in a school network.</p></li>
 <li><p>You cannot sell software that uses Gurobi, or use Gurobi for commercial applications!</p></li>
 </ol>
-<p>Now, navigate to <a href="www.gurobi.com" class="uri">www.gurobi.com</a>.</p></div></section>
+<p>Now, navigate to <a href="https://www.gurobi.com" class="uri">www.gurobi.com</a>.</p></div></section>
 <section class="frame" id="s6"><h3 class="frame-title">Installing Gurobi (through Anaconda)</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s006.webp" data-n="6" aria-expanded="false" title="Show the original slide">Slide 6</button></div><div class="frame-body"><div class="center">
 <p><img loading="lazy" src="img/ch02/Figures_gurobicom.webp" style="width:60%" alt="" /></p>
 </div>
@@ -188,7 +188,6 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <section class="frame has-fig" id="s14"><div class="frame-tools"><span class="slide-badge">Slide 14</span></div><div class="frame-body"><div class="ex">
 <p><strong>Example</strong> <em>An island has a big authority who controls all traffic: no one is allowed to defy that authority’s orders. The island has <span><strong>five</strong></span> main highways as shown below. A total of <span><strong>100</strong></span> cars go from A to D every 15 minutes and the time it takes for each car to traverse the highways is shown next to each of the links.</em></p>
 <figure>
-<p><em>= [draw, fill=blue!20, circle, node distance=1cm, thick] = [coordinate]</em></p>
 <p><em></em></p>
 </figure>
 </div>
@@ -218,7 +217,6 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </ol>
 </div>
 <div class="colitem">
-<p>= [draw, fill=blue!20, circle, node distance=1cm, thick] = [coordinate]</p>
 
 </div>
 </div>
@@ -390,7 +388,6 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </div>
 <div class="colitem">
 <div class="center">
-<p>= [draw, fill=blue!20, circle, node distance=1cm, thick] = [coordinate]</p>
 
 </div>
 </div>
@@ -442,7 +439,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <section class="frame" id="s32"><h3 class="frame-title">Example 1: scenario II</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s032.webp" data-n="32" aria-expanded="false" title="Show the original slide">Slide 32</button></div><div class="frame-body"><p><span class="math display">\[\begin{align}
                 \min ~~~~ &amp; \eqref{objModel1} \\
                 s.t.~~~~    &amp; \text{\eqref{c1Model1}--\eqref{c6Model1}}, \\
-                        &amp; t_ix_i\leq t_ix_j, &amp; \forall i\in K, \forall j\in K: i\neq j.
+                        &amp; t_ix_i\leq t_jx_i, &amp; \forall i\in K, \forall j\in K: i\neq j.
             
 \end{align}\]</span></p>
 <p>Let us put this problem in Gurobi, too.</p></div></section>
@@ -484,7 +481,6 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </div>
 <div class="colitem">
 <div class="center">
-<p>= [draw, fill=blue!20, circle, node distance=1cm, thick] = [coordinate]</p>
 
 </div>
 </div>

@@ -197,7 +197,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <p><span class="math display">\[\begin{align}
          \min &amp; \sum\limits_{\left(i,j\right)\in E} c_{ij}x_{ij} \\
          s.t. &amp; \sum\limits_{\left(i,j\right)\in E} x_{ij}=n-1, \\
-         &amp; \sum\limits_{j\in V} f_{1j}-\sum\limits_{j\in V} f_{j1}=n-1, \\
+         &amp; \sum\limits_{j\in V} f_{1j}-\sum\limits_{j\in V} f_{j1}=-\left(n-1\right), \\
          &amp; \sum\limits_{j\in V} f_{ij}-\sum\limits_{j\in V} f_{ji}=1, &amp; \forall i\in V, i\neq 1, \\
          &amp; f_{ij}\leq \left(n-1\right)x_{ij},  f_{ji}\leq \left(n-1\right)x_{ij}, &amp; \forall (i,j)\in E,\\
          &amp; f_{ij}\geq 0, &amp; \forall (i,j)\in E\cup\overline{E}, \\
@@ -582,7 +582,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 &amp; \sum_{i\in B_k} y_i \ge 1, 
     &amp;&amp; \forall k=1,\dots,K
              \label{gst:group_node_selection}\\
-&amp; \sum_{(i,j)\in E} x_{ij} \le \sum_{i\in V} y_i - 1
+&amp; \sum_{(i,j)\in E} x_{ij} = \sum_{i\in V} y_i - 1
             &amp;&amp; \label{gst:global_acyclicity}\\
 &amp; \sum_{(i,j)\in E(P)} x_{ij}
   \le \sum_{i\in P} y_i - y_{i&#39;},
@@ -612,7 +612,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <ul>
 <li><p><span class="math inline">\(V=\{r,a,b,c,d\}\)</span>, costs: <span class="math inline">\(c_{ra}=1\)</span>, <span class="math inline">\(c_{rb}=1\)</span>, <span class="math inline">\(c_{ac}=1\)</span>, <span class="math inline">\(c_{bd}=1\)</span>.</p></li>
 <li><p>Groups: <span class="math inline">\(G_1=\{c,d\}\)</span> and <span class="math inline">\(G_2=\{a,b\}\)</span>.</p></li>
-<li><p>A feasible low-cost solution is the tree <span class="math inline">\(r\!-\!a\!-\!c\)</span> (hits <span class="math inline">\(G_2\)</span> via <span class="math inline">\(a\)</span> and <span class="math inline">\(G_1\)</span> via <span class="math inline">\(c\)</span>), cost <span class="math inline">\(2\)</span>.</p></li>
+<li><p>The optimal solution is the tree <span class="math inline">\(a\!-\!c\)</span> (hits <span class="math inline">\(G_2\)</span> via <span class="math inline">\(a\)</span> and <span class="math inline">\(G_1\)</span> via <span class="math inline">\(c\)</span>), cost <span class="math inline">\(1\)</span>. If we also need to include a root <span class="math inline">\(r\)</span> (say, a depot), then it is the tree <span class="math inline">\(r\!-\!a\!-\!c\)</span>, cost <span class="math inline">\(2\)</span>.</p></li>
 </ul>
 <p><strong>Example for the generalized variant</strong></p>
 <ul>

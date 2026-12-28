@@ -291,20 +291,21 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </ul>
 </div></div></section>
 <section class="frame" id="s12"><h3 class="frame-title">Mathematical formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s012.webp" data-n="12" aria-expanded="false" title="Show the original slide">Slide 12</button></div><div class="frame-body"><p><strong>Parameters:</strong> <span class="math inline">\(T\)</span> periods; <span class="math inline">\(n\)</span> customers; <span class="math inline">\(K\)</span> vehicles; capacity <span class="math inline">\(Q\)</span>; demand <span class="math inline">\(d_i^t\)</span>; holding cost <span class="math inline">\(h_i\)</span>; initial inventory <span class="math inline">\(I_i^0\)</span>; <span class="math inline">\([L_i, U_i]\)</span> = inventory bounds.</p>
-<p><strong>Decision variables:</strong> <span class="math inline">\(x_{ij}^{kt}\)</span> (routing), <span class="math inline">\(q_i^t \geq 0\)</span> (delivery quantity), <span class="math inline">\(I_i^t \geq 0\)</span> (inventory level).</p>
+<p><strong>Decision variables:</strong> <span class="math inline">\(x_{ij}^{kt}\)</span> (routing), <span class="math inline">\(z_{ik}^t\)</span> (1, if vehicle <span class="math inline">\(k\)</span> visits <span class="math inline">\(i\)</span> in period <span class="math inline">\(t\)</span>), <span class="math inline">\(q_{ik}^t \geq 0\)</span> (delivery quantity), <span class="math inline">\(I_i^t \geq 0\)</span> (inventory level).</p>
 <p><span class="math display">\[\begin{align}
     \min   &amp; \sum_{t=1}^{T}\sum_{k=1}^{K}\sum_{i,j} c_{ij}\,x_{ij}^{kt}
                 + \sum_{t=1}^{T}\sum_{i=1}^{n} h_i\, I_i^t \tag{P3}\\
     \text{s.t.} 
-      &amp; I_i^t = I_i^{t-1} + q_i^t - d_i^t   \forall i,t \tag{inventory balance}\\
+      &amp; I_i^t = I_i^{t-1} + \sum_{k=1}^{K} q_{ik}^t - d_i^t   \forall i,t \tag{inventory balance}\\
       &amp; L_i \leq I_i^t \leq U_i   \forall i,t \tag{stock bounds}\\
-      &amp; q_i^t \leq (U_i - I_i^{t-1})\,y_i^t   \forall i,t \tag{ML policy (opt.)}\\
-      &amp; \sum_{i=1}^{n} q_i^t \cdot z_{ik}^t \leq Q   \forall k,t \tag{vehicle capacity}\\
+      &amp; \sum_{k=1}^{K} q_{ik}^t \leq U_i - I_i^{t-1}   \forall i,t \tag{ML policy (opt.)}\\
+      &amp; q_{ik}^t \leq U_i\, z_{ik}^t   \forall i,k,t \tag{deliver only if visited}\\
+      &amp; \sum_{i=1}^{n} q_{ik}^t \leq Q   \forall k,t \tag{vehicle capacity}\\
       &amp; \text{Routing constraints (as in VRP)} \notag\\
-      &amp; x_{ij}^{kt}\in\{0,1\},\; q_i^t\geq 0,\; I_i^t\geq 0 \notag
+      &amp; x_{ij}^{kt},z_{ik}^t\in\{0,1\},\; q_{ik}^t\geq 0,\; I_i^t\geq 0 \notag
   
 \end{align}\]</span></p>
-<p><strong>ML</strong> = Maximum Level replenishment policy: fill inventory up to <span class="math inline">\(U_i\)</span> when visited.</p></div></section>
+<p><strong>ML</strong> = Maximum Level replenishment policy: deliver any quantity, without exceeding <span class="math inline">\(U_i\)</span>. (In the Order-up-to-Level policy, we fill the inventory up to <span class="math inline">\(U_i\)</span> when visited.)</p></div></section>
 <section class="frame" id="s13"><h3 class="frame-title">Solution techniques</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s013.webp" data-n="13" aria-expanded="false" title="Show the original slide">Slide 13</button></div><div class="frame-body"><ul>
 <li><p>Exact methods.</p>
 <ol>
@@ -345,17 +346,20 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <li><p>Parcel delivery with micro-hubs to cut congestion</p></li>
 </ul>
 </div></div></section>
-<section class="frame" id="s15"><h3 class="frame-title">Mathematical formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><p><strong>Sets:</strong> depot <span class="math inline">\(\{0\}\)</span>; satellites <span class="math inline">\(S\)</span>; customers <span class="math inline">\(C\)</span>; 1st-echelon vehicles <span class="math inline">\(K^1\)</span> (capacity <span class="math inline">\(Q^1\)</span>); 2nd-echelon vehicles <span class="math inline">\(K^2\)</span> (capacity <span class="math inline">\(Q^2\)</span>).</p>
-<p><strong>Variables:</strong> <span class="math inline">\(x_{ij}^{1k}\)</span> (1st echelon arcs), <span class="math inline">\(x_{ij}^{2k}\)</span> (2nd echelon arcs), <span class="math inline">\(f_s\)</span> (flow through satellite <span class="math inline">\(s\)</span>).</p>
+<section class="frame" id="s15"><h3 class="frame-title">Mathematical formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><p><strong>Sets:</strong> depot <span class="math inline">\(\{0\}\)</span>; satellites <span class="math inline">\(S\)</span>; customers <span class="math inline">\(C\)</span>; 1st-echelon vehicles <span class="math inline">\(K^1\)</span> (capacity <span class="math inline">\(Q^1\)</span>); 2nd-echelon vehicles <span class="math inline">\(K^2\)</span> (capacity <span class="math inline">\(Q^2\)</span>), with <span class="math inline">\(K^2_s\subseteq K^2\)</span> based at <span class="math inline">\(s\)</span>.</p>
+<p><strong>Variables:</strong> <span class="math inline">\(x_{ij}^{1k}\)</span> (1st echelon arcs), <span class="math inline">\(x_{ij}^{2k}\)</span> (2nd echelon arcs), <span class="math inline">\(q_s^{k}\geq 0\)</span> (load that truck <span class="math inline">\(k\)</span> brings to satellite <span class="math inline">\(s\)</span>). For brevity, let <span class="math inline">\(w_i^k=\sum_j x_{ji}^k\)</span> (1, if vehicle <span class="math inline">\(k\)</span> visits <span class="math inline">\(i\)</span>).</p>
 <p><span class="math display">\[\begin{align}
     \min   &amp; \underbrace{\sum_{k\in K^1}\sum_{i,j} c_{ij}^1\,x_{ij}^{1k}}_{\text{1st echelon cost}}
-                + \underbrace{\sum_{k\in K^2}\sum_{i,j} c_{ij}^2\,x_{ij}^{2k}}_{\text{2nd echelon cost}} \tag{P5}\\
+                + \underbrace{\sum_{k\in K^2}\sum_{i,j} c_{ij}^2\,x_{ij}^{2k}}_{\text{2nd echelon cost}} \tag{P4}\\
     \text{s.t.} 
-      &amp; \sum_{k\in K^1}\sum_{j}x_{0j}^{1k} \leq |K^1| \tag{depot departure}\\
-      &amp; \sum_{i\in V^2,\,i\neq s}\sum_{j\in V^2,\,j\neq s}x_{ij}^{2k}\text{ routes start/end at }s,\;\forall s,k \tag{satellite origin}\\
-      &amp; \sum_{k\in K^2}\sum_{j}x_{sj}^{2k}\cdot q_j \leq f_s \leq \text{Cap}_s   \forall s \tag{satellite flow}\\
-      &amp; f_s = \sum_{k\in K^1}\sum_{j}x_{js}^{1k}\cdot Q^1\cdot(\text{fill ratio})   \forall s \tag{echelon coupling}\\
-      &amp; \sum_{k} x_{ij}^{1k}\leq Q^1\text{ (cap.)}, \sum_{k} x_{ij}^{2k}\leq Q^2 \notag\\
+      &amp; \sum_{j}x_{0j}^{1k}\leq 1 \;\;\forall k\in K^{1} \tag{one route}\\
+      &amp; \sum_{j}x_{sj}^{2k}\leq 1 \;\;\forall s,\forall k\in K_s^2 \tag{one route}\\
+      &amp; \sum_{j}x_{ij}^{k}=\sum_{j}x_{ji}^{k} \quad \forall i,k \tag{conservation}\\
+      &amp; \sum_{k\in K^2} w_c^{k}=1 \quad \forall c\in C \tag{all served}\\
+      &amp; \sum_{k\in K^1} q_{s}^{k}=\sum_{k\in K_s^{2}}\sum_{c\in C} d_c w_c^k \leq \text{Cap}_s \quad \forall s \tag{in = out}\\
+      &amp; q_s^{k}\leq Q^1 w_{s}^{k} \;\;\forall s,\forall k\in K^1 \tag{if visited}\\
+      &amp; \sum_{s} q_{s}^{k}\leq Q^1 \;\;\forall k\in K^1 \tag{truck capacity}\\
+      &amp; \sum_{c\in C} d_{c} w_{c}^k\leq Q^2 \quad\forall k\in K^2 \tag{vehicle capacity}\\
       &amp; \text{Subtour elimination + integrality} \notag
   
 \end{align}\]</span></p></div></section>

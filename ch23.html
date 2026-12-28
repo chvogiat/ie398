@@ -97,7 +97,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </div>
 <ul>
 <li><p><span class="math inline">\(\mathbb{R}^{m\times n}\)</span>: to represent an <span class="math inline">\(m\times n\)</span> matrix with real entries.</p></li>
-<li><p>Such a matrix is said to have <span class="math inline">\(m\)</span> columns and <span class="math inline">\(n\)</span> rows.</p></li>
+<li><p>Such a matrix is said to have <span class="math inline">\(m\)</span> rows and <span class="math inline">\(n\)</span> columns.</p></li>
 <li><p>We then use <span class="math inline">\(a_{ij}\)</span> to represent the element on the <span class="math inline">\(i\)</span>-th row and <span class="math inline">\(j\)</span>-th column.</p></li>
 </ul>
 <p><span class="math display">\[A=\begin{bmatrix}
@@ -201,7 +201,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </div></div></section>
 <section class="frame cont" id="s13"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s013.webp" data-n="13" aria-expanded="false" title="Show the original slide">Slide 13</button></div><div class="frame-body"><p><strong>Example</strong>: <span class="math inline">\(v_1=(1, -1, 0)\)</span>, <span class="math inline">\(v_2=(-1, 1, 1)\)</span>, and <span class="math inline">\(v_3=(1, 0, 0)\)</span> are linearly independent.</p>
 <p><span class="math display">\[\begin{align*}
-        \lambda_1 v_1+\lambda_2 v_2 + \lambda_3 v_3 = 0 &amp;\implies \left\{\begin{tabular}{l} $\lambda_1-\lambda_2+\lambda_3$ \\ $-\lambda_1+\lambda_2$ \\ $\lambda_2$ \end{tabular}\right. = \left(\begin{array}{c} 0 \\ 0 \\ 0 \end{array} \right) \implies \\
+        \lambda_1 v_1+\lambda_2 v_2 + \lambda_3 v_3 = 0 &amp;\implies \left(\begin{array}{c} \lambda_1-\lambda_2+\lambda_3 \\ -\lambda_1+\lambda_2 \\ \lambda_2 \end{array}\right) = \left(\begin{array}{c} 0 \\ 0 \\ 0 \end{array} \right) \implies \\
         &amp;\implies \lambda_1=\lambda_2=\lambda_3=0.
     
 \end{align*}\]</span></p>
@@ -297,7 +297,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <ul>
 <li><p><span class="tc tc-blue">“Manhattan"</span>: <span class="math inline">\(||{v}||_1 = |{v}_1|+|{v}_2|+\dots+|{v}_n|\)</span></p></li>
 <li><p><span class="tc tc-green">Euclidean</span>: <span class="math inline">\(||{v}||_2 = \sqrt{{v}_1^2+{v}_2^2+\dots+{v}_n^2}\)</span></p></li>
-<li><p><span class="tc tc-red">Chebyshev</span>: <span class="math inline">\(||{v}||_\infty = \max\{{v}_1,{v}_2,\dots,{v}_n\}\)</span></p></li>
+<li><p><span class="tc tc-red">Chebyshev</span>: <span class="math inline">\(||{v}||_\infty = \max\{|{v}_1|,|{v}_2|,\dots,|{v}_n|\}\)</span></p></li>
 </ul>
 <div class="colgroup">
 
@@ -451,11 +451,11 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 There are six permutations:</p>
 </div>
 <div class="colitem">
-<p><span class="math inline">\(A=\left[\begin{tabular}{lll}
+<p><span class="math inline">\(A=\left[\begin{array}{lll}
    5 &amp; -1 &amp; 3 \\
    2 &amp; 0 &amp; 6 \\
    4 &amp; -1 &amp; 1
-   \end{tabular}
+   \end{array}
  \right].\)</span></p>
 </div>
 </div>
@@ -501,57 +501,57 @@ There are six permutations:</p>
 </ul>
 </div>
 </div>
-<p>How to use the formula: Let <span class="math inline">\(A=\left[\begin{tabular}{lll}
+<p>How to use the formula: Let <span class="math inline">\(A=\left[\begin{array}{lll}
    5 &amp; -1 &amp; 3 \\
    2 &amp; 0 &amp; 6 \\
    4 &amp; -1 &amp; 1
-   \end{tabular}
+   \end{array}
  \right].\)</span></p>
 <p><span><em>for <span class="math inline">\(i=1\)</span></em></span>: <span class="math display">\[\begin{align*}
-            \det\left(\left[\begin{tabular}{lll}
+            \det\left(\left[\begin{array}{lll}
    5 &amp; -1 &amp; 3 \\
    2 &amp; 0 &amp; 6 \\
    4 &amp; -1 &amp; 1
-   \end{tabular}
- \right]\right) =&amp; (-1)^{1+1} \cdot 5\cdot &amp;\det\left(\left[\begin{tabular}{lll}
-   \pmark{a}5 &amp; -1 &amp; 3 \smark{a} \\
-   \vpmark{b}2 &amp; 0 &amp; 6 \\
-   \vsmark{b}4 &amp; -1 &amp; 1
-   \end{tabular}
- \right]\right) + \\ &amp;(-1)^{1+2}\cdot (-1)\cdot &amp;\det\left(\left[\begin{tabular}{lll}
-   \pmark{a}5 &amp; -1 &amp; 3 \smark{a} \\
-   2 &amp; \vpmark{b}0 &amp; 6 \\
-   4 &amp; \vsmark{b}-1 &amp; 1
-   \end{tabular}
- \right]\right)+ \\ &amp;(-1)^{1+3}\cdot 3\cdot &amp;\det\left(\left[\begin{tabular}{lll}
-   \pmark{a}5 &amp; -1 &amp; 3 \smark{a} \\
-   2 &amp; 0 &amp; \vpmark{b}6 \\
-   4 &amp; -1 &amp; \vsmark{b}1
-   \end{tabular}
+   \end{array}
+ \right]\right) =&amp; (-1)^{1+1} \cdot 5\cdot &amp;\det\left(\left[\begin{array}{lll}
+   5 &amp; -1 &amp; 3  \\
+   2 &amp; 0 &amp; 6 \\
+   4 &amp; -1 &amp; 1
+   \end{array}
+ \right]\right) + \\ &amp;(-1)^{1+2}\cdot (-1)\cdot &amp;\det\left(\left[\begin{array}{lll}
+   5 &amp; -1 &amp; 3  \\
+   2 &amp; 0 &amp; 6 \\
+   4 &amp; -1 &amp; 1
+   \end{array}
+ \right]\right)+ \\ &amp;(-1)^{1+3}\cdot 3\cdot &amp;\det\left(\left[\begin{array}{lll}
+   5 &amp; -1 &amp; 3  \\
+   2 &amp; 0 &amp; 6 \\
+   4 &amp; -1 &amp; 1
+   \end{array}
  \right]\right)=&amp;&amp;30-22-6=2.
         
 \end{align*}\]</span></p>
 <p><span><em>for <span class="math inline">\(i=2\)</span></em></span>: <span class="math display">\[\begin{align*}
-            \det\left(\left[\begin{tabular}{lll}
+            \det\left(\left[\begin{array}{lll}
    5 &amp; -1 &amp; 3 \\
    2 &amp; 0 &amp; 6 \\
    4 &amp; -1 &amp; 1
-   \end{tabular}
- \right]\right) =&amp; (-1)^{2+1} \cdot 2\cdot &amp;\det\left(\left[\begin{tabular}{lll}
+   \end{array}
+ \right]\right) =&amp; (-1)^{2+1} \cdot 2\cdot &amp;\det\left(\left[\begin{array}{lll}
    5 &amp; -1 &amp; 3  \\
-   \vpmark{b}\pmark{a}2 &amp; 0 &amp; 6 \smark{a}  \\
-   \vsmark{b}4 &amp; -1 &amp; 1
-   \end{tabular}
- \right]\right) + \\ &amp;(-1)^{2+2}\cdot 0\cdot &amp;\det\left(\left[\begin{tabular}{lll}
+   2 &amp; 0 &amp; 6   \\
+   4 &amp; -1 &amp; 1
+   \end{array}
+ \right]\right) + \\ &amp;(-1)^{2+2}\cdot 0\cdot &amp;\det\left(\left[\begin{array}{lll}
    5 &amp; -1 &amp; 3  \\
-   \pmark{a}2 &amp; \vpmark{b}0 &amp; 6\smark{a} \\
-   4 &amp; \vsmark{b}-1 &amp; 1
-   \end{tabular}
- \right]\right)+ \\ &amp;(-1)^{2+3}\cdot 6\cdot &amp;\det\left(\left[\begin{tabular}{lll}
+   2 &amp; 0 &amp; 6 \\
+   4 &amp; -1 &amp; 1
+   \end{array}
+ \right]\right)+ \\ &amp;(-1)^{2+3}\cdot 6\cdot &amp;\det\left(\left[\begin{array}{lll}
    5 &amp; -1 &amp; 3 \\
-   \pmark{a}2 &amp; 0 &amp; \vpmark{b}6 \smark{a}  \\
-   4 &amp; -1 &amp; \vsmark{b}1
-   \end{tabular}
+   2 &amp; 0 &amp; 6   \\
+   4 &amp; -1 &amp; 1
+   \end{array}
  \right]\right)=&amp;&amp;-4+0+6=2.
         
 \end{align*}\]</span></p></div></section>
@@ -585,7 +585,7 @@ There are six permutations:</p>
 <p><span class="tc tc-blue">Yes! <span class="math inline">\(v=0\)</span>.</span></p></li>
 <li><p>If <span class="math inline">\((A-\lambda I) v_1=0\)</span>, what can you say about <span class="math inline">\((A-\lambda I) \mu v_1\)</span>, where <span class="math inline">\(\mu\neq 0\)</span>?</p>
 <p><span class="tc tc-blue">It is also equal to 0.</span></p></li>
-<li><p>Hence, there are infinitely many solutions <span class="math inline">\(\implies det(A)=0\)</span>.</p></li>
+<li><p>Hence, there are infinitely many solutions <span class="math inline">\(\implies det(A-\lambda I)=0\)</span>.</p></li>
 </ul></div></section>
 <section class="frame cont" id="s37"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s037.webp" data-n="37" aria-expanded="false" title="Show the original slide">Slide 37</button></div><div class="frame-body"><div class="definition">
 <p><strong>Definition</strong> (Characteristic polynomial of matrix <span class="math inline">\(A\in\mathbb{R}^{n\times n}\)</span>).  <em>Eigenvalues can be found by solving the <em>characteristic polynomial</em>: <span class="math display">\[p(\lambda)=det(A-\lambda I) =0.\]</span></em></p>
@@ -603,10 +603,10 @@ There are six permutations:</p>
         \end{bmatrix}:\)</span></p>
 <ul>
 <li><p>What are the eigenvalues?</p>
-<p><span class="math inline">\(det(A-\lambda I)=0\implies \left|\begin{tabular}{cc}\)</span>2-<span class="math inline">\(&amp;\)</span>1<span class="math inline">\(\\
-\)</span>1<span class="math inline">\(&amp;\)</span>4-<span class="math inline">\(\end{tabular} \right| = (2-\lambda)(4-\lambda)-1 \implies \underline{\lambda_1=3+\sqrt{2}, \lambda_2=3-\sqrt{2}}\)</span></p></li>
+<p><span class="math inline">\(det(A-\lambda I)=0\implies \left|\begin{array}{cc} 2-\lambda &amp; 1 \\ 1 &amp; 4-\lambda \end{array} \right| = (2-\lambda)(4-\lambda)-1=0\)</span> <span class="math inline">\(\implies \underline{\lambda_1=3+\sqrt{2}, \lambda_2=3-\sqrt{2}}\)</span></p></li>
 <li><p>What are the eigenvectors?</p>
-<p><span class="math inline">\(\left(A-\lambda I \right)v = \left[\begin{tabular}{c}\)</span>0<span class="math inline">\(\\ \)</span>0<span class="math inline">\(\end{tabular}\right] \overset{\lambda=\lambda_1}{\implies} \left[\begin{tabular}{cc}\)</span>-1-<span class="math inline">\(&amp;\)</span>1<span class="math inline">\(\\ \)</span>1<span class="math inline">\(&amp;\)</span>1-<span class="math inline">\(\end{tabular}\right] \cdot \left[\begin{tabular}{c}\)</span>v_<span>11</span><span class="math inline">\(\\ \)</span>v_<span>12</span><span class="math inline">\(\end{tabular}\right]=\left[\begin{tabular}{c}\)</span>0<span class="math inline">\(\\ \)</span>0<span class="math inline">\(\end{tabular}\right] \implies \left[\begin{tabular}{c}\)</span>v_<span>11</span><span class="math inline">\(\\ \)</span>v_<span>12</span><span class="math inline">\(\end{tabular}\right]=t\cdot\left[\begin{tabular}{c}\)</span>1<span class="math inline">\(\\ \)</span>1+<span class="math inline">\(\end{tabular}\right], \forall t\in\mathbb{R}\)</span> <span class="math inline">\(\left(A-\lambda I \right)v = \left[\begin{tabular}{c}\)</span>0<span class="math inline">\(\\ \)</span>0<span class="math inline">\(\end{tabular}\right] \overset{\lambda=\lambda_2}{\implies} \left[\begin{tabular}{cc}\)</span>-1+<span class="math inline">\(&amp;\)</span>1<span class="math inline">\(\\ \)</span>1<span class="math inline">\(&amp;\)</span>1+<span class="math inline">\(\end{tabular}\right] \cdot \left[\begin{tabular}{c}\)</span>v_<span>21</span><span class="math inline">\(\\ \)</span>v_<span>22</span><span class="math inline">\(\end{tabular}\right]=\left[\begin{tabular}{c}\)</span>0<span class="math inline">\(\\ \)</span>0<span class="math inline">\(\end{tabular}\right] \implies \left[\begin{tabular}{c}\)</span>v_<span>21</span><span class="math inline">\(\\ \)</span>v_<span>22</span><span class="math inline">\(\end{tabular}\right]=t\cdot\left[\begin{tabular}{c}\)</span>-1-<span class="math inline">\(\\ \)</span>1<span class="math inline">\(\end{tabular}\right], \forall t\in\mathbb{R}\)</span></p></li>
+<p><span class="math inline">\(\left(A-\lambda I \right)v = \left[\begin{array}{c} 0 \\ 0 \end{array}\right] \overset{\lambda=\lambda_1}{\implies} \left[\begin{array}{cc} -1-\sqrt{2} &amp; 1 \\ 1 &amp; 1-\sqrt{2} \end{array}\right] \cdot \left[\begin{array}{c} v_{11} \\ v_{12} \end{array}\right]=\left[\begin{array}{c} 0 \\ 0 \end{array}\right]\)</span> <span class="math inline">\(\implies \left[\begin{array}{c} v_{11} \\ v_{12} \end{array}\right]=t\cdot\left[\begin{array}{c} 1 \\ 1+\sqrt{2} \end{array}\right], \forall t\in\mathbb{R}\)</span></p>
+<p><span class="math inline">\(\left(A-\lambda I \right)v = \left[\begin{array}{c} 0 \\ 0 \end{array}\right] \overset{\lambda=\lambda_2}{\implies} \left[\begin{array}{cc} -1+\sqrt{2} &amp; 1 \\ 1 &amp; 1+\sqrt{2} \end{array}\right] \cdot \left[\begin{array}{c} v_{21} \\ v_{22} \end{array}\right]=\left[\begin{array}{c} 0 \\ 0 \end{array}\right]\)</span> <span class="math inline">\(\implies \left[\begin{array}{c} v_{21} \\ v_{22} \end{array}\right]=t\cdot\left[\begin{array}{c} -1-\sqrt{2} \\ 1 \end{array}\right], \forall t\in\mathbb{R}\)</span></p></li>
 </ul></div></section>
 <section class="frame" id="s39"><h3 class="frame-title">A “bad” example</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s039.webp" data-n="39" aria-expanded="false" title="Show the original slide">Slide 39</button></div><div class="frame-body"><p><span class="math inline">\(A=\begin{bmatrix}
                 0 &amp; -1 \\
@@ -616,8 +616,8 @@ There are six permutations:</p>
 <p><span class="math display">\[p(\lambda)=\lambda^2+1=0\implies \lambda_1=i, \lambda_2=-i\]</span></p>
 <p><span class="tc tc-red">Imaginary eigenvalues.</span></p>
 <p><span class="math display">\[\begin{align*}
-                v_1=t\cdot\left[\begin{tabular}{c} $1$ \\ $-i$ \end{tabular} \right] \\
-                v_2=t\cdot\left[\begin{tabular}{c} $-i$ \\ $1$ \end{tabular} \right]
+                v_1=t\cdot\left[\begin{array}{c} 1 \\ -i \end{array} \right] \\
+                v_2=t\cdot\left[\begin{array}{c} -i \\ 1 \end{array} \right]
             
 \end{align*}\]</span></p>
 <p><span class="tc tc-red">Eigenvectors are not real.</span></p></div></section>
@@ -629,8 +629,8 @@ There are six permutations:</p>
 <p><span class="math display">\[p(\lambda)=\lambda^2=0\implies \lambda_1=\lambda_2=0\]</span></p>
 <p><span class="tc tc-red">Multiple same eigenvalues.</span></p>
 <p><span class="math display">\[\begin{align*}
-                v_1=t\cdot\left[\begin{tabular}{c} $1$ \\ $0$ \end{tabular} \right] \\
-                v_2=t\cdot\left[\begin{tabular}{c} $1$ \\ $0$ \end{tabular} \right]
+                v_1=t\cdot\left[\begin{array}{c} 1 \\ 0 \end{array} \right] \\
+                v_2=t\cdot\left[\begin{array}{c} 1 \\ 0 \end{array} \right]
             
 \end{align*}\]</span></p>
 <p><span class="tc tc-red">Eigenvectors do not span <span class="math inline">\(\mathbb{R}^2\)</span>.</span></p></div></section>
@@ -641,8 +641,8 @@ There are six permutations:</p>
 <p><span class="math display">\[p(\lambda)=(1-\lambda)\cdot (6-\lambda)+6 =0 \implies \lambda_1=3, \lambda_2=4\]</span></p>
 <p><span class="tc tc-green">Nice, real, distinct eigenvalues.</span></p>
 <p><span class="math display">\[\begin{align*}
-                v_1=t\cdot\left[\begin{tabular}{c} $1$ \\ $1$ \end{tabular} \right] \\
-                v_2=t\cdot\left[\begin{tabular}{c} $2$ \\ $3$ \end{tabular} \right]
+                v_1=t\cdot\left[\begin{array}{c} 1 \\ 1 \end{array} \right] \\
+                v_2=t\cdot\left[\begin{array}{c} 2 \\ 3 \end{array} \right]
             
 \end{align*}\]</span></p>
 <p><span class="tc tc-blue">Eigenvectors are real and span <span class="math inline">\(\mathbb{R}^2\)</span>.</span></p></div></section>
@@ -653,8 +653,8 @@ There are six permutations:</p>
 <p><span class="math display">\[p(\lambda)=(3-\lambda)\cdot (6-\lambda)-4 =0 \implies \lambda_1=2, \lambda_2=7\]</span></p>
 <p><span class="tc tc-green">Nice, real, distinct eigenvalues.</span></p>
 <p><span class="math display">\[\begin{align*}
-                v_1=t\cdot\left[\begin{tabular}{c} $-2$ \\ $1$ \end{tabular} \right] \\
-                v_2=t\cdot\left[\begin{tabular}{c} $1$ \\ $2$ \end{tabular} \right]
+                v_1=t\cdot\left[\begin{array}{c} -2 \\ 1 \end{array} \right] \\
+                v_2=t\cdot\left[\begin{array}{c} 1 \\ 2 \end{array} \right]
             
 \end{align*}\]</span></p>
 <p><span class="tc tc-green">Eigenvectors are real, orthogonal, and span <span class="math inline">\(\mathbb{R}^2\)</span>.</span></p></div></section>
@@ -687,7 +687,7 @@ There are six permutations:</p>
 \end{align*}\]</span></p></div></section>
 <section class="frame cont" id="s46"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s046.webp" data-n="46" aria-expanded="false" title="Show the original slide">Slide 46</button></div><div class="frame-body"><p>We can also show the same thing for the minimizer of the Rayleigh quotient:</p>
 <div class="theorem">
-<p><strong>Theorem</strong> <em>Let <span class="math inline">\(x^*\)</span> be the vector that minimizes the Rayleigh quotient of a symmetric matrix <span class="math inline">\(A\)</span>. Then, <span class="math inline">\(x^*\)</span> is an eigenvector and <span class="math inline">\(r=x^TAx/x^Tx\)</span> is an eigenvalue of <span class="math inline">\(A\)</span>. Furthermore, this eigenvalue is the smallest non-zero eigenvalue of <span class="math inline">\(A\)</span>.</em></p>
+<p><strong>Theorem</strong> <em>Let <span class="math inline">\(x^*\)</span> be the vector that minimizes the Rayleigh quotient of a symmetric matrix <span class="math inline">\(A\)</span>. Then, <span class="math inline">\(x^*\)</span> is an eigenvector and <span class="math inline">\(r=x^TAx/x^Tx\)</span> is an eigenvalue of <span class="math inline">\(A\)</span>. Furthermore, this eigenvalue is the smallest eigenvalue of <span class="math inline">\(A\)</span>.</em></p>
 </div></div></section>
 </article>
 <nav class="pager"><a class="prev" href="ch22.html"><span>Previous · Chapter 22</span>Routing problems</a><a class="next" href="ch24.html"><span>Next · Chapter 24</span>Designing ecological corridors</a></nav>
