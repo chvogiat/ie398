@@ -316,11 +316,11 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <li><p>The converse is not true.</p></li>
 </ul>
 <div class="theorem">
-<p><strong>Theorem</strong> <em>A totally unimodular matrix <span class="math inline">\(A\)</span> is invertible over the integers: that is, if <span class="math inline">\(Ax=b\)</span> and <span class="math inline">\(b\)</span> is integer, then <span class="math inline">\(\hat{x}=A^{-1}b\)</span> is also integer.</em></p>
+<p><strong>Theorem</strong> <em>If matrix <span class="math inline">\(A\)</span> is totally unimodular and <span class="math inline">\(b\)</span> is integer, then every extreme point of <span class="math inline">\(\left\{x\geq 0: Ax=b\right\}\)</span> is also integer.</em></p>
 </div>
-<p><span> <strong>Proof</strong>: Consider <span class="math inline">\(P=\left\{x: Ax=b\right\}\)</span>. Let <span class="math inline">\(v\)</span> be an extreme point of <span class="math inline">\(P\)</span>. Then, there exists an invertible, square submatrix of <span class="math inline">\(A\)</span>, such that <span class="math inline">\(\widehat{A}v=b\)</span>. From Cramer’s rule, we get <span class="math inline">\(v_i=\frac{det\left(\widehat{A}_i\mid b\right)}{det\left(\widehat{A}\right)}\)</span>, which is integer for all <span class="math inline">\(i\)</span>.</span></p>
+<p><span> <strong>Proof</strong>: Consider <span class="math inline">\(P=\left\{x\geq 0: Ax=b\right\}\)</span>. Let <span class="math inline">\(v\)</span> be an extreme point of <span class="math inline">\(P\)</span>. Then, there exists an invertible, square submatrix of <span class="math inline">\(A\)</span>, such that <span class="math inline">\(\widehat{A}v=b\)</span> (keeping only the basic entries of <span class="math inline">\(v\)</span>; the rest are 0). From Cramer’s rule, we get <span class="math inline">\(v_i=\frac{det\left(\widehat{A}_i\mid b\right)}{det\left(\widehat{A}\right)}\)</span>, which is integer for all <span class="math inline">\(i\)</span>, as <span class="math inline">\(det\left(\widehat{A}\right)=\pm 1\)</span>.</span></p>
 <hr />
-<p>Why is this important? If we are guaranteed that any solution will be integer, then we can <strong>relax the integrality restrictions</strong> and solve a linear program instead!</p></div></section>
+<p>Why is this important? If we are guaranteed that there is an optimal solution that is integer, then we can <strong>relax the integrality restrictions</strong> and solve a linear program instead!</p></div></section>
 <section class="frame" id="s18"><h3 class="frame-title">Maximum flow total unimodularity</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch11/s018.webp" data-n="18" aria-expanded="false" title="Show the original slide">Slide 18</button></div><div class="frame-body"><div class="theorem">
 <p><strong>Theorem</strong> <em>Matrix <span class="math inline">\(A\)</span> of the maximum flow problem is totally unimodular.</em></p>
 </div>
@@ -662,8 +662,8 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <div class="colitem">
 <p><span class="math display">\[\begin{align*}
                 \max~~ &amp; a^Ty_1 + &amp;&amp; b^Ty_2 + &amp;&amp; c^Ty_3 \\
-                \text{s.t.}~~ &amp; A_1^Ty_1+&amp;&amp;B_1^Ty_2+&amp;&amp;C_1^Ty_3 \geq f \\ 
-                &amp; A_2^Ty_1+&amp;&amp;B_2^Ty_2+&amp;&amp;C_2^Ty_3 \leq g \\
+                \text{s.t.}~~ &amp; A_1^Ty_1+&amp;&amp;B_1^Ty_2+&amp;&amp;C_1^Ty_3 \leq f \\ 
+                &amp; A_2^Ty_1+&amp;&amp;B_2^Ty_2+&amp;&amp;C_2^Ty_3 \geq g \\
                 &amp; A_3^Ty_1+&amp;&amp;B_3^Ty_2+&amp;&amp;C_3^Ty_3 = h \\
                 &amp; y_1 \geq 0, &amp;&amp; y_2 \leq 0, &amp;&amp; y_3~\text{unrestricted.}
             

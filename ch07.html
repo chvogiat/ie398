@@ -192,7 +192,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <section class="frame" id="s11"><h3 class="frame-title">Back to the newsvendor problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch07/s011.webp" data-n="11" aria-expanded="false" title="Show the original slide">Slide 11</button></div><div class="frame-body"><p>Assume we have already calculated the cost of overstocking and the cost of understocking, and are deciding on the order quantity <span class="math inline">\(Q\)</span>.</p>
 <ul>
 <li><p>As a reminder, <span class="math inline">\(D\)</span> (the demand) is uncertain.</p></li>
-<li><p>Formulating this from a loss perspective, we have: <span class="math display">\[L\left(Q, D\right)=c_o\left(Q-D\right)^+ + c_u \left(D-Q\right)^+,\]</span> where <span class="math inline">\((f)^+=\begin{cases} f, &amp; \text{if~} f&gt;0 \\ 0, &amp; \text{otherwise.}\end{cases}\)</span></p></li>
+<li><p>Formulating this from a loss perspective, we have: <span class="math display">\[L\left(Q, D\right)=c_o\left(Q-D\right)^+ + c_u \left(D-Q\right)^+,\]</span> where <span class="math inline">\((f)^+=\begin{cases} f, &amp; \text{if } f&gt;0 \\ 0, &amp; \text{otherwise.}\end{cases}\)</span></p></li>
 <li><p>We minimize <span class="math inline">\(E\left[L(Q,D\right]\)</span> over <span class="math inline">\(Q\)</span>.</p></li>
 <li><p>Recall that we can find the optimal quantity using the critical ratio: <span class="math display">\[\text{CR}=\frac{c_u}{c_u+c_o}.\]</span></p></li>
 </ul>

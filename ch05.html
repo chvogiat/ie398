@@ -112,8 +112,8 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </ul></li>
 <li><p>Main setup:</p>
 <ul>
-<li><p>Every item costs $<span class="math inline">\(c\)</span>, provides a benefits/sells for $<span class="math inline">\(p\)</span>, and can be salvaged (if not used) for $<span class="math inline">\(s\)</span>.</p></li>
-<li><p>We can assume that <span class="math inline">\(s&lt;c&lt;p\)</span>. What happens if <span class="math inline">\(c&gt;p\)</span>? What if <span class="math inline">\(p&gt;s\)</span>?</p></li>
+<li><p>Every item costs $<span class="math inline">\(c\)</span>, provides a benefit of (or sells for) $<span class="math inline">\(p\)</span>, and can be salvaged (if not used) for $<span class="math inline">\(s\)</span>.</p></li>
+<li><p>We can assume that <span class="math inline">\(s&lt;c&lt;p\)</span>. What happens if <span class="math inline">\(c&gt;p\)</span>? What if <span class="math inline">\(s&gt;c\)</span>?</p></li>
 <li><p>We also assume the demand is <span><em>stochastic</em></span> – that is, random and unknown.</p></li>
 <li><p>We need to provide items to satisfy as much of the demand as possible.</p></li>
 </ul></li>
@@ -141,9 +141,9 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </ul>
 <p><span><strong>Variables:</strong></span></p>
 <ul>
-<li><p><span class="math inline">\(q\)</span>: quantity of items to order Restriction: <span class="math inline">\(\in\mathbb{Z}^+\)</span>;</p></li>
-<li><p><span class="math inline">\(\sigma_i\)</span>: items used under scenario <span class="math inline">\(i\)</span> Restriction: <span class="math inline">\(\in\mathbb{Z}^+\)</span>;</p></li>
-<li><p><span class="math inline">\(r_i\)</span>: items returned under scenario <span class="math inline">\(i\)</span> Restriction: <span class="math inline">\(\in\mathbb{Z}^+\)</span>.</p></li>
+<li><p><span class="math inline">\(q\)</span>: quantity of items to order Restriction: <span class="math inline">\(\in\mathbb{Z}_{\geq 0}\)</span>;</p></li>
+<li><p><span class="math inline">\(\sigma_i\)</span>: items used under scenario <span class="math inline">\(i\)</span> Restriction: <span class="math inline">\(\in\mathbb{Z}_{\geq 0}\)</span>;</p></li>
+<li><p><span class="math inline">\(r_i\)</span>: items returned under scenario <span class="math inline">\(i\)</span> Restriction: <span class="math inline">\(\in\mathbb{Z}_{\geq 0}\)</span>.</p></li>
 </ul></div></section>
 <section class="frame" id="s9"><h3 class="frame-title">The newsvendor problem: constraints</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s009.webp" data-n="9" aria-expanded="false" title="Show the original slide">Slide 9</button></div><div class="frame-body"><p><span><strong>Constraints:</strong></span></p>
 <ul>
@@ -162,11 +162,11 @@ options:{enableMenu:false},chtml:{scale:1.0}};
             &amp;\textcolor{green!60!black}{\sigma_i} \leq d_i, &amp; \forall i\in\mathcal{S}. 
         
 \end{align}\]</span></p>
-<p>We note that <a href="#ch05-7-NewsvendorMinConstraint1" data-reference-type="eqref" data-reference="NewsvendorMinConstraint1">[NewsvendorMinConstraint1]</a> is implied by combining <a href="#ch05-7-NewsvendorTotalConstraint" data-reference-type="eqref" data-reference="NewsvendorTotalConstraint">[NewsvendorTotalConstraint]</a> with <a href="#ch05-7-NewsvendorMinConstraint2" data-reference-type="eqref" data-reference="NewsvendorMinConstraint2">[NewsvendorMinConstraint2]</a>.</p></li>
+<p>We note that <span class="math inline">\(\eqref{NewsvendorMinConstraint1}\)</span> is implied by <span class="math inline">\(\eqref{NewsvendorTotalConstraint}\)</span> and <span class="math inline">\(r_i\geq 0\)</span>. Also, why is “<span class="math inline">\(\leq\)</span>” enough? Because <span class="math inline">\(p&gt;s\)</span>: the objective pushes <span class="math inline">\(\sigma_i\)</span> up to the minimum.</p></li>
 </ul></div></section>
 <section class="frame" id="s10"><h3 class="frame-title">The newsvendor problem: constraints II</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s010.webp" data-n="10" aria-expanded="false" title="Show the original slide">Slide 10</button></div><div class="frame-body"><p><span><strong>Constraints:</strong></span></p>
 <ul>
-<li><p>Note that if we use everything, then they can return nothing.</p></li>
+<li><p>Note that if we use everything, then we can return nothing.</p></li>
 <li><p>Similarly, we can only return the remaining (unused) items. Hence..</p>
 <p><span class="math inline">\(r_i = \max\{0, q-d_i\}, \forall i \in \mathcal{S}\)</span></p></li>
 <li><p>The <span class="math inline">\(\max\)</span> function is also nonlinear:</p>
@@ -177,7 +177,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
             &amp;\textcolor{red}{r_i} \geq \textcolor{blue}{q}-d_i, &amp; \forall i\in\mathcal{S}. 
         
 \end{align}\]</span></p>
-<p>We note again, though, that <strong>both</strong> <a href="#ch05-8-NewsvendorMaxConstraint1" data-reference-type="eqref" data-reference="NewsvendorMaxConstraint1">[NewsvendorMaxConstraint1]</a> and <a href="#ch05-8-NewsvendorMaxConstraint2" data-reference-type="eqref" data-reference="NewsvendorMaxConstraint2">[NewsvendorMaxConstraint2]</a> are implied by <a href="#ch05-8-NewsvendorTotalConstraint" data-reference-type="eqref" data-reference="NewsvendorTotalConstraint">[NewsvendorTotalConstraint]</a> and <a href="#ch05-8-NewsvendorMinConstraint2" data-reference-type="eqref" data-reference="NewsvendorMinConstraint2">[NewsvendorMinConstraint2]</a>. Thus, we will not need them.</p></li>
+<p>We note again, though, that <span class="math inline">\(\eqref{NewsvendorMaxConstraint1}\)</span> is already a variable restriction, and <span class="math inline">\(\eqref{NewsvendorMaxConstraint2}\)</span> is implied by <span class="math inline">\(\eqref{NewsvendorTotalConstraint}\)</span> and <span class="math inline">\(\eqref{NewsvendorMinConstraint2}\)</span>. Thus, we will not need to add them.</p></li>
 </ul></div></section>
 <section class="frame" id="s11"><h3 class="frame-title">The newsvendor problem: objective function</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s011.webp" data-n="11" aria-expanded="false" title="Show the original slide">Slide 11</button></div><div class="frame-body"><p><span><strong>Objective Function:</strong></span></p>
 <ul>
@@ -190,17 +190,17 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <p><span class="math inline">\(-c\cdot q\)</span></p></li>
 </ul>
 <p>In total, we have <span class="math display">\[\max ~~~ -c\cdot q + \sum\limits_{i\in\mathcal{S}}\pi_i\left(\sigma_i\cdot p+r_i\cdot s\right).\]</span></p></div></section>
-<section class="frame" id="s12"><h3 class="frame-title">Full model</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s012.webp" data-n="12" aria-expanded="false" title="Show the original slide">Slide 12</button></div><div class="frame-body"><p>Overall, our model is the one shown in <a href="#ch05-10-newsvendor" data-reference-type="eqref" data-reference="newsvendor">[newsvendor]</a>.</p>
+<section class="frame" id="s12"><h3 class="frame-title">Full model</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s012.webp" data-n="12" aria-expanded="false" title="Show the original slide">Slide 12</button></div><div class="frame-body"><p>Overall, our model is the one shown in <span class="math inline">\(\eqref{newsvendor1}\)</span>–<span class="math inline">\(\eqref{newsvendor5}\)</span>.</p>
 <p><span id="ch05-10-newsvendor" data-label="newsvendor"></span> <span class="math display">\[\begin{align}
     \label{newsvendor1}
-    &amp;\max &amp;&amp; -c\cdot q+\sum\limits_{i\in S} \pi_i(s_i\cdot p + r_i\cdot s) \\
+    &amp;\max &amp;&amp; -c\cdot q+\sum\limits_{i\in \mathcal{S}} \pi_i(\sigma_i\cdot p + r_i\cdot s) \\
     \label{newsvendor2}
-    &amp;s.t. &amp;&amp; ~q = s_i+r_i, &amp;\forall i\in S, \\
+    &amp;s.t. &amp;&amp; ~q = \sigma_i+r_i, &amp;\forall i\in \mathcal{S}, \\
     \label{newsvendor3}
-    &amp;&amp;&amp; ~s_i \leq d_i,  &amp; \forall i\in S, \\
+    &amp;&amp;&amp; ~\sigma_i \leq d_i,  &amp; \forall i\in \mathcal{S}, \\
     \label{newsvendor4}
-    &amp;&amp;&amp; ~q\in \mathbb{Z}^+, \\
-    &amp;&amp;&amp; ~r_i, s_i \in \mathbb{Z}^+, &amp; \forall i\in S.
+    &amp;&amp;&amp; ~q\in \mathbb{Z}_{\geq 0}, \\
+    &amp;&amp;&amp; ~r_i, \sigma_i \in \mathbb{Z}_{\geq 0}, &amp; \forall i\in \mathcal{S}.
     \label{newsvendor5}
 \end{align}\]</span></p></div></section>
 <section class="frame" id="s13"><h3 class="frame-title">Example: a traditional newsvendor</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch05/s013.webp" data-n="13" aria-expanded="false" title="Show the original slide">Slide 13</button></div><div class="frame-body"><div class="ex">
@@ -484,12 +484,12 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 \max  
 \sum_{w \in W}
 \Bigg[
-&amp; (p - \tau r_w)
+&amp; p
 \left(
 m_w
 - s_w \, \mathcal{R}_Z\left(\frac{Q_w - m_w}{s_w}\right)
-\right)- f_w x_w
-- c_w Q_w
+\right)- \left(c_w+\tau r_w\right) Q_w
+- f_w x_w
 \Bigg]
 \end{align*}\]</span></p></div></section>
 </article>

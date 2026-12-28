@@ -198,8 +198,8 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <ol>
 <li><p>Approximation algorithms.</p>
 <ul>
-<li><p>greedy heuristic (nearest neighbor) with an <span class="math inline">\(\mathcal{O}\left(\log n\right)\)</span> approximation.</p></li>
-<li><p>Christofides-Serdyukov algorithm with an <span class="math inline">\(\mathcal{O}\left(1.5\right)\)</span> guaranteed for metric TSP.</p></li>
+<li><p>greedy heuristic (nearest neighbor) with an <span class="math inline">\(\mathcal{O}\left(\log n\right)\)</span> approximation for metric TSP.</p></li>
+<li><p>Christofides-Serdyukov algorithm with a <span class="math inline">\(1.5\)</span>-approximation guarantee for metric TSP.</p></li>
 </ul></li>
 <li><p>Local search, such as 2-exchange or 3-exchange: swap the order of edges in a local search of pairs or triplets.</p></li>
 <li><p>Metaheuristics, including simulated annealing, genetic algorithms, etc.</p></li>
@@ -321,7 +321,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </ol></li>
 </ul></div></section>
 <h2 class="part-heading" id="two-echelon-vehicle-routing-problem-2e-vrp">Two-Echelon Vehicle Routing Problem (2E-VRP)</h2>
-<section class="frame" id="s14"><h3 class="frame-title">2 echelon-vehicle routing problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s014.webp" data-n="14" aria-expanded="false" title="Show the original slide">Slide 14</button></div><div class="frame-body"><div class="definition">
+<section class="frame" id="s14"><h3 class="frame-title">Two-echelon vehicle routing problem</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch22/s014.webp" data-n="14" aria-expanded="false" title="Show the original slide">Slide 14</button></div><div class="frame-body"><div class="definition">
 <p><strong>Definition</strong> (2E-VRP).  <em>The <span class="tc tc-orange"><strong>Two-Echelon VRP (2E-VRP)</strong></span> models a <em>two-level distribution network</em>:</em></p>
 <ol>
 <li><p><em><strong>First echelon</strong>: Large vehicles route from a <em>central depot</em> to <em>intermediate satellites</em> (urban consolidation centers, transfer points).</em></p></li>
@@ -336,7 +336,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <li><p>Different vehicle types per echelon (cargo vans vs. micro-vehicles)</p></li>
 <li><p>Flow conservation at each satellite: goods in <span class="math inline">\(=\)</span> goods out</p></li>
 <li><p>Satellites may have limited throughput capacity</p></li>
-<li><p>Generalization of VRP (when <span class="math inline">\(|\text{satellites}|=0\)</span>, reduces to VRP)</p></li>
+<li><p>Generalization of VRP (with one satellite, located at the depot, it reduces to VRP)</p></li>
 </ul>
 <p><strong>Social good examples:</strong></p>
 <ul>

@@ -92,7 +92,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </ul>
 </div>
 <div class="colitem">
-<p><span class="math display">\[x=\left(\begin{array}{c} x_1 \\ x_2 \\ \hdots \\ x_n \end{array} \right)\]</span></p>
+<p><span class="math display">\[x=\left(\begin{array}{c} x_1 \\ x_2 \\ \dots \\ x_n \end{array} \right)\]</span></p>
 </div>
 </div>
 <ul>
@@ -101,10 +101,10 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <li><p>We then use <span class="math inline">\(a_{ij}\)</span> to represent the element on the <span class="math inline">\(i\)</span>-th row and <span class="math inline">\(j\)</span>-th column.</p></li>
 </ul>
 <p><span class="math display">\[A=\begin{bmatrix}
-    a_{11} &amp; a_{12} &amp; \hdots &amp; a_{1n}  \\
-    a_{21} &amp; a_{22} &amp; \hdots &amp; a_{2n}  \\
+    a_{11} &amp; a_{12} &amp; \dots &amp; a_{1n}  \\
+    a_{21} &amp; a_{22} &amp; \dots &amp; a_{2n}  \\
     \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
-    a_{m1} &amp; a_{m2} &amp; \hdots &amp; a_{mn} 
+    a_{m1} &amp; a_{m2} &amp; \dots &amp; a_{mn} 
   \end{bmatrix}\]</span></p>
 <p>Finally, we use <span class="math inline">\(x^T\)</span> to denote the transpose of a vector <span class="math inline">\(x\)</span> (can extend to matrices).</p></div></section>
 <section class="frame" id="s4"><h3 class="frame-title">What is a vector space?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s004.webp" data-n="4" aria-expanded="false" title="Show the original slide">Slide 4</button></div><div class="frame-body"><p>A vector space is a set of elements <span class="math inline">\(V\)</span> that satisfies two operations:</p>
@@ -321,9 +321,9 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <li><p>Consider now the inner product of <span class="math inline">\(&lt;v-\lambda w| v-\lambda w&gt;\)</span>. <span class="math display">\[\begin{align}
  \nonumber &lt;v-\lambda w| v-\lambda w&gt; &amp;= &lt;v|v&gt; - \lambda&lt;v|w&gt; - \lambda&lt;v|w&gt; + \lambda^2&lt;w|w&gt; \\ &amp;=&lt;v|v&gt; - 2\lambda&lt;v|w&gt; + \lambda^2&lt;w|w&gt; = \nonumber \\&amp;=&lt;v|v&gt; - 2\frac{&lt;v|w&gt;^2}{&lt;w|w&gt;} + \frac{&lt;v|w&gt;^2}{&lt;w|w&gt;}= &lt;v|v&gt; - \frac{&lt;v|w&gt;^2}{&lt;w|w&gt;}.\label{CauchySchwarz1}
 \end{align}\]</span> Also <span class="math display">\[\begin{align}
- \geq 0\label{CauchySchwarz2}.
+ &lt;v-\lambda w| v-\lambda w&gt; \geq 0\label{CauchySchwarz2}.
 \end{align}\]</span></p></li>
-<li><p>Rearranging <a href="#ch23-20-CauchySchwarz1" data-reference-type="eqref" data-reference="CauchySchwarz1">[CauchySchwarz1]</a> and combining with <a href="#ch23-20-CauchySchwarz2" data-reference-type="eqref" data-reference="CauchySchwarz2">[CauchySchwarz2]</a> shows the inequality. <span class="math inline">\(\qed\)</span></p></li>
+<li><p>Rearranging <span class="math inline">\(\eqref{CauchySchwarz1}\)</span> and combining with <span class="math inline">\(\eqref{CauchySchwarz2}\)</span> shows the inequality. <span class="math inline">\(\square\)</span></p></li>
 </ul></div></section>
 <section class="frame" id="s23"><h3 class="frame-title">Induced norms</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch23/s023.webp" data-n="23" aria-expanded="false" title="Show the original slide">Slide 23</button></div><div class="frame-body"><div class="theorem">
 <p><strong>Theorem</strong> <em>Given an inner product operation, <span class="math inline">\(&lt;\cdot|\cdot&gt;\)</span>, the following: <span class="math display">\[||v||_{ind}=\sqrt{&lt;v|v&gt;}\]</span> is a valid norm.</em></p>
@@ -368,7 +368,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <div class="colitem">
 <ul>
 <li><p>Let <span class="math inline">\(\textcolor{red}{x_1=(2, 1)^T}\)</span>. <span class="math inline">\(\textcolor{orange}{Ax_1}\)</span>=<span class="math inline">\(\textcolor{orange}{(2,-1)^T}\)</span>.</p></li>
-<li><p>Let <span class="math inline">\(\textcolor{blue}{x_1=(1, -2)^T}\)</span>. <span class="math inline">\(\textcolor{MyGreen}{Ax_2}\)</span>=<span class="math inline">\(\textcolor{MyGreen}{(1,2)^T}\)</span>.</p></li>
+<li><p>Let <span class="math inline">\(\textcolor{blue}{x_2=(1, -2)^T}\)</span>. <span class="math inline">\(\textcolor{MyGreen}{Ax_2}\)</span>=<span class="math inline">\(\textcolor{MyGreen}{(1,2)^T}\)</span>.</p></li>
 </ul>
 <p><span><strong>Reflection around the x-axis.</strong></span></p>
 </div>
@@ -387,7 +387,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <div class="colitem">
 <ul>
 <li><p>Let <span class="math inline">\(\textcolor{red}{x_1=(2, 1)^T}\)</span>. <span class="math inline">\(\textcolor{orange}{Ax_1}\)</span>=<span class="math inline">\(\textcolor{orange}{(3,0.5)^T}\)</span>.</p></li>
-<li><p>Let <span class="math inline">\(\textcolor{blue}{x_1=(1, -2)^T}\)</span>. <span class="math inline">\(\textcolor{MyGreen}{Ax_2}\)</span>=<span class="math inline">\(\textcolor{MyGreen}{(1.5,-1)^T}\)</span>.</p></li>
+<li><p>Let <span class="math inline">\(\textcolor{blue}{x_2=(1, -2)^T}\)</span>. <span class="math inline">\(\textcolor{MyGreen}{Ax_2}\)</span>=<span class="math inline">\(\textcolor{MyGreen}{(1.5,-1)^T}\)</span>.</p></li>
 </ul>
 <p><span><strong>Vector Dilation.</strong></span></p>
 </div>
@@ -405,10 +405,10 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <div class="colgroup">
 <div class="colitem">
 <ul>
-<li><p>Let <span class="math inline">\(\textcolor{red}{x_1=(2, 1)^T}\)</span>. <span class="math inline">\(\textcolor{orange}{Ax_1}\)</span>=<span class="math inline">\(\textcolor{orange}{((1-\sqrt{3}/2, \sqrt{3}+1/2)^T=(0.13397,2.232)^T}\)</span>.</p></li>
-<li><p>Let <span class="math inline">\(\textcolor{blue}{x_1=(1, -2)^T}\)</span>. <span class="math inline">\(\textcolor{MyGreen}{Ax_2}\)</span>=<span class="math inline">\(\textcolor{MyGreen}{(1/2+\sqrt{3}, \sqrt{3}/2-1)^T=(2.232, -0.13397)^T}\)</span>.</p></li>
+<li><p>Let <span class="math inline">\(\textcolor{red}{x_1=(2, 1)^T}\)</span>. <span class="math inline">\(\textcolor{orange}{Ax_1}\)</span>=<span class="math inline">\(\textcolor{orange}{(1-\sqrt{3}/2, \sqrt{3}+1/2)^T=(0.13397,2.232)^T}\)</span>.</p></li>
+<li><p>Let <span class="math inline">\(\textcolor{blue}{x_2=(1, -2)^T}\)</span>. <span class="math inline">\(\textcolor{MyGreen}{Ax_2}\)</span>=<span class="math inline">\(\textcolor{MyGreen}{(1/2+\sqrt{3}, \sqrt{3}/2-1)^T=(2.232, -0.13397)^T}\)</span>.</p></li>
 </ul>
-<p><span><strong>Rotation by <span class="math inline">\(\theta\)</span> degrees counterclockwise.</strong></span></p>
+<p><span><strong>Rotation by <span class="math inline">\(\theta\)</span> degrees counterclockwise.</strong> Here, <span class="math inline">\(\theta=60^\circ\)</span>.</span></p>
 </div>
 
 </div></li>

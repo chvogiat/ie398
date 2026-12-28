@@ -233,7 +233,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
          \min &amp; \sum\limits_{\left(i,j\right)\in E} c_{ij}x_{ij} \\
          s.t. &amp; \sum\limits_{\left(i,j\right)\in E} x_{ij}=n-1, \\
           &amp; y_{ij}^k+y_{ji}^k=x_{ij}, &amp; \forall \left(i,j\right)\in E, \forall k \in V, \\
-          &amp; \sum\limits_{k\in V\setminus\left\{i,j\right\}} y_{ik}^j +x_{ij} = 1, &amp; \forall \left(i,j\right)\in E, \\
+          &amp; \sum\limits_{k\in V\setminus\left\{i,j\right\}} y_{ik}^j +x_{ij} = 1, &amp; \forall i,j\in V, i\neq j, \\
          &amp; x_{ij} \in \left\{0,1\right\}, &amp; \forall \left(i,j\right)\in E.
     
 \end{align}\]</span></p>
@@ -241,6 +241,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <li><p>A small increase in the number of variables.</p>
 <p>from <span class="math inline">\(O(m)\)</span> to <span class="math inline">\(O(m\cdot n)\)</span></p></li>
 <li><p>But also, polynomial formulation in size.</p></li>
+<li><p>The third set of constraints is for <em>every</em> ordered pair of nodes: we set <span class="math inline">\(x_{ij}=0\)</span> and <span class="math inline">\(y_{ij}^k=0\)</span> when <span class="math inline">\((i,j)\notin E\)</span>.</p></li>
 </ul></div></section>
 <section class="frame has-fig" id="s16"><h3 class="frame-title">Optimality conditions</h3><div class="frame-tools"><span class="slide-badge">Slide 16</span></div><div class="frame-body"><p>Now, it is time to shy away from the formulations, and establish under which conditions our spanning tree is minimum is very important. We distinguish between two types of conditions.</p>
 <ul>
@@ -527,7 +528,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <div class="center">
 <figure class="slide"><img loading="lazy" src="slides/ch10/s040.webp" alt="Slide 40"><figcaption>Slide 40</figcaption></figure>
 </div>
-<p><strong>Step 4:</strong> Find the minimum spanning tree of the new graph and (if need be) drop any arcs/nodes so that all leafs are Steiner nodes:</p>
+<p><strong>Step 4:</strong> Find the minimum spanning tree of the new graph and (if need be) drop any arcs/nodes so that all leaves are terminal nodes:</p>
 <div class="center">
 
 </div></div></section>

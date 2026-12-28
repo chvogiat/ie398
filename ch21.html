@@ -198,8 +198,8 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </div>
 <ul>
 <li><p>Why is this a problem? If that happens, we cannot exit.</p></li>
-<li><p>This implies no stationary distribution (not irreducible chain).</p></li>
-<li><p>Solution: for every page with no outgoing links (i.e., <span class="math inline">\(d_i=0\)</span> for its outdegree), add a positive probability <span class="math inline">\(1-\alpha\)</span> for the walker to teleport to any other page and continue its walk!</p></li>
+<li><p>This implies that <span class="math inline">\(D^{-1}A\)</span> is not even a transition matrix (<span class="math inline">\( d_i=0\)</span>, and row <span class="math inline">\(i\)</span> of <span class="math inline">\(A\)</span> is all zeros).</p></li>
+<li><p>Solution: for every page with no outgoing links (i.e., <span class="math inline">\(d_i=0\)</span> for its outdegree), the walker always teleports: row <span class="math inline">\(i\)</span> becomes <span class="math inline">\(\left[\frac{1}{n},\ldots,\frac{1}{n}\right]\)</span>, and the walk continues!</p></li>
 </ul>
 <div class="center">
 <figure class="slide"><img loading="lazy" src="slides/ch21/s013.webp" alt="Slide 13"><figcaption>Slide 13</figcaption></figure>
@@ -209,8 +209,8 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </div>
 <ul>
 <li><p>Why is this a problem? If that happens, we get stuck in a group of pages.</p></li>
-<li><p>This again implies no stationary distribution (not irreducible Markov chain).</p></li>
-<li><p>Same solution: for every page, no matter where it is located and how it connects, add a positive probability <span class="math inline">\(1-\alpha\)</span> for the walker to teleport to any other node, i.e., to move randomly to any other page again!</p></li>
+<li><p>All pages outside the group end up with a score of <span class="math inline">\(0\)</span> (not irreducible Markov chain).</p></li>
+<li><p>Similar solution: for every page, no matter where it is located and how it connects, add a positive probability <span class="math inline">\(1-\alpha\)</span> for the walker to teleport to any other node, i.e., to move randomly to any other page again!</p></li>
 </ul>
 <div class="center">
 <figure class="slide"><img loading="lazy" src="slides/ch21/s014.webp" alt="Slide 14"><figcaption>Slide 14</figcaption></figure>
@@ -426,9 +426,10 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <p>Overall, the optimal solution for <span class="math inline">\(x\)</span> is the eigenvector corresponding to the second smallest eigenvalue, <span class="math inline">\(\lambda_2\)</span>.</p></div></section>
 <section class="frame cont" id="s33"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s033.webp" data-n="33" aria-expanded="false" title="Show the original slide">Slide 33</button></div><div class="frame-body"><p>Overall, we have a unit vector <span class="math inline">\(x\)</span> with node “labels” that sum to 0. Furthermore, the numerator <span class="math inline">\(x^TLx\)</span> measures “smoothness” in the form of <span class="math inline">\(\sum\limits_{\left(i,j\right)\in E} \left(x_i-x_j\right)^2\)</span>.</p>
 <ul>
-<li><p>Assume that <span class="math inline">\(x\in\left\{-1,1\right\}^{n}\)</span>, and serves as an indicator variable, that is <span class="math inline">\(x_i=1\)</span> if <span class="math inline">\(i\in S\)</span>, <span class="math inline">\(x_i=-1\)</span> if <span class="math inline">\(i\in\overline{S}\)</span>. , the optimal partitioning into two sets <span class="math inline">\(\left(S,\overline{S}\right)\)</span> can be found by solving the <strong>unconstrained</strong> optimization problem <span class="math display">\[\min\limits_{x\in\left\{-1,1\right\}^n} \sum\limits_{\left(i,j\right)\in E} \left(x_i-x_j\right)^2.\]</span></p></li>
-<li><p>If we relaxed <span class="math inline">\(x\)</span> to take any value in <span class="math inline">\(\left[-1, 1\right]\)</span>.. <span class="math display">\[\min \limits_{x\in\left[-1,1\right]^n}\sum\limits_{\left(i,j\right)\in E} \left(x_i-x_j\right)^2 = \min x^T L x\]</span></p></li>
-<li><p>The optimal value is equal to <span class="math inline">\(\lambda_2\)</span> – with an optimal solution of <span class="math inline">\(x^*=v_2\)</span>, the second eigenvector!</p></li>
+<li><p>Assume that <span class="math inline">\(x\in\left\{-1,1\right\}^{n}\)</span>, and serves as an indicator variable, that is <span class="math inline">\(x_i=1\)</span> if <span class="math inline">\(i\in S\)</span>, <span class="math inline">\(x_i=-1\)</span> if <span class="math inline">\(i\in\overline{S}\)</span>.</p></li>
+<li><p>Then, the optimal partitioning into two sets <strong>of equal size</strong> <span class="math inline">\(\left(S,\overline{S}\right)\)</span> can be found by solving the optimization problem <span class="math display">\[\min\limits_{x\in\left\{-1,1\right\}^n: \sum x_i=0} \sum\limits_{\left(i,j\right)\in E} \left(x_i-x_j\right)^2.\]</span></p></li>
+<li><p>If we relaxed <span class="math inline">\(x\)</span> to take any real values, with <span class="math inline">\(x^Tx=\sum x_i^2=n\)</span>.. <span class="math display">\[\min \limits_{\sum x_i=0, x^Tx=n}\sum\limits_{\left(i,j\right)\in E} \left(x_i-x_j\right)^2 = \min x^T L x\]</span></p></li>
+<li><p>The optimal value is equal to <span class="math inline">\(n\lambda_2\)</span> – with an optimal solution of <span class="math inline">\(x^*=\sqrt{n}v_2\)</span>, the second eigenvector (rescaled)!</p></li>
 <li><p>It approximates the <em>sparsest cut</em> problem (more on that later).</p></li>
 </ul></div></section>
 <section class="frame" id="s34"><h3 class="frame-title">Question: relaxation of <span class="math inline">\(\lambda_2\)</span> eigenvector?</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s034.webp" data-n="34" aria-expanded="false" title="Show the original slide">Slide 34</button></div><div class="frame-body"><ul>
@@ -442,14 +443,14 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <li><p><span class="math inline">\(x^TLx=\sum\limits_{\left(i,j\right)\in E} \left(x_i-x_j\right)^2\)</span>.</p></li>
 <li><p><strong>Problem 2</strong>: Assume <span class="math inline">\(x\in\left\{-1,+1\right\}\)</span>: then <span class="math inline">\(x^TLx\)</span> measures the smoothness of two sets (one with <span class="math inline">\(x_i=-1\)</span>, the other with <span class="math inline">\(x_i=+1\)</span>).</p></li>
 </ul></li>
-<li><p><span class="tc tc-red">Surely, in Problem 2 the <span class="math inline">\(\sum\limits_{i\in V} x_i=0\)</span> “constraint” is missing.</span></p></li>
+<li><p><span class="tc tc-red">Surely, in Problem 2 the <span class="math inline">\(\sum\limits_{i\in V} x_i=0\)</span> “constraint” is missing, unless the two sets have the same size.</span></p></li>
 <li><p><span class="tc tc-red">So, how is the first problem a relaxation of the second problem?</span></p></li>
 </ul></div></section>
-<section class="frame cont" id="s35"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s035.webp" data-n="35" aria-expanded="false" title="Show the original slide">Slide 35</button></div><div class="frame-body"><p>Let us forget about the constraint. Let <span class="math inline">\(\overline{x}\)</span> be the solution obtained by <span class="math display">\[\min\limits_{x\in\left\{-1, +1\right\}^n} ~~x^TLx=\sum\limits_{\left(i,j\right)\in E} \left(x_i-x_j\right)^2.\]</span></p>
+<section class="frame cont" id="s35"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s035.webp" data-n="35" aria-expanded="false" title="Show the original slide">Slide 35</button></div><div class="frame-body"><p>Let us forget about the constraint. Let <span class="math inline">\(\overline{x}\in\left\{-1, +1\right\}^n\)</span> be <strong>any</strong> partition into two nonempty sets <span class="math inline">\(\left(S,\overline{S}\right)\)</span>, not necessarily of the same size.</p>
 <ul>
 <li><p>Let <span class="math inline">\(y_i=1\)</span> iff <span class="math inline">\(\overline{x}_i=1\)</span>, and let <span class="math inline">\(z_i=1\)</span> iff <span class="math inline">\(\overline{x}_i=-1\)</span>. Also define <span class="math inline">\(a=\sum y_i\)</span> and <span class="math inline">\(b=\sum z_i\)</span>.</p></li>
-<li><p><strong>Claim</strong>: <span class="math display">\[\hat{x}_i=\begin{cases} \frac{\overline{x}_i}{\sum\limits_{i\in V} y_i}, &amp; \forall i\in V: \overline{x}_i=1 \\ \frac{\overline{x}_i}{\sum\limits_{i\in V} z_i}, &amp; \forall i\in V: \overline{x}_i=-1 \end{cases}\]</span> is optimal to the problem: <span class="math display">\[\min\limits_{x\in\left\{-a, +b\right\}^n} ~~x^TLx=\sum\limits_{\left(i,j\right)\in E} \left(x_i-x_j\right)^2.\]</span></p></li>
-<li><p>The second eigenvector is an optimal solution to a relaxation (i.e., <span class="math inline">\(x^*\in\left[-a,+b\right]\)</span>) of this problem.</p></li>
+<li><p><strong>Claim</strong>: <span class="math display">\[\hat{x}_i=\begin{cases} \frac{\overline{x}_i}{\sum\limits_{i\in V} y_i}, &amp; \forall i\in V: \overline{x}_i=1 \\ \frac{\overline{x}_i}{\sum\limits_{i\in V} z_i}, &amp; \forall i\in V: \overline{x}_i=-1 \end{cases}\]</span> satisfies the constraint and measures the quality of the partition: <span class="math display">\[\sum\limits_{i\in V}\hat{x}_i=a\cdot\frac{1}{a}-b\cdot\frac{1}{b}=0 ~~\text{and}~~ \frac{\hat{x}^TL\hat{x}}{\hat{x}^T\hat{x}}=c\left(S,\overline{S}\right)\left(\frac{1}{a}+\frac{1}{b}\right),\]</span> where <span class="math inline">\(c\left(S,\overline{S}\right)\)</span> is the number of edges between the two sets.</p></li>
+<li><p>So: finding the best partition is minimizing <span class="math inline">\(\frac{x^TLx}{x^Tx}\)</span> over vectors of the form <span class="math inline">\(\hat{x}\)</span>. The second eigenvector is an optimal solution to its relaxation (any <span class="math inline">\(x\neq 0\)</span> with <span class="math inline">\(\sum x_i=0\)</span>).</p></li>
 </ul></div></section>
 <h2 class="part-heading" id="spectral-properties-i-partitioning">Spectral properties I: partitioning</h2>
 <section class="frame" id="s37"><h3 class="frame-title">Summary</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s037.webp" data-n="37" aria-expanded="false" title="Show the original slide">Slide 37</button></div><div class="frame-body"><p>A quick summary before we move to partitioning.</p>
@@ -552,7 +553,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <li><p><span class="math inline">\(S=\left\{1,2,3,4,5,6,7\right\}\)</span>: <span class="math inline">\(\phi(S)=1.~~~~\)</span></p></li>
 </ul>
 <p>The smallest conductance is found at <span class="tc tc-green"><span class="math inline">\(S=\left\{1,2,3,4\right\}\)</span></span> with <span class="math inline">\(\phi(S)=1/6.\)</span></p></div></section>
-<section class="frame" id="s48"><h3 class="frame-title">In-class activity: using the conductance</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s048.webp" data-n="48" aria-expanded="false" title="Show the original slide">Slide 48</button></div><div class="frame-body"><p>networkx: <span class="math inline">\(nx.conductance(\text{graph~}G, \text{set~}S)\)</span></p>
+<section class="frame" id="s48"><h3 class="frame-title">In-class activity: using the conductance</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s048.webp" data-n="48" aria-expanded="false" title="Show the original slide">Slide 48</button></div><div class="frame-body"><p>networkx: <span class="math inline">\(nx.conductance(\text{graph }G, \text{set }S)\)</span></p>
 <p>Let’s put it to the test, shall we?</p>
 <div class="colgroup">
 <div class="colitem">
@@ -571,7 +572,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <p><img loading="lazy" src="img/ch21/Figures_class.webp" style="width:73%" alt="" /></p>
 </div></div></section>
 <section class="frame" id="s50"><h3 class="frame-title">In-class activity: using the conductance</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch21/s050.webp" data-n="50" aria-expanded="false" title="Show the original slide">Slide 50</button></div><div class="frame-body"><ul>
-<li><p>networkx: <span class="math inline">\(nx.conductance(\text{graph~}G, \text{set~}S)\)</span></p></li>
+<li><p>networkx: <span class="math inline">\(nx.conductance(\text{graph }G, \text{set }S)\)</span></p></li>
 <li><p>Let’s turn to the Jupyter notebook called activity.ipynb and add our own code to generate partitions based on conductance.</p></li>
 </ul>
 <p>Use the karate club network (<span class="math inline">\(nx.karate\_club\_graph()\)</span>)</p></div></section>

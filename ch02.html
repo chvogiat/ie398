@@ -197,7 +197,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <li><p><strong><span class="smallcaps">Scenario I</span></strong>: The authority is <strong>benevolent</strong> and wants to help the island’s traffic system: how should the authority direct traffic so as to minimize the average time it takes for a car to go from A to D?</p></li>
 <li><p><strong><span class="smallcaps">Scenario II</span></strong>: The authority has been deposed and the islanders can now <strong>choose any path they want for themselves.</strong></p>
 <p>How would the traffic be now?</p></li>
-<li><p><strong><span class="smallcaps">Scenario III</span></strong>: The newly elected government of the island has opted to <strong>close down highway B to D.</strong></p>
+<li><p><strong><span class="smallcaps">Scenario III</span></strong>: The newly elected government of the island has opted to <strong>close down highway B to C.</strong></p>
 <p>They claim this will improve traffic: is that right?</p></li>
 </ol></div></section>
 <section class="frame has-fig" id="s16"><h3 class="frame-title">Model: data</h3><div class="frame-tools"><span class="slide-badge">Slide 16</span></div><div class="frame-body"><div class="center">
@@ -229,9 +229,9 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 \end{align*}\]</span></p></li>
 </ul>
 <p><code>Gurobi</code> also requires that a model is created: <span class="math display">\[\begin{align*}
- \texttt{myModel=Model(``my\_model\_name&#39;&#39;)} 
+ \texttt{myModel=Model("my_model_name")} 
 \end{align*}\]</span></p>
-<p>For example, in our case, we will call: <span class="math display">\[\texttt{model=Model(``traffic\_assignment\_1&#39;&#39;)}\]</span></p></div></section>
+<p>For example, in our case, we will call: <span class="math display">\[\texttt{model=Model("traffic_assignment_1")}\]</span></p></div></section>
 <section class="frame" id="s18"><h3 class="frame-title">Model: variables</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch02/s018.webp" data-n="18" aria-expanded="false" title="Show the original slide">Slide 18</button></div><div class="frame-body"><div class="center">
 <p><strong>Variables</strong> represent all <u>decisions</u> that we must make, their <u>components/parts</u>, and their <u>consequences</u>.</p>
 </div>
@@ -370,12 +370,12 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <li><p>When an optimal solution has been found, the optimal variable values can be found in <span class="math inline">\(\texttt{myVariable.X}\)</span>.</p></li>
 </ul></div></section>
 <section class="frame has-fig" id="s29"><h3 class="frame-title">Solving</h3><div class="frame-tools"><span class="slide-badge">Slide 29</span></div><div class="frame-body"><ul>
-<li><p>Putting this in Gurobi, we may run into a limitation:</p>
+<li><p>The first version of our model is <em>non-convex</em>: the products <span class="math inline">\(t_i\cdot x_i\)</span> multiply two variables.</p>
 <ul>
-<li><p>the objective function is <em>non-convex</em>.</p></li>
+<li><p>Many solvers require convexity. <code>Gurobi</code> (version 11 and later) solves such models by default; older versions need parameter <code>NonConvex</code> set to 2.</p></li>
 </ul></li>
-<li><p>Most modern optimization solvers require convexity; that said, Gurobi will allow us to proceed if we try to linearize it.</p></li>
-<li><p>We can linearize it ourselves (and enter the new, linearized model – we will see a possible way to achieve that later today) or we can set parameter <em>NonConvex</em> to 2 in Gurobi.</p></li>
+<li><p>The second version (only <span class="math inline">\(x_i\)</span>) is <strong>convex</strong>! Its objective is <span class="math inline">\(\frac{1}{T}\)</span> times <span class="math display">\[\frac{\left(x_1+x_3\right)^2+\left(x_2+x_3\right)^2}{100}+3x_1+3x_2+2.25x_3.\]</span></p></li>
+<li><p>Same problem, same solution, much easier model: <em>formulation matters</em>.</p></li>
 </ul>
 <div class="colgroup">
 <div class="colitem">

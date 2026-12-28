@@ -179,7 +179,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <p><span class="math display">\[\begin{align*}
         &amp;\max ~ 3x_1+5x_2 \\
         &amp;s.t. ~ 2x_1+3x_2 \leq 7 \\
-        &amp;~ x_1, x_2 \in \mathbb{Z}.
+        &amp;~ x_1, x_2 \in \mathbb{Z}_{\geq 0}.
     
 \end{align*}\]</span></p>
 <div class="colgroup">
@@ -191,7 +191,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </div>
 <div class="colitem">
 <ul>
-<li><p>First, verify that the optimal solution lies at <span class="math inline">\(\left(0,\frac{7}{3}\right)\)</span>, with an objective function value of <span class="math inline">\(\frac{35}{3}\)</span>.</p></li>
+<li><p>First, verify that the optimal solution of the LP (no integrality) lies at <span class="math inline">\(\left(0,\frac{7}{3}\right)\)</span>, with an objective function value of <span class="math inline">\(\frac{35}{3}\)</span>.</p></li>
 <li><p>Second, round up to <span class="math inline">\(\left(0,3\right)\)</span>, which is infeasible.</p></li>
 <li><p>Next, round down to <span class="math inline">\(\left(0,2\right)\)</span>, which is feasible and has an objective equal to <span class="math inline">\(10\)</span>. Is that the best?</p></li>
 <li><p>No! Selecting <span class="math inline">\(\left(2,1\right)\)</span> is the optimal solution (with objective<span class="math inline">\(=11\)</span>)!</p></li>

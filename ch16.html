@@ -338,7 +338,7 @@ We must have gotten <span class="math inline">\(\pi_1^*=\pi_2^*=0\)</span> and <
 </ul></div></section>
 <section class="frame" id="s20"><h3 class="frame-title">Formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s020.webp" data-n="20" aria-expanded="false" title="Show the original slide">Slide 20</button></div><div class="frame-body"><p><span class="math display">\[\begin{align*}
         \max ~ &amp;  \sum\limits_{k=1}^K z_k \\ 
-        s.t. ~ &amp;  \sum\limits_{j: \left(i,j\right)\in E} x_{ij}^k -\sum\limits_{j: \left(j,i\right)\in E} x_{ji}^k = \begin{cases} 0, &amp; \forall i\in V\setminus\left\{s_k,t_k\right\}, \\ z_k, &amp; \text{~if~} i=s_k, \\ -z_k, &amp; \text{~if~} i=t_k. \end{cases}, &amp; \forall k=1, \ldots, K, \\
+        s.t. ~ &amp;  \sum\limits_{j: \left(i,j\right)\in E} x_{ij}^k -\sum\limits_{j: \left(j,i\right)\in E} x_{ji}^k = \begin{cases} 0, &amp; \forall i\in V\setminus\left\{s_k,t_k\right\}, \\ z_k, &amp; \text{ if } i=s_k, \\ -z_k, &amp; \text{ if } i=t_k. \end{cases}, &amp; \forall k=1, \ldots, K, \\
         &amp; \sum\limits_{k=1}^K x_{ij}^k \leq u_{ij}, &amp; \forall \left(i,j\right)\in E, \\
         &amp; x_{ij}^k\in \mathbb{Z}, &amp; \forall \left(i,j\right)\in E, \forall k=1,\ldots, K,\\
         &amp; z_k\in \mathbb{Z}, &amp; \forall k=1,\ldots, K.
@@ -466,8 +466,8 @@ We must have gotten <span class="math inline">\(\pi_1^*=\pi_2^*=0\)</span> and <
 <p>A “tight” constraint in the primal</p>
 </div>
 <div class="colitem">
-<p><span class="math inline">\(\iff\)</span></p>
-<p><span class="math inline">\(\iff\)</span></p>
+<p><span class="math inline">\(\Rightarrow\)</span></p>
+<p><span class="math inline">\(\Leftarrow\)</span></p>
 </div>
 <div class="colitem">
 <p>A “tight” constraint in the dual.</p>
@@ -550,11 +550,11 @@ We note that if we have a <em>feasible</em> solution <span class="math inline">\
 <li><p><span class="math inline">\(x_2 \geq 3 \implies 5 \geq 3\)</span>: not tight.</p></li>
 <li><p><span class="math inline">\(-x_1+x_2 \leq 1 \implies 1 \leq 1\)</span>: tight.</p></li>
 </ol>
-<p>Hence, <span class="math inline">\(y_1=y_2=0, y_3 \geq 0\)</span>.</p>
+<p>Hence, <span class="math inline">\(y_1=y_2=0, y_3 \leq 0\)</span>.</p>
 <p>Then, take the basic variables from the primal:</p>
 <ol>
-<li><p><span class="math inline">\(x_1=2&gt;0\)</span>: basic.</p></li>
-<li><p><span class="math inline">\(x_2=3&gt;0\)</span>: basic.</p></li>
+<li><p><span class="math inline">\(x_1=4&gt;0\)</span>: basic.</p></li>
+<li><p><span class="math inline">\(x_2=5&gt;0\)</span>: basic.</p></li>
 </ol>
 <p>Hence, both dual constraints are tight. This leads to: <span class="math inline">\(y_3=-3, y_3=2\)</span>, which implies the dual variables are <span class="tc tc-red"><strong>infeasible</strong></span>.</p></div></section>
 <section class="frame" id="s32"><h3 class="frame-title">Column generation: algorithm</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s032.webp" data-n="32" aria-expanded="false" title="Show the original slide">Slide 32</button></div><div class="frame-body"><ol>
@@ -791,7 +791,7 @@ We note that if we have a <em>feasible</em> solution <span class="math inline">\
 <section class="frame cont" id="s51"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch16/s051.webp" data-n="51" aria-expanded="false" title="Show the original slide">Slide 51</button></div><div class="frame-body"><p>For the given <span class="math inline">\(\lambda\)</span> solution, the pricing subproblem (one per commodity <span class="math inline">\(k\)</span>) is then the following:</p>
 <p><span class="math display">\[\begin{align*}
         \min &amp; \sum\limits_{\left(i,j\right)\in E} \lambda_{ij}\cdot y_{ij} \\
-        \text{s.t.} &amp; \sum\limits_{j:\left(i,j\right)\in E}y_{ij}-\sum\limits_{j:\left(j,i\right)\in E}y_{ji}= \begin{cases} 1, &amp; \text{if~$i=s_k$} \\ -1, &amp; \text{if~$i=t_k$} \\ 0, &amp; \text{otherwise.} \end{cases}, &amp; \forall i\in V,\\
+        \text{s.t.} &amp; \sum\limits_{j:\left(i,j\right)\in E}y_{ij}-\sum\limits_{j:\left(j,i\right)\in E}y_{ji}= \begin{cases} 1, &amp; \text{if $i=s_k$} \\ -1, &amp; \text{if $i=t_k$} \\ 0, &amp; \text{otherwise.} \end{cases}, &amp; \forall i\in V,\\
         &amp; y_{ij} \geq 0, &amp; \forall \left(i,j\right)\in E.
     
 \end{align*}\]</span></p>

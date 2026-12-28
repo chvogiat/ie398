@@ -220,7 +220,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <ul>
 <li><p>total number of shortest paths connecting node <span class="math inline">\(k\)</span> and <span class="math inline">\(\ell\)</span>: <span class="math inline">\(g_{k\ell}\)</span>.</p></li>
 <li><p>total number of shortest paths connecting <span class="math inline">\(k\)</span> and <span class="math inline">\(\ell\)</span> passing through <span class="math inline">\(i\)</span>: <span class="math inline">\(g_{k\ell}^i\)</span>.</p></li>
-<li><p>betweenness: <span class="math display">\[b_i=\frac{\sum_{k,\ell\in V\setminus\left\{i\right\}}g_{k\ell}^i}{\sum_{k,\ell\in V\setminus\left\{i\right\}}g_{k\ell}}.\]</span></p></li>
+<li><p>betweenness: <span class="math display">\[b_i=\frac{1}{\binom{n-1}{2}}\sum\limits_{\substack{k,\ell\in V\setminus\left\{i\right\}\\k&lt;\ell}}\frac{g_{k\ell}^i}{g_{k\ell}}.\]</span></p></li>
 </ul></div></section>
 <section class="frame cont" id="s11"><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s011.webp" data-n="11" aria-expanded="false" title="Show the original slide">Slide 11</button></div><div class="frame-body"><div class="colgroup">
 <div class="colitem">
@@ -272,7 +272,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </div>
 </div>
 </div>
-<p>Closeness can also be defined as the <em>maximum</em> distance of a node to any other node. The inverse of that is called <strong>eccentricity</strong>: <span class="math display">\[e_i=\left(\max_j d_{ij}\right)^{-1}.\]</span></p>
+<p>Closeness can also be defined using the <em>maximum</em> distance of a node to any other node. That is called <strong>eccentricity</strong> (the smaller, the more central): <span class="math display">\[e_i=\max_j d_{ij}.\]</span></p>
 <div class="colgroup">
 <div class="colitem">
 <div class="center">
@@ -285,11 +285,11 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <li><p>Degree centrality: # neighbors of a node.</p>
 <p>local metric <span class="math display">\[d_i=\frac{\left|N(i)\right|}{n-1}\]</span></p></li>
 <li><p>Betweenness centrality: # shortest paths using a node.</p>
-<p>global metric <span class="math display">\[b_i=\frac{\sum_{k,\ell\in V\setminus\left\{i\right\}}g_{k\ell}^i}{g_{k\ell}}\]</span></p></li>
+<p>global metric <span class="math display">\[b_i=\frac{1}{\binom{n-1}{2}}\sum\limits_{\substack{k,\ell\in V\setminus\left\{i\right\}\\k&lt;\ell}}\frac{g_{k\ell}^i}{g_{k\ell}}\]</span></p></li>
 <li><p>Closeness centrality: inverse of distance to all other nodes.</p>
 <p>global metric <span class="math display">\[c_i=\frac{n-1}{\sum_j d_{ij}}\]</span></p>
 <ul>
-<li><p>Eccentricity: inverse of maximum distance to any other node. <span class="math display">\[e_i=\left(\max_j d_{ij}\right)^{-1}\]</span></p></li>
+<li><p>Eccentricity: maximum distance to any other node (smaller is better). <span class="math display">\[e_i=\max_j d_{ij}\]</span></p></li>
 </ul></li>
 </ul></div></section>
 <section class="frame" id="s15"><h3 class="frame-title">Computation and limitations</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s015.webp" data-n="15" aria-expanded="false" title="Show the original slide">Slide 15</button></div><div class="frame-body"><p><strong>Degree centrality</strong>:</p>
@@ -374,7 +374,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <p>which leads to:</p>
 <p><span class="math display">\[C_D=\frac{\sum\limits_{i\in V} \left(C^*-C_i\right)}{\left(n-2\right)}.\]</span> Careful: this assumes normalized degree centrality.</p></div></section>
 <section class="frame" id="s20"><h3 class="frame-title">Centralization for betweenness</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s020.webp" data-n="20" aria-expanded="false" title="Show the original slide">Slide 20</button></div><div class="frame-body"><p>Again, recall that: <span class="math display">\[\begin{align*}
-        C_D=\frac{\sum\limits_{i\in V} \left(C_G^*-C_i\right)}{\max_{H}\sum\limits_{i\in V} \left(C_H^*-C_i\right)}.
+        C_B=\frac{\sum\limits_{i\in V} \left(C_G^*-C_i\right)}{\max_{H}\sum\limits_{i\in V} \left(C_H^*-C_i\right)}.
     
 \end{align*}\]</span></p>
 <ul>
@@ -385,8 +385,8 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 <li><p>Center has betweenness equal to 1; everyone else equal to 0.</p></li>
 </ul></li>
 </ul>
-<p><span class="math display">\[\text{For a star:}~ \sum\limits_{i\in V} \left(C^*-C_i\right)=\left(1-1\right)+\left(n-1\right)\left(1-0\right)=\left(n-2\right).\]</span> which leads to:</p>
-<p><span class="math display">\[C_D=\frac{\sum\limits_{i\in V} \left(C^*-C_i\right)}{n-1}.\]</span></p></div></section>
+<p><span class="math display">\[\text{For a star:}~ \sum\limits_{i\in V} \left(C^*-C_i\right)=\left(1-1\right)+\left(n-1\right)\left(1-0\right)=\left(n-1\right).\]</span> which leads to:</p>
+<p><span class="math display">\[C_B=\frac{\sum\limits_{i\in V} \left(C^*-C_i\right)}{n-1}.\]</span></p></div></section>
 <section class="frame" id="s21"><h3 class="frame-title">Centralization for closeness</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s021.webp" data-n="21" aria-expanded="false" title="Show the original slide">Slide 21</button></div><div class="frame-body"><p>One last time: <span class="math display">\[\begin{align*}
         C_D=\frac{\sum\limits_{i\in V} \left(C_G^*-C_i\right)}{\max_{H}\sum\limits_{i\in V} \left(C_H^*-C_i\right)}.
     
@@ -519,7 +519,7 @@ options:{enableMenu:false},chtml:{scale:1.0}};
 </div></div></section>
 <section class="frame" id="s34"><h3 class="frame-title">Group closeness: formulation</h3><div class="frame-tools"><button class="slide-toggle" data-src="slides/ch20/s034.webp" data-n="34" aria-expanded="false" title="Show the original slide">Slide 34</button></div><div class="frame-body"><p><u><strong>Variables</strong></u></p>
 <p>We will change up the definition <em>slightly</em>:</p>
-<p><span class="math display">\[x^\ell_i=\begin{cases}1, &amp; \text{if $i$ is \textit{at a distance of $\ell$} from $S$} \\ 0, &amp; \text{otherwise.} \end{cases}\]</span></p>
+<p><span class="math display">\[x^\ell_i=\begin{cases}1, &amp; \text{if $i$ is }\textit{at a distance of $\ell$}\text{ from $S$} \\ 0, &amp; \text{otherwise.} \end{cases}\]</span></p>
 <p>Note that this definition would hold earlier too for <span class="math inline">\(\ell=0\)</span> (<span class="math inline">\(x_i\)</span>) and <span class="math inline">\(\ell=1\)</span> (<span class="math inline">\(y_i\)</span>). Now, we extend it for all <span class="math inline">\(\ell=0, 1, \ldots, \Delta\)</span>, where <span class="math inline">\(\Delta\)</span> is the diameter of the graph.</p>
 <p><u><strong>Constraints</strong></u></p>
 <ul>
